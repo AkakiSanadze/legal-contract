@@ -278,6 +278,12 @@ export const UI_TRANSLATIONS = {
 
     "faq.q13_title": "როგორ გავასუფთაოთ ფორმა ან დავაბრუნოთ საწყისი სანიმუშო მონაცემები?",
     "faq.q13_ans": "ყველა შეყვანილი ველის სრულად დასაცარიელებლად დააჭირეთ ღილაკს „მონაცემების გასუფთავება“ (წითელი ურნის ხატულა ზედა პანელზე ან მობილურის მენიუში). ხოლო თუ გსურთ საწყისი სრული სანიმუშო მონაცემების დაბრუნება/ჩატვირთვა, შეგიძლიათ დააჭიროთ სწრაფი შაბლონების ზოლში „🏙️ 1-წლიანი“ (ან ნებისმიერ სხვა მზა პრესეტს), ან მობილურის მენიუში (Drawer) აირჩიოთ „📋 სანიმუშო მონაცემები“. სისტემა მომენტალურად შეავსებს ყველა ველს, ინვენტარსა და დანართებს მზა სანიმუშო ხელშეკრულებით.",
+
+    "faq.q14_title": "რა პირობებით არის შესაძლებელი ხელშეკრულების ვადაზე ადრე შეწყვეტა?",
+    "faq.q14_ans": "სტანდარტულად, ხელშეკრულება ითვალისწინებს ვადაზე ადრე შეწყვეტის უფლებას, თუ ერთ-ერთი მხარე მეორეს წერილობით (მათ შორის ელექტრონულად) გააფრთხილებს მინიმუმ 30 კალენდარული დღით ადრე. თუ დამქირავებელი დატოვებს ბინას გაფრთხილების ვადის დაუცველად, გამქირავებელს უფლება აქვს დაიტოვოს საგარანტიო დეპოზიტი მიყენებული ზიანის კომპენსაციის მიზნით.",
+
+    "faq.q15_title": "ვის ეკისრება ბინის გაქირავებიდან მიღებული შემოსავლის გადასახადის (5%) გადახდა?",
+    "faq.q15_ans": "საქართველოს საგადასახადო კოდექსის თანახმად, ფიზიკური პირის მიერ საცხოვრებელი ფართის გაქირავებისას საშემოსავლო გადასახადი შეადგენს შეღავათიან 5%-ს (ნაცვლად სტანდარტული 20%-ისა). ამ გადასახადის დეკლარირება და გადახდა წარმოადგენს გამქირავებლის (მესაკუთრის) ვალდებულებას. ამისათვის მესაკუთრე უნდა დარეგისტრირდეს შემოსავლების სამსახურის (rs.ge) პორტალზე „ბინის გამქირავებელ ფიზიკურ პირად“.",
     "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
     "progress.label": "შევსების პროგრესი:",
     "progress.filled": "შევსებულია",
@@ -563,6 +569,12 @@ export const UI_TRANSLATIONS = {
 
     "faq.q13_title": "How to clear form data or restore/load initial sample template?",
     "faq.q13_ans": "To completely empty all form fields, click the 'Clear Data' button (trash icon in header or mobile menu). If you want to restore or load the complete demonstration dataset, click '🏙️ Standard 1-Year' (or any other preset in the Quick Presets banner), or select '📋 Sample Data' in the mobile drawer. The system will instantly populate all fields, inventory items, and annexes with a pre-filled sample agreement.",
+
+    "faq.q14_title": "Under what conditions can the lease agreement be terminated early?",
+    "faq.q14_ans": "By default, the agreement allows early termination if either party provides at least 30 calendar days' prior written notice (including electronic communication). If the tenant vacates without adhering to the 30-day notice period, the landlord is entitled to retain the security deposit as compensation for damages and vacancy.",
+
+    "faq.q15_title": "Who is responsible for paying the 5% rental income tax in Georgia?",
+    "faq.q15_ans": "Under the Tax Code of Georgia, income tax on residential property rented by individuals is set at a preferential rate of 5% (instead of the standard 20%). Declaring and paying this tax is the sole obligation of the Landlord (property owner). To benefit from this rate, the owner must register as a residential landlord on the Revenue Service portal (rs.ge).",
     "faq.empty_state": "🔍 No questions found matching your search.",
     "progress.label": "Form Completion:",
     "progress.filled": "Completed",
@@ -837,6 +849,12 @@ export const UI_TRANSLATIONS = {
 
     "faq.q13_title": "Как очистить форму или вернуть/загрузить исходный образец данных?",
     "faq.q13_ans": "Чтобы полностью очистить все поля формы, нажмите кнопку «Очистить» (иконка корзины в верхней панели или мобильном меню). Если вы хотите вернуть или загрузить исходный заполненный образец данных, нажмите «🏙️ Стандартный 1 год» (или любой другой пресет в верхней панели быстрых шаблонов) либо выберите «📋 Образец данных» в мобильном меню (Drawer). Система мгновенно заполнит все поля, опись инвентаря и приложения готовым образцом договора.",
+
+    "faq.q14_title": "На каких условиях возможно досрочное расторжение договора?",
+    "faq.q14_ans": "По умолчанию договор предусматривает право досрочного расторжения при условии письменного (в т.ч. электронного) уведомления другой стороны минимум за 30 календарных дней. Если арендатор съезжает без соблюдения срока предупреждения, арендодатель имеет право удержать гарантийный депозит в качестве компенсации ущерба.",
+
+    "faq.q15_title": "Кто обязан платить 5% подоходный налог от сдачи жилья в Грузии?",
+    "faq.q15_ans": "Согласно Налоговому кодексу Грузии, подоходный налог при сдаче жилья физическим лицом составляет льготные 5% (вместо стандартных 20%). Декларирование и уплата данного налога является обязанностью арендодателя (собственника). Для этого собственнику необходимо зарегистрироваться на портале Налоговой службы (rs.ge) в качестве арендодателя жилья.",
     "faq.empty_state": "🔍 Вопрос по вашему запросу не найден.",
     "progress.label": "Прогресс заполнения:",
     "progress.filled": "Заполнено",
