@@ -1328,6 +1328,9 @@ const UI_TRANSLATIONS = {
 
     "faq.q12_title": "როგორ არის დაცული დამქირავებელი და მესაკუთრე საბანკო რეკვიზიტების ცვლილებისას?",
     "faq.q12_ans": "ხელშეკრულების 2.3 პუნქტის თანახმად, გამქირავებელი ვალდებულია საბანკო რეკვიზიტების ნებისმიერი ცვლილების შესახებ მინიმუმ 10 კალენდარული დღით ადრე წერილობით აცნობოს დამქირავებელს. წინააღმდეგ შემთხვევაში, ძველ ანგარიშზე თანხის გადარიცხვა ჩაითვლება ვალდებულების ჯეროვნად შესრულებად, რაც დამქირავებელს იცავს გაუგებრობებისა და ჯარიმებისგან.",
+
+    "faq.q13_title": "როგორ გავასუფთაოთ ფორმა ან დავაბრუნოთ საწყისი სანიმუშო მონაცემები?",
+    "faq.q13_ans": "ყველა შეყვანილი ველის სრულად დასაცარიელებლად დააჭირეთ ღილაკს „მონაცემების გასუფთავება“ (წითელი ურნის ხატულა ზედა პანელზე ან მობილურის მენიუში). ხოლო თუ გსურთ საწყისი სრული სანიმუშო მონაცემების დაბრუნება/ჩატვირთვა, შეგიძლიათ დააჭიროთ სწრაფი შაბლონების ზოლში „🏙️ 1-წლიანი“ (ან ნებისმიერ სხვა მზა პრესეტს), ან მობილურის მენიუში (Drawer) აირჩიოთ „📋 სანიმუშო მონაცემები“. სისტემა მომენტალურად შეავსებს ყველა ველს, ინვენტარსა და დანართებს მზა სანიმუშო ხელშეკრულებით.",
     "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
     "progress.label": "შევსების პროგრესი:",
     "progress.filled": "შევსებულია",
@@ -1610,6 +1613,9 @@ const UI_TRANSLATIONS = {
 
     "faq.q12_title": "How are landlord and tenant protected if bank payment details change?",
     "faq.q12_ans": "Under Clause 2.3 of the Agreement, the Landlord is obligated to provide at least 10 calendar days prior written notice before changing bank account details. Otherwise, payment to the previously designated account is deemed valid fulfillment of rental obligations.",
+
+    "faq.q13_title": "How to clear form data or restore/load initial sample template?",
+    "faq.q13_ans": "To completely empty all form fields, click the 'Clear Data' button (trash icon in header or mobile menu). If you want to restore or load the complete demonstration dataset, click '🏙️ Standard 1-Year' (or any other preset in the Quick Presets banner), or select '📋 Sample Data' in the mobile drawer. The system will instantly populate all fields, inventory items, and annexes with a pre-filled sample agreement.",
     "faq.empty_state": "🔍 No questions found matching your search.",
     "progress.label": "Form Completion:",
     "progress.filled": "Completed",
@@ -1881,6 +1887,9 @@ const UI_TRANSLATIONS = {
 
     "faq.q12_title": "Как защищены стороны при изменении банковских реквизитов для оплаты?",
     "faq.q12_ans": "Согласно пункту 2.3 Договора, Арендодатель обязан письменно уведомить Арендатора об изменении банковских реквизитов не менее чем за 10 календарных дней. В противном случае оплата по прежним реквизитам считается надлежащим исполнением обязательств.",
+
+    "faq.q13_title": "Как очистить форму или вернуть/загрузить исходный образец данных?",
+    "faq.q13_ans": "Чтобы полностью очистить все поля формы, нажмите кнопку «Очистить» (иконка корзины в верхней панели или мобильном меню). Если вы хотите вернуть или загрузить исходный заполненный образец данных, нажмите «🏙️ Стандартный 1 год» (или любой другой пресет в верхней панели быстрых шаблонов) либо выберите «📋 Образец данных» в мобильном меню (Drawer). Система мгновенно заполнит все поля, опись инвентаря и приложения готовым образцом договора.",
     "faq.empty_state": "🔍 Вопрос по вашему запросу не найден.",
     "progress.label": "Прогресс заполнения:",
     "progress.filled": "Заполнено",
