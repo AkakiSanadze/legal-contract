@@ -5,7 +5,7 @@
 
 import { UI_TRANSLATIONS } from './i18n.js';
 import { TEMPLATES } from './templates.js';
-import { StorageManager, DraftsManager, PresetsManager, LinkShare, DEFAULT_FORM_DATA, deepMerge } from './storage.js';
+import { StorageManager, DraftsManager, PresetsManager, LinkShare, DEFAULT_FORM_DATA, EMPTY_FORM_DATA, getEmptyFormData, deepMerge } from './storage.js';
 import { FormController } from './form.js';
 import { DocumentPreview } from './preview.js';
 import { SignaturePad } from './signature.js';
@@ -18,7 +18,7 @@ class App {
     // Check if loaded from a share link
     const sharedData = LinkShare.loadFromShareLink();
     if (sharedData) {
-      this.state = deepMerge(DEFAULT_FORM_DATA, sharedData);
+      this.state = deepMerge(EMPTY_FORM_DATA, sharedData);
       StorageManager.saveData(this.state);
       this.showToast('ხელშეკრულება ჩაიტვირთა გაზიარებული ბმულიდან!');
     } else {
@@ -388,7 +388,7 @@ class App {
       const selected = allDrafts.find(d => d.id === targetId);
       if (selected) {
         DraftsManager.setActiveDraftId(targetId);
-        this.state = deepMerge(DEFAULT_FORM_DATA, selected.data);
+        this.state = deepMerge(EMPTY_FORM_DATA, selected.data);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
         this.preview.update(this.state);
@@ -403,14 +403,19 @@ class App {
         const name = prompt('შეიყვანეთ ახალი ხელშეკრულების სახელი:', `ხელშეკრულება #${drafts.length + 1}`);
         if (!name) return;
         const newD = DraftsManager.createNewDraft(name);
-        this.state = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+        this.state = getEmptyFormData({
+          uiLanguage: this.state.meta.uiLanguage || 'ka',
+          previewLanguage: this.state.meta.previewLanguage || 'ka',
+          theme: this.state.meta.theme || 'system'
+        });
+        StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
         this.preview.update(this.state);
         this.renderSignatureBoxes();
         this.renderPhotoThumbnails();
         this.initDraftsDropdown();
-    this.initThemeManager();
+        this.initThemeManager();
         this.showToast(`შეიქმნა: ${newD.name}`);
       });
     }
@@ -670,8 +675,13 @@ class App {
   handleClearData() {
     const dict = UI_TRANSLATIONS[this.state.meta.uiLanguage] || UI_TRANSLATIONS.ka;
     if (confirm(dict['msg.confirm_clear'])) {
-      StorageManager.clearData();
-      this.state = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+      const preservedMeta = {
+        uiLanguage: this.state.meta.uiLanguage || 'ka',
+        previewLanguage: this.state.meta.previewLanguage || 'ka',
+        theme: this.state.meta.theme || 'system'
+      };
+      this.state = getEmptyFormData(preservedMeta);
+      StorageManager.saveData(this.state);
       this.formController.state = this.state;
       this.formController.updateAllFieldsFromState();
       this.preview.update(this.state);

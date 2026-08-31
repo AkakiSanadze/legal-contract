@@ -2588,6 +2588,112 @@ const DEFAULT_FORM_DATA = {
   ]
 };
 
+const EMPTY_FORM_DATA = {
+  meta: {
+    uiLanguage: 'ka',
+    previewLanguage: 'ka',
+    theme: 'system',
+    city: 'თბილისი',
+    agreement_date: new Date().toISOString().split('T')[0]
+  },
+  landlord: {
+    name: '',
+    id: '',
+    address: '',
+    phone: '',
+    email: '',
+    signature: ''
+  },
+  tenants: [
+    {
+      name: '',
+      id: '',
+      address: '',
+      phone: '',
+      email: '',
+      signature: ''
+    }
+  ],
+  property: {
+    address: '',
+    cadastral_code: '',
+    area: '',
+    rooms: '',
+    floor: '',
+    has_additional_space: false,
+    additional_space: ''
+  },
+  rent: {
+    currency: 'GEL',
+    payment_method: 'bank',
+    guarantee_type: 'first_last',
+    has_deposit: false,
+    last_month_rent: '',
+    amount: '',
+    payment_day: '1',
+    first_month_rent: '',
+    deposit_amount: '',
+    bank_name: '',
+    iban: '',
+    beneficiary: ''
+  },
+  term: {
+    start_date: new Date().toISOString().split('T')[0],
+    end_date: '',
+    duration_months: '12',
+    auto_renewal: true,
+    include_registration_clause: true,
+    registration_cost_bearer: 'both'
+  },
+  occupants: [],
+  rules: {
+    pets_allowed: false,
+    smoking_allowed: false,
+    sublease_allowed: false,
+    quiet_hours: '23:00 — 08:00',
+    keys_apartment: '2',
+    keys_building: '2'
+  },
+  utilities: {
+    electricity: true,
+    water: true,
+    gas: true,
+    cleaning: true,
+    maintenance: true,
+    internet: true,
+    elevator: true
+  },
+  annexes: {
+    include_annex_1: true,
+    include_annex_2: true,
+    include_annex_3: true
+  },
+  handover: {
+    act_type: 'delivery',
+    meters: {
+      electricity: { number: '', reading: '' },
+      cold_water: { number: '', reading: '' },
+      hot_water: { number: '', reading: '' },
+      gas: { number: '', reading: '' }
+    },
+    cleanliness: 'clean_yes',
+    defects: [],
+    photos: []
+  },
+  inventory: []
+};
+
+function getEmptyFormData(metaOverrides = {}) {
+  const empty = JSON.parse(JSON.stringify(EMPTY_FORM_DATA));
+  const today = new Date().toISOString().split('T')[0];
+  empty.meta.agreement_date = today;
+  empty.term.start_date = today;
+  if (metaOverrides && typeof metaOverrides === 'object') {
+    empty.meta = Object.assign({}, empty.meta, metaOverrides);
+  }
+  return empty;
+}
+
 function deepMerge(target, source) {
   if (!source || typeof source !== 'object') return target;
   const result = Array.isArray(target) ? [...target] : Object.assign({}, target);
@@ -2613,7 +2719,7 @@ class StorageManager {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
       const parsed = JSON.parse(raw);
-      return deepMerge(DEFAULT_FORM_DATA, parsed);
+      return deepMerge(EMPTY_FORM_DATA, parsed);
     } catch (e) {
       console.error('Error loading data from localStorage', e);
       return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
@@ -2671,9 +2777,9 @@ class StorageManager {
 
   static sanitizeData(incoming) {
     if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
-      return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+      return getEmptyFormData();
     }
-    const base = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+    const base = getEmptyFormData();
 
     // Deep merge helper with strict type-safety
     const mergeDeep = (target, source) => {
@@ -2704,14 +2810,14 @@ class StorageManager {
 
     // Ensure valid string formats for key metadata
     if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
-      sanitized.meta = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.meta));
+      sanitized.meta = JSON.parse(JSON.stringify(EMPTY_FORM_DATA.meta));
     }
     sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
     sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
 
     // Ensure array structures
     if (!Array.isArray(sanitized.tenants) || sanitized.tenants.length === 0) {
-      sanitized.tenants = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.tenants));
+      sanitized.tenants = [{ name: '', id: '', address: '', phone: '', email: '', signature: '' }];
     } else {
       sanitized.tenants = sanitized.tenants.map(t => ({
         name: typeof t?.name === 'string' ? t.name : '',
@@ -2740,7 +2846,7 @@ class StorageManager {
     }));
 
     if (!sanitized.handover || typeof sanitized.handover !== 'object') {
-      sanitized.handover = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.handover));
+      sanitized.handover = JSON.parse(JSON.stringify(EMPTY_FORM_DATA.handover));
     }
     if (!Array.isArray(sanitized.handover.defects)) sanitized.handover.defects = [];
     else sanitized.handover.defects = sanitized.handover.defects.map(d => ({
@@ -2813,7 +2919,7 @@ class DraftsManager {
       id: newId,
       name: name,
       updatedAt: new Date().toISOString(),
-      data: JSON.parse(JSON.stringify(DEFAULT_FORM_DATA))
+      data: getEmptyFormData()
     };
     drafts.push(newDraft);
     this.saveDraftsList(drafts);
@@ -5283,7 +5389,7 @@ class App {
     // Check if loaded from a share link
     const sharedData = LinkShare.loadFromShareLink();
     if (sharedData) {
-      this.state = deepMerge(DEFAULT_FORM_DATA, sharedData);
+      this.state = deepMerge(EMPTY_FORM_DATA, sharedData);
       StorageManager.saveData(this.state);
       this.showToast('ხელშეკრულება ჩაიტვირთა გაზიარებული ბმულიდან!');
     } else {
@@ -5653,7 +5759,7 @@ class App {
       const selected = allDrafts.find(d => d.id === targetId);
       if (selected) {
         DraftsManager.setActiveDraftId(targetId);
-        this.state = deepMerge(DEFAULT_FORM_DATA, selected.data);
+        this.state = deepMerge(EMPTY_FORM_DATA, selected.data);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
         this.preview.update(this.state);
@@ -5668,14 +5774,19 @@ class App {
         const name = prompt('შეიყვანეთ ახალი ხელშეკრულების სახელი:', `ხელშეკრულება #${drafts.length + 1}`);
         if (!name) return;
         const newD = DraftsManager.createNewDraft(name);
-        this.state = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+        this.state = getEmptyFormData({
+          uiLanguage: this.state.meta.uiLanguage || 'ka',
+          previewLanguage: this.state.meta.previewLanguage || 'ka',
+          theme: this.state.meta.theme || 'system'
+        });
+        StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
         this.preview.update(this.state);
         this.renderSignatureBoxes();
         this.renderPhotoThumbnails();
         this.initDraftsDropdown();
-    this.initThemeManager();
+        this.initThemeManager();
         this.showToast(`შეიქმნა: ${newD.name}`);
       });
     }
@@ -5935,8 +6046,13 @@ class App {
   handleClearData() {
     const dict = UI_TRANSLATIONS[this.state.meta.uiLanguage] || UI_TRANSLATIONS.ka;
     if (confirm(dict['msg.confirm_clear'])) {
-      StorageManager.clearData();
-      this.state = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+      const preservedMeta = {
+        uiLanguage: this.state.meta.uiLanguage || 'ka',
+        previewLanguage: this.state.meta.previewLanguage || 'ka',
+        theme: this.state.meta.theme || 'system'
+      };
+      this.state = getEmptyFormData(preservedMeta);
+      StorageManager.saveData(this.state);
       this.formController.state = this.state;
       this.formController.updateAllFieldsFromState();
       this.preview.update(this.state);
