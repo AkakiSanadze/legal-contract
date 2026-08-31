@@ -59,7 +59,7 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "2.1",
-          "text": "ქირის ყოველთვიური ოდენობა შეადგენს {{rent_amount}} (სიტყვიერად: {{rent_amount_words}}) ლარს. ქირა იხდება ყოველი საანგარიშო თვის {{payment_day}} რიცხვამდე გამქირავებლის საბანკო ანგარიშზე უნაღდო გადარიცხვით."
+          "text": "ქირის ყოველთვიური ოდენობა შეადგენს {{rent_amount}} {{currency}} (სიტყვიერად: {{rent_amount_words}}){{nbg_clause}}. ქირა იხდება ყოველი საანგარიშო თვის {{payment_day}} რიცხვამდე გამქირავებლის საბანკო ანგარიშზე უნაღდო გადარიცხვით."
         },
         {
           "id": "2.2",
@@ -71,7 +71,7 @@ export const TEMPLATES = {
         },
         {
           "id": "2.4",
-          "text": "ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}}) ლარს; ბ) საგარანტიო დეპოზიტს — {{deposit_amount}} (სიტყვიერად: {{deposit_amount_words}}) ლარს."
+          "text": "ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} (სიტყვიერად: {{first_month_rent_words}}); ბ) საგარანტიო დეპოზიტს — {{deposit_amount}} {{currency}} (სიტყვიერად: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",
@@ -404,7 +404,7 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "2.1",
-          "text": "The monthly rent is set at GEL {{rent_amount}} (in words: {{rent_amount_words}} GEL). Rent shall be paid on or before the {{payment_day}} day of each billing month via non-cash wire transfer to the Landlord's designated bank account."
+          "text": "The monthly rent is set at {{currency}} {{rent_amount}} (in words: {{rent_amount_words}}){{nbg_clause}}. Rent shall be paid on or before the {{payment_day}} day of each billing month via non-cash wire transfer to the Landlord's designated bank account."
         },
         {
           "id": "2.2",
@@ -416,7 +416,7 @@ export const TEMPLATES = {
         },
         {
           "id": "2.4",
-          "text": "Upon signing this Agreement, the Tenant shall pay: a) First month's advance rent — GEL {{first_month_rent}} (in words: {{first_month_rent_words}} GEL); b) Security deposit — GEL {{deposit_amount}} (in words: {{deposit_amount_words}} GEL)."
+          "text": "Upon signing this Agreement, the Tenant shall pay: a) First month's advance rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}}); b) Security deposit — {{currency}} {{deposit_amount}} (in words: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",
@@ -749,7 +749,7 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "2.1",
-          "text": "Ежемесячная арендная плата составляет {{rent_amount}} (прописью: {{rent_amount_words}}) лари. Оплата производится до {{payment_day}} числа каждого расчетного месяца безналичным перечислением на банковский счет Арендодателя."
+          "text": "Ежемесячная арендная плата составляет {{rent_amount}} {{currency}} (прописью: {{rent_amount_words}}){{nbg_clause}}. Оплата производится до {{payment_day}} числа каждого расчетного месяца безналичным перечислением на банковский счет Арендодателя."
         },
         {
           "id": "2.2",
@@ -761,7 +761,7 @@ export const TEMPLATES = {
         },
         {
           "id": "2.4",
-          "text": "При подписании договора Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} (прописью: {{first_month_rent_words}}) лари; б) гарантийный депозит — {{deposit_amount}} (прописью: {{deposit_amount_words}}) лари."
+          "text": "При подписании договора Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}} (прописью: {{first_month_rent_words}}); б) гарантийный депозит — {{deposit_amount}} {{currency}} (прописью: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",

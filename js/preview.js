@@ -35,6 +35,13 @@ export class DocumentPreview {
         if (this.state && this.state.meta) {
           this.state.meta.previewLanguage = e.target.value;
           StorageManager.saveData(this.state);
+          const formDocLang = document.querySelector('[data-path="meta.previewLanguage"]');
+          if (formDocLang && formDocLang.value !== e.target.value) {
+            formDocLang.value = e.target.value;
+          }
+          document.querySelectorAll('.drawer-btn-doc-lang').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-doc-lang-val') === e.target.value);
+          });
         }
         this.render();
       });
@@ -176,7 +183,7 @@ export class DocumentPreview {
     const margin = window.innerWidth <= 640 ? 16 : 36;
     const availableWidth = wrapper.clientWidth - margin;
     if (availableWidth > 0) {
-      const targetScale = Math.min(1.05, Math.max(0.2, availableWidth / baseWidth));
+      const targetScale = Math.min(1.0, Math.max(0.2, availableWidth / baseWidth));
       this.setZoom(targetScale);
     }
   }
@@ -186,6 +193,10 @@ export class DocumentPreview {
     this.currentLang = state.meta.previewLanguage || 'ka';
     const langSelect = document.getElementById('preview-lang-select');
     if (langSelect) langSelect.value = this.currentLang;
+    const formDocLang = document.querySelector('[data-path="meta.previewLanguage"]');
+    if (formDocLang && formDocLang.value !== this.currentLang) {
+      formDocLang.value = this.currentLang;
+    }
     this.render();
   }
 
@@ -300,27 +311,27 @@ export class DocumentPreview {
     if (clauseId === '2.4') {
       if (gType === 'first_last') {
         if (lang === 'en') {
-          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}} {{currency}}); b) Last ({{duration_months}}th) month\'s rent of the agreed term — {{currency}} {{last_month_rent}} (in words: {{last_month_rent_words}} {{currency}}).';
+          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}}); b) Last ({{duration_months}}th) month\'s rent of the agreed term — {{currency}} {{last_month_rent}} (in words: {{last_month_rent_words}}).';
         } else if (lang === 'ru') {
-          return 'При подписании настоящего Договора Арендатор оплачивает авансом: а) арендную плату за первый месяц — {{currency}} {{first_month_rent}} (прописью: {{first_month_rent_words}} {{currency}}); б) арендную плату за последний ({{duration_months}}-й) месяц согласованного срока — {{currency}} {{last_month_rent}} (прописью: {{last_month_rent_words}} {{currency}}).';
+          return 'При подписании настоящего Договора Арендатор оплачивает авансом: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}} (прописью: {{first_month_rent_words}}); б) арендную плату за последний ({{duration_months}}-й) месяц согласованного срока — {{last_month_rent}} {{currency}} (прописью: {{last_month_rent_words}}).';
         } else {
-          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}} {{currency}}); ბ) შეთანხმებული ვადის ბოლო ({{duration_months}}-ე) საანგარიშო თვის ქირას — {{currency}} {{last_month_rent}} (სიტყვიერად: {{last_month_rent_words}} {{currency}}).';
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} (სიტყვიერად: {{first_month_rent_words}}); ბ) შეთანხმებული ვადის ბოლო ({{duration_months}}-ე) საანგარიშო თვის ქირას — {{last_month_rent}} {{currency}} (სიტყვიერად: {{last_month_rent_words}}).';
         }
       } else if (gType === 'first_last_deposit') {
         if (lang === 'en') {
-          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); b) Last ({{duration_months}}th) month\'s rent — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); c) Security deposit — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} ({{first_month_rent_words}}); b) Last ({{duration_months}}th) month\'s rent — {{currency}} {{last_month_rent}} ({{last_month_rent_words}}); c) Security deposit — {{currency}} {{deposit_amount}} ({{deposit_amount_words}}).';
         } else if (lang === 'ru') {
-          return 'При подписании настоящего Договора Арендатор оплачивает: а) арендную плату за первый месяц — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); б) аренду за последний ({{duration_months}}-й) месяц — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); в) гарантийный депозит — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+          return 'При подписании настоящего Договора Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}} ({{first_month_rent_words}}); б) аренду за последний ({{duration_months}}-й) месяц — {{last_month_rent}} {{currency}} ({{last_month_rent_words}}); в) гарантийный депозит — {{deposit_amount}} {{currency}} ({{deposit_amount_words}}).';
         } else {
-          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); ბ) ბოლო ({{duration_months}}-ე) თვის ქირას — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); გ) საგარანტიო დეპოზიტს — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} ({{first_month_rent_words}}); ბ) ბოლო ({{duration_months}}-ე) თვის ქირას — {{last_month_rent}} {{currency}} ({{last_month_rent_words}}); გ) საგარანტიო დეპოზიტს — {{deposit_amount}} {{currency}} ({{deposit_amount_words}}).';
         }
       } else if (gType === 'first_only') {
         if (lang === 'en') {
-          return 'Upon signing this Agreement, the Tenant pays the first month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}} {{currency}}).';
+          return 'Upon signing this Agreement, the Tenant pays the first month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}}).';
         } else if (lang === 'ru') {
-          return 'При подписании настоящего Договора Арендатор оплачивает арендную плату за первый месяц — {{currency}} {{first_month_rent}} (прописью: {{first_month_rent_words}} {{currency}}).';
+          return 'При подписании настоящего Договора Арендатор оплачивает арендную плату за первый месяц — {{first_month_rent}} {{currency}} (прописью: {{first_month_rent_words}}).';
         } else {
-          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}} {{currency}}).';
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} (სიტყვიერად: {{first_month_rent_words}}).';
         }
       }
     }
@@ -488,16 +499,16 @@ export class DocumentPreview {
       '{{nbg_clause}}': nbgClause,
 
       '{{rent_amount}}': this.createPlaceholder(data.rent.amount, 'rent.amount', rentLabel, lang),
-      '{{rent_amount_words}}': this.createPlaceholder(data.rent.amount ? numberToWords(data.rent.amount, lang) : '', 'rent.amount', '', lang),
+      '{{rent_amount_words}}': this.createPlaceholder(data.rent.amount ? numberToWords(data.rent.amount, lang, curr) : '', 'rent.amount', '', lang),
       '{{payment_day}}': this.createPlaceholder(data.rent.payment_day, 'rent.payment_day', payDayLabel, lang),
       
       '{{first_month_rent}}': this.createPlaceholder(data.rent.first_month_rent, 'rent.first_month_rent', rentLabel, lang),
-      '{{first_month_rent_words}}': this.createPlaceholder(data.rent.first_month_rent ? numberToWords(data.rent.first_month_rent, lang) : '', 'rent.first_month_rent', '', lang),
+      '{{first_month_rent_words}}': this.createPlaceholder(data.rent.first_month_rent ? numberToWords(data.rent.first_month_rent, lang, curr) : '', 'rent.first_month_rent', '', lang),
       '{{last_month_rent}}': this.createPlaceholder(data.rent.last_month_rent || data.rent.amount, 'rent.last_month_rent', rentLabel, lang),
-      '{{last_month_rent_words}}': this.createPlaceholder((data.rent.last_month_rent || data.rent.amount) ? numberToWords(data.rent.last_month_rent || data.rent.amount, lang) : '', 'rent.last_month_rent', '', lang),
+      '{{last_month_rent_words}}': this.createPlaceholder((data.rent.last_month_rent || data.rent.amount) ? numberToWords(data.rent.last_month_rent || data.rent.amount, lang, curr) : '', 'rent.last_month_rent', '', lang),
       
       '{{deposit_amount}}': this.createPlaceholder(data.rent.deposit_amount, 'rent.deposit_amount', depLabel, lang),
-      '{{deposit_amount_words}}': this.createPlaceholder(data.rent.deposit_amount ? numberToWords(data.rent.deposit_amount, lang) : '', 'rent.deposit_amount', '', lang),
+      '{{deposit_amount_words}}': this.createPlaceholder(data.rent.deposit_amount ? numberToWords(data.rent.deposit_amount, lang, curr) : '', 'rent.deposit_amount', '', lang),
 
       '{{bank_name}}': this.createPlaceholder(data.rent.bank_name, 'rent.bank_name', bankLabel, lang),
       '{{iban}}': this.createPlaceholder(data.rent.iban, 'rent.iban', ibanLabel, lang),

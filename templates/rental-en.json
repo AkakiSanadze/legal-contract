@@ -54,7 +54,7 @@
       "clauses": [
         {
           "id": "2.1",
-          "text": "The monthly rent is set at {{currency}} {{rent_amount}} (in words: {{rent_amount_words}} {{currency}}){{nbg_clause}}. Rent shall be paid on or before the {{payment_day}} day of each billing month via non-cash wire transfer to the Landlord's bank account."
+          "text": "The monthly rent is set at {{currency}} {{rent_amount}} (in words: {{rent_amount_words}}){{nbg_clause}}. Rent shall be paid on or before the {{payment_day}} day of each billing month via non-cash wire transfer to the Landlord's bank account."
         },
         {
           "id": "2.2",
@@ -66,7 +66,7 @@
         },
         {
           "id": "2.4",
-          "text": "Upon signing this Agreement, the Tenant pays: a) First month's rent — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); b) Security deposit — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}})."
+          "text": "Upon signing this Agreement, the Tenant pays: a) First month's rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}}); b) Security deposit — {{currency}} {{deposit_amount}} (in words: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",

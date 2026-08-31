@@ -54,7 +54,7 @@
       "clauses": [
         {
           "id": "2.1",
-          "text": "Ежемесячная арендная плата составляет {{currency}} {{rent_amount}} (прописью: {{rent_amount_words}} {{currency}}){{nbg_clause}}. Оплата производится до {{payment_day}} числа каждого месяца путем безналичного перевода."
+          "text": "Ежемесячная арендная плата составляет {{rent_amount}} {{currency}} (прописью: {{rent_amount_words}}){{nbg_clause}}. Оплата производится до {{payment_day}} числа каждого месяца путем безналичного перевода."
         },
         {
           "id": "2.2",
@@ -66,7 +66,7 @@
         },
         {
           "id": "2.4",
-          "text": "При подписании Арендатор оплачивает: а) арендную плату за первый месяц — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); б) гарантийный депозит — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}})."
+          "text": "При подписании Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}} (прописью: {{first_month_rent_words}}); б) гарантийный депозит — {{deposit_amount}} {{currency}} (прописью: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",

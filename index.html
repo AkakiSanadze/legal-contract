@@ -168,6 +168,16 @@
               <label class="required" data-i18n="field.agreement_date">ხელშეკრულების თარიღი</label>
               <input type="date" data-path="meta.agreement_date" aria-label="ხელშეკრულების თარიღი" />
             </div>
+            <div class="form-group full-width">
+              <label data-i18n="field.doc_language">დოკუმენტის ენა (5 ვარიანტი)</label>
+              <select data-path="meta.previewLanguage" aria-label="დოკუმენტის ენა">
+                <option value="ka">🇬🇪 ქართული</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="ka_en">🇬🇪+🇬🇧 ქართულ-ინგლისური (ორენოვანი)</option>
+                <option value="ka_ru">🇬🇪+🇷🇺 ქართულ-რუსული (ორენოვანი)</option>
+              </select>
+            </div>
           </div>
 
           <!-- Landlord -->
@@ -183,7 +193,7 @@
               </div>
               <div class="form-group">
                 <label class="required" data-i18n="field.personal_id">პირადი ნომერი / პასპორტის №</label>
-                <input type="text" data-path="landlord.id" inputmode="numeric" placeholder="01024056789" aria-label="გამქირავებლის პირადი ნომერი" />
+                <input type="text" data-path="landlord.id" placeholder="01024056789 ან პასპორტის №" aria-label="გამქირავებლის პირადი ნომერი ან პასპორტის №" />
               </div>
               <div class="form-group full-width">
                 <label class="required" data-i18n="field.legal_address">რეგისტრაციის მისამართი</label>
@@ -620,7 +630,10 @@
           </button>
 
           <!-- Photo Upload Section -->
-          <h4 class="sub-heading sub-heading-mt" data-i18n="annex1.photos_title">📷 ფოტომასალის მიბმა აქტზე</h4>
+          <div class="photo-heading-row">
+            <h4 class="sub-heading sub-heading-mt" data-i18n="annex1.photos_title">📷 ფოტომასალის მიბმა აქტზე</h4>
+            <span class="photo-counter-badge" id="photos-counter-badge">0/8</span>
+          </div>
           <div id="photos-thumbnails-container" class="photos-grid-preview"></div>
           <button type="button" id="btn-upload-photo" class="btn-secondary-add btn-upload-photo-mt" data-i18n="annex1.upload_photo">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -817,6 +830,16 @@
             <button type="button" class="drawer-btn-lang" data-lang-val="ka">🇬🇪 KA</button>
             <button type="button" class="drawer-btn-lang" data-lang-val="en">🇬🇧 EN</button>
             <button type="button" class="drawer-btn-lang" data-lang-val="ru">🇷🇺 RU</button>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <label class="drawer-section-label" data-i18n="field.doc_language">📄 დოკუმენტის ენა (5 ვარიანტი)</label>
+          <div class="drawer-grid-doc-langs">
+            <button type="button" class="drawer-btn-doc-lang" data-doc-lang-val="ka">🇬🇪 ქართული</button>
+            <button type="button" class="drawer-btn-doc-lang" data-doc-lang-val="en">🇬🇧 EN</button>
+            <button type="button" class="drawer-btn-doc-lang" data-doc-lang-val="ru">🇷🇺 RU</button>
+            <button type="button" class="drawer-btn-doc-lang" data-doc-lang-val="ka_en">🇬🇪+🇬🇧 KA+EN</button>
+            <button type="button" class="drawer-btn-doc-lang full-span" data-doc-lang-val="ka_ru">🇬🇪+🇷🇺 KA+RU</button>
           </div>
         </div>
         <div class="drawer-section">
@@ -1188,7 +1211,39 @@
                 </span>
               </div>
               <div class="faq-accordion-body" data-i18n="faq.q10_ans">
-                LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ დაშიფრული Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.
+                LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ უსაფრთხო Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.
+              </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="faq-accordion-item" data-faq-category="security">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>📷</span>
+                  <span data-i18n="faq.q11_title">როგორ მუშაობს დანართ №1-ზე (მიღება-ჩაბარების აქტი) ფოტოების მიბმა და სად ინახება ისინი?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q11_ans">
+                მიღება-ჩაბარების აქტზე შეგიძლიათ ატვირთოთ 8-მდე ფოტო (მრიცხველების ჩვენებები, ბინის საწყისი მდგომარეობა, დეფექტები). სისტემა კლიენტის მხარეს (Client-Side) ავტომატურად ახდენს ფოტოების ოპტიმიზაციას და შეკუმშვას (~30-40KB-მდე), რაც უზრუნველყოფს სწრაფ შენახვას ბრაუზერის ლოკალურ მეხსიერებაში და სუფთა ექსპორტს PDF-სა და ბეჭდვისას, ინტერნეტისა და გარე სერვერების გარეშე.
+              </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="faq-accordion-item" data-faq-category="finance">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>🏦</span>
+                  <span data-i18n="faq.q12_title">როგორ არის დაცული დამქირავებელი და მესაკუთრე საბანკო რეკვიზიტების ცვლილებისას?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q12_ans">
+                ხელშეკრულების 2.3 პუნქტის თანახმად, გამქირავებელი ვალდებულია საბანკო რეკვიზიტების ნებისმიერი ცვლილების შესახებ მინიმუმ 10 კალენდარული დღით ადრე წერილობით აცნობოს დამქირავებელს. წინააღმდეგ შემთხვევაში, ძველ ანგარიშზე თანხის გადარიცხვა ჩაითვლება ვალდებულების ჯეროვნად შესრულებად, რაც დამქირავებელს იცავს გაუგებრობებისა და ჯარიმებისგან.
               </div>
             </div>
           </div>
@@ -1201,6 +1256,6 @@
     </div>
   </div>
 
-  <script src="js/bundle.js?v=6.2"></script>
+  <script src="js/bundle.js?v=6.4"></script>
 </body>
 </html>

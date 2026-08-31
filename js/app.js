@@ -135,7 +135,7 @@ class App {
       });
     }
 
-    // Photo Upload with Client-Side Compression (1200px max, JPEG 0.75)
+    // Photo Upload with Client-Side Compression (800px max, JPEG 0.65)
     const uploadPhotoBtn = document.getElementById('btn-upload-photo');
     const photoFileInput = document.getElementById('photo-file-input');
     if (uploadPhotoBtn && photoFileInput) {
@@ -146,12 +146,14 @@ class App {
 
         for (const file of files) {
           if (!file.type.startsWith('image/')) continue;
-          if (this.state.handover.photos.length >= 10) {
-            alert('მაქსიმუმ 10 ფოტოს ატვირთვაა შესაძლებელი');
+          if (this.state.handover.photos.length >= 8) {
+            const lang = this.state.meta.uiLanguage || 'ka';
+            const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+            this.showToast(dict['msg.photo_limit_reached']);
             break;
           }
           try {
-            const compressedBase64 = await this.compressImage(file, 1200, 0.75);
+            const compressedBase64 = await this.compressImage(file, 800, 0.65);
             this.state.handover.photos.push(compressedBase64);
           } catch (err) {
             console.error('Photo compression error', err);
@@ -277,6 +279,14 @@ class App {
       });
     });
 
+    // Document Language selector in drawer (5 variants)
+    document.querySelectorAll('.drawer-btn-doc-lang').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dLang = btn.getAttribute('data-doc-lang-val');
+        this.setDocumentLanguage(dLang);
+      });
+    });
+
     // Drawer action buttons
     const drawerShare = document.getElementById('drawer-btn-share');
     if (drawerShare) {
@@ -333,6 +343,26 @@ class App {
     document.querySelectorAll('.drawer-btn-lang').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang-val') === currentLang);
     });
+
+    const currentDocLang = (this.state && this.state.meta && this.state.meta.previewLanguage) || 'ka';
+    document.querySelectorAll('.drawer-btn-doc-lang').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-doc-lang-val') === currentDocLang);
+    });
+  }
+
+  setDocumentLanguage(lang) {
+    this.state.meta.previewLanguage = lang;
+    StorageManager.saveData(this.state);
+    const prevLangSelect = document.getElementById('preview-lang-select');
+    if (prevLangSelect && prevLangSelect.value !== lang) {
+      prevLangSelect.value = lang;
+    }
+    const formDocLangSelect = document.querySelector('[data-path="meta.previewLanguage"]');
+    if (formDocLangSelect && formDocLangSelect.value !== lang) {
+      formDocLangSelect.value = lang;
+    }
+    this.syncDrawerStates();
+    this.preview.update(this.state);
   }
 
   initDraftsDropdown() {
@@ -420,8 +450,9 @@ class App {
     // Landlord box
     const lBox = document.createElement('div');
     lBox.className = 'sig-card';
+    const landlordName = this.state.landlord.name || '...';
     lBox.innerHTML = `
-      <h4>${dict['sig.landlord_sign']}</h4>
+      <h4>${dict['sig.landlord_sign']} (${landlordName})</h4>
       <div class="sig-status">${this.state.landlord.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
       <button type="button" class="btn-secondary" id="btn-sign-landlord">${dict['sig.open_pad']}</button>
     `;
@@ -461,7 +492,7 @@ class App {
     this.renderSignatureBoxes();
   }
 
-  compressImage(file, maxDimension = 1200, quality = 0.75) {
+  compressImage(file, maxDimension = 800, quality = 0.65) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {

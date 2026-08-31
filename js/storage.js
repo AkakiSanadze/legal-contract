@@ -159,7 +159,17 @@ export class StorageManager {
       }
       return true;
     } catch (e) {
-      console.error('Error saving data to localStorage', e);
+      console.warn('Error saving data to localStorage, attempting quota recovery', e);
+      try {
+        const fallbackData = JSON.parse(JSON.stringify(data));
+        if (fallbackData.handover && Array.isArray(fallbackData.handover.photos) && fallbackData.handover.photos.length > 0) {
+          fallbackData.handover.photos = fallbackData.handover.photos.slice(0, 4);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fallbackData));
+          return true;
+        }
+      } catch (innerErr) {
+        console.error('LocalStorage critical save error', innerErr);
+      }
       return false;
     }
   }
@@ -189,21 +199,31 @@ export class StorageManager {
   }
 
   static sanitizeData(incoming) {
-    if (!incoming || typeof incoming !== 'object') {
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
       return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
     }
     const base = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
 
-    // Deep merge helper
+    // Deep merge helper with strict type-safety
     const mergeDeep = (target, source) => {
+      if (!source || typeof source !== 'object') return target;
       for (const key of Object.keys(source)) {
-        if (source[key] instanceof Object && !Array.isArray(source[key])) {
-          if (!target[key]) Object.assign(target, { [key]: {} });
-          mergeDeep(target[key], source[key]);
-        } else if (Array.isArray(source[key])) {
-          target[key] = JSON.parse(JSON.stringify(source[key]));
-        } else if (source[key] !== undefined) {
-          target[key] = source[key];
+        if (source[key] === null || source[key] === undefined) continue;
+        if (typeof target[key] === 'object' && target[key] !== null && !Array.isArray(target[key])) {
+          if (typeof source[key] === 'object' && !Array.isArray(source[key])) {
+            mergeDeep(target[key], source[key]);
+          }
+        } else if (Array.isArray(target[key])) {
+          if (Array.isArray(source[key])) {
+            target[key] = source[key].filter(item => item !== null && item !== undefined);
+          }
+        } else if (typeof target[key] === 'boolean') {
+          target[key] = Boolean(source[key]);
+        } else if (typeof target[key] === 'number') {
+          const num = Number(source[key]);
+          target[key] = isNaN(num) ? target[key] : num;
+        } else {
+          target[key] = typeof source[key] === 'string' ? source[key].trim() : String(source[key] || '');
         }
       }
       return target;
@@ -211,15 +231,55 @@ export class StorageManager {
 
     const sanitized = mergeDeep(base, incoming);
 
+    // Ensure valid string formats for key metadata
+    if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
+      sanitized.meta = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.meta));
+    }
+    sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
+    sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
+
     // Ensure array structures
     if (!Array.isArray(sanitized.tenants) || sanitized.tenants.length === 0) {
       sanitized.tenants = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.tenants));
+    } else {
+      sanitized.tenants = sanitized.tenants.map(t => ({
+        name: typeof t?.name === 'string' ? t.name : '',
+        id: typeof t?.id === 'string' ? t.id : '',
+        address: typeof t?.address === 'string' ? t.address : '',
+        phone: typeof t?.phone === 'string' ? t.phone : '',
+        email: typeof t?.email === 'string' ? t.email : '',
+        signature: typeof t?.signature === 'string' ? t.signature : ''
+      }));
     }
+
     if (!Array.isArray(sanitized.occupants)) sanitized.occupants = [];
+    else sanitized.occupants = sanitized.occupants.map(o => ({
+      name: typeof o?.name === 'string' ? o.name : '',
+      id: typeof o?.id === 'string' ? o.id : '',
+      rel: typeof o?.rel === 'string' ? o.rel : ''
+    }));
+
     if (!Array.isArray(sanitized.inventory)) sanitized.inventory = [];
-    if (!sanitized.handover) sanitized.handover = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.handover));
+    else sanitized.inventory = sanitized.inventory.map(i => ({
+      description: typeof i?.description === 'string' ? i.description : '',
+      quantity: typeof i?.quantity === 'string' || typeof i?.quantity === 'number' ? String(i.quantity) : '1',
+      serial: typeof i?.serial === 'string' ? i.serial : '',
+      condition: typeof i?.condition === 'string' ? i.condition : 'good',
+      note: typeof i?.note === 'string' ? i.note : ''
+    }));
+
+    if (!sanitized.handover || typeof sanitized.handover !== 'object') {
+      sanitized.handover = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.handover));
+    }
     if (!Array.isArray(sanitized.handover.defects)) sanitized.handover.defects = [];
+    else sanitized.handover.defects = sanitized.handover.defects.map(d => ({
+      description: typeof d?.description === 'string' ? d.description : ''
+    }));
+
     if (!Array.isArray(sanitized.handover.photos)) sanitized.handover.photos = [];
+    else {
+      sanitized.handover.photos = sanitized.handover.photos.filter(p => typeof p === 'string' && p.startsWith('data:image/')).slice(0, 8);
+    }
 
     return sanitized;
   }

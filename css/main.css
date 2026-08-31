@@ -473,6 +473,7 @@ body {
 }
 
 .accordion-item.open .accordion-body {
+  max-height: 4000px;
   padding: 1rem;
 }
 
@@ -1854,8 +1855,21 @@ canvas#signature-canvas {
   margin-top: 0.75rem;
 }
 
-.sub-heading-mt {
+.photo-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-top: 1rem;
+}
+
+.photo-counter-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  background-color: var(--bg-hover);
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
 }
 
 .btn-upload-photo-mt {

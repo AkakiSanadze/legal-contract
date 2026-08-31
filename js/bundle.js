@@ -1,7 +1,7 @@
 /**
  * Standalone Bundled Application - Full 12 Sections + First/Last Month Model & Dynamic Toggles
  * Multi-language Smart Translation & Transliteration Engine (KA, EN, RU)
- * Generated Bundle
+ * Generated Bundle v6.3
  */
 (function() {
   "use strict";
@@ -68,7 +68,7 @@ const TEMPLATES = {
       "clauses": [
         {
           "id": "2.1",
-          "text": "ქირის ყოველთვიური ოდენობა შეადგენს {{rent_amount}} (სიტყვიერად: {{rent_amount_words}}) ლარს. ქირა იხდება ყოველი საანგარიშო თვის {{payment_day}} რიცხვამდე გამქირავებლის საბანკო ანგარიშზე უნაღდო გადარიცხვით."
+          "text": "ქირის ყოველთვიური ოდენობა შეადგენს {{rent_amount}} {{currency}} (სიტყვიერად: {{rent_amount_words}}){{nbg_clause}}. ქირა იხდება ყოველი საანგარიშო თვის {{payment_day}} რიცხვამდე გამქირავებლის საბანკო ანგარიშზე უნაღდო გადარიცხვით."
         },
         {
           "id": "2.2",
@@ -80,7 +80,7 @@ const TEMPLATES = {
         },
         {
           "id": "2.4",
-          "text": "ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}}) ლარს; ბ) საგარანტიო დეპოზიტს — {{deposit_amount}} (სიტყვიერად: {{deposit_amount_words}}) ლარს."
+          "text": "ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} (სიტყვიერად: {{first_month_rent_words}}); ბ) საგარანტიო დეპოზიტს — {{deposit_amount}} {{currency}} (სიტყვიერად: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",
@@ -413,7 +413,7 @@ const TEMPLATES = {
       "clauses": [
         {
           "id": "2.1",
-          "text": "The monthly rent is set at GEL {{rent_amount}} (in words: {{rent_amount_words}} GEL). Rent shall be paid on or before the {{payment_day}} day of each billing month via non-cash wire transfer to the Landlord's designated bank account."
+          "text": "The monthly rent is set at {{currency}} {{rent_amount}} (in words: {{rent_amount_words}}){{nbg_clause}}. Rent shall be paid on or before the {{payment_day}} day of each billing month via non-cash wire transfer to the Landlord's designated bank account."
         },
         {
           "id": "2.2",
@@ -425,7 +425,7 @@ const TEMPLATES = {
         },
         {
           "id": "2.4",
-          "text": "Upon signing this Agreement, the Tenant shall pay: a) First month's advance rent — GEL {{first_month_rent}} (in words: {{first_month_rent_words}} GEL); b) Security deposit — GEL {{deposit_amount}} (in words: {{deposit_amount_words}} GEL)."
+          "text": "Upon signing this Agreement, the Tenant shall pay: a) First month's advance rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}}); b) Security deposit — {{currency}} {{deposit_amount}} (in words: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",
@@ -758,7 +758,7 @@ const TEMPLATES = {
       "clauses": [
         {
           "id": "2.1",
-          "text": "Ежемесячная арендная плата составляет {{rent_amount}} (прописью: {{rent_amount_words}}) лари. Оплата производится до {{payment_day}} числа каждого расчетного месяца безналичным перечислением на банковский счет Арендодателя."
+          "text": "Ежемесячная арендная плата составляет {{rent_amount}} {{currency}} (прописью: {{rent_amount_words}}){{nbg_clause}}. Оплата производится до {{payment_day}} числа каждого расчетного месяца безналичным перечислением на банковский счет Арендодателя."
         },
         {
           "id": "2.2",
@@ -770,7 +770,7 @@ const TEMPLATES = {
         },
         {
           "id": "2.4",
-          "text": "При подписании договора Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} (прописью: {{first_month_rent_words}}) лари; б) гарантийный депозит — {{deposit_amount}} (прописью: {{deposit_amount_words}}) лари."
+          "text": "При подписании договора Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}} (прописью: {{first_month_rent_words}}); б) гарантийный депозит — {{deposit_amount}} {{currency}} (прописью: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",
@@ -1049,6 +1049,7 @@ const TEMPLATES = {
 }
 };
 
+
   // --- I18N & SMART TRANSLATION ---
 /**
  * Multi-language Legal Contract Generator - I18N Engine
@@ -1296,8 +1297,8 @@ const UI_TRANSLATIONS = {
     "faq.q2_title": "საჭიროა თუ არა ნოტარიუსი ან საჯარო რეესტრში რეგისტრაცია?",
     "faq.q2_ans": "საქართველოს კანონმდებლობით, საცხოვრებელი ბინის ქირავნობის ხელშეკრულებისთვის ნოტარიული დამოწმება სავალდებულო არ არის — მარტივი წერილობითი ხელმოწერილი ფორმა სრულიად საკმარისია. თუმცა, თუ ქირავნობის ვადა აღემატება 1 (ერთ) წელს, მიზანშეწონილია და კანონით ნებადართულია მისი რეგისტრაცია საჯარო რეესტრში მესამე პირთა წინაშე უფლების დასაცავად (დოკუმენტის მე-12 მუხლში გათვალისწინებულია რეესტრის ხარჯის განაწილების პუნქტი).",
 
-    "faq.q3_title": "როგორ მუშაობს ორენოვანი (Bilingual) ხელშეკრულება უცხოელებთან?",
-    "faq.q3_ans": "თუ დამქირავებელი უცხო ქვეყნის მოქალაქეა, დოკუმენტის ენის ველში აირჩიეთ „ქართულ-ინგლისური“ ან „ქართულ-რუსული“. სისტემა შექმნის ორენოვან პარალელურ სვეტებს. ქართული კანონმდებლობის თანახმად, გათვალისწინებულია დათქმა, რომ უთანხმოების შემთხვევაში უპირატესი იურიდიული ძალა ენიჭება ქართულ ტექსტს, რაც მესაკუთრეს იცავს გაუგებრობებისგან.",
+    "faq.q3_title": "როგორ მუშაობს ხელშეკრულება უცხოელ მოქალაქეებთან და რა ენობრივი ვარიანტებია ხელმისაწვდომი?",
+    "faq.q3_ans": "სისტემა სრულად ერგება უცხოეთის მოქალაქეებს — პირადი ნომრის ველში შეგიძლიათ შეიყვანოთ ნებისმიერი საერთაშორისო პასპორტის ან ბინადრობის მოწმობის ნომერი (ასოებით, ციფრებით, დეფისით). დოკუმენტის ენის ველში ხელმისაწვდომია 5 ვარიანტი: 1) ქართული, 2) ინგლისური, 3) რუსული, 4) ქართულ-ინგლისური (ორენოვანი პარალელური სვეტებით) და 5) ქართულ-რუსული (ორენოვანი). ორენოვან ვერსიაში დაცულია ქართული ტექსტის იურიდიული უპირატესობა.",
 
     "faq.q4_title": "როგორ რეგულირდება უცხოურ ვალუტაში (USD/EUR) ქირის გადახდა?",
     "faq.q4_ans": "საქართველოს სავალუტო რეგულაციებით ქვეყნის შიგნით ანგარიშსწორება ხდება ეროვნულ ვალუტაში (ლარში). ხელშეკრულების 2.1 მუხლში ავტომატურად ერთვება ოფიციალური დათქმა: USD ან EUR არჩევისას ანგარიშსწორება წარმოებს გადახდის დღეს საქართველოს ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით ლარში, რაც სრულად შეესაბამება კანონმდებლობას.",
@@ -1319,12 +1320,25 @@ const UI_TRANSLATIONS = {
 
     "faq.q10_title": "სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?",
     "faq.q10_ans": "LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ უსაფრთხო Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.",
+
+    "faq.q11_title": "როგორ მუშაობს დანართ №1-ზე (მიღება-ჩაბარების აქტი) ფოტოების მიბმა და სად ინახება ისინი?",
+    "faq.q11_ans": "მიღება-ჩაბარების აქტზე შეგიძლიათ ატვირთოთ 8-მდე ფოტო (მრიცხველების ჩვენებები, ბინის საწყისი მდგომარეობა, დეფექტები). სისტემა კლიენტის მხარეს (Client-Side) ავტომატურად ახდენს ფოტოების ოპტიმიზაციას და შეკუმშვას (~30-40KB-მდე), რაც უზრუნველყოფს სწრაფ შენახვას ბრაუზერის ლოკალურ მეხსიერებაში და სუფთა ექსპორტს PDF-სა და ბეჭდვისას, ინტერნეტისა და გარე სერვერების გარეშე.",
+
+    "faq.q12_title": "როგორ არის დაცული დამქირავებელი და მესაკუთრე საბანკო რეკვიზიტების ცვლილებისას?",
+    "faq.q12_ans": "ხელშეკრულების 2.3 პუნქტის თანახმად, გამქირავებელი ვალდებულია საბანკო რეკვიზიტების ნებისმიერი ცვლილების შესახებ მინიმუმ 10 კალენდარული დღით ადრე წერილობით აცნობოს დამქირავებელს. წინააღმდეგ შემთხვევაში, ძველ ანგარიშზე თანხის გადარიცხვა ჩაითვლება ვალდებულების ჯეროვნად შესრულებად, რაც დამქირავებელს იცავს გაუგებრობებისა და ჯარიმებისგან.",
     "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
     "progress.label": "შევსების პროგრესი:",
     "progress.filled": "შევსებულია",
-    "validation.id_11_digits": "პირადი ნომერი უნდა შედგებოდეს 11 ციფრისგან ან შეიცავდეს პასპორტის ნომერს",
+    "field.doc_language": "დოკუმენტის ენა (5 ვარიანტი)",
+    "photo.counter": "ფოტოები (მაქს. 8)",
+    "msg.photo_limit_reached": "მაქსიმუმ 8 ფოტოს ატვირთვაა შესაძლებელი.",
+    "msg.storage_quota_warning": "მეხსიერების ლიმიტი: ფოტოების ზომა ოპტიმიზირდა.",
+    "validation.id_invalid": "პირადი ნომერი / პასპორტის № უნდა შეიცავდეს მინიმუმ 4 სიმბოლოს",
+    "validation.id_11_digits": "პირადი ნომერი / პასპორტის № უნდა შეიცავდეს მინიმუმ 4 სიმბოლოს",
+    "field.id_placeholder": "11-ნიშნა პ/ნ ან პასპორტის №",
     "validation.dates_invalid": "დასრულების თარიღი უნდა იყოს დაწყების თარიღზე გვიან",
-    "validation.email_invalid": "არასწორი ელ-ფოსტის ფორმატი"
+    "validation.email_invalid": "არასწორი ელფოსტის ფორმატი (მაგ. user@example.com)",
+    "validation.phone_invalid": "არასწორი ტელეფონის ფორმატი (მაგ. +995 599 00 00 00)"
   },
 
   en: {
@@ -1563,8 +1577,8 @@ const UI_TRANSLATIONS = {
     "faq.q2_title": "Is notarization or Public Registry registration mandatory?",
     "faq.q2_ans": "Under Georgian law, notarization of a residential lease agreement is not required — a simple written agreement signed by the parties is fully valid. However, for leases exceeding 1 (one) year, registration with the National Agency of Public Registry is permitted and advisable to protect tenant rights against third parties (clause 12.6 specifies registration cost sharing).",
 
-    "faq.q3_title": "How does the bilingual agreement work for foreign tenants?",
-    "faq.q3_ans": "If the tenant is a foreign citizen, select 'Georgian-English' or 'Georgian-Russian' in the document language selector. The generator outputs parallel side-by-side columns. Pursuant to Georgian legal practice, the Georgian column retains legal precedence in the event of discrepancies.",
+    "faq.q3_title": "How does the agreement work for foreign citizens and what language options are available?",
+    "faq.q3_ans": "The system is fully adapted for foreign citizens — in the Personal ID field you can enter any international passport number or residency ID (letters, numbers, hyphens). 5 document language options are available: 1) Georgian, 2) English, 3) Russian, 4) Georgian-English (bilingual parallel columns), and 5) Georgian-Russian (bilingual). Pursuant to Georgian law, the Georgian text retains legal precedence in bilingual agreements.",
 
     "faq.q4_title": "How is foreign currency (USD/EUR) handled under Georgian law?",
     "faq.q4_ans": "Georgian financial regulations require internal settlements in Georgian Lari (GEL). When USD or EUR is selected, clause 2.1 automatically embeds a mandatory stipulation that payment shall be executed in GEL at the official National Bank of Georgia (NBG) exchange rate on the payment day.",
@@ -1586,12 +1600,25 @@ const UI_TRANSLATIONS = {
 
     "faq.q10_title": "Where is my data stored and how does export (PDF, Word, Share Link) work?",
     "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate a secure Share Link to send to the other party.",
+
+    "faq.q11_title": "How does photo attachment to Annex No. 1 (Handover Act) work and where are photos stored?",
+    "faq.q11_ans": "You can attach up to 8 photos to the Handover Act (utility meter readings, initial property condition, defects). The system automatically compresses images on the client side (~30-40KB each), ensuring instantaneous offline storage in the browser and clean export to PDF and print without external servers.",
+
+    "faq.q12_title": "How are landlord and tenant protected if bank payment details change?",
+    "faq.q12_ans": "Under Clause 2.3 of the Agreement, the Landlord is obligated to provide at least 10 calendar days prior written notice before changing bank account details. Otherwise, payment to the previously designated account is deemed valid fulfillment of rental obligations.",
     "faq.empty_state": "🔍 No questions found matching your search.",
     "progress.label": "Form Completion:",
     "progress.filled": "Completed",
-    "validation.id_11_digits": "Personal ID must be 11 digits or a valid passport number",
+    "field.doc_language": "Document Language (5 Options)",
+    "photo.counter": "Photos (Max 8)",
+    "msg.photo_limit_reached": "Maximum 8 photos allowed.",
+    "msg.storage_quota_warning": "Storage limit: images were compressed.",
+    "validation.id_invalid": "Personal ID / Passport number must contain at least 4 characters",
+    "validation.id_11_digits": "Personal ID / Passport number must contain at least 4 characters",
+    "field.id_placeholder": "11-digit Personal No. or Passport No.",
     "validation.dates_invalid": "End date must be later than start date",
-    "validation.email_invalid": "Invalid email address format"
+    "validation.email_invalid": "Invalid email address format (e.g. user@example.com)",
+    "validation.phone_invalid": "Invalid phone format (e.g. +995 599 00 00 00)"
   },
 
   ru: {
@@ -1841,7 +1868,26 @@ const UI_TRANSLATIONS = {
     "faq.q9_ans": "В верхней панели можно создавать неограниченное количество черновиков (для разных квартир), переключаться между ними и дублировать. Также доступны готовые пресеты (Люкс/Ваке, Стандартный, Студенческий), заполняющие параметры в 1 клик.",
 
     "faq.q10_title": "Где сохраняются данные и как экспортировать документ (PDF, Word, Share Link)?",
-    "faq.q10_ans": "LegalTech работает на 100% локально (Client-Side) и оффлайн (PWA). Данные не передаются на сервер. Вы можете скачать чистый A4 PDF, распечатать, экспортировать в Word (.docx), создать резервную копию JSON или зашифрованную ссылку."
+    "faq.q10_ans": "LegalTech работает на 100% локально (Client-Side) и оффлайн (PWA). Данные не передаются на сервер. Вы можете скачать чистый A4 PDF, распечатать, экспортировать в Word (.docx), создать резервную копию JSON или зашифрованную ссылку.",
+
+    "faq.q11_title": "Как работает прикрепление фотографий к Акту приема-передачи (Приложение №1)?",
+    "faq.q11_ans": "К Акту приема-передачи можно прикрепить до 8 фотографий (показания счетчиков, состояние квартиры, дефекты). Система сжимает фото на стороне клиента (~30-40 КБ), обеспечивая надежное сохранение в браузере и экспорт в PDF без отправки на сервер.",
+
+    "faq.q12_title": "Как защищены стороны при изменении банковских реквизитов для оплаты?",
+    "faq.q12_ans": "Согласно пункту 2.3 Договора, Арендодатель обязан письменно уведомить Арендатора об изменении банковских реквизитов не менее чем за 10 календарных дней. В противном случае оплата по прежним реквизитам считается надлежащим исполнением обязательств.",
+    "faq.empty_state": "🔍 Вопрос по вашему запросу не найден.",
+    "progress.label": "Прогресс заполнения:",
+    "progress.filled": "Заполнено",
+    "field.doc_language": "Язык документа (5 вариантов)",
+    "photo.counter": "Фотографии (макс. 8)",
+    "msg.photo_limit_reached": "Максимально разрешено 8 фотографий.",
+    "msg.storage_quota_warning": "Лимит памяти: фото были сжаты.",
+    "validation.id_invalid": "Личный номер / номер паспорта должен содержать не менее 4 символов",
+    "validation.id_11_digits": "Личный номер / номер паспорта должен содержать не менее 4 символов",
+    "field.id_placeholder": "11-значный личный номер или номер паспорта",
+    "validation.dates_invalid": "Дата окончания должна быть позже даты начала",
+    "validation.email_invalid": "Неверный формат эл. почты (например, user@example.com)",
+    "validation.phone_invalid": "Неверный формат телефона (например, +995 599 00 00 00)"
   }
 };
 
@@ -2040,11 +2086,31 @@ function numberToWordsRu(num) {
   return parts.join(' ');
 }
 
-function numberToWords(num, lang = 'ka') {
-  if (lang === 'ka') return numberToWordsKa(num);
-  if (lang === 'en') return numberToWordsEn(num);
-  if (lang === 'ru') return numberToWordsRu(num);
-  return String(num);
+function numberToWords(num, lang = 'ka', currency = '') {
+  let words = '';
+  if (lang === 'ka') words = numberToWordsKa(num);
+  else if (lang === 'en') words = numberToWordsEn(num);
+  else if (lang === 'ru') words = numberToWordsRu(num);
+  else words = String(num);
+
+  if (!currency || !words) return words;
+
+  if (lang === 'ka') {
+    if (currency === 'USD') return `${words} აშშ დოლარი`;
+    if (currency === 'EUR') return `${words} ევრო`;
+    return `${words} ლარი`;
+  }
+  if (lang === 'en') {
+    if (currency === 'USD') return `${words} US Dollars`;
+    if (currency === 'EUR') return `${words} Euros`;
+    return `${words} GEL`;
+  }
+  if (lang === 'ru') {
+    if (currency === 'USD') return `${words} долл. США`;
+    if (currency === 'EUR') return `${words} евро`;
+    return `${words} лари`;
+  }
+  return words;
 }
 
 function formatDate(dateStr, lang = 'ka') {
@@ -2401,6 +2467,7 @@ function resolveTextForLang(rawText, targetLang = 'ka') {
   return transformed;
 }
 
+
   // --- STORAGE & HELPERS ---
 /**
  * LocalStorage, Drafts & Data Model Manager
@@ -2563,7 +2630,17 @@ class StorageManager {
       }
       return true;
     } catch (e) {
-      console.error('Error saving data to localStorage', e);
+      console.warn('Error saving data to localStorage, attempting quota recovery', e);
+      try {
+        const fallbackData = JSON.parse(JSON.stringify(data));
+        if (fallbackData.handover && Array.isArray(fallbackData.handover.photos) && fallbackData.handover.photos.length > 0) {
+          fallbackData.handover.photos = fallbackData.handover.photos.slice(0, 4);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fallbackData));
+          return true;
+        }
+      } catch (innerErr) {
+        console.error('LocalStorage critical save error', innerErr);
+      }
       return false;
     }
   }
@@ -2593,21 +2670,31 @@ class StorageManager {
   }
 
   static sanitizeData(incoming) {
-    if (!incoming || typeof incoming !== 'object') {
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
       return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
     }
     const base = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
 
-    // Deep merge helper
+    // Deep merge helper with strict type-safety
     const mergeDeep = (target, source) => {
+      if (!source || typeof source !== 'object') return target;
       for (const key of Object.keys(source)) {
-        if (source[key] instanceof Object && !Array.isArray(source[key])) {
-          if (!target[key]) Object.assign(target, { [key]: {} });
-          mergeDeep(target[key], source[key]);
-        } else if (Array.isArray(source[key])) {
-          target[key] = JSON.parse(JSON.stringify(source[key]));
-        } else if (source[key] !== undefined) {
-          target[key] = source[key];
+        if (source[key] === null || source[key] === undefined) continue;
+        if (typeof target[key] === 'object' && target[key] !== null && !Array.isArray(target[key])) {
+          if (typeof source[key] === 'object' && !Array.isArray(source[key])) {
+            mergeDeep(target[key], source[key]);
+          }
+        } else if (Array.isArray(target[key])) {
+          if (Array.isArray(source[key])) {
+            target[key] = source[key].filter(item => item !== null && item !== undefined);
+          }
+        } else if (typeof target[key] === 'boolean') {
+          target[key] = Boolean(source[key]);
+        } else if (typeof target[key] === 'number') {
+          const num = Number(source[key]);
+          target[key] = isNaN(num) ? target[key] : num;
+        } else {
+          target[key] = typeof source[key] === 'string' ? source[key].trim() : String(source[key] || '');
         }
       }
       return target;
@@ -2615,15 +2702,55 @@ class StorageManager {
 
     const sanitized = mergeDeep(base, incoming);
 
+    // Ensure valid string formats for key metadata
+    if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
+      sanitized.meta = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.meta));
+    }
+    sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
+    sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
+
     // Ensure array structures
     if (!Array.isArray(sanitized.tenants) || sanitized.tenants.length === 0) {
       sanitized.tenants = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.tenants));
+    } else {
+      sanitized.tenants = sanitized.tenants.map(t => ({
+        name: typeof t?.name === 'string' ? t.name : '',
+        id: typeof t?.id === 'string' ? t.id : '',
+        address: typeof t?.address === 'string' ? t.address : '',
+        phone: typeof t?.phone === 'string' ? t.phone : '',
+        email: typeof t?.email === 'string' ? t.email : '',
+        signature: typeof t?.signature === 'string' ? t.signature : ''
+      }));
     }
+
     if (!Array.isArray(sanitized.occupants)) sanitized.occupants = [];
+    else sanitized.occupants = sanitized.occupants.map(o => ({
+      name: typeof o?.name === 'string' ? o.name : '',
+      id: typeof o?.id === 'string' ? o.id : '',
+      rel: typeof o?.rel === 'string' ? o.rel : ''
+    }));
+
     if (!Array.isArray(sanitized.inventory)) sanitized.inventory = [];
-    if (!sanitized.handover) sanitized.handover = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.handover));
+    else sanitized.inventory = sanitized.inventory.map(i => ({
+      description: typeof i?.description === 'string' ? i.description : '',
+      quantity: typeof i?.quantity === 'string' || typeof i?.quantity === 'number' ? String(i.quantity) : '1',
+      serial: typeof i?.serial === 'string' ? i.serial : '',
+      condition: typeof i?.condition === 'string' ? i.condition : 'good',
+      note: typeof i?.note === 'string' ? i.note : ''
+    }));
+
+    if (!sanitized.handover || typeof sanitized.handover !== 'object') {
+      sanitized.handover = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.handover));
+    }
     if (!Array.isArray(sanitized.handover.defects)) sanitized.handover.defects = [];
+    else sanitized.handover.defects = sanitized.handover.defects.map(d => ({
+      description: typeof d?.description === 'string' ? d.description : ''
+    }));
+
     if (!Array.isArray(sanitized.handover.photos)) sanitized.handover.photos = [];
+    else {
+      sanitized.handover.photos = sanitized.handover.photos.filter(p => typeof p === 'string' && p.startsWith('data:image/')).slice(0, 8);
+    }
 
     return sanitized;
   }
@@ -2808,6 +2935,7 @@ class LinkShare {
   }
 }
 
+
   // --- DIGITAL SIGNATURE ---
 /**
  * Digital Canvas Signature Capture Module
@@ -2942,14 +3070,13 @@ class SignaturePad {
   }
 }
 
+
   // --- DOCUMENT PREVIEW ---
 /**
  * Live A4 Document Renderer Engine
  * Full 12-Section Legal parsing with Dynamic Clause Filtering,
  * Cash/Bank Payment Adaptivity, and Seamless Auto-Renumbering
  */
-
-
 
 
 class DocumentPreview {
@@ -2980,6 +3107,13 @@ class DocumentPreview {
         if (this.state && this.state.meta) {
           this.state.meta.previewLanguage = e.target.value;
           StorageManager.saveData(this.state);
+          const formDocLang = document.querySelector('[data-path="meta.previewLanguage"]');
+          if (formDocLang && formDocLang.value !== e.target.value) {
+            formDocLang.value = e.target.value;
+          }
+          document.querySelectorAll('.drawer-btn-doc-lang').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-doc-lang-val') === e.target.value);
+          });
         }
         this.render();
       });
@@ -3121,7 +3255,7 @@ class DocumentPreview {
     const margin = window.innerWidth <= 640 ? 16 : 36;
     const availableWidth = wrapper.clientWidth - margin;
     if (availableWidth > 0) {
-      const targetScale = Math.min(1.05, Math.max(0.2, availableWidth / baseWidth));
+      const targetScale = Math.min(1.0, Math.max(0.2, availableWidth / baseWidth));
       this.setZoom(targetScale);
     }
   }
@@ -3131,6 +3265,10 @@ class DocumentPreview {
     this.currentLang = state.meta.previewLanguage || 'ka';
     const langSelect = document.getElementById('preview-lang-select');
     if (langSelect) langSelect.value = this.currentLang;
+    const formDocLang = document.querySelector('[data-path="meta.previewLanguage"]');
+    if (formDocLang && formDocLang.value !== this.currentLang) {
+      formDocLang.value = this.currentLang;
+    }
     this.render();
   }
 
@@ -3245,27 +3383,27 @@ class DocumentPreview {
     if (clauseId === '2.4') {
       if (gType === 'first_last') {
         if (lang === 'en') {
-          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}} {{currency}}); b) Last ({{duration_months}}th) month\'s rent of the agreed term — {{currency}} {{last_month_rent}} (in words: {{last_month_rent_words}} {{currency}}).';
+          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}}); b) Last ({{duration_months}}th) month\'s rent of the agreed term — {{currency}} {{last_month_rent}} (in words: {{last_month_rent_words}}).';
         } else if (lang === 'ru') {
-          return 'При подписании настоящего Договора Арендатор оплачивает авансом: а) арендную плату за первый месяц — {{currency}} {{first_month_rent}} (прописью: {{first_month_rent_words}} {{currency}}); б) арендную плату за последний ({{duration_months}}-й) месяц согласованного срока — {{currency}} {{last_month_rent}} (прописью: {{last_month_rent_words}} {{currency}}).';
+          return 'При подписании настоящего Договора Арендатор оплачивает авансом: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}} (прописью: {{first_month_rent_words}}); б) арендную плату за последний ({{duration_months}}-й) месяц согласованного срока — {{last_month_rent}} {{currency}} (прописью: {{last_month_rent_words}}).';
         } else {
-          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}} {{currency}}); ბ) შეთანხმებული ვადის ბოლო ({{duration_months}}-ე) საანგარიშო თვის ქირას — {{currency}} {{last_month_rent}} (სიტყვიერად: {{last_month_rent_words}} {{currency}}).';
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} (სიტყვიერად: {{first_month_rent_words}}); ბ) შეთანხმებული ვადის ბოლო ({{duration_months}}-ე) საანგარიშო თვის ქირას — {{last_month_rent}} {{currency}} (სიტყვიერად: {{last_month_rent_words}}).';
         }
       } else if (gType === 'first_last_deposit') {
         if (lang === 'en') {
-          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); b) Last ({{duration_months}}th) month\'s rent — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); c) Security deposit — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} ({{first_month_rent_words}}); b) Last ({{duration_months}}th) month\'s rent — {{currency}} {{last_month_rent}} ({{last_month_rent_words}}); c) Security deposit — {{currency}} {{deposit_amount}} ({{deposit_amount_words}}).';
         } else if (lang === 'ru') {
-          return 'При подписании настоящего Договора Арендатор оплачивает: а) арендную плату за первый месяц — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); б) аренду за последний ({{duration_months}}-й) месяц — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); в) гарантийный депозит — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+          return 'При подписании настоящего Договора Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}} ({{first_month_rent_words}}); б) аренду за последний ({{duration_months}}-й) месяц — {{last_month_rent}} {{currency}} ({{last_month_rent_words}}); в) гарантийный депозит — {{deposit_amount}} {{currency}} ({{deposit_amount_words}}).';
         } else {
-          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); ბ) ბოლო ({{duration_months}}-ე) თვის ქირას — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); გ) საგარანტიო დეპოზიტს — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} ({{first_month_rent_words}}); ბ) ბოლო ({{duration_months}}-ე) თვის ქირას — {{last_month_rent}} {{currency}} ({{last_month_rent_words}}); გ) საგარანტიო დეპოზიტს — {{deposit_amount}} {{currency}} ({{deposit_amount_words}}).';
         }
       } else if (gType === 'first_only') {
         if (lang === 'en') {
-          return 'Upon signing this Agreement, the Tenant pays the first month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}} {{currency}}).';
+          return 'Upon signing this Agreement, the Tenant pays the first month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}}).';
         } else if (lang === 'ru') {
-          return 'При подписании настоящего Договора Арендатор оплачивает арендную плату за первый месяц — {{currency}} {{first_month_rent}} (прописью: {{first_month_rent_words}} {{currency}}).';
+          return 'При подписании настоящего Договора Арендатор оплачивает арендную плату за первый месяц — {{first_month_rent}} {{currency}} (прописью: {{first_month_rent_words}}).';
         } else {
-          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}} {{currency}}).';
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} (სიტყვიერად: {{first_month_rent_words}}).';
         }
       }
     }
@@ -3433,16 +3571,16 @@ class DocumentPreview {
       '{{nbg_clause}}': nbgClause,
 
       '{{rent_amount}}': this.createPlaceholder(data.rent.amount, 'rent.amount', rentLabel, lang),
-      '{{rent_amount_words}}': this.createPlaceholder(data.rent.amount ? numberToWords(data.rent.amount, lang) : '', 'rent.amount', '', lang),
+      '{{rent_amount_words}}': this.createPlaceholder(data.rent.amount ? numberToWords(data.rent.amount, lang, curr) : '', 'rent.amount', '', lang),
       '{{payment_day}}': this.createPlaceholder(data.rent.payment_day, 'rent.payment_day', payDayLabel, lang),
       
       '{{first_month_rent}}': this.createPlaceholder(data.rent.first_month_rent, 'rent.first_month_rent', rentLabel, lang),
-      '{{first_month_rent_words}}': this.createPlaceholder(data.rent.first_month_rent ? numberToWords(data.rent.first_month_rent, lang) : '', 'rent.first_month_rent', '', lang),
+      '{{first_month_rent_words}}': this.createPlaceholder(data.rent.first_month_rent ? numberToWords(data.rent.first_month_rent, lang, curr) : '', 'rent.first_month_rent', '', lang),
       '{{last_month_rent}}': this.createPlaceholder(data.rent.last_month_rent || data.rent.amount, 'rent.last_month_rent', rentLabel, lang),
-      '{{last_month_rent_words}}': this.createPlaceholder((data.rent.last_month_rent || data.rent.amount) ? numberToWords(data.rent.last_month_rent || data.rent.amount, lang) : '', 'rent.last_month_rent', '', lang),
+      '{{last_month_rent_words}}': this.createPlaceholder((data.rent.last_month_rent || data.rent.amount) ? numberToWords(data.rent.last_month_rent || data.rent.amount, lang, curr) : '', 'rent.last_month_rent', '', lang),
       
       '{{deposit_amount}}': this.createPlaceholder(data.rent.deposit_amount, 'rent.deposit_amount', depLabel, lang),
-      '{{deposit_amount_words}}': this.createPlaceholder(data.rent.deposit_amount ? numberToWords(data.rent.deposit_amount, lang) : '', 'rent.deposit_amount', '', lang),
+      '{{deposit_amount_words}}': this.createPlaceholder(data.rent.deposit_amount ? numberToWords(data.rent.deposit_amount, lang, curr) : '', 'rent.deposit_amount', '', lang),
 
       '{{bank_name}}': this.createPlaceholder(data.rent.bank_name, 'rent.bank_name', bankLabel, lang),
       '{{iban}}': this.createPlaceholder(data.rent.iban, 'rent.iban', ibanLabel, lang),
@@ -4341,6 +4479,7 @@ class DocumentPreview {
   }
 }
 
+
   // --- PDF EXPORTER ---
 /**
  * PDF & Word Export Engine
@@ -4571,12 +4710,11 @@ class PDFExporter {
   }
 }
 
+
   // --- FORM CONTROLLER ---
 /**
  * Form Controller & Dynamic UI Management
  */
-
-
 
 
 class FormController {
@@ -4598,22 +4736,14 @@ class FormController {
 
   initAccordions() {
     document.querySelectorAll('.accordion-header').forEach(header => {
-      header.addEventListener('click', () => {
-        const item = header.parentElement;
-        const body = item.querySelector('.accordion-body');
-        const isOpen = item.classList.contains('open');
-
-        if (isOpen) {
-          item.classList.remove('open');
-          body.style.maxHeight = null;
-        } else {
-          item.classList.add('open');
-          body.style.maxHeight = body.scrollHeight + 1000 + 'px';
-          if (window.innerWidth <= 768) {
-            setTimeout(() => {
-              header.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 120);
-          }
+      header.addEventListener('click', (e) => {
+        const item = header.closest('.accordion-item') || header.parentElement;
+        if (!item) return;
+        item.classList.toggle('open');
+        if (item.classList.contains('open') && window.innerWidth <= 768) {
+          setTimeout(() => {
+            header.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 120);
         }
       });
     });
@@ -4622,8 +4752,6 @@ class FormController {
     const firstAcc = document.querySelector('.accordion-item');
     if (firstAcc) {
       firstAcc.classList.add('open');
-      const body = firstAcc.querySelector('.accordion-body');
-      if (body) body.style.maxHeight = body.scrollHeight + 500 + 'px';
     }
   }
 
@@ -4762,7 +4890,7 @@ class FormController {
           </div>
           <div class="form-group">
             <label class="required">${dict['field.personal_id']}</label>
-            <input type="text" value="${tenant.id || ''}" placeholder="11-ნიშნა პ/ნ ან პასპორტი" data-t-field="id" data-idx="${idx}" />
+            <input type="text" value="${tenant.id || ''}" placeholder="${dict['field.id_placeholder'] || '11-ნიშნა პ/ნ ან პასპორტის №'}" data-t-field="id" data-idx="${idx}" />
           </div>
           <div class="form-group full-width">
             <label class="required">${dict['field.legal_address']}</label>
@@ -5002,28 +5130,32 @@ class FormController {
       }
     };
 
+    const isIdValid = (raw) => {
+      if (!raw) return true;
+      const val = raw.trim();
+      if (val.length < 4 || val.length > 30) return false;
+      return /^[\p{L}\p{N}\s\-–—/]{4,30}$/u.test(val);
+    };
+
     // 1. Landlord ID
     const landlordIdInput = document.querySelector('[data-path="landlord.id"]');
     if (landlordIdInput) {
       const val = (this.state.landlord.id || '').trim();
-      const isDigits = /^\d+$/.test(val);
-      if (val && isDigits && val.length !== 11) {
-        setFieldError(landlordIdInput, true, dict['validation.id_11_digits']);
+      if (val && !isIdValid(val)) {
+        setFieldError(landlordIdInput, true, dict['validation.id_invalid'] || dict['validation.id_11_digits']);
       } else {
         setFieldError(landlordIdInput, false);
       }
     }
 
-    // 2. Dates
-    const startDateInput = document.querySelector('[data-path="term.start_date"]');
-    const endDateInput = document.querySelector('[data-path="term.end_date"]');
-    if (startDateInput && endDateInput && this.state.term.start_date && this.state.term.end_date) {
-      const start = new Date(this.state.term.start_date);
-      const end = new Date(this.state.term.end_date);
-      if (end <= start) {
-        setFieldError(endDateInput, true, dict['validation.dates_invalid']);
+    // 2. Landlord Phone
+    const landlordPhoneInput = document.querySelector('[data-path="landlord.phone"]');
+    if (landlordPhoneInput) {
+      const val = (this.state.landlord.phone || '').trim();
+      if (val && !/^\+?[0-9\s\-()]{7,20}$/.test(val)) {
+        setFieldError(landlordPhoneInput, true, dict['validation.phone_invalid']);
       } else {
-        setFieldError(endDateInput, false);
+        setFieldError(landlordPhoneInput, false);
       }
     }
 
@@ -5038,18 +5170,39 @@ class FormController {
       }
     }
 
-    // 4. Tenant IDs and Emails
+    // 4. Dates
+    const startDateInput = document.querySelector('[data-path="term.start_date"]');
+    const endDateInput = document.querySelector('[data-path="term.end_date"]');
+    if (startDateInput && endDateInput && this.state.term.start_date && this.state.term.end_date) {
+      const start = new Date(this.state.term.start_date);
+      const end = new Date(this.state.term.end_date);
+      if (end <= start) {
+        setFieldError(endDateInput, true, dict['validation.dates_invalid']);
+      } else {
+        setFieldError(endDateInput, false);
+      }
+    }
+
+    // 5. Tenant IDs, Phones and Emails
     const container = document.getElementById('tenants-container');
     if (container) {
       this.state.tenants.forEach((t, idx) => {
         const idInp = container.querySelector(`[data-t-field="id"][data-idx="${idx}"]`);
         if (idInp) {
           const val = (t.id || '').trim();
-          const isDigits = /^\d+$/.test(val);
-          if (val && isDigits && val.length !== 11) {
-            setFieldError(idInp, true, dict['validation.id_11_digits']);
+          if (val && !isIdValid(val)) {
+            setFieldError(idInp, true, dict['validation.id_invalid'] || dict['validation.id_11_digits']);
           } else {
             setFieldError(idInp, false);
+          }
+        }
+        const phoneInp = container.querySelector(`[data-t-field="phone"][data-idx="${idx}"]`);
+        if (phoneInp) {
+          const val = (t.phone || '').trim();
+          if (val && !/^\+?[0-9\s\-()]{7,20}$/.test(val)) {
+            setFieldError(phoneInp, true, dict['validation.phone_invalid']);
+          } else {
+            setFieldError(phoneInp, false);
           }
         }
         const emailInp = container.querySelector(`[data-t-field="email"][data-idx="${idx}"]`);
@@ -5115,18 +5268,12 @@ class FormController {
   }
 }
 
+
   // --- MAIN APP CONTROLLER ---
 /**
  * Main Application Orchestrator
  * Integrates Drafts, Presets, Bilingual Preview, Photos, Word Export, and Sharing
  */
-
-
-
-
-
-
-
 
 
 class App {
@@ -5253,7 +5400,7 @@ class App {
       });
     }
 
-    // Photo Upload with Client-Side Compression (1200px max, JPEG 0.75)
+    // Photo Upload with Client-Side Compression (800px max, JPEG 0.65)
     const uploadPhotoBtn = document.getElementById('btn-upload-photo');
     const photoFileInput = document.getElementById('photo-file-input');
     if (uploadPhotoBtn && photoFileInput) {
@@ -5264,12 +5411,14 @@ class App {
 
         for (const file of files) {
           if (!file.type.startsWith('image/')) continue;
-          if (this.state.handover.photos.length >= 10) {
-            alert('მაქსიმუმ 10 ფოტოს ატვირთვაა შესაძლებელი');
+          if (this.state.handover.photos.length >= 8) {
+            const lang = this.state.meta.uiLanguage || 'ka';
+            const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+            this.showToast(dict['msg.photo_limit_reached']);
             break;
           }
           try {
-            const compressedBase64 = await this.compressImage(file, 1200, 0.75);
+            const compressedBase64 = await this.compressImage(file, 800, 0.65);
             this.state.handover.photos.push(compressedBase64);
           } catch (err) {
             console.error('Photo compression error', err);
@@ -5395,6 +5544,14 @@ class App {
       });
     });
 
+    // Document Language selector in drawer (5 variants)
+    document.querySelectorAll('.drawer-btn-doc-lang').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dLang = btn.getAttribute('data-doc-lang-val');
+        this.setDocumentLanguage(dLang);
+      });
+    });
+
     // Drawer action buttons
     const drawerShare = document.getElementById('drawer-btn-share');
     if (drawerShare) {
@@ -5451,6 +5608,26 @@ class App {
     document.querySelectorAll('.drawer-btn-lang').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang-val') === currentLang);
     });
+
+    const currentDocLang = (this.state && this.state.meta && this.state.meta.previewLanguage) || 'ka';
+    document.querySelectorAll('.drawer-btn-doc-lang').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-doc-lang-val') === currentDocLang);
+    });
+  }
+
+  setDocumentLanguage(lang) {
+    this.state.meta.previewLanguage = lang;
+    StorageManager.saveData(this.state);
+    const prevLangSelect = document.getElementById('preview-lang-select');
+    if (prevLangSelect && prevLangSelect.value !== lang) {
+      prevLangSelect.value = lang;
+    }
+    const formDocLangSelect = document.querySelector('[data-path="meta.previewLanguage"]');
+    if (formDocLangSelect && formDocLangSelect.value !== lang) {
+      formDocLangSelect.value = lang;
+    }
+    this.syncDrawerStates();
+    this.preview.update(this.state);
   }
 
   initDraftsDropdown() {
@@ -5538,8 +5715,9 @@ class App {
     // Landlord box
     const lBox = document.createElement('div');
     lBox.className = 'sig-card';
+    const landlordName = this.state.landlord.name || '...';
     lBox.innerHTML = `
-      <h4>${dict['sig.landlord_sign']}</h4>
+      <h4>${dict['sig.landlord_sign']} (${landlordName})</h4>
       <div class="sig-status">${this.state.landlord.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
       <button type="button" class="btn-secondary" id="btn-sign-landlord">${dict['sig.open_pad']}</button>
     `;
@@ -5579,7 +5757,7 @@ class App {
     this.renderSignatureBoxes();
   }
 
-  compressImage(file, maxDimension = 1200, quality = 0.75) {
+  compressImage(file, maxDimension = 800, quality = 0.65) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -5892,7 +6070,5 @@ document.addEventListener('DOMContentLoaded', () => {
     console.error('App initialization error:', e);
   }
 });
-
-
 
 })();

@@ -244,8 +244,8 @@ export const UI_TRANSLATIONS = {
     "faq.q2_title": "საჭიროა თუ არა ნოტარიუსი ან საჯარო რეესტრში რეგისტრაცია?",
     "faq.q2_ans": "საქართველოს კანონმდებლობით, საცხოვრებელი ბინის ქირავნობის ხელშეკრულებისთვის ნოტარიული დამოწმება სავალდებულო არ არის — მარტივი წერილობითი ხელმოწერილი ფორმა სრულიად საკმარისია. თუმცა, თუ ქირავნობის ვადა აღემატება 1 (ერთ) წელს, მიზანშეწონილია და კანონით ნებადართულია მისი რეგისტრაცია საჯარო რეესტრში მესამე პირთა წინაშე უფლების დასაცავად (დოკუმენტის მე-12 მუხლში გათვალისწინებულია რეესტრის ხარჯის განაწილების პუნქტი).",
 
-    "faq.q3_title": "როგორ მუშაობს ორენოვანი (Bilingual) ხელშეკრულება უცხოელებთან?",
-    "faq.q3_ans": "თუ დამქირავებელი უცხო ქვეყნის მოქალაქეა, დოკუმენტის ენის ველში აირჩიეთ „ქართულ-ინგლისური“ ან „ქართულ-რუსული“. სისტემა შექმნის ორენოვან პარალელურ სვეტებს. ქართული კანონმდებლობის თანახმად, გათვალისწინებულია დათქმა, რომ უთანხმოების შემთხვევაში უპირატესი იურიდიული ძალა ენიჭება ქართულ ტექსტს, რაც მესაკუთრეს იცავს გაუგებრობებისგან.",
+    "faq.q3_title": "როგორ მუშაობს ხელშეკრულება უცხოელ მოქალაქეებთან და რა ენობრივი ვარიანტებია ხელმისაწვდომი?",
+    "faq.q3_ans": "სისტემა სრულად ერგება უცხოეთის მოქალაქეებს — პირადი ნომრის ველში შეგიძლიათ შეიყვანოთ ნებისმიერი საერთაშორისო პასპორტის ან ბინადრობის მოწმობის ნომერი (ასოებით, ციფრებით, დეფისით). დოკუმენტის ენის ველში ხელმისაწვდომია 5 ვარიანტი: 1) ქართული, 2) ინგლისური, 3) რუსული, 4) ქართულ-ინგლისური (ორენოვანი პარალელური სვეტებით) და 5) ქართულ-რუსული (ორენოვანი). ორენოვან ვერსიაში დაცულია ქართული ტექსტის იურიდიული უპირატესობა.",
 
     "faq.q4_title": "როგორ რეგულირდება უცხოურ ვალუტაში (USD/EUR) ქირის გადახდა?",
     "faq.q4_ans": "საქართველოს სავალუტო რეგულაციებით ქვეყნის შიგნით ანგარიშსწორება ხდება ეროვნულ ვალუტაში (ლარში). ხელშეკრულების 2.1 მუხლში ავტომატურად ერთვება ოფიციალური დათქმა: USD ან EUR არჩევისას ანგარიშსწორება წარმოებს გადახდის დღეს საქართველოს ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით ლარში, რაც სრულად შეესაბამება კანონმდებლობას.",
@@ -267,12 +267,25 @@ export const UI_TRANSLATIONS = {
 
     "faq.q10_title": "სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?",
     "faq.q10_ans": "LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ უსაფრთხო Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.",
+
+    "faq.q11_title": "როგორ მუშაობს დანართ №1-ზე (მიღება-ჩაბარების აქტი) ფოტოების მიბმა და სად ინახება ისინი?",
+    "faq.q11_ans": "მიღება-ჩაბარების აქტზე შეგიძლიათ ატვირთოთ 8-მდე ფოტო (მრიცხველების ჩვენებები, ბინის საწყისი მდგომარეობა, დეფექტები). სისტემა კლიენტის მხარეს (Client-Side) ავტომატურად ახდენს ფოტოების ოპტიმიზაციას და შეკუმშვას (~30-40KB-მდე), რაც უზრუნველყოფს სწრაფ შენახვას ბრაუზერის ლოკალურ მეხსიერებაში და სუფთა ექსპორტს PDF-სა და ბეჭდვისას, ინტერნეტისა და გარე სერვერების გარეშე.",
+
+    "faq.q12_title": "როგორ არის დაცული დამქირავებელი და მესაკუთრე საბანკო რეკვიზიტების ცვლილებისას?",
+    "faq.q12_ans": "ხელშეკრულების 2.3 პუნქტის თანახმად, გამქირავებელი ვალდებულია საბანკო რეკვიზიტების ნებისმიერი ცვლილების შესახებ მინიმუმ 10 კალენდარული დღით ადრე წერილობით აცნობოს დამქირავებელს. წინააღმდეგ შემთხვევაში, ძველ ანგარიშზე თანხის გადარიცხვა ჩაითვლება ვალდებულების ჯეროვნად შესრულებად, რაც დამქირავებელს იცავს გაუგებრობებისა და ჯარიმებისგან.",
     "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
     "progress.label": "შევსების პროგრესი:",
     "progress.filled": "შევსებულია",
-    "validation.id_11_digits": "პირადი ნომერი უნდა შედგებოდეს 11 ციფრისგან ან შეიცავდეს პასპორტის ნომერს",
+    "field.doc_language": "დოკუმენტის ენა (5 ვარიანტი)",
+    "photo.counter": "ფოტოები (მაქს. 8)",
+    "msg.photo_limit_reached": "მაქსიმუმ 8 ფოტოს ატვირთვაა შესაძლებელი.",
+    "msg.storage_quota_warning": "მეხსიერების ლიმიტი: ფოტოების ზომა ოპტიმიზირდა.",
+    "validation.id_invalid": "პირადი ნომერი / პასპორტის № უნდა შეიცავდეს მინიმუმ 4 სიმბოლოს",
+    "validation.id_11_digits": "პირადი ნომერი / პასპორტის № უნდა შეიცავდეს მინიმუმ 4 სიმბოლოს",
+    "field.id_placeholder": "11-ნიშნა პ/ნ ან პასპორტის №",
     "validation.dates_invalid": "დასრულების თარიღი უნდა იყოს დაწყების თარიღზე გვიან",
-    "validation.email_invalid": "არასწორი ელ-ფოსტის ფორმატი"
+    "validation.email_invalid": "არასწორი ელფოსტის ფორმატი (მაგ. user@example.com)",
+    "validation.phone_invalid": "არასწორი ტელეფონის ფორმატი (მაგ. +995 599 00 00 00)"
   },
 
   en: {
@@ -511,8 +524,8 @@ export const UI_TRANSLATIONS = {
     "faq.q2_title": "Is notarization or Public Registry registration mandatory?",
     "faq.q2_ans": "Under Georgian law, notarization of a residential lease agreement is not required — a simple written agreement signed by the parties is fully valid. However, for leases exceeding 1 (one) year, registration with the National Agency of Public Registry is permitted and advisable to protect tenant rights against third parties (clause 12.6 specifies registration cost sharing).",
 
-    "faq.q3_title": "How does the bilingual agreement work for foreign tenants?",
-    "faq.q3_ans": "If the tenant is a foreign citizen, select 'Georgian-English' or 'Georgian-Russian' in the document language selector. The generator outputs parallel side-by-side columns. Pursuant to Georgian legal practice, the Georgian column retains legal precedence in the event of discrepancies.",
+    "faq.q3_title": "How does the agreement work for foreign citizens and what language options are available?",
+    "faq.q3_ans": "The system is fully adapted for foreign citizens — in the Personal ID field you can enter any international passport number or residency ID (letters, numbers, hyphens). 5 document language options are available: 1) Georgian, 2) English, 3) Russian, 4) Georgian-English (bilingual parallel columns), and 5) Georgian-Russian (bilingual). Pursuant to Georgian law, the Georgian text retains legal precedence in bilingual agreements.",
 
     "faq.q4_title": "How is foreign currency (USD/EUR) handled under Georgian law?",
     "faq.q4_ans": "Georgian financial regulations require internal settlements in Georgian Lari (GEL). When USD or EUR is selected, clause 2.1 automatically embeds a mandatory stipulation that payment shall be executed in GEL at the official National Bank of Georgia (NBG) exchange rate on the payment day.",
@@ -534,12 +547,25 @@ export const UI_TRANSLATIONS = {
 
     "faq.q10_title": "Where is my data stored and how does export (PDF, Word, Share Link) work?",
     "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate a secure Share Link to send to the other party.",
+
+    "faq.q11_title": "How does photo attachment to Annex No. 1 (Handover Act) work and where are photos stored?",
+    "faq.q11_ans": "You can attach up to 8 photos to the Handover Act (utility meter readings, initial property condition, defects). The system automatically compresses images on the client side (~30-40KB each), ensuring instantaneous offline storage in the browser and clean export to PDF and print without external servers.",
+
+    "faq.q12_title": "How are landlord and tenant protected if bank payment details change?",
+    "faq.q12_ans": "Under Clause 2.3 of the Agreement, the Landlord is obligated to provide at least 10 calendar days prior written notice before changing bank account details. Otherwise, payment to the previously designated account is deemed valid fulfillment of rental obligations.",
     "faq.empty_state": "🔍 No questions found matching your search.",
     "progress.label": "Form Completion:",
     "progress.filled": "Completed",
-    "validation.id_11_digits": "Personal ID must be 11 digits or a valid passport number",
+    "field.doc_language": "Document Language (5 Options)",
+    "photo.counter": "Photos (Max 8)",
+    "msg.photo_limit_reached": "Maximum 8 photos allowed.",
+    "msg.storage_quota_warning": "Storage limit: images were compressed.",
+    "validation.id_invalid": "Personal ID / Passport number must contain at least 4 characters",
+    "validation.id_11_digits": "Personal ID / Passport number must contain at least 4 characters",
+    "field.id_placeholder": "11-digit Personal No. or Passport No.",
     "validation.dates_invalid": "End date must be later than start date",
-    "validation.email_invalid": "Invalid email address format"
+    "validation.email_invalid": "Invalid email address format (e.g. user@example.com)",
+    "validation.phone_invalid": "Invalid phone format (e.g. +995 599 00 00 00)"
   },
 
   ru: {
@@ -789,7 +815,26 @@ export const UI_TRANSLATIONS = {
     "faq.q9_ans": "В верхней панели можно создавать неограниченное количество черновиков (для разных квартир), переключаться между ними и дублировать. Также доступны готовые пресеты (Люкс/Ваке, Стандартный, Студенческий), заполняющие параметры в 1 клик.",
 
     "faq.q10_title": "Где сохраняются данные и как экспортировать документ (PDF, Word, Share Link)?",
-    "faq.q10_ans": "LegalTech работает на 100% локально (Client-Side) и оффлайн (PWA). Данные не передаются на сервер. Вы можете скачать чистый A4 PDF, распечатать, экспортировать в Word (.docx), создать резервную копию JSON или зашифрованную ссылку."
+    "faq.q10_ans": "LegalTech работает на 100% локально (Client-Side) и оффлайн (PWA). Данные не передаются на сервер. Вы можете скачать чистый A4 PDF, распечатать, экспортировать в Word (.docx), создать резервную копию JSON или зашифрованную ссылку.",
+
+    "faq.q11_title": "Как работает прикрепление фотографий к Акту приема-передачи (Приложение №1)?",
+    "faq.q11_ans": "К Акту приема-передачи можно прикрепить до 8 фотографий (показания счетчиков, состояние квартиры, дефекты). Система сжимает фото на стороне клиента (~30-40 КБ), обеспечивая надежное сохранение в браузере и экспорт в PDF без отправки на сервер.",
+
+    "faq.q12_title": "Как защищены стороны при изменении банковских реквизитов для оплаты?",
+    "faq.q12_ans": "Согласно пункту 2.3 Договора, Арендодатель обязан письменно уведомить Арендатора об изменении банковских реквизитов не менее чем за 10 календарных дней. В противном случае оплата по прежним реквизитам считается надлежащим исполнением обязательств.",
+    "faq.empty_state": "🔍 Вопрос по вашему запросу не найден.",
+    "progress.label": "Прогресс заполнения:",
+    "progress.filled": "Заполнено",
+    "field.doc_language": "Язык документа (5 вариантов)",
+    "photo.counter": "Фотографии (макс. 8)",
+    "msg.photo_limit_reached": "Максимально разрешено 8 фотографий.",
+    "msg.storage_quota_warning": "Лимит памяти: фото были сжаты.",
+    "validation.id_invalid": "Личный номер / номер паспорта должен содержать не менее 4 символов",
+    "validation.id_11_digits": "Личный номер / номер паспорта должен содержать не менее 4 символов",
+    "field.id_placeholder": "11-значный личный номер или номер паспорта",
+    "validation.dates_invalid": "Дата окончания должна быть позже даты начала",
+    "validation.email_invalid": "Неверный формат эл. почты (например, user@example.com)",
+    "validation.phone_invalid": "Неверный формат телефона (например, +995 599 00 00 00)"
   }
 };
 
@@ -988,11 +1033,31 @@ export function numberToWordsRu(num) {
   return parts.join(' ');
 }
 
-export function numberToWords(num, lang = 'ka') {
-  if (lang === 'ka') return numberToWordsKa(num);
-  if (lang === 'en') return numberToWordsEn(num);
-  if (lang === 'ru') return numberToWordsRu(num);
-  return String(num);
+export function numberToWords(num, lang = 'ka', currency = '') {
+  let words = '';
+  if (lang === 'ka') words = numberToWordsKa(num);
+  else if (lang === 'en') words = numberToWordsEn(num);
+  else if (lang === 'ru') words = numberToWordsRu(num);
+  else words = String(num);
+
+  if (!currency || !words) return words;
+
+  if (lang === 'ka') {
+    if (currency === 'USD') return `${words} აშშ დოლარი`;
+    if (currency === 'EUR') return `${words} ევრო`;
+    return `${words} ლარი`;
+  }
+  if (lang === 'en') {
+    if (currency === 'USD') return `${words} US Dollars`;
+    if (currency === 'EUR') return `${words} Euros`;
+    return `${words} GEL`;
+  }
+  if (lang === 'ru') {
+    if (currency === 'USD') return `${words} долл. США`;
+    if (currency === 'EUR') return `${words} евро`;
+    return `${words} лари`;
+  }
+  return words;
 }
 
 export function formatDate(dateStr, lang = 'ka') {

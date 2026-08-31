@@ -24,22 +24,14 @@ export class FormController {
 
   initAccordions() {
     document.querySelectorAll('.accordion-header').forEach(header => {
-      header.addEventListener('click', () => {
-        const item = header.parentElement;
-        const body = item.querySelector('.accordion-body');
-        const isOpen = item.classList.contains('open');
-
-        if (isOpen) {
-          item.classList.remove('open');
-          body.style.maxHeight = null;
-        } else {
-          item.classList.add('open');
-          body.style.maxHeight = body.scrollHeight + 1000 + 'px';
-          if (window.innerWidth <= 768) {
-            setTimeout(() => {
-              header.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 120);
-          }
+      header.addEventListener('click', (e) => {
+        const item = header.closest('.accordion-item') || header.parentElement;
+        if (!item) return;
+        item.classList.toggle('open');
+        if (item.classList.contains('open') && window.innerWidth <= 768) {
+          setTimeout(() => {
+            header.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 120);
         }
       });
     });
@@ -48,8 +40,6 @@ export class FormController {
     const firstAcc = document.querySelector('.accordion-item');
     if (firstAcc) {
       firstAcc.classList.add('open');
-      const body = firstAcc.querySelector('.accordion-body');
-      if (body) body.style.maxHeight = body.scrollHeight + 500 + 'px';
     }
   }
 
@@ -188,7 +178,7 @@ export class FormController {
           </div>
           <div class="form-group">
             <label class="required">${dict['field.personal_id']}</label>
-            <input type="text" value="${tenant.id || ''}" placeholder="11-ნიშნა პ/ნ ან პასპორტი" data-t-field="id" data-idx="${idx}" />
+            <input type="text" value="${tenant.id || ''}" placeholder="${dict['field.id_placeholder'] || '11-ნიშნა პ/ნ ან პასპორტის №'}" data-t-field="id" data-idx="${idx}" />
           </div>
           <div class="form-group full-width">
             <label class="required">${dict['field.legal_address']}</label>
@@ -428,28 +418,32 @@ export class FormController {
       }
     };
 
+    const isIdValid = (raw) => {
+      if (!raw) return true;
+      const val = raw.trim();
+      if (val.length < 4 || val.length > 30) return false;
+      return /^[\p{L}\p{N}\s\-–—/]{4,30}$/u.test(val);
+    };
+
     // 1. Landlord ID
     const landlordIdInput = document.querySelector('[data-path="landlord.id"]');
     if (landlordIdInput) {
       const val = (this.state.landlord.id || '').trim();
-      const isDigits = /^\d+$/.test(val);
-      if (val && isDigits && val.length !== 11) {
-        setFieldError(landlordIdInput, true, dict['validation.id_11_digits']);
+      if (val && !isIdValid(val)) {
+        setFieldError(landlordIdInput, true, dict['validation.id_invalid'] || dict['validation.id_11_digits']);
       } else {
         setFieldError(landlordIdInput, false);
       }
     }
 
-    // 2. Dates
-    const startDateInput = document.querySelector('[data-path="term.start_date"]');
-    const endDateInput = document.querySelector('[data-path="term.end_date"]');
-    if (startDateInput && endDateInput && this.state.term.start_date && this.state.term.end_date) {
-      const start = new Date(this.state.term.start_date);
-      const end = new Date(this.state.term.end_date);
-      if (end <= start) {
-        setFieldError(endDateInput, true, dict['validation.dates_invalid']);
+    // 2. Landlord Phone
+    const landlordPhoneInput = document.querySelector('[data-path="landlord.phone"]');
+    if (landlordPhoneInput) {
+      const val = (this.state.landlord.phone || '').trim();
+      if (val && !/^\+?[0-9\s\-()]{7,20}$/.test(val)) {
+        setFieldError(landlordPhoneInput, true, dict['validation.phone_invalid']);
       } else {
-        setFieldError(endDateInput, false);
+        setFieldError(landlordPhoneInput, false);
       }
     }
 
@@ -464,18 +458,39 @@ export class FormController {
       }
     }
 
-    // 4. Tenant IDs and Emails
+    // 4. Dates
+    const startDateInput = document.querySelector('[data-path="term.start_date"]');
+    const endDateInput = document.querySelector('[data-path="term.end_date"]');
+    if (startDateInput && endDateInput && this.state.term.start_date && this.state.term.end_date) {
+      const start = new Date(this.state.term.start_date);
+      const end = new Date(this.state.term.end_date);
+      if (end <= start) {
+        setFieldError(endDateInput, true, dict['validation.dates_invalid']);
+      } else {
+        setFieldError(endDateInput, false);
+      }
+    }
+
+    // 5. Tenant IDs, Phones and Emails
     const container = document.getElementById('tenants-container');
     if (container) {
       this.state.tenants.forEach((t, idx) => {
         const idInp = container.querySelector(`[data-t-field="id"][data-idx="${idx}"]`);
         if (idInp) {
           const val = (t.id || '').trim();
-          const isDigits = /^\d+$/.test(val);
-          if (val && isDigits && val.length !== 11) {
-            setFieldError(idInp, true, dict['validation.id_11_digits']);
+          if (val && !isIdValid(val)) {
+            setFieldError(idInp, true, dict['validation.id_invalid'] || dict['validation.id_11_digits']);
           } else {
             setFieldError(idInp, false);
+          }
+        }
+        const phoneInp = container.querySelector(`[data-t-field="phone"][data-idx="${idx}"]`);
+        if (phoneInp) {
+          const val = (t.phone || '').trim();
+          if (val && !/^\+?[0-9\s\-()]{7,20}$/.test(val)) {
+            setFieldError(phoneInp, true, dict['validation.phone_invalid']);
+          } else {
+            setFieldError(phoneInp, false);
           }
         }
         const emailInp = container.querySelector(`[data-t-field="email"][data-idx="${idx}"]`);

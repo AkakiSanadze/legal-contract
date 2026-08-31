@@ -54,7 +54,7 @@
       "clauses": [
         {
           "id": "2.1",
-          "text": "ქირის ყოველთვიური ოდენობა შეადგენს {{currency}} {{rent_amount}} (სიტყვიერად: {{rent_amount_words}} {{currency}}){{nbg_clause}}. ქირა იხდება ყოველი საანგარიშო თვის {{payment_day}} რიცხვამდე გამქირავებლის საბანკო ანგარიშზე უნაღდო გადარიცხვით."
+          "text": "ქირის ყოველთვიური ოდენობა შეადგენს {{rent_amount}} {{currency}} (სიტყვიერად: {{rent_amount_words}}){{nbg_clause}}. ქირა იხდება ყოველი საანგარიშო თვის {{payment_day}} რიცხვამდე გამქირავებლის საბანკო ანგარიშზე უნაღდო გადარიცხვით."
         },
         {
           "id": "2.2",
@@ -66,7 +66,7 @@
         },
         {
           "id": "2.4",
-          "text": "ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის: ა) პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}} {{currency}}); ბ) საგარანტიო დეპოზიტს — {{currency}} {{deposit_amount}} (სიტყვიერად: {{deposit_amount_words}} {{currency}})."
+          "text": "ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} {{currency}} (სიტყვიერად: {{first_month_rent_words}}); ბ) საგარანტიო დეპოზიტს — {{deposit_amount}} {{currency}} (სიტყვიერად: {{deposit_amount_words}})."
         },
         {
           "id": "2.5",
