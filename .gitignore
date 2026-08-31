@@ -37,3 +37,5 @@ pnpm-debug.log*
 scratch/
 .gemini/
 .agents/
+.vercel
+.env*
