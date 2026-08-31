@@ -42,8 +42,8 @@ body {
 .mobile-tabs-nav {
   display: none;
   background: var(--bg-header);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
   position: sticky;
   top: 50px;
@@ -120,8 +120,8 @@ body {
   left: 0;
   right: 0;
   background: var(--bg-header);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-top: 1px solid var(--border-light);
   padding: 0.65rem 1rem calc(0.65rem + var(--safe-bottom)) 1rem;
   z-index: 95;
@@ -166,8 +166,8 @@ body {
   right: 0;
   bottom: 0;
   background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   z-index: 1500;
   display: none;
   align-items: flex-end;
@@ -487,8 +487,6 @@ body {
     gap: 0.35rem;
     width: 100%;
     box-sizing: border-box;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
   }
 
   .presets-banner::-webkit-scrollbar {

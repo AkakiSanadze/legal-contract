@@ -2,15 +2,13 @@
 <html lang="ka">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="LegalTech">
-  <meta name="theme-color" content="#0f172a">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https://fonts.googleapis.com https://fonts.gstatic.com;">
   <title>LegalTech — ხელშეკრულებების გენერატორი</title>
-  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
@@ -90,7 +88,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           <span data-i18n="nav.import_backup">იმპორტი</span>
         </button>
-        <input type="file" id="import-backup-file" accept=".json" style="display:none;" />
+        <input type="file" id="import-backup-file" accept=".json" class="visually-hidden" aria-label="JSON სარეზერვო ასლის იმპორტი" />
 
         <button type="button" id="btn-clear-data" class="btn-action btn-danger" title="მონაცემების გასუფთავება">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
@@ -142,7 +140,7 @@
           <span class="progress-percent-badge" id="progress-percent-badge">100%</span>
         </div>
         <div class="progress-track">
-          <div class="progress-fill" id="form-progress-fill" style="width: 100%;"></div>
+          <div class="progress-fill" id="form-progress-fill"></div>
         </div>
       </div>
 
@@ -161,14 +159,14 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="form-grid" style="margin-bottom: 1rem;">
+          <div class="form-grid form-grid-mb">
             <div class="form-group">
               <label class="required" data-i18n="field.city">ქალაქი / დასახლება</label>
-              <input type="text" data-path="meta.city" placeholder="მაგ. თბილისი" />
+              <input type="text" data-path="meta.city" placeholder="მაგ. თბილისი" aria-label="ქალაქი / დასახლება" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.agreement_date">ხელშეკრულების თარიღი</label>
-              <input type="date" data-path="meta.agreement_date" />
+              <input type="date" data-path="meta.agreement_date" aria-label="ხელშეკრულების თარიღი" />
             </div>
           </div>
 
@@ -181,23 +179,23 @@
             <div class="form-grid">
               <div class="form-group">
                 <label class="required" data-i18n="field.full_name">სრული სახელი და გვარი</label>
-                <input type="text" data-path="landlord.name" autocomplete="name" placeholder="გიორგი მაისურაძე" />
+                <input type="text" data-path="landlord.name" autocomplete="name" placeholder="გიორგი მაისურაძე" aria-label="გამქირავებლის სრული სახელი და გვარი" />
               </div>
               <div class="form-group">
                 <label class="required" data-i18n="field.personal_id">პირადი ნომერი / პასპორტის №</label>
-                <input type="text" data-path="landlord.id" inputmode="numeric" placeholder="01024056789" />
+                <input type="text" data-path="landlord.id" inputmode="numeric" placeholder="01024056789" aria-label="გამქირავებლის პირადი ნომერი" />
               </div>
               <div class="form-group full-width">
                 <label class="required" data-i18n="field.legal_address">რეგისტრაციის მისამართი</label>
-                <input type="text" data-path="landlord.address" autocomplete="street-address" placeholder="თბილისი, ჭავჭავაძის გამზ. 15" />
+                <input type="text" data-path="landlord.address" autocomplete="street-address" placeholder="თბილისი, ჭავჭავაძის გამზ. 15" aria-label="გამქირავებლის რეგისტრაციის მისამართი" />
               </div>
               <div class="form-group">
                 <label data-i18n="field.phone">ტელეფონი</label>
-                <input type="tel" data-path="landlord.phone" inputmode="tel" autocomplete="tel" placeholder="+995 599 11 22 33" />
+                <input type="tel" data-path="landlord.phone" inputmode="tel" autocomplete="tel" placeholder="+995 599 11 22 33" aria-label="გამქირავებლის ტელეფონი" />
               </div>
               <div class="form-group">
                 <label data-i18n="field.email">ელფოსტა</label>
-                <input type="email" data-path="landlord.email" inputmode="email" autocomplete="email" placeholder="landlord@example.com" />
+                <input type="email" data-path="landlord.email" inputmode="email" autocomplete="email" placeholder="landlord@example.com" aria-label="გამქირავებლის ელფოსტა" />
               </div>
             </div>
           </div>
@@ -210,7 +208,7 @@
           </button>
 
           <!-- Solidary Notice -->
-          <div id="solidary-notice" class="info-alert info" style="display: none; margin-top: 0.75rem;">
+          <div id="solidary-notice" class="info-alert info toggle-group-mt-sm hidden">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
             <span data-i18n="msg.solidary_notice">მრავალრიცხოვანი დამქირავებლის გამო ჩართულია სოლიდარული პასუხისმგებლობის მუხლი (4.3).</span>
           </div>
@@ -234,23 +232,23 @@
           <div class="form-grid">
             <div class="form-group full-width">
               <label class="required" data-i18n="field.address">ბინის ზუსტი მისამართი</label>
-              <input type="text" data-path="property.address" autocomplete="street-address" placeholder="თბილისი, ვაკე, ი. აბაშიძის ქ. 42, ბინა 10" />
+              <input type="text" data-path="property.address" autocomplete="street-address" placeholder="თბილისი, ვაკე, ი. აბაშიძის ქ. 42, ბინა 10" aria-label="ბინის ზუსტი მისამართი" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.cadastral_code">საკადასტრო კოდი</label>
-              <input type="text" data-path="property.cadastral_code" inputmode="numeric" placeholder="01.14.03.012.045.01.010" />
+              <input type="text" data-path="property.cadastral_code" inputmode="numeric" placeholder="01.14.03.012.045.01.010" aria-label="საკადასტრო კოდი" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.area">ფართობი (კვ.მ)</label>
-              <input type="number" data-path="property.area" inputmode="decimal" placeholder="85" />
+              <input type="number" data-path="property.area" inputmode="decimal" placeholder="85" aria-label="ფართობი (კვ.მ)" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.rooms">ოთახების რაოდენობა</label>
-              <input type="number" data-path="property.rooms" inputmode="numeric" placeholder="3" />
+              <input type="number" data-path="property.rooms" inputmode="numeric" placeholder="3" aria-label="ოთახების რაოდენობა" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.floor">სართული / სართულიანობა</label>
-              <input type="text" data-path="property.floor" placeholder="4 / 8" />
+              <input type="text" data-path="property.floor" placeholder="4 / 8" aria-label="სართული / სართულიანობა" />
             </div>
             <div class="toggle-group full-width">
               <div class="toggle-info">
@@ -258,13 +256,13 @@
                 <span class="toggle-hint">თუ გამორთავთ, პუნქტი 1.3 სრულად ამოიშლება ხელშეკრულებიდან</span>
               </div>
               <label class="switch">
-                <input type="checkbox" data-path="property.has_additional_space" checked />
+                <input type="checkbox" data-path="property.has_additional_space" aria-label="მოყვება დამატებითი ფართი" checked />
                 <span class="slider"></span>
               </label>
             </div>
             <div class="form-group full-width">
               <label data-i18n="field.additional_space">დამატებითი სარგებლობის აღწერა</label>
-              <input type="text" data-path="property.additional_space" placeholder="საპარკინგე ადგილი №10" />
+              <input type="text" data-path="property.additional_space" placeholder="საპარკინგე ადგილი №10" aria-label="დამატებითი სარგებლობის აღწერა" />
             </div>
           </div>
         </div>
@@ -287,7 +285,7 @@
           <div class="form-grid">
             <div class="form-group full-width">
               <label data-i18n="currency.label">ქირის ვალუტა &amp; ეროვნული ბანკის კურსი</label>
-              <select data-path="rent.currency" class="currency-highlight-select">
+              <select data-path="rent.currency" class="currency-highlight-select" aria-label="ქირის ვალუტა &amp; ეროვნული ბანკის კურსი">
                 <option value="GEL">₾ ლარი (GEL)</option>
                 <option value="USD">$ აშშ დოლარი (USD) — გადახდა სებ-ის კურსით</option>
                 <option value="EUR">€ ევრო (EUR) — გადახდა სებ-ის კურსით</option>
@@ -295,7 +293,7 @@
             </div>
             <div class="form-group full-width">
               <label>წინასწარი გადახდის &amp; გარანტიის მოდელი</label>
-              <select data-path="rent.guarantee_type" id="guarantee-type-select">
+              <select data-path="rent.guarantee_type" id="guarantee-type-select" aria-label="წინასწარი გადახდის &amp; გარანტიის მოდელი">
                 <option value="first_last">⭐ პირველი და ბოლო თვის ქირა წინასწარ (ქართული პრაქტიკა)</option>
                 <option value="deposit">🛡️ პირველი თვის ქირა + საგარანტიო დეპოზიტი</option>
                 <option value="first_last_deposit">💎 პირველი + ბოლო თვე + საგარანტიო დეპოზიტი</option>
@@ -304,42 +302,42 @@
             </div>
             <div class="form-group full-width">
               <label>ანგარიშსწორების ფორმა</label>
-              <select data-path="rent.payment_method">
+              <select data-path="rent.payment_method" aria-label="ანგარიშსწორების ფორმა">
                 <option value="bank">💳 უნაღდო გადარიცხვა (საბანკო ანგარიშზე)</option>
                 <option value="cash">💵 ნაღდი ანგარიშსწორება (ხელწერილით)</option>
               </select>
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.rent_amount">თვიური ქირის ოდენობა</label>
-              <input type="number" data-path="rent.amount" inputmode="numeric" placeholder="1800" />
+              <input type="number" data-path="rent.amount" inputmode="numeric" placeholder="1800" aria-label="თვიური ქირის ოდენობა" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.payment_day">გადახდის დღე (თარიღი)</label>
-              <input type="number" min="1" max="31" data-path="rent.payment_day" inputmode="numeric" placeholder="1" />
+              <input type="number" min="1" max="31" data-path="rent.payment_day" inputmode="numeric" placeholder="1" aria-label="გადახდის დღე (თარიღი)" />
             </div>
             <div class="form-group" id="first-month-field">
               <label class="required" data-i18n="field.first_month_rent">პირველი თვის ქირა</label>
-              <input type="number" data-path="rent.first_month_rent" inputmode="numeric" placeholder="1800" />
+              <input type="number" data-path="rent.first_month_rent" inputmode="numeric" placeholder="1800" aria-label="პირველი თვის ქირა" />
             </div>
             <div class="form-group" id="last-month-field">
               <label class="required">ბოლო თვის წინასწარი ქირა</label>
-              <input type="number" data-path="rent.last_month_rent" inputmode="numeric" placeholder="1800" />
+              <input type="number" data-path="rent.last_month_rent" inputmode="numeric" placeholder="1800" aria-label="ბოლო თვის წინასწარი ქირა" />
             </div>
-            <div class="form-group" id="deposit-field" style="display:none;">
+            <div class="form-group hidden" id="deposit-field">
               <label class="required" data-i18n="field.deposit_amount">საგარანტიო დეპოზიტის ოდენობა</label>
-              <input type="number" data-path="rent.deposit_amount" inputmode="numeric" placeholder="1800" />
+              <input type="number" data-path="rent.deposit_amount" inputmode="numeric" placeholder="1800" aria-label="საგარანტიო დეპოზიტის ოდენობა" />
             </div>
             <div class="form-group full-width">
               <label class="required" data-i18n="field.bank_name">ბანკის დასახელება</label>
-              <input type="text" data-path="rent.bank_name" placeholder="საქართველოს ბანკი (Bank of Georgia)" />
+              <input type="text" data-path="rent.bank_name" placeholder="საქართველოს ბანკი (Bank of Georgia)" aria-label="ბანკის დასახელება" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.iban">ანგარიში / IBAN</label>
-              <input type="text" data-path="rent.iban" placeholder="GE00BG0000000123456789" />
+              <input type="text" data-path="rent.iban" placeholder="GE00BG0000000123456789" aria-label="ანგარიში / IBAN" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.beneficiary">მიმღები</label>
-              <input type="text" data-path="rent.beneficiary" placeholder="გიორგი მაისურაძე" />
+              <input type="text" data-path="rent.beneficiary" placeholder="გიორგი მაისურაძე" aria-label="მიმღების სახელი და გვარი" />
             </div>
           </div>
         </div>
@@ -362,23 +360,23 @@
           <div class="form-grid">
             <div class="form-group">
               <label class="required" data-i18n="field.start_date">დაწყების თარიღი</label>
-              <input type="date" data-path="term.start_date" />
+              <input type="date" data-path="term.start_date" aria-label="დაწყების თარიღი" />
             </div>
             <div class="form-group">
               <label class="required" data-i18n="field.end_date">დასრულების თარიღი</label>
-              <input type="date" data-path="term.end_date" />
+              <input type="date" data-path="term.end_date" aria-label="დასრულების თარიღი" />
             </div>
             <div class="form-group">
               <label data-i18n="field.duration_months">ვადის ხანგრძლივობა (თვე)</label>
-              <input type="number" data-path="term.duration_months" placeholder="12" readonly class="readonly-input" />
+              <input type="number" data-path="term.duration_months" placeholder="12" readonly class="readonly-input" aria-label="ვადის ხანგრძლივობა (თვე)" />
             </div>
             <div class="toggle-group full-width">
               <div class="toggle-info">
-                <span class="toggle-label">ვადის ავტომატური გაგრძელება (30-დღიანი შეტყობინებით)</span>
-                <span class="toggle-hint">თუ გამორთავთ, პუნქტი 7.3 მიუთითებს, რომ ვადა არ გრძელდება ავტომატურად</span>
+                <span class="toggle-label" data-i18n="field.auto_renewal">ვადის ავტომატური გაგრძელება (30-დღიანი შეტყობინებით)</span>
+                <span class="toggle-hint">თუ არცერთი მხარე არ შეატყობინებს შეწყვეტას 30 დღით ადრე</span>
               </div>
               <label class="switch">
-                <input type="checkbox" data-path="term.auto_renewal" checked />
+                <input type="checkbox" data-path="term.auto_renewal" aria-label="ვადის ავტომატური გაგრძელება" checked />
                 <span class="slider"></span>
               </label>
             </div>
@@ -388,13 +386,13 @@
                 <span class="toggle-hint">თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან</span>
               </div>
               <label class="switch">
-                <input type="checkbox" data-path="term.include_registration_clause" checked />
+                <input type="checkbox" data-path="term.include_registration_clause" aria-label="საჯარო რეესტრში რეგისტრაციის პუნქტი" checked />
                 <span class="slider"></span>
               </label>
             </div>
             <div class="form-group full-width">
               <label data-i18n="field.registration_cost_bearer">რეესტრის ხარჯის გადამხდელი</label>
-              <select data-path="term.registration_cost_bearer">
+              <select data-path="term.registration_cost_bearer" aria-label="რეესტრის ხარჯის გადამხდელი">
                 <option value="both" data-i18n="field.bearer_both">მხარეები თანაბრად (50/50)</option>
                 <option value="landlord" data-i18n="field.bearer_landlord">გამქირავებელი</option>
                 <option value="tenant" data-i18n="field.bearer_tenant">დამქირავებელი</option>
@@ -402,18 +400,7 @@
             </div>
           </div>
 
-          <div class="toggle-group" style="margin-top: 0.75rem;">
-            <div class="toggle-info">
-              <span class="toggle-label" data-i18n="field.auto_renewal">ავტომატური გახანგრძლივება (თვე-თვეზე)</span>
-              <small class="toggle-hint">თუ არცერთი მხარე არ შეატყობინებს შეწყვეტას 30 დღით ადრე</small>
-            </div>
-            <label class="switch">
-              <input type="checkbox" data-path="term.auto_renewal" checked />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <div id="long-term-notice" class="info-alert warning" style="display: none;">
+          <div id="long-term-notice" class="info-alert warning hidden">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
             <span data-i18n="msg.long_term_warning">ყურადღება: ხელშეკრულების ვადა 1 წელზე მეტია. რეკომენდებულია საჯარო რეესტრში რეგისტრაცია.</span>
           </div>
@@ -465,7 +452,7 @@
               <small class="toggle-hint" data-i18n="field.pets_allowed_yes">დაშვებულია (წერილობითი თანხმობით)</small>
             </div>
             <label class="switch">
-              <input type="checkbox" data-path="rules.pets_allowed" />
+              <input type="checkbox" data-path="rules.pets_allowed" aria-label="ცხოველების ყოლა" />
               <span class="slider"></span>
             </label>
           </div>
@@ -476,7 +463,7 @@
               <small class="toggle-hint" data-i18n="field.smoking_allowed_yes">დაშვებულია მხოლოდ აივანზე/ტერასაზე</small>
             </div>
             <label class="switch">
-              <input type="checkbox" data-path="rules.smoking_allowed" />
+              <input type="checkbox" data-path="rules.smoking_allowed" aria-label="მოწევა" />
               <span class="slider"></span>
             </label>
           </div>
@@ -487,23 +474,23 @@
               <small class="toggle-hint" data-i18n="field.sublease_allowed_yes">დაშვებულია წერილობითი თანხმობით</small>
             </div>
             <label class="switch">
-              <input type="checkbox" data-path="rules.sublease_allowed" />
+              <input type="checkbox" data-path="rules.sublease_allowed" aria-label="ქვეიჯარა / Airbnb" />
               <span class="slider"></span>
             </label>
           </div>
 
-          <div class="form-grid" style="margin-top: 0.75rem;">
+          <div class="form-grid form-grid-mt-sm">
             <div class="form-group">
               <label data-i18n="field.keys_apartment">ბინის გასაღებები (ცალი)</label>
-              <input type="number" data-path="rules.keys_apartment" inputmode="numeric" placeholder="2" />
+              <input type="number" data-path="rules.keys_apartment" inputmode="numeric" placeholder="2" aria-label="ბინის გასაღებები (ცალი)" />
             </div>
             <div class="form-group">
               <label data-i18n="field.keys_building">სადარბაზოს ჩიპები (ცალი)</label>
-              <input type="number" data-path="rules.keys_building" inputmode="numeric" placeholder="2" />
+              <input type="number" data-path="rules.keys_building" inputmode="numeric" placeholder="2" aria-label="სადარბაზოს ჩიპები (ცალი)" />
             </div>
             <div class="form-group full-width">
               <label data-i18n="field.quiet_hours">ხმაურის შეზღუდვის საათები</label>
-              <input type="text" data-path="rules.quiet_hours" placeholder="23:00 — 08:00" />
+              <input type="text" data-path="rules.quiet_hours" placeholder="23:00 — 08:00" aria-label="ხმაურის შეზღუდვის საათები" />
             </div>
           </div>
         </div>
@@ -555,7 +542,7 @@
           <div class="toggle-group">
             <span class="toggle-label" data-i18n="field.include_annex_1">ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)</span>
             <label class="switch">
-              <input type="checkbox" data-path="annexes.include_annex_1" checked />
+              <input type="checkbox" data-path="annexes.include_annex_1" aria-label="ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)" checked />
               <span class="slider"></span>
             </label>
           </div>
@@ -563,7 +550,7 @@
           <div class="toggle-group">
             <span class="toggle-label" data-i18n="field.include_annex_2">ჩაირთოს დანართი №2 (ავეჯის ნუსხა)</span>
             <label class="switch">
-              <input type="checkbox" data-path="annexes.include_annex_2" checked />
+              <input type="checkbox" data-path="annexes.include_annex_2" aria-label="ჩაირთოს დანართი №2 (ავეჯის ნუსხა)" checked />
               <span class="slider"></span>
             </label>
           </div>
@@ -571,7 +558,7 @@
           <div class="toggle-group">
             <span class="toggle-label" data-i18n="field.include_annex_3">ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)</span>
             <label class="switch">
-              <input type="checkbox" data-path="annexes.include_annex_3" checked />
+              <input type="checkbox" data-path="annexes.include_annex_3" aria-label="ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)" checked />
               <span class="slider"></span>
             </label>
           </div>
@@ -592,35 +579,35 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="form-group" style="margin-bottom: 0.75rem;">
+          <div class="form-group form-grid-mb-sm">
             <label data-i18n="annex1.act_type">აქტის ტიპი</label>
-            <select data-path="handover.act_type">
+            <select data-path="handover.act_type" aria-label="აქტის ტიპი">
               <option value="delivery" data-i18n="annex1.act_type_delivery">გადაცემა (ქირავნობის დაწყებისას)</option>
               <option value="return" data-i18n="annex1.act_type_return">დაბრუნება (ქირავნობის დასრულებისას)</option>
             </select>
           </div>
 
           <h4 class="sub-heading" data-i18n="annex1.meters_title">მრიცხველების საწყისი ჩვენებები</h4>
-          <div class="form-grid" style="margin-bottom: 0.75rem;">
+          <div class="form-grid form-grid-mb-sm">
             <div class="form-group">
               <label>ელექტროენერგია (№ / ჩვენება)</label>
               <div class="input-pair">
-                <input type="text" data-path="handover.meters.electricity.number" placeholder="№ E-984210" />
-                <input type="text" data-path="handover.meters.electricity.reading" inputmode="decimal" placeholder="ჩვენება (14520)" />
+                <input type="text" data-path="handover.meters.electricity.number" placeholder="№ E-984210" aria-label="ელექტროენერგიის მრიცხველის ნომერი" />
+                <input type="text" data-path="handover.meters.electricity.reading" inputmode="decimal" placeholder="ჩვენება (14520)" aria-label="ელექტროენერგიის მრიცხველის ჩვენება" />
               </div>
             </div>
             <div class="form-group">
               <label>ბუნებრივი აირი (№ / ჩვენება)</label>
               <div class="input-pair">
-                <input type="text" data-path="handover.meters.gas.number" placeholder="№ G-77412" />
-                <input type="text" data-path="handover.meters.gas.reading" inputmode="decimal" placeholder="ჩვენება (1890)" />
+                <input type="text" data-path="handover.meters.gas.number" placeholder="№ G-77412" aria-label="ბუნებრივი აირის მრიცხველის ნომერი" />
+                <input type="text" data-path="handover.meters.gas.reading" inputmode="decimal" placeholder="ჩვენება (1890)" aria-label="ბუნებრივი აირის მრიცხველის ჩვენება" />
               </div>
             </div>
             <div class="form-group full-width">
               <label>წყალი (№ / ჩვენება)</label>
               <div class="input-pair">
-                <input type="text" data-path="handover.meters.cold_water.number" placeholder="№ W-33120" />
-                <input type="text" data-path="handover.meters.cold_water.reading" inputmode="decimal" placeholder="ჩვენება (342)" />
+                <input type="text" data-path="handover.meters.cold_water.number" placeholder="№ W-33120" aria-label="წყლის მრიცხველის ნომერი" />
+                <input type="text" data-path="handover.meters.cold_water.reading" inputmode="decimal" placeholder="ჩვენება (342)" aria-label="წყლის მრიცხველის ჩვენება" />
               </div>
             </div>
           </div>
@@ -633,13 +620,13 @@
           </button>
 
           <!-- Photo Upload Section -->
-          <h4 class="sub-heading" style="margin-top: 1rem;" data-i18n="annex1.photos_title">📷 ფოტომასალის მიბმა აქტზე</h4>
+          <h4 class="sub-heading sub-heading-mt" data-i18n="annex1.photos_title">📷 ფოტომასალის მიბმა აქტზე</h4>
           <div id="photos-thumbnails-container" class="photos-grid-preview"></div>
-          <button type="button" id="btn-upload-photo" class="btn-secondary-add" style="margin-top: 0.5rem;" data-i18n="annex1.upload_photo">
+          <button type="button" id="btn-upload-photo" class="btn-secondary-add btn-upload-photo-mt" data-i18n="annex1.upload_photo">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
             + ფოტოს ატვირთვა (მრიცხველი / ნაკლი)
           </button>
-          <input type="file" id="photo-file-input" accept="image/*" capture="environment" multiple style="display:none;" />
+          <input type="file" id="photo-file-input" accept="image/*" multiple class="visually-hidden" aria-label="ფოტომასალის ატვირთვა" />
         </div>
       </div>
 
@@ -662,11 +649,11 @@
               <thead>
                 <tr>
                   <th data-i18n="annex2.col_item">ნივთი</th>
-                  <th style="width: 50px;" data-i18n="annex2.col_qty">რაოდ.</th>
+                  <th class="table-col-qty" data-i18n="annex2.col_qty">რაოდ.</th>
                   <th data-i18n="annex2.col_serial">სერია/მოდელი</th>
-                  <th style="width: 100px;" data-i18n="annex2.col_condition">მდგომარეობა</th>
+                  <th class="table-col-condition" data-i18n="annex2.col_condition">მდგომარეობა</th>
                   <th data-i18n="annex2.col_note">შენიშვნა</th>
-                  <th style="width: 30px;"></th>
+                  <th class="table-col-action"></th>
                 </tr>
               </thead>
               <tbody id="inventory-tbody"></tbody>
@@ -773,13 +760,13 @@
     <div class="footer-inner">
       <div class="footer-brand-col">
         <div class="footer-brand-title">
-          <div class="logo-badge" style="width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--accent-blue);color:#fff;border-radius:5px;">
+          <div class="logo-badge footer-logo-badge">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
             </svg>
           </div>
-          <strong style="font-size:0.92rem;font-weight:800;color:var(--text-main);">LegalTech</strong>
+          <strong class="footer-brand-strong">LegalTech</strong>
           <span class="version-tag">2.5 Pro</span>
         </div>
         <p class="footer-desc" data-i18n="footer.desc">საქართველოს სამოქალაქო კოდექსთან (მუხლები 531–575) სრულად შესაბამისი საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების გენერატორი და იურიდიული ხელსაწყო.</p>
@@ -798,7 +785,7 @@
       </div>
 
       <div class="footer-badge-col">
-        <span class="privacy-pill" style="font-size:0.73rem;">
+        <span class="privacy-pill footer-privacy-pill">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           <span data-i18n="privacy.banner">100% ლოკალური & კონფიდენციალური (localStorage)</span>
         </span>
@@ -889,7 +876,7 @@
     <div class="modal-box about-faq-modal-box">
       <div class="about-faq-modal-header">
         <div class="modal-title-wrap">
-          <div class="logo-badge" style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--accent-blue);color:#fff;border-radius:6px;flex-shrink:0;">
+          <div class="logo-badge modal-logo-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
@@ -928,7 +915,7 @@
               </div>
               <div class="about-hero-title-wrap">
                 <h2 data-i18n="about.hero_title">საცხოვრებელი ბინის ქირავნობის იურიდიული ხელსაწყო</h2>
-                <div class="about-badge-row" style="margin-top:0.35rem;">
+                <div class="about-badge-row about-badge-row-margin">
                   <span class="about-badge" data-i18n="about.badge_offline">🔒 100% ლოკალური & Offline</span>
                   <span class="about-badge" data-i18n="about.badge_law">⚖️ საქართველოს სამოქალაქო კოდექსი</span>
                   <span class="about-badge" data-i18n="about.badge_bilingual">🌐 ორენოვანი (GE / EN / RU)</span>
@@ -942,7 +929,7 @@
           <!-- Feature Cards -->
           <div>
             <h3 class="about-section-heading" data-i18n="about.features_title">პროდუქტის ძირითადი შესაძლებლობები</h3>
-            <div class="about-features-grid" style="margin-top:0.6rem;">
+            <div class="about-features-grid about-features-grid-mt">
               <div class="about-feature-card">
                 <span class="feature-icon-badge">⚖️</span>
                 <h4 class="feature-card-title" data-i18n="about.feat1_title">იურიდიული სიზუსტე & დაცულობა</h4>
@@ -969,7 +956,7 @@
           <!-- Working Principle Timeline -->
           <div>
             <h3 class="about-section-heading" data-i18n="about.principle_title">როგორ მუშაობს LegalTech? (მუშაობის პრინციპი)</h3>
-            <div class="workflow-steps-list" style="margin-top:0.6rem;">
+            <div class="workflow-steps-list workflow-steps-list-mt">
               <div class="workflow-step-card">
                 <div class="step-num-badge">1</div>
                 <div class="step-info-body">
@@ -1018,8 +1005,8 @@
           </div>
 
           <!-- Standalone Page Link -->
-          <div style="display:flex;justify-content:flex-end;">
-            <a href="about.html" target="_blank" class="btn-secondary" style="display:inline-flex;align-items:center;gap:0.35rem;text-decoration:none;font-size:0.78rem;">
+          <div class="about-standalone-link-wrap">
+            <a href="about.html" target="_blank" class="btn-secondary about-standalone-link-btn">
               <span>🌐 გახსენით ცალკე გვერდად (about.html)</span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
             </a>
@@ -1029,10 +1016,10 @@
         <!-- TAB 2: FAQ ACCORDION -->
         <div id="pane-faq" class="about-tab-pane">
           <!-- Search & Filter Bar -->
-          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <div class="standalone-faq-controls">
             <div class="faq-search-wrapper">
               <svg class="faq-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="faq-search-input" class="faq-search-input" placeholder="მოძებნეთ კითხვა ან საკვანძო სიტყვა..." data-i18n-placeholder="faq.search_placeholder" />
+              <input type="text" id="faq-search-input" class="faq-search-input" placeholder="მოძებნეთ კითხვა ან საკვანძო სიტყვა..." data-i18n-placeholder="faq.search_placeholder" aria-label="კითხვების ძიება" />
             </div>
 
             <div class="faq-filter-chips">

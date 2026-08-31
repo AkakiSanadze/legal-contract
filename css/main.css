@@ -152,8 +152,8 @@ body {
 /* Header */
 .app-header {
   background: var(--bg-header);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
   padding: 0.6rem 1.5rem;
   position: sticky;
@@ -406,6 +406,7 @@ body {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   font-weight: 600;
   font-size: 0.88rem;
@@ -829,8 +830,8 @@ input:checked + .slider:before {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   display: none;
   justify-content: center;
   align-items: center;
@@ -1577,6 +1578,7 @@ canvas#signature-canvas {
   cursor: pointer;
   background: var(--bg-card-header);
   transition: background-color 0.15s ease;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -1709,7 +1711,9 @@ canvas#signature-canvas {
 }
 
 [data-theme="dark"] .privacy-content h4,
-[data-theme="system"] .privacy-content h4 {
+[data-theme="system"] .privacy-content h4,
+[data-theme="dark"] .privacy-title-h3,
+[data-theme="system"] .privacy-title-h3 {
   color: #34d399;
 }
 
@@ -1718,4 +1722,194 @@ canvas#signature-canvas {
   background: rgba(37, 99, 235, 0.25);
   color: #60a5fa;
 }
+
+/* Standalone & Component Utility Classes */
+.standalone-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.standalone-brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.about-hero-h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.about-badge-row-margin {
+  margin-top: 0.4rem;
+}
+
+.privacy-title-h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #059669;
+  margin: 0 0 0.3rem 0;
+}
+
+.privacy-text-p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.standalone-faq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.standalone-faq-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.standalone-faq-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.standalone-footer-p {
+  margin: 0 0 0.5rem 0;
+}
+
+.standalone-footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  font-size: 0.84rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+}
+
+.modal-logo-badge {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-blue);
+  color: #fff;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.footer-logo-badge {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-blue);
+  color: #fff;
+  border-radius: 5px;
+}
+
+.standalone-logo-badge {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-blue);
+  color: #fff;
+  border-radius: 6px;
+}
+
+.footer-brand-strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.footer-privacy-pill {
+  font-size: 0.73rem;
+}
+
+.form-grid-mb {
+  margin-bottom: 1rem;
+}
+
+.form-grid-mb-sm {
+  margin-bottom: 0.75rem;
+}
+
+.form-grid-mt-sm {
+  margin-top: 0.75rem;
+}
+
+.toggle-group-mt-sm {
+  margin-top: 0.75rem;
+}
+
+.sub-heading-mt {
+  margin-top: 1rem;
+}
+
+.btn-upload-photo-mt {
+  margin-top: 0.5rem;
+}
+
+.about-features-grid-mt {
+  margin-top: 0.6rem;
+}
+
+.workflow-steps-list-mt {
+  margin-top: 0.6rem;
+}
+
+.about-standalone-link-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.about-standalone-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  font-size: 0.78rem;
+}
+
+.table-col-qty {
+  width: 50px;
+}
+
+.table-col-condition {
+  width: 100px;
+}
+
+.table-col-action {
+  width: 30px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.hidden {
+  display: none;
+}
+
+
 

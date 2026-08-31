@@ -84,7 +84,6 @@
   height: 840px;
   overflow-y: auto;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   padding: 1.25rem 0.5rem 2.5rem 0.5rem;
   display: flex;
   justify-content: center;
@@ -505,8 +504,6 @@
 
   .clause-p {
     margin-bottom: 5px !important;
-    orphans: 2 !important;
-    widows: 2 !important;
   }
 
   .doc-parties-block {
