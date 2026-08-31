@@ -946,6 +946,7 @@ export class DocumentPreview {
 
     const getTexts = (l) => {
       const isRet = data.handover.act_type === 'return';
+      const finalSecNum = isRet ? '6' : '5';
       let aType = isCommercial
         ? (isRet ? 'კომერციული ფართის დაბრუნება მეიჯარისათვის' : 'კომერციული ფართის გადაცემა მოიჯარისათვის')
         : (isRet ? 'ბინის დაბრუნება გამქირავებლისათვის' : 'ბინის გადაცემა დამქირავებლისათვის');
@@ -963,7 +964,7 @@ export class DocumentPreview {
       let s5Text = isCommercial
         ? '5.1. ინვენტარი და აღჭურვილობა დანართი №2-ის შესაბამისად სრულად და იმავე მდგომარეობითაა დაბრუნებული ბუნებრივი ცვეთის გათვალისწინებით.'
         : '5.1. ავეჯი და ტექნიკა დანართი №2-ის შესაბამისად სრულად და იმავე მდგომარეობითაა დაბრუნებული ბუნებრივი ცვეთის გათვალისწინებით.';
-      let s6 = '6. დასკვნა და დადასტურება';
+      let s6 = `${finalSecNum}. დასკვნა და დადასტურება`;
       let s6Text = isCommercial
         ? (isRet
           ? 'დაბრუნებისას მეიჯარე ადასტურებს ფართის მიღებას ამ აქტში მითითებული მდგომარეობით. ფარული ნაკლის გარდა მოგვიანებით სხვა პრეტენზია დაუშვებელია.'
@@ -997,7 +998,7 @@ export class DocumentPreview {
         s5Text = isCommercial
           ? '5.1. All inventory and equipment under Annex No. 2 have been returned in full and in the same condition, accounting for normal wear and tear.'
           : '5.1. All furniture and equipment under Annex No. 2 have been returned in full and in the same condition, accounting for normal wear and tear.';
-        s6 = '6. Conclusion & Confirmation';
+        s6 = `${finalSecNum}. Conclusion & Confirmation`;
         s6Text = isCommercial
           ? (isRet
             ? 'Upon return, the Lessor confirms receipt of the Premises in the condition described herein. No further claims may be made except for latent defects.'
@@ -1030,7 +1031,7 @@ export class DocumentPreview {
         s5Text = isCommercial
           ? '5.1. Оборудование и инвентарь по Приложению №2 возвращены полностью в надлежащем состоянии с учетом естественного износа.'
           : '5.1. Имущество по Приложению №2 возвращено полностью в надлежащем состоянии с учетом естественного износа.';
-        s6 = '6. Заключение и подтверждение';
+        s6 = `${finalSecNum}. Заключение и подтверждение`;
         s6Text = isCommercial
           ? (isRet
             ? 'При возврате Арендодатель подтверждает принятие Помещения в указанном состоянии. За исключением скрытых дефектов, последующие претензии не принимаются.'

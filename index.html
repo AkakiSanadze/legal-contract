@@ -139,19 +139,37 @@
     <!-- LEFT COLUMN: Modern Accordion Form -->
     <section class="form-column active-tab" id="form-column">
 
-      <!-- Form Completion Progress Indicator -->
+      <!-- Form Completion Progress Indicator & Quick Nav -->
       <div class="form-progress-card" id="form-progress-card">
         <div class="progress-info-row">
           <div class="progress-title-wrap">
             <span class="progress-icon">⚡</span>
             <span class="progress-label" data-i18n="progress.label">შევსების პროგრესი:</span>
           </div>
-          <span class="progress-percent-badge" id="progress-percent-badge">100%</span>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <button type="button" id="btn-toggle-all-accordions" class="btn-toggle-accordions" title="ჩაკეცვა / გახსნა">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline></svg>
+              <span id="label-toggle-accordions">ყველას ჩაკეცვა</span>
+            </button>
+            <span class="progress-percent-badge" id="progress-percent-badge">100%</span>
+          </div>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="form-progress-fill"></div>
         </div>
       </div>
+
+      <!-- Quick Section Jump Navigation Pills -->
+      <nav class="form-quick-nav" id="form-quick-nav" aria-label="Section Navigation">
+        <button type="button" class="quick-nav-pill" data-target-acc="0">👥 მხარეები</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="1">🏠 ქონება</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="2">💰 ქირა & დღგ</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="3">📅 ვადა</button>
+        <button type="button" class="quick-nav-pill residential-only" data-target-acc="4">📋 წესები</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="5">💡 კომუნალურები</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="6">✍️ ხელმოწერა</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="7">📎 დანართები</button>
+      </nav>
 
       <!-- 1. Parties Section -->
       <div class="accordion-item open">
@@ -641,7 +659,7 @@
             <div class="toggle-group full-width">
               <div class="toggle-info">
                 <span class="toggle-label">საჯარო რეესტრში რეგისტრაციის პუნქტი</span>
-                <span class="toggle-hint">თუ გამორთავთ, პუნქტი 12.6/15.6 ამოიშლება ხელშეკრულებიდან</span>
+                <span class="toggle-hint" id="hint-registration-clause">თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან</span>
               </div>
               <label class="switch">
                 <input type="checkbox" data-path="term.include_registration_clause" aria-label="საჯარო რეესტრში რეგისტრაციის პუნქტი" checked />
@@ -1030,9 +1048,13 @@
         </div>
 
         <div class="toolbar-group zoom-group">
-          <button type="button" id="zoom-out-btn" class="btn-tool" title="Zoom Out">−</button>
+          <button type="button" id="zoom-out-btn" class="btn-tool" title="Zoom Out" aria-label="Zoom Out">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
           <button type="button" id="zoom-reset-btn" class="btn-tool zoom-val" title="Reset Zoom">100%</button>
-          <button type="button" id="zoom-in-btn" class="btn-tool" title="Zoom In">+</button>
+          <button type="button" id="zoom-in-btn" class="btn-tool" title="Zoom In" aria-label="Zoom In">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
           <button type="button" id="fit-width-btn" class="btn-tool" data-i18n="btn.fit_width">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
             მორგება
@@ -1665,6 +1687,6 @@
     </div>
   </div>
 
-  <script src="js/bundle.js?v=16.0"></script>
+  <script src="js/bundle.js?v=17.0"></script>
 </body>
 </html>

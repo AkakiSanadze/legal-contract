@@ -41,6 +41,13 @@ export class FormController {
     if (docTypeSelect && docTypeSelect.value !== this.state.meta.docType) {
       docTypeSelect.value = this.state.meta.docType || 'residential_lease';
     }
+
+    const regHint = document.getElementById('hint-registration-clause');
+    if (regHint) {
+      regHint.textContent = isCommercial
+        ? 'თუ გამორთავთ, პუნქტი 15.6 ამოიშლება ხელშეკრულებიდან'
+        : 'თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან';
+    }
   }
 
   initAccordions() {
@@ -56,6 +63,37 @@ export class FormController {
         }
       });
     });
+
+    // Quick Nav Pills
+    const allAccItems = document.querySelectorAll('.accordion-item');
+    document.querySelectorAll('.quick-nav-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const targetIdx = parseInt(pill.getAttribute('data-target-acc'), 10);
+        const targetItem = allAccItems[targetIdx];
+        if (targetItem) {
+          targetItem.classList.add('open');
+          document.querySelectorAll('.quick-nav-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          targetItem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Toggle All Accordions
+    const toggleAllBtn = document.getElementById('btn-toggle-all-accordions');
+    const toggleAllLabel = document.getElementById('label-toggle-accordions');
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        const openItems = document.querySelectorAll('.accordion-item.open');
+        const shouldCloseAll = openItems.length > 0;
+        document.querySelectorAll('.accordion-item').forEach(item => {
+          item.classList.toggle('open', !shouldCloseAll);
+        });
+        if (toggleAllLabel) {
+          toggleAllLabel.textContent = shouldCloseAll ? 'ყველას გახსნა' : 'ყველას ჩაკეცვა';
+        }
+      });
+    }
 
     // Open first accordion by default
     const firstAcc = document.querySelector('.accordion-item');
@@ -525,6 +563,54 @@ export class FormController {
           }
         }
       });
+    }
+
+    // 6. Commercial Lessor Validation
+    const comLessorId = document.querySelector('[data-path="commercial.lessor_id"]');
+    if (comLessorId) {
+      const val = (this.state.commercial?.lessor_id || '').trim();
+      setFieldError(comLessorId, val && !isIdValid(val), dict['validation.id_invalid'] || dict['validation.id_11_digits']);
+    }
+    const comLessorPhone = document.querySelector('[data-path="commercial.lessor_phone"]');
+    if (comLessorPhone) {
+      const val = (this.state.commercial?.lessor_phone || '').trim();
+      setFieldError(comLessorPhone, val && !/^\+?[0-9\s\-()]{7,20}$/.test(val), dict['validation.phone_invalid']);
+    }
+    const comLessorEmail = document.querySelector('[data-path="commercial.lessor_email"]');
+    if (comLessorEmail) {
+      const val = (this.state.commercial?.lessor_email || '').trim();
+      setFieldError(comLessorEmail, val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), dict['validation.email_invalid']);
+    }
+
+    // 7. Commercial Lessee Validation
+    const comLesseeId = document.querySelector('[data-path="commercial.lessee_id"]');
+    if (comLesseeId) {
+      const val = (this.state.commercial?.lessee_id || '').trim();
+      setFieldError(comLesseeId, val && !isIdValid(val), dict['validation.id_invalid'] || dict['validation.id_11_digits']);
+    }
+    const comLesseePhone = document.querySelector('[data-path="commercial.lessee_phone"]');
+    if (comLesseePhone) {
+      const val = (this.state.commercial?.lessee_phone || '').trim();
+      setFieldError(comLesseePhone, val && !/^\+?[0-9\s\-()]{7,20}$/.test(val), dict['validation.phone_invalid']);
+    }
+    const comLesseeEmail = document.querySelector('[data-path="commercial.lessee_email"]');
+    if (comLesseeEmail) {
+      const val = (this.state.commercial?.lessee_email || '').trim();
+      setFieldError(comLesseeEmail, val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), dict['validation.email_invalid']);
+    }
+
+    // 8. Commercial Guarantor Validation
+    if (this.state.commercial?.guarantor_enabled) {
+      const gId = document.querySelector('[data-path="commercial.guarantor_id"]');
+      if (gId) {
+        const val = (this.state.commercial?.guarantor_id || '').trim();
+        setFieldError(gId, val && !isIdValid(val), dict['validation.id_invalid'] || dict['validation.id_11_digits']);
+      }
+      const gPhone = document.querySelector('[data-path="commercial.guarantor_phone"]');
+      if (gPhone) {
+        const val = (this.state.commercial?.guarantor_phone || '').trim();
+        setFieldError(gPhone, val && !/^\+?[0-9\s\-()]{7,20}$/.test(val), dict['validation.phone_invalid']);
+      }
     }
   }
 

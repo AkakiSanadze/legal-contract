@@ -361,6 +361,62 @@ body {
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Quick Jump Pills Navigation */
+.form-quick-nav {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.2rem 0.6rem 0.2rem;
+  margin-bottom: 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.form-quick-nav::-webkit-scrollbar {
+  display: none;
+}
+.quick-nav-pill {
+  flex-shrink: 0;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.quick-nav-pill:hover,
+.quick-nav-pill.active {
+  background: var(--accent-blue);
+  color: #fff;
+  border-color: var(--accent-blue);
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+.btn-toggle-accordions {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--accent-blue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.15s ease;
+}
+.btn-toggle-accordions:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-light);
+}
+
 /* Validation styling */
 .form-group.has-error input,
 .form-group.has-error select,

@@ -491,6 +491,13 @@ class App {
     const iconAnn2 = document.getElementById('icon-annex2');
     if (iconAnn2) iconAnn2.textContent = isCommercial ? '🖨️' : '🛋️';
 
+    const regHint = document.getElementById('hint-registration-clause');
+    if (regHint) {
+      regHint.textContent = isCommercial
+        ? 'თუ გამორთავთ, პუნქტი 15.6 ამოიშლება ხელშეკრულებიდან'
+        : 'თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან';
+    }
+
     // Re-render presets for this document type
     this.renderPresets();
   }
