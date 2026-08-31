@@ -1067,6 +1067,7 @@ const UI_TRANSLATIONS = {
     "nav.preview_lang": "დოკუმენტის ენა",
     "nav.help": "დახმარება",
     "nav.clear_data": "გასუფთავება",
+    "nav.load_sample": "სანიმუშო მონაცემები",
     "nav.export_backup": "JSON ექსპორტი",
     "nav.import_backup": "JSON იმპორტი",
     "nav.share_link": "ბმულის გაზიარება",
@@ -1242,6 +1243,7 @@ const UI_TRANSLATIONS = {
     "msg.backup_imported": "მონაცემები წარმატებით აღდგა!",
     "msg.link_copied": "დაშიფრული ბმული დაკოპირდა ბუფერში!",
     "msg.preset_applied": "შაბლონი წარმატებით გააქტიურდა!",
+    "msg.sample_loaded": "სანიმუშო მონაცემები წარმატებით ჩაიტვირთა!",
     "msg.draft_saved": "დრაფტი შენახულია!",
     "msg.long_term_warning": "ყურადღება: ხელშეკრულების ვადა 1 წელზე მეტია. რეკომენდებულია საჯარო რეესტრში რეგისტრაცია.",
     "msg.solidary_notice": "მრავალრიცხოვანი დამქირავებლის გამო ჩართულია სოლიდარული პასუხისმგებლობის მუხლი (4.3).",
@@ -1350,6 +1352,7 @@ const UI_TRANSLATIONS = {
     "nav.preview_lang": "Document Language",
     "nav.help": "Help",
     "nav.clear_data": "Clear",
+    "nav.load_sample": "Sample Data",
     "nav.export_backup": "Export JSON",
     "nav.import_backup": "Import JSON",
     "nav.share_link": "Share Link",
@@ -1514,6 +1517,7 @@ const UI_TRANSLATIONS = {
     "msg.backup_imported": "Data restored from JSON backup!",
     "msg.link_copied": "Encrypted share link copied to clipboard!",
     "msg.preset_applied": "Preset template applied!",
+    "msg.sample_loaded": "Sample template data loaded successfully!",
     "msg.draft_saved": "Draft saved!",
     "msg.long_term_warning": "Notice: Lease duration exceeds 1 year. Public Registry registration is recommended.",
     "msg.solidary_notice": "Joint and Several liability clause (4.3) active due to multiple tenants.",
@@ -1630,6 +1634,7 @@ const UI_TRANSLATIONS = {
     "nav.preview_lang": "Язык документа",
     "nav.help": "Помощь",
     "nav.clear_data": "Очистить",
+    "nav.load_sample": "Образец данных",
     "nav.export_backup": "Экспорт JSON",
     "nav.import_backup": "Импорт JSON",
     "nav.share_link": "Поделиться",
@@ -1791,6 +1796,7 @@ const UI_TRANSLATIONS = {
     "msg.backup_imported": "Данные восстановлены из JSON!",
     "msg.link_copied": "Зашифрованная ссылка скопирована!",
     "msg.preset_applied": "Шаблон успешно применен!",
+    "msg.sample_loaded": "Образец данных успешно загружен!",
     "msg.draft_saved": "Договор сохранен!",
     "msg.long_term_warning": "Внимание: Срок аренды превышает 1 год. Рекомендуется регистрация в Публичном реестре.",
     "msg.solidary_notice": "Включен пункт о солидарной ответственности (4.3) из-за нескольких арендаторов.",
@@ -5440,12 +5446,19 @@ class App {
       btn.addEventListener('click', (e) => {
         const pType = e.currentTarget.getAttribute('data-preset');
         const pData = PresetsManager.getPreset(pType);
-        this.state = Object.assign(this.state, pData);
+        const preservedMeta = {
+          uiLanguage: this.state.meta.uiLanguage || 'ka',
+          previewLanguage: this.state.meta.previewLanguage || 'ka',
+          theme: this.state.meta.theme || 'system'
+        };
+        this.state = JSON.parse(JSON.stringify(pData));
+        this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
         this.preview.update(this.state);
         this.renderSignatureBoxes();
+        this.renderPhotoThumbnails();
         this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.preset_applied']);
       });
     });
@@ -5700,6 +5713,28 @@ class App {
       drawerClear.addEventListener('click', () => {
         closeDrawer();
         this.handleClearData();
+      });
+    }
+
+    const drawerLoadSample = document.getElementById('drawer-btn-load-sample');
+    if (drawerLoadSample) {
+      drawerLoadSample.addEventListener('click', () => {
+        closeDrawer();
+        const pData = PresetsManager.getPreset('standard');
+        const preservedMeta = {
+          uiLanguage: this.state.meta.uiLanguage || 'ka',
+          previewLanguage: this.state.meta.previewLanguage || 'ka',
+          theme: this.state.meta.theme || 'system'
+        };
+        this.state = JSON.parse(JSON.stringify(pData));
+        this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
+        StorageManager.saveData(this.state);
+        this.formController.state = this.state;
+        this.formController.updateAllFieldsFromState();
+        this.preview.update(this.state);
+        this.renderSignatureBoxes();
+        this.renderPhotoThumbnails();
+        this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.sample_loaded'] || 'სანიმუშო მონაცემები ჩაიტვირთა!');
       });
     }
   }

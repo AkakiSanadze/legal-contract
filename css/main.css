@@ -362,10 +362,48 @@ body {
 }
 
 /* Validation styling */
-.form-group.has-error input {
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
   border-color: #ef4444 !important;
   background-color: #fef2f2 !important;
+  color: #0f172a !important;
   box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15) !important;
+}
+
+[data-theme="dark"] .form-group.has-error input,
+[data-theme="dark"] .form-group.has-error select,
+[data-theme="dark"] .form-group.has-error textarea {
+  border-color: #f87171 !important;
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .form-group.has-error input,
+  [data-theme="system"] .form-group.has-error select,
+  [data-theme="system"] .form-group.has-error textarea {
+    border-color: #f87171 !important;
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: #f8fafc !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3) !important;
+  }
+
+  [data-theme="system"] .validation-error-msg {
+    color: #fca5a5;
+  }
+
+  [data-theme="system"] .readonly-input {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+  }
+
+  [data-theme="system"] .btn-action.btn-danger {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #f87171;
+  }
 }
 
 .validation-error-msg {
@@ -378,9 +416,30 @@ body {
   gap: 0.25rem;
 }
 
+[data-theme="dark"] .validation-error-msg {
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .readonly-input {
+  background-color: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .btn-action.btn-danger {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
 .acc-status-badge.warning {
   background-color: #fef3c7;
   color: #b45309;
+}
+
+[data-theme="dark"] .acc-status-badge.warning,
+[data-theme="system"] .acc-status-badge.warning {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
 }
 
 /* Modern Accordion */

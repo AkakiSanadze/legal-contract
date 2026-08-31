@@ -69,12 +69,19 @@ class App {
       btn.addEventListener('click', (e) => {
         const pType = e.currentTarget.getAttribute('data-preset');
         const pData = PresetsManager.getPreset(pType);
-        this.state = Object.assign(this.state, pData);
+        const preservedMeta = {
+          uiLanguage: this.state.meta.uiLanguage || 'ka',
+          previewLanguage: this.state.meta.previewLanguage || 'ka',
+          theme: this.state.meta.theme || 'system'
+        };
+        this.state = JSON.parse(JSON.stringify(pData));
+        this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
         this.preview.update(this.state);
         this.renderSignatureBoxes();
+        this.renderPhotoThumbnails();
         this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.preset_applied']);
       });
     });
@@ -329,6 +336,28 @@ class App {
       drawerClear.addEventListener('click', () => {
         closeDrawer();
         this.handleClearData();
+      });
+    }
+
+    const drawerLoadSample = document.getElementById('drawer-btn-load-sample');
+    if (drawerLoadSample) {
+      drawerLoadSample.addEventListener('click', () => {
+        closeDrawer();
+        const pData = PresetsManager.getPreset('standard');
+        const preservedMeta = {
+          uiLanguage: this.state.meta.uiLanguage || 'ka',
+          previewLanguage: this.state.meta.previewLanguage || 'ka',
+          theme: this.state.meta.theme || 'system'
+        };
+        this.state = JSON.parse(JSON.stringify(pData));
+        this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
+        StorageManager.saveData(this.state);
+        this.formController.state = this.state;
+        this.formController.updateAllFieldsFromState();
+        this.preview.update(this.state);
+        this.renderSignatureBoxes();
+        this.renderPhotoThumbnails();
+        this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.sample_loaded'] || 'სანიმუშო მონაცემები ჩაიტვირთა!');
       });
     }
   }
