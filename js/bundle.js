@@ -1,5 +1,5 @@
 /**
- * Standalone Bundled Application - Full 12 Sections Grok + First/Last Month Model & Dynamic Toggles
+ * Standalone Bundled Application - Full 12 Sections + First/Last Month Model & Dynamic Toggles
  * Multi-language Smart Translation & Transliteration Engine (KA, EN, RU)
  * Generated Bundle
  */
@@ -7,9 +7,10 @@
   "use strict";
 
   // --- TEMPLATES ---
-  /**
+/**
  * Embedded Templates Module - Works seamlessly with file:// and http://
  */
+
 const TEMPLATES = {
   ka: {
   "meta": {
@@ -75,7 +76,7 @@ const TEMPLATES = {
         },
         {
           "id": "2.3",
-          "text": "ვალდებულება შესრულებულად ითვლება თანხის გამქირავებლის ანგარიხზე ჩარიცხვის მომენტიდან. გადარიცხვის საკომისიო, თუ იგი წარმოიშობა, ეკისრება დამქირავებელს."
+          "text": "ვალდებულება შესრულებულად ითვლება თანხის გამქირავებლის ანგარიშზე ჩარიცხვის მომენტიდან. გადარიცხვის საკომისიო, თუ იგი წარმოიშობა, ეკისრება დამქირავებელს."
         },
         {
           "id": "2.4",
@@ -157,15 +158,15 @@ const TEMPLATES = {
       "clauses": [
         {
           "id": "5.1",
-          "text": "{{clause_5_1_text}}"
+          "text": "ბინის ან მისი ნაწილის ქვექირავნობით (ქვეიჯარით) გადაცემა, მესამე პირისათვის უსასყიდლოდ დათმობა, აგრეთვე მოკლევადიანი გაქირავების პლატფორმებზე, მათ შორის Airbnb-სა და Booking-ზე, განთავსება {{clause_5_3_text}} გამქირავებლის წინასწარი წერილობითი თანხმობის გარეშე."
         },
         {
           "id": "5.2",
-          "text": "{{clause_5_2_text}}"
+          "text": "შინაური ცხოველის ყოლა {{clause_5_1_text}} გამქირავებლის წინასწარი წერილობითი თანხმობის გარეშე."
         },
         {
           "id": "5.3",
-          "text": "{{clause_5_3_text}}"
+          "text": "თამბაქოს, ელექტრონული სიგარეტისა და სხვა მოსაწევი საშუალების მოხმარება {{clause_5_2_text}} ბინის მთელ ფართზე, მათ შორის აივანზე და ტერასაზე."
         },
         {
           "id": "5.4",
@@ -219,7 +220,7 @@ const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "{{clause_7_3_text}}"
+          "text": "თუ არცერთი მხარე ვადის ამოწურვამდე არანაკლებ 30 (ოცდაათი) კალენდარული დღით ადრე არ აცნობებს მეორე მხარეს ხელშეკრულების არგაგრძელების შესახებ, ხელშეკრულება გრძელდება განუსაზღვრელი ვადით, თვე-თვეზე, იმავე პირობებით. ასეთ შემთხვევაში ნებისმიერ მხარეს უფლება აქვს ხელშეკრულება შეწყვიტოს მეორე მხარისათვის 30 (ოცდაათი) კალენდარული დღით ადრე გაგზავნილი წერილობითი შეტყობინებით."
         }
       ]
     },
@@ -338,7 +339,7 @@ const TEMPLATES = {
         },
         {
           "id": "12.6",
-          "text": "{{clause_12_6_text}}"
+          "text": "თუ ხელშეკრულების ვადა აღემატება ერთ წელს, მხარეები უფლებამოსილნი არიან იგი დაარეგისტრირონ საჯარო რეესტრში. რეგისტრაციის ხარჯი იფარება {{clause_12_6_cost_bearer}}. რეგისტრაციის გარეშეც ხელშეკრულება ძალაშია მხარეებს შორის."
         },
         {
           "id": "12.7",
@@ -502,15 +503,15 @@ const TEMPLATES = {
       "clauses": [
         {
           "id": "5.1",
-          "text": "{{clause_5_1_text}}"
+          "text": "Subleasing, assigning the Apartment or any part thereof to third parties, or listing on short-term rental platforms (Airbnb, Booking) is {{clause_5_3_text}} without the Landlord's prior written consent."
         },
         {
           "id": "5.2",
-          "text": "{{clause_5_2_text}}"
+          "text": "Keeping pets is {{clause_5_1_text}} without the Landlord's prior written consent."
         },
         {
           "id": "5.3",
-          "text": "{{clause_5_3_text}}"
+          "text": "Smoking tobacco, electronic cigarettes, or other substances is {{clause_5_2_text}} across the entire Apartment (including balconies and terraces)."
         },
         {
           "id": "5.4",
@@ -564,7 +565,7 @@ const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "{{clause_7_3_text}}"
+          "text": "If neither party notifies the other of non-renewal at least 30 (thirty) calendar days before expiration, the Agreement automatically rolls over to a month-to-month basis on the same terms. In such case, either party may terminate with a 30 (thirty) calendar days prior written notice."
         }
       ]
     },
@@ -683,7 +684,7 @@ const TEMPLATES = {
         },
         {
           "id": "12.6",
-          "text": "{{clause_12_6_text}}"
+          "text": "If the term exceeds one year, the Parties may register it with the Public Registry. Registration costs are borne by {{clause_12_6_cost_bearer}}. The Agreement is valid between the Parties even without registration."
         },
         {
           "id": "12.7",
@@ -847,15 +848,15 @@ const TEMPLATES = {
       "clauses": [
         {
           "id": "5.1",
-          "text": "{{clause_5_1_text}}"
+          "text": "Субаренда, безвозмездная передача третьим лицам или размещение на платформах краткосрочной аренды (Airbnb, Booking) {{clause_5_3_text}} без предварительного письменного согласия Арендодателя."
         },
         {
           "id": "5.2",
-          "text": "{{clause_5_2_text}}"
+          "text": "Содержание домашних животных {{clause_5_1_text}} без предварительного письменного согласия Арендодателя."
         },
         {
           "id": "5.3",
-          "text": "{{clause_5_3_text}}"
+          "text": "Курение табака, электронных сигарет и иных курительных смесей {{clause_5_2_text}} на всей площади Квартиры (включая балкон и террасу)."
         },
         {
           "id": "5.4",
@@ -909,7 +910,7 @@ const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "{{clause_7_3_text}}"
+          "text": "Если ни одна из сторон не уведомит о непродлении не менее чем за 30 (тридцать) дней до окончания срока, договор автоматически продлевается на неопределенный срок помесячно на тех же условиях. В этом случае расторжение допускается с письменным уведомлением за 30 (тридцать) дней."
         }
       ]
     },
@@ -1028,7 +1029,7 @@ const TEMPLATES = {
         },
         {
           "id": "12.6",
-          "text": "{{clause_12_6_text}}"
+          "text": "Если срок аренды превышает один год, Стороны вправе зарегистрировать договор в Публичном реестре. Расходы на регистрацию несет {{clause_12_6_cost_bearer}}. Договор действителен между сторонами и без регистрации."
         },
         {
           "id": "12.7",
@@ -1049,10 +1050,11 @@ const TEMPLATES = {
 };
 
   // --- I18N & SMART TRANSLATION ---
-  /**
+/**
  * Multi-language Legal Contract Generator - I18N Engine
  * Supports Georgian (ka), English (en), Russian (ru) + Currencies (GEL, USD, EUR)
  */
+
 const UI_TRANSLATIONS = {
   ka: {
     // Header & Meta
@@ -1316,7 +1318,13 @@ const UI_TRANSLATIONS = {
     "faq.q9_ans": "ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (ვაკე/პრემიუმი, სტანდარტული ოჯახი, სტუდენტური ბიუჯეტი, მოქნილი ვადა), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.",
 
     "faq.q10_title": "სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?",
-    "faq.q10_ans": "LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ დაშიფრული Share Link მეორე მხარესთან მომენტალურად გასაგზავნად."
+    "faq.q10_ans": "LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ უსაფრთხო Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.",
+    "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
+    "progress.label": "შევსების პროგრესი:",
+    "progress.filled": "შევსებულია",
+    "validation.id_11_digits": "პირადი ნომერი უნდა შედგებოდეს 11 ციფრისგან ან შეიცავდეს პასპორტის ნომერს",
+    "validation.dates_invalid": "დასრულების თარიღი უნდა იყოს დაწყების თარიღზე გვიან",
+    "validation.email_invalid": "არასწორი ელ-ფოსტის ფორმატი"
   },
 
   en: {
@@ -1538,7 +1546,7 @@ const UI_TRANSLATIONS = {
     "about.step4_title": "4. 3 Annexes & Photo Attachments",
     "about.step4_desc": "Toggle Annex #1 (Handover Act), Annex #2 (Inventory list), and Annex #3 (Occupants list) as needed.",
     "about.step5_title": "5. Sign, Manage Drafts & Export",
-    "about.step5_desc": "Add electronic signatures with touchscreen or mouse, save multiple drafts, print directly, save as PDF or Word (.docx), or share via encrypted link.",
+    "about.step5_desc": "Add electronic signatures with touchscreen or mouse, save multiple drafts, print directly, save as PDF or Word (.docx), or share via secure link.",
 
     "about.privacy_title": "Privacy & Security Guarantee",
     "about.privacy_text": "LegalTech is built privacy-first and offline-ready (PWA). Your data is stored only on your device (LocalStorage) and is never transmitted to third parties.",
@@ -1577,7 +1585,13 @@ const UI_TRANSLATIONS = {
     "faq.q9_ans": "From the top navigation bar, you can create unlimited drafts (e.g. for different rental apartments), save them, rename, or duplicate them. Pre-configured real estate presets (Vake Luxury, Standard Family, Student Budget, Short-Term) allow you to pre-fill all legal and financial parameters in a single click.",
 
     "faq.q10_title": "Where is my data stored and how does export (PDF, Word, Share Link) work?",
-    "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate an encrypted Share Link to send to the other party."
+    "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate a secure Share Link to send to the other party.",
+    "faq.empty_state": "🔍 No questions found matching your search.",
+    "progress.label": "Form Completion:",
+    "progress.filled": "Completed",
+    "validation.id_11_digits": "Personal ID must be 11 digits or a valid passport number",
+    "validation.dates_invalid": "End date must be later than start date",
+    "validation.email_invalid": "Invalid email address format"
   },
 
   ru: {
@@ -2025,12 +2039,14 @@ function numberToWordsRu(num) {
 
   return parts.join(' ');
 }
+
 function numberToWords(num, lang = 'ka') {
   if (lang === 'ka') return numberToWordsKa(num);
   if (lang === 'en') return numberToWordsEn(num);
   if (lang === 'ru') return numberToWordsRu(num);
   return String(num);
 }
+
 function formatDate(dateStr, lang = 'ka') {
   if (!dateStr) return '';
   const d = new Date(dateStr);
@@ -2284,6 +2300,7 @@ const SMART_TRANSLATION_DICTIONARY = {
  * Universal Multi-Language Text Resolver
  * Handles slash-separated segments (ka/en/ru), smart dictionary lookup, and auto-transliteration
  */
+
 function resolveTextForLang(rawText, targetLang = 'ka') {
   if (rawText === undefined || rawText === null) return '';
   let str = String(rawText).trim();
@@ -2385,12 +2402,14 @@ function resolveTextForLang(rawText, targetLang = 'ka') {
 }
 
   // --- STORAGE & HELPERS ---
-  /**
+/**
  * LocalStorage, Drafts & Data Model Manager
  */
+
 const STORAGE_KEY = 'legal_contract_generator_v2';
 const DRAFTS_KEY = 'legal_contract_drafts_v2';
 const ACTIVE_DRAFT_KEY = 'legal_contract_active_draft_id';
+
 const DEFAULT_FORM_DATA = {
   meta: {
     uiLanguage: 'ka',
@@ -2573,16 +2592,50 @@ class StorageManager {
     URL.revokeObjectURL(url);
   }
 
+  static sanitizeData(incoming) {
+    if (!incoming || typeof incoming !== 'object') {
+      return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+    }
+    const base = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+
+    // Deep merge helper
+    const mergeDeep = (target, source) => {
+      for (const key of Object.keys(source)) {
+        if (source[key] instanceof Object && !Array.isArray(source[key])) {
+          if (!target[key]) Object.assign(target, { [key]: {} });
+          mergeDeep(target[key], source[key]);
+        } else if (Array.isArray(source[key])) {
+          target[key] = JSON.parse(JSON.stringify(source[key]));
+        } else if (source[key] !== undefined) {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    };
+
+    const sanitized = mergeDeep(base, incoming);
+
+    // Ensure array structures
+    if (!Array.isArray(sanitized.tenants) || sanitized.tenants.length === 0) {
+      sanitized.tenants = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.tenants));
+    }
+    if (!Array.isArray(sanitized.occupants)) sanitized.occupants = [];
+    if (!Array.isArray(sanitized.inventory)) sanitized.inventory = [];
+    if (!sanitized.handover) sanitized.handover = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.handover));
+    if (!Array.isArray(sanitized.handover.defects)) sanitized.handover.defects = [];
+    if (!Array.isArray(sanitized.handover.photos)) sanitized.handover.photos = [];
+
+    return sanitized;
+  }
+
   static importBackup(file, callback) {
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
         const parsed = JSON.parse(event.target.result);
-        if (!parsed.meta || !parsed.landlord) {
-          throw new Error('Invalid schema');
-        }
-        StorageManager.saveData(parsed);
-        callback(null, parsed);
+        const cleanData = StorageManager.sanitizeData(parsed);
+        StorageManager.saveData(cleanData);
+        callback(null, cleanData);
       } catch (err) {
         callback(err, null);
       }
@@ -2590,6 +2643,7 @@ class StorageManager {
     reader.readAsText(file);
   }
 }
+
 class DraftsManager {
   static listDrafts() {
     try {
@@ -2687,6 +2741,7 @@ class DraftsManager {
     }
   }
 }
+
 class PresetsManager {
   static getPreset(type) {
     const base = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
@@ -2718,6 +2773,7 @@ class PresetsManager {
     return base;
   }
 }
+
 class LinkShare {
   static generateShareLink(data) {
     try {
@@ -2753,9 +2809,10 @@ class LinkShare {
 }
 
   // --- DIGITAL SIGNATURE ---
-  /**
+/**
  * Digital Canvas Signature Capture Module
  */
+
 class SignaturePad {
   constructor(canvasElement) {
     this.canvas = canvasElement;
@@ -2886,11 +2943,15 @@ class SignaturePad {
 }
 
   // --- DOCUMENT PREVIEW ---
-  /**
+/**
  * Live A4 Document Renderer Engine
  * Full 12-Section Legal parsing with Dynamic Clause Filtering,
  * Cash/Bank Payment Adaptivity, and Seamless Auto-Renumbering
  */
+
+
+
+
 class DocumentPreview {
   constructor(previewContainer, templates) {
     this.container = previewContainer;
@@ -2970,7 +3031,7 @@ class DocumentPreview {
     // ResizeObserver for reliable tab switching & orientation changes
     if (viewport && typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => {
-        if (viewport.clientWidth > 0 && window.innerWidth <= 1100) {
+        if (viewport.clientWidth > 0) {
           this.fitToWidth();
         } else {
           this.updateScaleWrapperDimensions();
@@ -2984,11 +3045,11 @@ class DocumentPreview {
     const prevToolbar = document.querySelector('.preview-toolbar');
     if (formCol && viewport && typeof ResizeObserver !== 'undefined') {
       const formObserver = new ResizeObserver((entries) => {
-        if (window.innerWidth > 1100) {
+        if (window.innerWidth > 768) {
           for (const entry of entries) {
             const formHeight = entry.contentRect.height;
             const tbHeight = prevToolbar ? prevToolbar.offsetHeight : 42;
-            viewport.style.height = `${Math.max(500, Math.round(formHeight - tbHeight))}px`;
+            viewport.style.height = `${Math.max(600, Math.round(formHeight - tbHeight))}px`;
           }
         } else {
           viewport.style.height = '';
@@ -2999,7 +3060,8 @@ class DocumentPreview {
 
     window.addEventListener('resize', () => {
       this.updateScaleWrapperDimensions();
-      if (window.innerWidth <= 1100) {
+      this.fitToWidth();
+      if (window.innerWidth <= 768) {
         if (viewport) viewport.style.height = '';
         const prevCol = document.getElementById('preview-column');
         if (prevCol && prevCol.classList.contains('active-tab')) {
@@ -3098,11 +3160,12 @@ class DocumentPreview {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         this.updateScaleWrapperDimensions();
-        if (window.innerWidth <= 1100) {
-          this.fitToWidth();
-        }
+        this.fitToWidth();
         // Safety: re-measure after 300ms for late-loading fonts/content
-        setTimeout(() => this.updateScaleWrapperDimensions(), 300);
+        setTimeout(() => {
+          this.updateScaleWrapperDimensions();
+          this.fitToWidth();
+        }, 300);
       });
     });
   }
@@ -3342,7 +3405,16 @@ class DocumentPreview {
     const benLabel = dict['field.beneficiary'] || 'მიმღები';
     const sDateLabel = dict['field.start_date'] || 'დაწყების თარიღი';
     const eDateLabel = dict['field.end_date'] || 'დასრულების თარიღი';
-    const durLabel = dict['field.duration_months'] || 'ვადა';
+    const durLabel = dict['field.duration_months'] || 'ვადა (თვე)';
+    // Currency label
+    let currencyLabel = 'ლარი';
+    if (curr === 'USD') {
+      currencyLabel = lang === 'en' ? 'USD ($)' : (lang === 'ru' ? 'долл. США ($)' : 'აშშ დოლარი ($)');
+    } else if (curr === 'EUR') {
+      currencyLabel = lang === 'en' ? 'EUR (€)' : (lang === 'ru' ? 'евро (€)' : 'ევრო (€)');
+    } else {
+      currencyLabel = lang === 'en' ? 'GEL (₾)' : (lang === 'ru' ? 'лари (₾)' : 'ლარი (₾)');
+    }
 
     return {
       '{{city}}': this.createPlaceholder(data.meta.city, 'meta.city', cityLabel, lang),
@@ -3357,7 +3429,7 @@ class DocumentPreview {
 
       '{{occupants_summary}}': data.occupants.map(o => resolveTextForLang(o.name, lang)).filter(Boolean).join(', ') || '-',
 
-      '{{currency}}': getSymbol(curr) + ' ' + curr,
+      '{{currency}}': currencyLabel,
       '{{nbg_clause}}': nbgClause,
 
       '{{rent_amount}}': this.createPlaceholder(data.rent.amount, 'rent.amount', rentLabel, lang),
@@ -3392,7 +3464,8 @@ class DocumentPreview {
       '{{clause_5_2_text}}': data.rules.smoking_allowed ? smokingAllowedText : prohibitedText,
       '{{clause_5_3_text}}': data.rules.sublease_allowed ? allowedText : prohibitedText,
       '{{clause_7_3_text}}': regCostText,
-      '{{clause_12_6_text}}': ' '
+      '{{clause_12_6_cost_bearer}}': regCostText,
+      '{{clause_12_6_text}}': regCostText
     };
   }
 
@@ -4269,9 +4342,10 @@ class DocumentPreview {
 }
 
   // --- PDF EXPORTER ---
-  /**
+/**
  * PDF & Word Export Engine
  */
+
 class PDFExporter {
   static prepareDocumentTitle(state) {
     const originalTitle = document.title;
@@ -4498,9 +4572,13 @@ class PDFExporter {
 }
 
   // --- FORM CONTROLLER ---
-  /**
+/**
  * Form Controller & Dynamic UI Management
  */
+
+
+
+
 class FormController {
   constructor(appState, onChangeCallback) {
     this.state = appState;
@@ -4514,6 +4592,8 @@ class FormController {
     this.renderDynamicDefects();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
+    this.validateForm();
+    this.updateFormProgress();
   }
 
   initAccordions() {
@@ -4895,9 +4975,135 @@ class FormController {
     this.renderDynamicDefects();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
+    this.validateForm();
+    this.updateFormProgress();
+  }
+
+  validateForm() {
+    const lang = this.state.meta.uiLanguage || 'ka';
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+
+    const setFieldError = (input, isError, errorMsg = '') => {
+      if (!input) return;
+      const group = input.closest('.form-group');
+      if (!group) return;
+      let errSpan = group.querySelector('.validation-error-msg');
+      if (isError) {
+        group.classList.add('has-error');
+        if (!errSpan) {
+          errSpan = document.createElement('div');
+          errSpan.className = 'validation-error-msg';
+          group.appendChild(errSpan);
+        }
+        errSpan.textContent = errorMsg;
+      } else {
+        group.classList.remove('has-error');
+        if (errSpan) errSpan.remove();
+      }
+    };
+
+    // 1. Landlord ID
+    const landlordIdInput = document.querySelector('[data-path="landlord.id"]');
+    if (landlordIdInput) {
+      const val = (this.state.landlord.id || '').trim();
+      const isDigits = /^\d+$/.test(val);
+      if (val && isDigits && val.length !== 11) {
+        setFieldError(landlordIdInput, true, dict['validation.id_11_digits']);
+      } else {
+        setFieldError(landlordIdInput, false);
+      }
+    }
+
+    // 2. Dates
+    const startDateInput = document.querySelector('[data-path="term.start_date"]');
+    const endDateInput = document.querySelector('[data-path="term.end_date"]');
+    if (startDateInput && endDateInput && this.state.term.start_date && this.state.term.end_date) {
+      const start = new Date(this.state.term.start_date);
+      const end = new Date(this.state.term.end_date);
+      if (end <= start) {
+        setFieldError(endDateInput, true, dict['validation.dates_invalid']);
+      } else {
+        setFieldError(endDateInput, false);
+      }
+    }
+
+    // 3. Landlord Email
+    const landlordEmailInput = document.querySelector('[data-path="landlord.email"]');
+    if (landlordEmailInput) {
+      const val = (this.state.landlord.email || '').trim();
+      if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        setFieldError(landlordEmailInput, true, dict['validation.email_invalid']);
+      } else {
+        setFieldError(landlordEmailInput, false);
+      }
+    }
+
+    // 4. Tenant IDs and Emails
+    const container = document.getElementById('tenants-container');
+    if (container) {
+      this.state.tenants.forEach((t, idx) => {
+        const idInp = container.querySelector(`[data-t-field="id"][data-idx="${idx}"]`);
+        if (idInp) {
+          const val = (t.id || '').trim();
+          const isDigits = /^\d+$/.test(val);
+          if (val && isDigits && val.length !== 11) {
+            setFieldError(idInp, true, dict['validation.id_11_digits']);
+          } else {
+            setFieldError(idInp, false);
+          }
+        }
+        const emailInp = container.querySelector(`[data-t-field="email"][data-idx="${idx}"]`);
+        if (emailInp) {
+          const val = (t.email || '').trim();
+          if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            setFieldError(emailInp, true, dict['validation.email_invalid']);
+          } else {
+            setFieldError(emailInp, false);
+          }
+        }
+      });
+    }
+  }
+
+  updateFormProgress() {
+    const requiredChecks = [
+      Boolean((this.state.meta.city || '').trim()),
+      Boolean((this.state.meta.agreement_date || '').trim()),
+      Boolean((this.state.landlord.name || '').trim()),
+      Boolean((this.state.landlord.id || '').trim()),
+      Boolean((this.state.landlord.address || '').trim()),
+      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].name || '').trim()),
+      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].id || '').trim()),
+      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].address || '').trim()),
+      Boolean((this.state.property.address || '').trim()),
+      Boolean((this.state.property.cadastral_code || '').trim()),
+      Boolean((this.state.property.area || '').trim()),
+      Boolean((this.state.property.rooms || '').trim()),
+      Boolean((this.state.rent.amount || '').trim()),
+      Boolean((this.state.rent.payment_day || '').trim()),
+      Boolean((this.state.term.start_date || '').trim()),
+      Boolean((this.state.term.end_date || '').trim())
+    ];
+
+    const filled = requiredChecks.filter(Boolean).length;
+    const percent = Math.round((filled / requiredChecks.length) * 100);
+
+    const badge = document.getElementById('progress-percent-badge');
+    const fill = document.getElementById('form-progress-fill');
+
+    if (badge) {
+      badge.textContent = `${percent}%`;
+      badge.classList.toggle('complete', percent === 100);
+    }
+    if (fill) {
+      fill.style.width = `${percent}%`;
+    }
   }
 
   triggerChange() {
+    this.validateForm();
+    this.updateFormProgress();
+
     if (this.saveTimeout) clearTimeout(this.saveTimeout);
     this.saveTimeout = setTimeout(() => {
       StorageManager.saveData(this.state);
@@ -4910,10 +5116,12 @@ class FormController {
 }
 
   // --- MAIN APP CONTROLLER ---
-  /**
+/**
  * Main Application Orchestrator
  * Integrates Drafts, Presets, Bilingual Preview, Photos, Word Export, and Sharing
  */
+
+
 
 
 
@@ -5045,29 +5253,32 @@ class App {
       });
     }
 
-    // Photo Upload
+    // Photo Upload with Client-Side Compression (1200px max, JPEG 0.75)
     const uploadPhotoBtn = document.getElementById('btn-upload-photo');
     const photoFileInput = document.getElementById('photo-file-input');
     if (uploadPhotoBtn && photoFileInput) {
       uploadPhotoBtn.addEventListener('click', () => photoFileInput.click());
-      photoFileInput.addEventListener('change', (e) => {
+      photoFileInput.addEventListener('change', async (e) => {
         const files = Array.from(e.target.files || []);
-        files.forEach(file => {
-          if (!file.type.startsWith('image/')) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            if (!this.state.handover.photos) this.state.handover.photos = [];
-            if (this.state.handover.photos.length >= 10) {
-              alert('მაქსიმუმ 10 ფოტოს ატვირთვაა შესაძლებელი');
-              return;
-            }
-            this.state.handover.photos.push(ev.target.result);
-            StorageManager.saveData(this.state);
-            this.renderPhotoThumbnails();
-            this.preview.update(this.state);
-          };
-          reader.readAsDataURL(file);
-        });
+        if (!this.state.handover.photos) this.state.handover.photos = [];
+
+        for (const file of files) {
+          if (!file.type.startsWith('image/')) continue;
+          if (this.state.handover.photos.length >= 10) {
+            alert('მაქსიმუმ 10 ფოტოს ატვირთვაა შესაძლებელი');
+            break;
+          }
+          try {
+            const compressedBase64 = await this.compressImage(file, 1200, 0.75);
+            this.state.handover.photos.push(compressedBase64);
+          } catch (err) {
+            console.error('Photo compression error', err);
+          }
+        }
+        StorageManager.saveData(this.state);
+        this.renderPhotoThumbnails();
+        this.preview.update(this.state);
+        photoFileInput.value = '';
       });
     }
 
@@ -5353,12 +5564,51 @@ class App {
   setLanguage(lang) {
     this.state.meta.uiLanguage = lang;
     StorageManager.saveData(this.state);
+    const langSelect = document.getElementById('ui-lang-select');
+    if (langSelect && langSelect.value !== lang) {
+      langSelect.value = lang;
+    }
+    this.syncDrawerStates();
     this.applyTranslations(lang);
     this.formController.renderDynamicTenants();
     this.formController.renderDynamicOccupants();
     this.formController.renderDynamicInventory();
     this.formController.renderDynamicDefects();
+    this.formController.validateForm();
+    this.formController.updateFormProgress();
     this.renderSignatureBoxes();
+  }
+
+  compressImage(file, maxDimension = 1200, quality = 0.75) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDimension || height > maxDimension) {
+            if (width > height) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   }
 
   applyTranslations(lang) {
@@ -5636,7 +5886,13 @@ class App {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  window.app = new App();
+  try {
+    window.app = new App();
+  } catch (e) {
+    console.error('App initialization error:', e);
+  }
 });
+
+
 
 })();

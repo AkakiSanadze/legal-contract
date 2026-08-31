@@ -132,6 +132,20 @@
     <!-- LEFT COLUMN: Modern Accordion Form -->
     <section class="form-column active-tab" id="form-column">
 
+      <!-- Form Completion Progress Indicator -->
+      <div class="form-progress-card" id="form-progress-card">
+        <div class="progress-info-row">
+          <div class="progress-title-wrap">
+            <span class="progress-icon">⚡</span>
+            <span class="progress-label" data-i18n="progress.label">შევსების პროგრესი:</span>
+          </div>
+          <span class="progress-percent-badge" id="progress-percent-badge">100%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="form-progress-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
       <!-- 1. Parties Section -->
       <div class="accordion-item open">
         <div class="accordion-header">
@@ -1192,7 +1206,7 @@
             </div>
           </div>
 
-          <div id="faq-empty-state" class="faq-empty-state">
+          <div id="faq-empty-state" class="faq-empty-state" data-i18n="faq.empty_state">
             🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.
           </div>
         </div>
@@ -1200,6 +1214,6 @@
     </div>
   </div>
 
-  <script src="js/bundle.js?v=5.3"></script>
+  <script src="js/bundle.js?v=6.2"></script>
 </body>
 </html>

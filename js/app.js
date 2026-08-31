@@ -135,29 +135,32 @@ class App {
       });
     }
 
-    // Photo Upload
+    // Photo Upload with Client-Side Compression (1200px max, JPEG 0.75)
     const uploadPhotoBtn = document.getElementById('btn-upload-photo');
     const photoFileInput = document.getElementById('photo-file-input');
     if (uploadPhotoBtn && photoFileInput) {
       uploadPhotoBtn.addEventListener('click', () => photoFileInput.click());
-      photoFileInput.addEventListener('change', (e) => {
+      photoFileInput.addEventListener('change', async (e) => {
         const files = Array.from(e.target.files || []);
-        files.forEach(file => {
-          if (!file.type.startsWith('image/')) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            if (!this.state.handover.photos) this.state.handover.photos = [];
-            if (this.state.handover.photos.length >= 10) {
-              alert('მაქსიმუმ 10 ფოტოს ატვირთვაა შესაძლებელი');
-              return;
-            }
-            this.state.handover.photos.push(ev.target.result);
-            StorageManager.saveData(this.state);
-            this.renderPhotoThumbnails();
-            this.preview.update(this.state);
-          };
-          reader.readAsDataURL(file);
-        });
+        if (!this.state.handover.photos) this.state.handover.photos = [];
+
+        for (const file of files) {
+          if (!file.type.startsWith('image/')) continue;
+          if (this.state.handover.photos.length >= 10) {
+            alert('მაქსიმუმ 10 ფოტოს ატვირთვაა შესაძლებელი');
+            break;
+          }
+          try {
+            const compressedBase64 = await this.compressImage(file, 1200, 0.75);
+            this.state.handover.photos.push(compressedBase64);
+          } catch (err) {
+            console.error('Photo compression error', err);
+          }
+        }
+        StorageManager.saveData(this.state);
+        this.renderPhotoThumbnails();
+        this.preview.update(this.state);
+        photoFileInput.value = '';
       });
     }
 
@@ -443,12 +446,51 @@ class App {
   setLanguage(lang) {
     this.state.meta.uiLanguage = lang;
     StorageManager.saveData(this.state);
+    const langSelect = document.getElementById('ui-lang-select');
+    if (langSelect && langSelect.value !== lang) {
+      langSelect.value = lang;
+    }
+    this.syncDrawerStates();
     this.applyTranslations(lang);
     this.formController.renderDynamicTenants();
     this.formController.renderDynamicOccupants();
     this.formController.renderDynamicInventory();
     this.formController.renderDynamicDefects();
+    this.formController.validateForm();
+    this.formController.updateFormProgress();
     this.renderSignatureBoxes();
+  }
+
+  compressImage(file, maxDimension = 1200, quality = 0.75) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDimension || height > maxDimension) {
+            if (width > height) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   }
 
   applyTranslations(lang) {
@@ -726,6 +768,10 @@ class App {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  window.app = new App();
+  try {
+    window.app = new App();
+  } catch (e) {
+    console.error('App initialization error:', e);
+  }
 });
 

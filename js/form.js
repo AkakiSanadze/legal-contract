@@ -18,6 +18,8 @@ export class FormController {
     this.renderDynamicDefects();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
+    this.validateForm();
+    this.updateFormProgress();
   }
 
   initAccordions() {
@@ -399,9 +401,135 @@ export class FormController {
     this.renderDynamicDefects();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
+    this.validateForm();
+    this.updateFormProgress();
+  }
+
+  validateForm() {
+    const lang = this.state.meta.uiLanguage || 'ka';
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+
+    const setFieldError = (input, isError, errorMsg = '') => {
+      if (!input) return;
+      const group = input.closest('.form-group');
+      if (!group) return;
+      let errSpan = group.querySelector('.validation-error-msg');
+      if (isError) {
+        group.classList.add('has-error');
+        if (!errSpan) {
+          errSpan = document.createElement('div');
+          errSpan.className = 'validation-error-msg';
+          group.appendChild(errSpan);
+        }
+        errSpan.textContent = errorMsg;
+      } else {
+        group.classList.remove('has-error');
+        if (errSpan) errSpan.remove();
+      }
+    };
+
+    // 1. Landlord ID
+    const landlordIdInput = document.querySelector('[data-path="landlord.id"]');
+    if (landlordIdInput) {
+      const val = (this.state.landlord.id || '').trim();
+      const isDigits = /^\d+$/.test(val);
+      if (val && isDigits && val.length !== 11) {
+        setFieldError(landlordIdInput, true, dict['validation.id_11_digits']);
+      } else {
+        setFieldError(landlordIdInput, false);
+      }
+    }
+
+    // 2. Dates
+    const startDateInput = document.querySelector('[data-path="term.start_date"]');
+    const endDateInput = document.querySelector('[data-path="term.end_date"]');
+    if (startDateInput && endDateInput && this.state.term.start_date && this.state.term.end_date) {
+      const start = new Date(this.state.term.start_date);
+      const end = new Date(this.state.term.end_date);
+      if (end <= start) {
+        setFieldError(endDateInput, true, dict['validation.dates_invalid']);
+      } else {
+        setFieldError(endDateInput, false);
+      }
+    }
+
+    // 3. Landlord Email
+    const landlordEmailInput = document.querySelector('[data-path="landlord.email"]');
+    if (landlordEmailInput) {
+      const val = (this.state.landlord.email || '').trim();
+      if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        setFieldError(landlordEmailInput, true, dict['validation.email_invalid']);
+      } else {
+        setFieldError(landlordEmailInput, false);
+      }
+    }
+
+    // 4. Tenant IDs and Emails
+    const container = document.getElementById('tenants-container');
+    if (container) {
+      this.state.tenants.forEach((t, idx) => {
+        const idInp = container.querySelector(`[data-t-field="id"][data-idx="${idx}"]`);
+        if (idInp) {
+          const val = (t.id || '').trim();
+          const isDigits = /^\d+$/.test(val);
+          if (val && isDigits && val.length !== 11) {
+            setFieldError(idInp, true, dict['validation.id_11_digits']);
+          } else {
+            setFieldError(idInp, false);
+          }
+        }
+        const emailInp = container.querySelector(`[data-t-field="email"][data-idx="${idx}"]`);
+        if (emailInp) {
+          const val = (t.email || '').trim();
+          if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            setFieldError(emailInp, true, dict['validation.email_invalid']);
+          } else {
+            setFieldError(emailInp, false);
+          }
+        }
+      });
+    }
+  }
+
+  updateFormProgress() {
+    const requiredChecks = [
+      Boolean((this.state.meta.city || '').trim()),
+      Boolean((this.state.meta.agreement_date || '').trim()),
+      Boolean((this.state.landlord.name || '').trim()),
+      Boolean((this.state.landlord.id || '').trim()),
+      Boolean((this.state.landlord.address || '').trim()),
+      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].name || '').trim()),
+      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].id || '').trim()),
+      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].address || '').trim()),
+      Boolean((this.state.property.address || '').trim()),
+      Boolean((this.state.property.cadastral_code || '').trim()),
+      Boolean((this.state.property.area || '').trim()),
+      Boolean((this.state.property.rooms || '').trim()),
+      Boolean((this.state.rent.amount || '').trim()),
+      Boolean((this.state.rent.payment_day || '').trim()),
+      Boolean((this.state.term.start_date || '').trim()),
+      Boolean((this.state.term.end_date || '').trim())
+    ];
+
+    const filled = requiredChecks.filter(Boolean).length;
+    const percent = Math.round((filled / requiredChecks.length) * 100);
+
+    const badge = document.getElementById('progress-percent-badge');
+    const fill = document.getElementById('form-progress-fill');
+
+    if (badge) {
+      badge.textContent = `${percent}%`;
+      badge.classList.toggle('complete', percent === 100);
+    }
+    if (fill) {
+      fill.style.width = `${percent}%`;
+    }
   }
 
   triggerChange() {
+    this.validateForm();
+    this.updateFormProgress();
+
     if (this.saveTimeout) clearTimeout(this.saveTimeout);
     this.saveTimeout = setTimeout(() => {
       StorageManager.saveData(this.state);

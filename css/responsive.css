@@ -300,10 +300,34 @@ body {
 }
 
 /* ==========================================================================
-   Breakpoints
+   Breakpoints & Dual-Column Layout
    ========================================================================== */
 
-@media (max-width: 1100px) {
+@media (min-width: 769px) and (max-width: 1100px) {
+  .workspace-wrapper {
+    grid-template-columns: 48% 52%;
+    gap: 0.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .form-column, .preview-column {
+    display: block !important;
+  }
+
+  .mobile-tabs-nav {
+    display: none !important;
+  }
+
+  .floating-preview-fab {
+    display: none !important;
+  }
+
+  .preview-viewport {
+    height: 840px;
+  }
+}
+
+@media (max-width: 768px) {
   html, body {
     width: 100%;
     max-width: 100%;

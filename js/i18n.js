@@ -266,7 +266,13 @@ export const UI_TRANSLATIONS = {
     "faq.q9_ans": "ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (ვაკე/პრემიუმი, სტანდარტული ოჯახი, სტუდენტური ბიუჯეტი, მოქნილი ვადა), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.",
 
     "faq.q10_title": "სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?",
-    "faq.q10_ans": "LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ დაშიფრული Share Link მეორე მხარესთან მომენტალურად გასაგზავნად."
+    "faq.q10_ans": "LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ უსაფრთხო Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.",
+    "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
+    "progress.label": "შევსების პროგრესი:",
+    "progress.filled": "შევსებულია",
+    "validation.id_11_digits": "პირადი ნომერი უნდა შედგებოდეს 11 ციფრისგან ან შეიცავდეს პასპორტის ნომერს",
+    "validation.dates_invalid": "დასრულების თარიღი უნდა იყოს დაწყების თარიღზე გვიან",
+    "validation.email_invalid": "არასწორი ელ-ფოსტის ფორმატი"
   },
 
   en: {
@@ -488,7 +494,7 @@ export const UI_TRANSLATIONS = {
     "about.step4_title": "4. 3 Annexes & Photo Attachments",
     "about.step4_desc": "Toggle Annex #1 (Handover Act), Annex #2 (Inventory list), and Annex #3 (Occupants list) as needed.",
     "about.step5_title": "5. Sign, Manage Drafts & Export",
-    "about.step5_desc": "Add electronic signatures with touchscreen or mouse, save multiple drafts, print directly, save as PDF or Word (.docx), or share via encrypted link.",
+    "about.step5_desc": "Add electronic signatures with touchscreen or mouse, save multiple drafts, print directly, save as PDF or Word (.docx), or share via secure link.",
 
     "about.privacy_title": "Privacy & Security Guarantee",
     "about.privacy_text": "LegalTech is built privacy-first and offline-ready (PWA). Your data is stored only on your device (LocalStorage) and is never transmitted to third parties.",
@@ -527,7 +533,13 @@ export const UI_TRANSLATIONS = {
     "faq.q9_ans": "From the top navigation bar, you can create unlimited drafts (e.g. for different rental apartments), save them, rename, or duplicate them. Pre-configured real estate presets (Vake Luxury, Standard Family, Student Budget, Short-Term) allow you to pre-fill all legal and financial parameters in a single click.",
 
     "faq.q10_title": "Where is my data stored and how does export (PDF, Word, Share Link) work?",
-    "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate an encrypted Share Link to send to the other party."
+    "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate a secure Share Link to send to the other party.",
+    "faq.empty_state": "🔍 No questions found matching your search.",
+    "progress.label": "Form Completion:",
+    "progress.filled": "Completed",
+    "validation.id_11_digits": "Personal ID must be 11 digits or a valid passport number",
+    "validation.dates_invalid": "End date must be later than start date",
+    "validation.email_invalid": "Invalid email address format"
   },
 
   ru: {

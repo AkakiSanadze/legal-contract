@@ -188,16 +188,50 @@ export class StorageManager {
     URL.revokeObjectURL(url);
   }
 
+  static sanitizeData(incoming) {
+    if (!incoming || typeof incoming !== 'object') {
+      return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+    }
+    const base = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
+
+    // Deep merge helper
+    const mergeDeep = (target, source) => {
+      for (const key of Object.keys(source)) {
+        if (source[key] instanceof Object && !Array.isArray(source[key])) {
+          if (!target[key]) Object.assign(target, { [key]: {} });
+          mergeDeep(target[key], source[key]);
+        } else if (Array.isArray(source[key])) {
+          target[key] = JSON.parse(JSON.stringify(source[key]));
+        } else if (source[key] !== undefined) {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    };
+
+    const sanitized = mergeDeep(base, incoming);
+
+    // Ensure array structures
+    if (!Array.isArray(sanitized.tenants) || sanitized.tenants.length === 0) {
+      sanitized.tenants = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.tenants));
+    }
+    if (!Array.isArray(sanitized.occupants)) sanitized.occupants = [];
+    if (!Array.isArray(sanitized.inventory)) sanitized.inventory = [];
+    if (!sanitized.handover) sanitized.handover = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA.handover));
+    if (!Array.isArray(sanitized.handover.defects)) sanitized.handover.defects = [];
+    if (!Array.isArray(sanitized.handover.photos)) sanitized.handover.photos = [];
+
+    return sanitized;
+  }
+
   static importBackup(file, callback) {
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
         const parsed = JSON.parse(event.target.result);
-        if (!parsed.meta || !parsed.landlord) {
-          throw new Error('Invalid schema');
-        }
-        StorageManager.saveData(parsed);
-        callback(null, parsed);
+        const cleanData = StorageManager.sanitizeData(parsed);
+        StorageManager.saveData(cleanData);
+        callback(null, cleanData);
       } catch (err) {
         callback(err, null);
       }

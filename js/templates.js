@@ -67,7 +67,7 @@ export const TEMPLATES = {
         },
         {
           "id": "2.3",
-          "text": "ვალდებულება შესრულებულად ითვლება თანხის გამქირავებლის ანგარიხზე ჩარიცხვის მომენტიდან. გადარიცხვის საკომისიო, თუ იგი წარმოიშობა, ეკისრება დამქირავებელს."
+          "text": "ვალდებულება შესრულებულად ითვლება თანხის გამქირავებლის ანგარიშზე ჩარიცხვის მომენტიდან. გადარიცხვის საკომისიო, თუ იგი წარმოიშობა, ეკისრება დამქირავებელს."
         },
         {
           "id": "2.4",
@@ -149,15 +149,15 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "5.1",
-          "text": "{{clause_5_1_text}}"
+          "text": "ბინის ან მისი ნაწილის ქვექირავნობით (ქვეიჯარით) გადაცემა, მესამე პირისათვის უსასყიდლოდ დათმობა, აგრეთვე მოკლევადიანი გაქირავების პლატფორმებზე, მათ შორის Airbnb-სა და Booking-ზე, განთავსება {{clause_5_3_text}} გამქირავებლის წინასწარი წერილობითი თანხმობის გარეშე."
         },
         {
           "id": "5.2",
-          "text": "{{clause_5_2_text}}"
+          "text": "შინაური ცხოველის ყოლა {{clause_5_1_text}} გამქირავებლის წინასწარი წერილობითი თანხმობის გარეშე."
         },
         {
           "id": "5.3",
-          "text": "{{clause_5_3_text}}"
+          "text": "თამბაქოს, ელექტრონული სიგარეტისა და სხვა მოსაწევი საშუალების მოხმარება {{clause_5_2_text}} ბინის მთელ ფართზე, მათ შორის აივანზე და ტერასაზე."
         },
         {
           "id": "5.4",
@@ -211,7 +211,7 @@ export const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "{{clause_7_3_text}}"
+          "text": "თუ არცერთი მხარე ვადის ამოწურვამდე არანაკლებ 30 (ოცდაათი) კალენდარული დღით ადრე არ აცნობებს მეორე მხარეს ხელშეკრულების არგაგრძელების შესახებ, ხელშეკრულება გრძელდება განუსაზღვრელი ვადით, თვე-თვეზე, იმავე პირობებით. ასეთ შემთხვევაში ნებისმიერ მხარეს უფლება აქვს ხელშეკრულება შეწყვიტოს მეორე მხარისათვის 30 (ოცდაათი) კალენდარული დღით ადრე გაგზავნილი წერილობითი შეტყობინებით."
         }
       ]
     },
@@ -330,7 +330,7 @@ export const TEMPLATES = {
         },
         {
           "id": "12.6",
-          "text": "{{clause_12_6_text}}"
+          "text": "თუ ხელშეკრულების ვადა აღემატება ერთ წელს, მხარეები უფლებამოსილნი არიან იგი დაარეგისტრირონ საჯარო რეესტრში. რეგისტრაციის ხარჯი იფარება {{clause_12_6_cost_bearer}}. რეგისტრაციის გარეშეც ხელშეკრულება ძალაშია მხარეებს შორის."
         },
         {
           "id": "12.7",
@@ -494,15 +494,15 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "5.1",
-          "text": "{{clause_5_1_text}}"
+          "text": "Subleasing, assigning the Apartment or any part thereof to third parties, or listing on short-term rental platforms (Airbnb, Booking) is {{clause_5_3_text}} without the Landlord's prior written consent."
         },
         {
           "id": "5.2",
-          "text": "{{clause_5_2_text}}"
+          "text": "Keeping pets is {{clause_5_1_text}} without the Landlord's prior written consent."
         },
         {
           "id": "5.3",
-          "text": "{{clause_5_3_text}}"
+          "text": "Smoking tobacco, electronic cigarettes, or other substances is {{clause_5_2_text}} across the entire Apartment (including balconies and terraces)."
         },
         {
           "id": "5.4",
@@ -556,7 +556,7 @@ export const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "{{clause_7_3_text}}"
+          "text": "If neither party notifies the other of non-renewal at least 30 (thirty) calendar days before expiration, the Agreement automatically rolls over to a month-to-month basis on the same terms. In such case, either party may terminate with a 30 (thirty) calendar days prior written notice."
         }
       ]
     },
@@ -675,7 +675,7 @@ export const TEMPLATES = {
         },
         {
           "id": "12.6",
-          "text": "{{clause_12_6_text}}"
+          "text": "If the term exceeds one year, the Parties may register it with the Public Registry. Registration costs are borne by {{clause_12_6_cost_bearer}}. The Agreement is valid between the Parties even without registration."
         },
         {
           "id": "12.7",
@@ -839,15 +839,15 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "5.1",
-          "text": "{{clause_5_1_text}}"
+          "text": "Субаренда, безвозмездная передача третьим лицам или размещение на платформах краткосрочной аренды (Airbnb, Booking) {{clause_5_3_text}} без предварительного письменного согласия Арендодателя."
         },
         {
           "id": "5.2",
-          "text": "{{clause_5_2_text}}"
+          "text": "Содержание домашних животных {{clause_5_1_text}} без предварительного письменного согласия Арендодателя."
         },
         {
           "id": "5.3",
-          "text": "{{clause_5_3_text}}"
+          "text": "Курение табака, электронных сигарет и иных курительных смесей {{clause_5_2_text}} на всей площади Квартиры (включая балкон и террасу)."
         },
         {
           "id": "5.4",
@@ -901,7 +901,7 @@ export const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "{{clause_7_3_text}}"
+          "text": "Если ни одна из сторон не уведомит о непродлении не менее чем за 30 (тридцать) дней до окончания срока, договор автоматически продлевается на неопределенный срок помесячно на тех же условиях. В этом случае расторжение допускается с письменным уведомлением за 30 (тридцать) дней."
         }
       ]
     },
@@ -1020,7 +1020,7 @@ export const TEMPLATES = {
         },
         {
           "id": "12.6",
-          "text": "{{clause_12_6_text}}"
+          "text": "Если срок аренды превышает один год, Стороны вправе зарегистрировать договор в Публичном реестре. Расходы на регистрацию несет {{clause_12_6_cost_bearer}}. Договор действителен между сторонами и без регистрации."
         },
         {
           "id": "12.7",

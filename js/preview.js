@@ -86,7 +86,7 @@ export class DocumentPreview {
     // ResizeObserver for reliable tab switching & orientation changes
     if (viewport && typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => {
-        if (viewport.clientWidth > 0 && window.innerWidth <= 1100) {
+        if (viewport.clientWidth > 0) {
           this.fitToWidth();
         } else {
           this.updateScaleWrapperDimensions();
@@ -100,11 +100,11 @@ export class DocumentPreview {
     const prevToolbar = document.querySelector('.preview-toolbar');
     if (formCol && viewport && typeof ResizeObserver !== 'undefined') {
       const formObserver = new ResizeObserver((entries) => {
-        if (window.innerWidth > 1100) {
+        if (window.innerWidth > 768) {
           for (const entry of entries) {
             const formHeight = entry.contentRect.height;
             const tbHeight = prevToolbar ? prevToolbar.offsetHeight : 42;
-            viewport.style.height = `${Math.max(500, Math.round(formHeight - tbHeight))}px`;
+            viewport.style.height = `${Math.max(600, Math.round(formHeight - tbHeight))}px`;
           }
         } else {
           viewport.style.height = '';
@@ -115,7 +115,8 @@ export class DocumentPreview {
 
     window.addEventListener('resize', () => {
       this.updateScaleWrapperDimensions();
-      if (window.innerWidth <= 1100) {
+      this.fitToWidth();
+      if (window.innerWidth <= 768) {
         if (viewport) viewport.style.height = '';
         const prevCol = document.getElementById('preview-column');
         if (prevCol && prevCol.classList.contains('active-tab')) {
@@ -214,11 +215,12 @@ export class DocumentPreview {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         this.updateScaleWrapperDimensions();
-        if (window.innerWidth <= 1100) {
-          this.fitToWidth();
-        }
+        this.fitToWidth();
         // Safety: re-measure after 300ms for late-loading fonts/content
-        setTimeout(() => this.updateScaleWrapperDimensions(), 300);
+        setTimeout(() => {
+          this.updateScaleWrapperDimensions();
+          this.fitToWidth();
+        }, 300);
       });
     });
   }
@@ -458,7 +460,16 @@ export class DocumentPreview {
     const benLabel = dict['field.beneficiary'] || 'მიმღები';
     const sDateLabel = dict['field.start_date'] || 'დაწყების თარიღი';
     const eDateLabel = dict['field.end_date'] || 'დასრულების თარიღი';
-    const durLabel = dict['field.duration_months'] || 'ვადა';
+    const durLabel = dict['field.duration_months'] || 'ვადა (თვე)';
+    // Currency label
+    let currencyLabel = 'ლარი';
+    if (curr === 'USD') {
+      currencyLabel = lang === 'en' ? 'USD ($)' : (lang === 'ru' ? 'долл. США ($)' : 'აშშ დოლარი ($)');
+    } else if (curr === 'EUR') {
+      currencyLabel = lang === 'en' ? 'EUR (€)' : (lang === 'ru' ? 'евро (€)' : 'ევრო (€)');
+    } else {
+      currencyLabel = lang === 'en' ? 'GEL (₾)' : (lang === 'ru' ? 'лари (₾)' : 'ლარი (₾)');
+    }
 
     return {
       '{{city}}': this.createPlaceholder(data.meta.city, 'meta.city', cityLabel, lang),
@@ -473,7 +484,7 @@ export class DocumentPreview {
 
       '{{occupants_summary}}': data.occupants.map(o => resolveTextForLang(o.name, lang)).filter(Boolean).join(', ') || '-',
 
-      '{{currency}}': getSymbol(curr) + ' ' + curr,
+      '{{currency}}': currencyLabel,
       '{{nbg_clause}}': nbgClause,
 
       '{{rent_amount}}': this.createPlaceholder(data.rent.amount, 'rent.amount', rentLabel, lang),
@@ -508,7 +519,8 @@ export class DocumentPreview {
       '{{clause_5_2_text}}': data.rules.smoking_allowed ? smokingAllowedText : prohibitedText,
       '{{clause_5_3_text}}': data.rules.sublease_allowed ? allowedText : prohibitedText,
       '{{clause_7_3_text}}': regCostText,
-      '{{clause_12_6_text}}': ' '
+      '{{clause_12_6_cost_bearer}}': regCostText,
+      '{{clause_12_6_text}}': regCostText
     };
   }
 
