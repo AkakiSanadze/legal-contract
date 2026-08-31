@@ -1,0 +1,1385 @@
+/**
+ * Live A4 Document Renderer Engine
+ * Full 12-Section Legal parsing with Dynamic Clause Filtering,
+ * Cash/Bank Payment Adaptivity, and Seamless Auto-Renumbering
+ */
+
+import { UI_TRANSLATIONS, numberToWords, formatDate, resolveTextForLang } from './i18n.js';
+import { StorageManager } from './storage.js';
+
+export class DocumentPreview {
+  constructor(previewContainer, templates) {
+    this.container = previewContainer;
+    this.templates = templates;
+    this.zoomLevel = 1.0;
+    this.currentLang = 'ka';
+    this.initControls();
+  }
+
+  initControls() {
+    const zoomInBtn = document.getElementById('zoom-in-btn');
+    const zoomOutBtn = document.getElementById('zoom-out-btn');
+    const zoomResetBtn = document.getElementById('zoom-reset-btn');
+    const fitWidthBtn = document.getElementById('fit-width-btn');
+    const langSelect = document.getElementById('preview-lang-select');
+    const viewport = document.getElementById('preview-viewport');
+
+    if (zoomInBtn) zoomInBtn.addEventListener('click', () => this.setZoom(this.zoomLevel + 0.15));
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => this.setZoom(this.zoomLevel - 0.15));
+    if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => this.setZoom(1.0));
+    if (fitWidthBtn) fitWidthBtn.addEventListener('click', () => this.fitToWidth());
+
+    if (langSelect) {
+      langSelect.addEventListener('change', (e) => {
+        this.currentLang = e.target.value;
+        if (this.state && this.state.meta) {
+          this.state.meta.previewLanguage = e.target.value;
+          StorageManager.saveData(this.state);
+        }
+        this.render();
+      });
+    }
+
+    // Touch gesture: Pinch-to-zoom & Double-tap
+    if (viewport) {
+      let initialDistance = 0;
+      let initialZoom = 1.0;
+      let lastTapTime = 0;
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          initialDistance = Math.hypot(dx, dy);
+          initialZoom = this.zoomLevel;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - lastTapTime < 300) {
+            // Double-tap detected
+            if (Math.abs(this.zoomLevel - 1.0) < 0.15) {
+              this.fitToWidth();
+            } else {
+              this.setZoom(1.0);
+            }
+          }
+          lastTapTime = now;
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && initialDistance > 0) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const currentDistance = Math.hypot(dx, dy);
+          const scaleChange = currentDistance / initialDistance;
+          this.setZoom(initialZoom * scaleChange);
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) {
+          initialDistance = 0;
+        }
+      }, { passive: true });
+    }
+
+    // ResizeObserver for reliable tab switching & orientation changes
+    if (viewport && typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        if (viewport.clientWidth > 0 && window.innerWidth <= 1100) {
+          this.fitToWidth();
+        } else {
+          this.updateScaleWrapperDimensions();
+        }
+      });
+      ro.observe(viewport);
+    }
+
+    // Dynamic sync: match preview-viewport height exactly with form-column height on desktop
+    const formCol = document.getElementById('form-column');
+    const prevToolbar = document.querySelector('.preview-toolbar');
+    if (formCol && viewport && typeof ResizeObserver !== 'undefined') {
+      const formObserver = new ResizeObserver((entries) => {
+        if (window.innerWidth > 1100) {
+          for (const entry of entries) {
+            const formHeight = entry.contentRect.height;
+            const tbHeight = prevToolbar ? prevToolbar.offsetHeight : 42;
+            viewport.style.height = `${Math.max(500, Math.round(formHeight - tbHeight))}px`;
+          }
+        } else {
+          viewport.style.height = '';
+        }
+      });
+      formObserver.observe(formCol);
+    }
+
+    window.addEventListener('resize', () => {
+      this.updateScaleWrapperDimensions();
+      if (window.innerWidth <= 1100) {
+        if (viewport) viewport.style.height = '';
+        const prevCol = document.getElementById('preview-column');
+        if (prevCol && prevCol.classList.contains('active-tab')) {
+          this.fitToWidth();
+        }
+      }
+    });
+  }
+
+  setZoom(level) {
+    this.zoomLevel = Math.max(0.2, Math.min(2.5, level));
+    const paperContainer = document.getElementById('preview-paper-container');
+    if (paperContainer) {
+      paperContainer.style.transform = `scale(${this.zoomLevel})`;
+    }
+    this.updateScaleWrapperDimensions();
+    const zoomResetBtn = document.getElementById('zoom-reset-btn');
+    if (zoomResetBtn) {
+      zoomResetBtn.textContent = `${Math.round(this.zoomLevel * 100)}%`;
+    }
+  }
+
+  updateScaleWrapperDimensions() {
+    const wrapper = document.getElementById('paper-scale-wrapper');
+    const paperContainer = document.getElementById('preview-paper-container');
+    if (!wrapper || !paperContainer) return;
+
+    const isBilingual = (this.currentLang || '').includes('_');
+    const baseWidth = isBilingual ? 920 : 794;
+    
+    // Strategy 1: container's own scrollHeight
+    const containerHeight = paperContainer.scrollHeight || 0;
+    
+    // Strategy 2: sum individual pages (more reliable when flex stretching distorts container)
+    let pagesHeight = 0;
+    const pages = paperContainer.querySelectorAll('.a4-page');
+    pages.forEach(p => {
+      pagesHeight += Math.max(p.scrollHeight, p.offsetHeight, 1123);
+    });
+    // Add flex gaps between pages (gap: 1.75rem ≈ 28px)
+    if (pages.length > 1) {
+      pagesHeight += (pages.length - 1) * 28;
+    }
+    
+    // Take the larger measurement for safety
+    const totalHeight = Math.max(containerHeight, pagesHeight, 1500);
+
+    wrapper.style.width = `${baseWidth * this.zoomLevel}px`;
+    wrapper.style.height = `${(totalHeight * this.zoomLevel) + 120}px`;
+  }
+
+  fitToWidth() {
+    const wrapper = document.getElementById('preview-viewport');
+    if (!wrapper || wrapper.clientWidth === 0) return;
+    const isBilingual = (this.currentLang || '').includes('_');
+    const baseWidth = isBilingual ? 920 : 794;
+    const margin = window.innerWidth <= 640 ? 16 : 36;
+    const availableWidth = wrapper.clientWidth - margin;
+    if (availableWidth > 0) {
+      const targetScale = Math.min(1.05, Math.max(0.2, availableWidth / baseWidth));
+      this.setZoom(targetScale);
+    }
+  }
+
+  update(state) {
+    this.state = state;
+    this.currentLang = state.meta.previewLanguage || 'ka';
+    const langSelect = document.getElementById('preview-lang-select');
+    if (langSelect) langSelect.value = this.currentLang;
+    this.render();
+  }
+
+  render() {
+    if (!this.state || !this.templates) return;
+    const langMode = this.currentLang || 'ka';
+    const paperContainer = document.getElementById('preview-paper-container');
+    if (!paperContainer) return;
+
+    const isBilingual = langMode.includes('_');
+    paperContainer.className = isBilingual ? 'bilingual-mode' : 'single-mode';
+    paperContainer.style.width = isBilingual ? '920px' : '794px';
+
+    paperContainer.innerHTML = '';
+
+    if (isBilingual) {
+      const [lang1, lang2] = langMode.split('_');
+      this.renderBilingualAgreement(paperContainer, lang1, lang2);
+    } else {
+      this.renderSingleAgreement(paperContainer, langMode);
+    }
+
+    this.bindHighlightClickHandlers();
+
+    // Defer dimension calculation until after browser has completed layout.
+    // Double-rAF ensures the DOM is fully laid out before measuring heights.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        this.updateScaleWrapperDimensions();
+        if (window.innerWidth <= 1100) {
+          this.fitToWidth();
+        }
+        // Safety: re-measure after 300ms for late-loading fonts/content
+        setTimeout(() => this.updateScaleWrapperDimensions(), 300);
+      });
+    });
+  }
+
+  // Helper to create HTML span for missing or existing values
+  createPlaceholder(val, fallbackPath, label, lang = 'ka') {
+    const resolvedVal = resolveTextForLang(val, lang);
+    if (resolvedVal !== undefined && resolvedVal !== null && String(resolvedVal).trim() !== '') {
+      return `<span class="doc-val">${resolvedVal}</span>`;
+    }
+    const emptyNotice = lang === 'en' ? 'Click to fill: ' : (lang === 'ru' ? 'Нажмите для заполнения: ' : 'დააკლიკეთ შესავსებად: ');
+    return `<span class="doc-missing" data-focus-path="${fallbackPath}" title="${emptyNotice}${label || ''}">[ ${label || '...'} ]</span>`;
+  }
+
+  // Dynamic Clause Filter: checks if an optional clause is active
+  isClauseActive(sectionId, clauseId, data) {
+    // 1.3 Additional space
+    if (clauseId === '1.3') {
+      return data.property.has_additional_space !== false &&
+             data.property.additional_space &&
+             data.property.additional_space.trim() !== '';
+    }
+
+    // 2.3 Wire transfer fee (only if bank transfer)
+    if (clauseId === '2.3') {
+      return data.rent.payment_method !== 'cash';
+    }
+
+    const gType = data.rent.guarantee_type || 'first_last';
+
+    // 2.5: Active for first_last, deposit, first_last_deposit
+    if (clauseId === '2.5') {
+      return gType !== 'first_only';
+    }
+
+    // 2.6: Active for first_last, deposit, first_last_deposit
+    if (clauseId === '2.6') {
+      return gType !== 'first_only';
+    }
+
+    // 2.7, 2.8: Active only when there is a security deposit
+    if (['2.7', '2.8'].includes(clauseId)) {
+      return gType === 'deposit' || gType === 'first_last_deposit';
+    }
+
+    // 8.5 Retention on early exit
+    if (clauseId === '8.5') {
+      return gType !== 'first_only';
+    }
+
+    // 12.6 Public Registry Registration
+    if (clauseId === '12.6') {
+      return data.term.include_registration_clause !== false;
+    }
+
+    return true;
+  }
+
+  // Adaptive Clause Text Customizer
+  getCustomClauseText(clauseId, rawText, data, lang) {
+    const gType = data.rent.guarantee_type || 'first_last';
+
+    // 2.2 Payment Method (Bank vs Cash)
+    if (clauseId === '2.2') {
+      if (data.rent.payment_method === 'cash') {
+        if (lang === 'en') {
+          return 'Rent shall be paid in cash, confirmed by the Landlord\'s written receipt upon each payment.';
+        } else if (lang === 'ru') {
+          return 'Оплата аренды производится наличными средствами с выдачей письменной расписки Арендодателем при каждом платеже.';
+        } else {
+          return 'ქირის გადახდა ხორციელდება ნაღდი ანგარიშსწორებით, ყოველი გადახდისას გამქირავებლის მიერ ხელწერილით დადასტურებით.';
+        }
+      }
+    }
+
+    // 2.4 Initial Payment
+    if (clauseId === '2.4') {
+      if (gType === 'first_last') {
+        if (lang === 'en') {
+          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}} {{currency}}); b) Last ({{duration_months}}th) month\'s rent of the agreed term — {{currency}} {{last_month_rent}} (in words: {{last_month_rent_words}} {{currency}}).';
+        } else if (lang === 'ru') {
+          return 'При подписании настоящего Договора Арендатор оплачивает авансом: а) арендную плату за первый месяц — {{currency}} {{first_month_rent}} (прописью: {{first_month_rent_words}} {{currency}}); б) арендную плату за последний ({{duration_months}}-й) месяц согласованного срока — {{currency}} {{last_month_rent}} (прописью: {{last_month_rent_words}} {{currency}}).';
+        } else {
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}} {{currency}}); ბ) შეთანხმებული ვადის ბოლო ({{duration_months}}-ე) საანგარიშო თვის ქირას — {{currency}} {{last_month_rent}} (სიტყვიერად: {{last_month_rent_words}} {{currency}}).';
+        }
+      } else if (gType === 'first_last_deposit') {
+        if (lang === 'en') {
+          return 'Upon signing this Agreement, the Tenant pays in advance: a) First month\'s rent — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); b) Last ({{duration_months}}th) month\'s rent — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); c) Security deposit — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+        } else if (lang === 'ru') {
+          return 'При подписании настоящего Договора Арендатор оплачивает: а) арендную плату за первый месяц — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); б) аренду за последний ({{duration_months}}-й) месяц — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); в) гарантийный депозит — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+        } else {
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი წინასწარ იხდის: ა) პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} ({{first_month_rent_words}} {{currency}}); ბ) ბოლო ({{duration_months}}-ე) თვის ქირას — {{currency}} {{last_month_rent}} ({{last_month_rent_words}} {{currency}}); გ) საგარანტიო დეპოზიტს — {{currency}} {{deposit_amount}} ({{deposit_amount_words}} {{currency}}).';
+        }
+      } else if (gType === 'first_only') {
+        if (lang === 'en') {
+          return 'Upon signing this Agreement, the Tenant pays the first month\'s rent — {{currency}} {{first_month_rent}} (in words: {{first_month_rent_words}} {{currency}}).';
+        } else if (lang === 'ru') {
+          return 'При подписании настоящего Договора Арендатор оплачивает арендную плату за первый месяц — {{currency}} {{first_month_rent}} (прописью: {{first_month_rent_words}} {{currency}}).';
+        } else {
+          return 'ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის პირველი საანგარიშო თვის ქირას — {{currency}} {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}} {{currency}}).';
+        }
+      }
+    }
+
+    // 2.5 Application to final month or deposit nature
+    if (clauseId === '2.5') {
+      if (gType === 'first_last' || gType === 'first_last_deposit') {
+        if (lang === 'en') {
+          return 'The prepaid last month\'s rent shall be applied to cover the rent for the final ({{duration_months}}th) month of the agreed lease term. In said final month, the Tenant is exempt from paying rent again (except for utility expenses).';
+        } else if (lang === 'ru') {
+          return 'Предоплаченная арендная плата за последний месяц засчитывается в счет аренды за последний ({{duration_months}}-й) месяц согласованного срока. В указанный последний месяц Арендатор освобождается от повторной уплаты аренды (за исключением коммунальных услуг).';
+        } else {
+          return 'წინასწარ გადახდილი ბოლო თვის ქირა ჩაითვლება ხელშეკრულებით შეთანხმებული ვადის ბოლო ({{duration_months}}-ე) თვის ქირის საფასურად. აღნიშნულ ბოლო თვეში დამქირავებელს აღარ ეკისრება ქირის განმეორებით გადახდა (გარდა კომუნალური გადასახადებისა).';
+        }
+      }
+    }
+
+    // 2.6 Early termination penalty / refund rule
+    if (clauseId === '2.6') {
+      if (gType === 'first_last' || gType === 'first_last_deposit') {
+        if (lang === 'en') {
+          return 'If the Tenant terminates the Agreement early without cause or vacates prior to the expiration of the agreed term, the prepaid last month\'s rent shall be retained by the Landlord as a contractual penalty and is non-refundable. Conversely, if the Landlord terminates the Agreement early without Tenant\'s fault, the Landlord shall immediately refund the prepaid last month\'s rent in full to the Tenant.';
+        } else if (lang === 'ru') {
+          return 'Если Арендатор досрочно расторгает Договор без оснований или съезжает до истечения согласованного срока, предоплата за последний месяц удерживается Арендодателем в качестве штрафа и возврату не подлежит. Если же Арендодатель досрочно расторгает Договор без вины Арендатора, Арендодатель обязан немедленно и в полном объеме вернуть Арендатору предоплаченную сумму за последний месяц.';
+        } else {
+          return 'თუ დამქირავებელი ხელშეკრულებას შეწყვეტს ვადაზე ადრე უსაფუძვლოდ ან შეთანხმებული ვადის გასვლამდე დატოვებს ბინას, წინასწარ გადახდილი ბოლო თვის ქირა რჩება გამქირავებელს პირგასამტეხლოს სახით და დამქირავებელს უკან აღარ უბრუნდება. ხოლო თუ გამქირავებელი შეწყვეტს ხელშეკრულებას ვადაზე ადრე დამქირავებლის ბრალის გარეშე, გამქირავებელი ვალდებულია დამქირავებელს დაუყოვნებლივ და სრულად დაუბრუნოს ბოლო თვის წინასწარ გადახდილი თანხა.';
+        }
+      }
+    }
+
+    // 7.3 Auto-renewal disabled
+    if (clauseId === '7.3') {
+      if (data.term.auto_renewal === false) {
+        if (lang === 'en') {
+          return 'The Agreement shall terminate upon expiration of the term and is not subject to automatic renewal without mutual written agreement.';
+        } else if (lang === 'ru') {
+          return 'Договор прекращается по истечении срока и не подлежит автоматическому продлению без письменного соглашения сторон.';
+        } else {
+          return 'ხელშეკრულება წყდება ვადის გასვლისთანავე და არ ექვემდებარება ავტომატურ გაგრძელებას მხარეთა წერილობითი შეთანხმების გარეშე.';
+        }
+      }
+    }
+
+    // 8.5 Retention on exit without cause
+    if (clauseId === '8.5') {
+      if (gType === 'first_last') {
+        if (lang === 'en') {
+          return 'If the Tenant vacates the Apartment without cause or mutual agreement, or leaves without observing notice periods, the Landlord is entitled to retain the prepaid last month\'s rent in full as a contractual penalty. This does not preclude claiming other damages.';
+        } else if (lang === 'ru') {
+          return 'Если Арендатор освобождает Квартиру без законных оснований или без соблюдения сроков уведомления, Арендодатель вправе удержать предоплаченную сумму за последний месяц в качестве штрафа.';
+        } else {
+          return 'თუ დამქირავებელი ბინას გაათავისუფლებს ამ ხელშეკრულებით გათვალისწინებული საფუძვლის ან მხარეთა წერილობითი შეთანხმების გარეშე, ან დატოვებს მას შეტყობინების ვადის დაუცველად, გამქირავებელი უფლებამოსილია ბოლო თვის წინასწარ გადახდილი ქირა სრულად დაიტოვოს პირგასამტეხლოს სახით. ეს არ გამორიცხავს სხვა ზიანის ანაზღაურების მოთხოვნას.';
+        }
+      }
+    }
+
+    return rawText;
+  }
+
+  // Builds a dictionary of all template variables mapped to HTML spans for a specific language
+  buildResolvedVariables(data, lang) {
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const curr = data.rent.currency || 'GEL';
+
+    const getSymbol = (c) => c === 'USD' ? '$' : (c === 'EUR' ? '€' : '₾');
+
+    // NBG clause
+    let nbgClause = '';
+    if (curr !== 'GEL') {
+      if (lang === 'en') {
+        nbgClause = ' (payable in GEL equivalent at the official exchange rate of the National Bank of Georgia on the date of payment)';
+      } else if (lang === 'ru') {
+        nbgClause = ' (оплата производится в лари по официальному курсу Национального банка Грузии на день оплаты)';
+      } else {
+        nbgClause = ' (გადახდა ხორციელდება გადახდის დღეს საქართველოს ეროვნული ბანკის ოფიციალური გაცვლითი კურსით ექვივალენტით ლარში)';
+      }
+    }
+
+    // Utilities
+    const utilitiesMapKa = {
+      electricity: 'ელექტროენერგია', water: 'წყალი', gas: 'ბუნებრივი აირი',
+      cleaning: 'დასუფთავება', maintenance: 'სადარბაზოს მომსახურება', internet: 'ინტერნეტი', elevator: 'ლიფტი'
+    };
+    const utilitiesMapEn = {
+      electricity: 'Electricity', water: 'Water', gas: 'Gas',
+      cleaning: 'Cleaning', maintenance: 'Building Maintenance', internet: 'Internet', elevator: 'Elevator'
+    };
+    const utilitiesMapRu = {
+      electricity: 'Электричество', water: 'Вода', gas: 'Газ',
+      cleaning: 'Уборка', maintenance: 'Обслуживание подъезда', internet: 'Интернет', elevator: 'Лифт'
+    };
+    const currentUtMap = lang === 'en' ? utilitiesMapEn : (lang === 'ru' ? utilitiesMapRu : utilitiesMapKa);
+    const noneText = lang === 'en' ? 'None' : (lang === 'ru' ? 'Нет' : 'არცერთი');
+    const activeUtilities = Object.keys(data.utilities).filter(k => data.utilities[k]).map(k => currentUtMap[k]).join(', ') || noneText;
+
+    // Rules Booleans
+    const allowedText = lang === 'en' ? 'permitted' : (lang === 'ru' ? 'разрешено' : 'დაშვებულია');
+    const prohibitedText = lang === 'en' ? 'strictly prohibited' : (lang === 'ru' ? 'запрещено' : 'აკრძალულია');
+    const smokingAllowedText = lang === 'en' ? 'permitted (on balcony only)' : (lang === 'ru' ? 'разрешено (только на балконе)' : 'დაშვებულია (მხოლოდ აივანზე)');
+
+    // Registration cost bearer
+    let regCostText = '';
+    if (data.term.registration_cost_bearer === 'both') {
+      regCostText = lang === 'en' ? 'the Parties equally (50/50)' : (lang === 'ru' ? 'Стороны поровну (50/50)' : 'მხარეები თანაბრად (50/50)');
+    } else if (data.term.registration_cost_bearer === 'tenant') {
+      regCostText = lang === 'en' ? 'the Tenant' : (lang === 'ru' ? 'Арендатор' : 'დამქირავებელი');
+    } else {
+      regCostText = lang === 'en' ? 'the Landlord' : (lang === 'ru' ? 'Арендодатель' : 'გამქირავებელი');
+    }
+
+    // Included Annexes
+    const a1Text = lang === 'en' ? 'Annex No. 1 (Handover Act)' : (lang === 'ru' ? 'Приложение №1 (Акт приема-передачи)' : 'დანართი №1 (მიღება-ჩაბარების აქტი)');
+    const a2Text = lang === 'en' ? 'Annex No. 2 (Inventory List)' : (lang === 'ru' ? 'Приложение №2 (Опись имущества)' : 'დანართი №2 (ავეჯისა და ტექნიკის ნუსხა)');
+    const a3Text = lang === 'en' ? 'Annex No. 3 (Occupants List)' : (lang === 'ru' ? 'Приложение №3 (Список проживающих)' : 'დანართი №3 (მცხოვრებ პირთა ნუსხა)');
+    const incA1 = (data && data.annexes) ? (data.annexes.include_annex_1 !== false) : true;
+    const incA2 = (data && data.annexes) ? (data.annexes.include_annex_2 !== false) : true;
+    const incA3 = (data && data.annexes) ? (data.annexes.include_annex_3 !== false) : true;
+    const includedAnnexes = [
+       incA1 ? a1Text : '',
+       incA2 ? a2Text : '',
+       incA3 ? a3Text : ''
+    ].filter(Boolean).join(', ') || noneText;
+
+    const cityLabel = dict['field.city'] || 'ქალაქი';
+    const dateLabel = dict['field.agreement_date'] || 'თარიღი';
+    const addrLabel = dict['field.address'] || 'მისამართი';
+    const cadLabel = dict['field.cadastral_code'] || 'საკადასტრო კოდი';
+    const areaLabel = dict['field.area'] || 'ფართობი';
+    const roomsLabel = dict['field.rooms'] || 'ოთახები';
+    const floorLabel = dict['field.floor'] || 'სართული';
+    const addSpaceLabel = dict['field.additional_space'] || 'დამატებითი ფართი';
+    const rentLabel = dict['field.rent_amount'] || 'ქირა';
+    const payDayLabel = dict['field.payment_day'] || 'გადახდის რიცხვი';
+    const depLabel = dict['field.deposit_amount'] || 'დეპოზიტი';
+    const bankLabel = dict['field.bank_name'] || 'ბანკი';
+    const ibanLabel = dict['field.iban'] || 'IBAN';
+    const benLabel = dict['field.beneficiary'] || 'მიმღები';
+    const sDateLabel = dict['field.start_date'] || 'დაწყების თარიღი';
+    const eDateLabel = dict['field.end_date'] || 'დასრულების თარიღი';
+    const durLabel = dict['field.duration_months'] || 'ვადა';
+
+    return {
+      '{{city}}': this.createPlaceholder(data.meta.city, 'meta.city', cityLabel, lang),
+      '{{agreement_date}}': this.createPlaceholder(data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '', 'meta.agreement_date', dateLabel, lang),
+      
+      '{{address}}': this.createPlaceholder(data.property.address, 'property.address', addrLabel, lang),
+      '{{cadastral_code}}': this.createPlaceholder(data.property.cadastral_code, 'property.cadastral_code', cadLabel, lang),
+      '{{area}}': this.createPlaceholder(data.property.area, 'property.area', areaLabel, lang),
+      '{{rooms}}': this.createPlaceholder(data.property.rooms, 'property.rooms', roomsLabel, lang),
+      '{{floor}}': this.createPlaceholder(data.property.floor, 'property.floor', floorLabel, lang),
+      '{{additional_space}}': this.createPlaceholder(data.property.additional_space, 'property.additional_space', addSpaceLabel, lang),
+
+      '{{occupants_summary}}': data.occupants.map(o => resolveTextForLang(o.name, lang)).filter(Boolean).join(', ') || '-',
+
+      '{{currency}}': getSymbol(curr) + ' ' + curr,
+      '{{nbg_clause}}': nbgClause,
+
+      '{{rent_amount}}': this.createPlaceholder(data.rent.amount, 'rent.amount', rentLabel, lang),
+      '{{rent_amount_words}}': this.createPlaceholder(data.rent.amount ? numberToWords(data.rent.amount, lang) : '', 'rent.amount', '', lang),
+      '{{payment_day}}': this.createPlaceholder(data.rent.payment_day, 'rent.payment_day', payDayLabel, lang),
+      
+      '{{first_month_rent}}': this.createPlaceholder(data.rent.first_month_rent, 'rent.first_month_rent', rentLabel, lang),
+      '{{first_month_rent_words}}': this.createPlaceholder(data.rent.first_month_rent ? numberToWords(data.rent.first_month_rent, lang) : '', 'rent.first_month_rent', '', lang),
+      '{{last_month_rent}}': this.createPlaceholder(data.rent.last_month_rent || data.rent.amount, 'rent.last_month_rent', rentLabel, lang),
+      '{{last_month_rent_words}}': this.createPlaceholder((data.rent.last_month_rent || data.rent.amount) ? numberToWords(data.rent.last_month_rent || data.rent.amount, lang) : '', 'rent.last_month_rent', '', lang),
+      
+      '{{deposit_amount}}': this.createPlaceholder(data.rent.deposit_amount, 'rent.deposit_amount', depLabel, lang),
+      '{{deposit_amount_words}}': this.createPlaceholder(data.rent.deposit_amount ? numberToWords(data.rent.deposit_amount, lang) : '', 'rent.deposit_amount', '', lang),
+
+      '{{bank_name}}': this.createPlaceholder(data.rent.bank_name, 'rent.bank_name', bankLabel, lang),
+      '{{iban}}': this.createPlaceholder(data.rent.iban, 'rent.iban', ibanLabel, lang),
+      '{{beneficiary}}': this.createPlaceholder(data.rent.beneficiary, 'rent.beneficiary', benLabel, lang),
+
+      '{{start_date}}': this.createPlaceholder(data.term.start_date ? formatDate(data.term.start_date, lang) : '', 'term.start_date', sDateLabel, lang),
+      '{{end_date}}': this.createPlaceholder(data.term.end_date ? formatDate(data.term.end_date, lang) : '', 'term.end_date', eDateLabel, lang),
+      '{{duration_months}}': this.createPlaceholder(data.term.duration_months, 'term.duration_months', durLabel, lang),
+      '{{duration_months_words}}': this.createPlaceholder(data.term.duration_months ? numberToWords(data.term.duration_months, lang) : '', 'term.duration_months', '', lang),
+
+      '{{utilities_list}}': activeUtilities,
+      '{{keys_apartment}}': this.createPlaceholder(data.rules.keys_apartment, 'rules.keys_apartment', '2', lang),
+      '{{keys_building}}': this.createPlaceholder(data.rules.keys_building, 'rules.keys_building', '2', lang),
+      '{{quiet_hours}}': this.createPlaceholder(data.rules.quiet_hours, 'rules.quiet_hours', '23:00 — 08:00', lang),
+
+      '{{included_annexes_summary}}': includedAnnexes,
+
+      '{{clause_5_1_text}}': data.rules.pets_allowed ? allowedText : prohibitedText,
+      '{{clause_5_2_text}}': data.rules.smoking_allowed ? smokingAllowedText : prohibitedText,
+      '{{clause_5_3_text}}': data.rules.sublease_allowed ? allowedText : prohibitedText,
+      '{{clause_7_3_text}}': regCostText,
+      '{{clause_12_6_text}}': ' '
+    };
+  }
+
+  processTextWithVars(text, vars) {
+    if (!text) return '';
+    let output = text;
+    for (const [key, value] of Object.entries(vars)) {
+      output = output.split(key).join(value);
+    }
+    return output;
+  }
+
+  renderPartiesPreamble(data, lang, vars) {
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+
+    const lName = this.createPlaceholder(data.landlord.name, 'landlord.name', dict['field.full_name'], lang);
+    const lId = this.createPlaceholder(data.landlord.id, 'landlord.id', dict['field.personal_id'], lang);
+    const lAddr = this.createPlaceholder(data.landlord.address, 'landlord.address', dict['field.legal_address'], lang);
+    const lPhone = this.createPlaceholder(data.landlord.phone, 'landlord.phone', dict['field.phone'], lang);
+    const lEmail = this.createPlaceholder(data.landlord.email, 'landlord.email', dict['field.email'], lang);
+
+    const idLabel = lang === 'en' ? 'Personal/Passport ID' : (lang === 'ru' ? 'Личный/Паспорт №' : 'პირადი/პასპორტის №');
+    const addrLabel = lang === 'en' ? 'Address' : (lang === 'ru' ? 'Адрес' : 'მისამართი');
+    const phoneLabel = lang === 'en' ? 'Phone' : (lang === 'ru' ? 'Тел' : 'ტელ');
+    const emailLabel = lang === 'en' ? 'Email' : (lang === 'ru' ? 'Email' : 'ელფოსტა');
+
+    const tenantSummaries = data.tenants.map((t, i) => {
+      const tName = this.createPlaceholder(t.name, `tenants.${i}.name`, dict['field.full_name'], lang);
+      const tId = this.createPlaceholder(t.id, `tenants.${i}.id`, dict['field.personal_id'], lang);
+      const tAddr = this.createPlaceholder(t.address, `tenants.${i}.address`, dict['field.legal_address'], lang);
+      const tPhone = this.createPlaceholder(t.phone, `tenants.${i}.phone`, dict['field.phone'], lang);
+      const tEmail = this.createPlaceholder(t.email, `tenants.${i}.email`, dict['field.email'], lang);
+      return `<strong>${tName}</strong> (${idLabel}: ${tId}, ${addrLabel}: ${tAddr}, ${phoneLabel}: ${tPhone}, ${emailLabel}: ${tEmail})`;
+    }).join('; ');
+
+    if (lang === 'en') {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">On the one part, <strong>${lName}</strong> (${idLabel}: ${lId}, ${addrLabel}: ${lAddr}, ${phoneLabel}: ${lPhone}, ${emailLabel}: ${lEmail}), hereinafter referred to as the <strong>"Landlord"</strong>,</p>
+          <p class="clause-p">and on the other part, ${tenantSummaries}, hereinafter referred to as the <strong>"Tenant"</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">jointly referred to as the <strong>"Parties"</strong>, pursuant to the Civil Code of Georgia, hereby enter into this Agreement on the following terms:</p>
+        </div>
+      `;
+    } else if (lang === 'ru') {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">С одной стороны, <strong>${lName}</strong> (${idLabel}: ${lId}, ${addrLabel}: ${lAddr}, ${phoneLabel}: ${lPhone}, ${emailLabel}: ${lEmail}), именуемый в дальнейшем <strong>«Арендодатель»</strong>,</p>
+          <p class="clause-p">и с другой стороны, ${tenantSummaries}, именуемый в дальнейшем <strong>«Арендатор»</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">совместно именуемые <strong>«Стороны»</strong>, в соответствии с Гражданским кодексом Грузии заключили настоящий Договор о нижеследующем:</p>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">ერთის მხრივ, <strong>${lName}</strong> (${idLabel}: ${lId}, ${addrLabel}: ${lAddr}, ${phoneLabel}: ${lPhone}, ${emailLabel}: ${lEmail}), შემდგომში, ცალ-ცალკე და ერთობლივად, <strong>„გამქირავებელი“</strong>,</p>
+          <p class="clause-p">და მეორეს მხრივ, ${tenantSummaries}, შემდგომში, ცალ-ცალკე და ერთობლივად, <strong>„დამქირავებელი“</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">ხოლო ორივე ერთად — <strong>„მხარეები“</strong>, საქართველოს სამოქალაქო კოდექსის შესაბამისად ვდებთ წინამდებარე ხელშეკრულებას შემდეგ პირობებზე:</p>
+        </div>
+      `;
+    }
+  }
+
+  renderSingleAgreement(container, lang) {
+    const tmpl = this.templates[lang] || this.templates.ka;
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const vars = this.buildResolvedVariables(this.state, lang);
+
+    const mainPage = document.createElement('div');
+    mainPage.className = 'a4-page';
+
+    let html = '';
+    let secCounter = 0;
+
+    tmpl.sections.forEach(section => {
+      if (section.type === 'header') {
+        html += `
+          <div class="doc-header-block">
+            <h1 class="doc-title">${tmpl.meta.title}</h1>
+            <div class="doc-meta-row">
+              <div>${dict['field.city']}: <strong>${vars['{{city}}']}</strong></div>
+              <div>${vars['{{agreement_date}}']}</div>
+            </div>
+          </div>
+        `;
+      } else if (section.type === 'parties') {
+        html += this.renderPartiesPreamble(this.state, lang, vars);
+      } else if (section.type === 'signatures') {
+        html += this.buildSignaturesBlockHTML(this.state, lang);
+      } else if (section.type === 'section') {
+        secCounter++;
+        // Extract section number from id (e.g. section_1 -> 1)
+        const sNum = section.id.replace('section_', '') || secCounter;
+        
+        let clausesHTML = '';
+        let activeClauseIdx = 0;
+
+        section.clauses.forEach(clause => {
+          if (this.isClauseActive(section.id, clause.id, this.state)) {
+            activeClauseIdx++;
+            const displayNum = `${sNum}.${activeClauseIdx}`;
+            const customizedText = this.getCustomClauseText(clause.id, clause.text, this.state, lang);
+            const processed = this.processTextWithVars(customizedText, vars);
+            clausesHTML += `<p class="clause-p"><span class="clause-num">${displayNum}.</span> ${processed}</p>`;
+          }
+        });
+
+        if (clausesHTML !== '') {
+          html += `<div class="doc-section"><h3 class="section-title">${section.title}</h3>${clausesHTML}</div>`;
+        }
+      }
+    });
+
+    mainPage.innerHTML = html;
+    container.appendChild(mainPage);
+
+    this.renderAnnexes(container, lang);
+  }
+
+  renderBilingualAgreement(container, l1, l2) {
+    const t1 = this.templates[l1] || this.templates.ka;
+    const t2 = this.templates[l2] || (l2 === 'ru' ? this.templates.ru : this.templates.en);
+    const dict1 = UI_TRANSLATIONS[l1] || UI_TRANSLATIONS.ka;
+    const dict2 = UI_TRANSLATIONS[l2] || (l2 === 'ru' ? UI_TRANSLATIONS.ru : UI_TRANSLATIONS.en);
+
+    const vars1 = this.buildResolvedVariables(this.state, l1);
+    const vars2 = this.buildResolvedVariables(this.state, l2);
+
+    const mainPage = document.createElement('div');
+    mainPage.className = 'a4-page a4-bilingual-page';
+
+    let html = '';
+    let secCounter = 0;
+
+    t1.sections.forEach((sec1, idx) => {
+      const sec2 = t2.sections[idx] || sec1;
+      
+      if (sec1.type === 'header') {
+        html += `
+          <div class="bilingual-header-grid">
+            <div class="bi-col">
+              <h1 class="doc-title">${t1.meta.title}</h1>
+              <div class="doc-meta-row"><div>${dict1['field.city']}: <strong>${vars1['{{city}}']}</strong></div><div>${vars1['{{agreement_date}}']}</div></div>
+            </div>
+            <div class="bi-col">
+              <h1 class="doc-title">${t2.meta.title}</h1>
+              <div class="doc-meta-row"><div>${dict2['field.city']}: <strong>${vars2['{{city}}']}</strong></div><div>${vars2['{{agreement_date}}']}</div></div>
+            </div>
+          </div>
+        `;
+      } else if (sec1.type === 'parties') {
+        html += `
+          <div class="bilingual-clause-row">
+            <div class="bi-col">${this.renderPartiesPreamble(this.state, l1, vars1)}</div>
+            <div class="bi-col">${this.renderPartiesPreamble(this.state, l2, vars2)}</div>
+          </div>
+        `;
+      } else if (sec1.type === 'signatures') {
+        html += this.buildBilingualSignaturesBlock(this.state, l1, l2);
+      } else if (sec1.type === 'section') {
+        secCounter++;
+        const sNum = sec1.id.replace('section_', '') || secCounter;
+
+        let rowsHTML = '';
+        let activeClauseIdx = 0;
+
+        sec1.clauses.forEach((cl1, cidx) => {
+          if (this.isClauseActive(sec1.id, cl1.id, this.state)) {
+            activeClauseIdx++;
+            const displayNum = `${sNum}.${activeClauseIdx}`;
+            const cl2 = (sec2.clauses && sec2.clauses[cidx]) ? sec2.clauses[cidx] : cl1;
+
+            const textCustom1 = this.getCustomClauseText(cl1.id, cl1.text, this.state, l1);
+            const textCustom2 = this.getCustomClauseText(cl2.id, cl2.text, this.state, l2);
+
+            const text1 = this.processTextWithVars(textCustom1, vars1);
+            const text2 = this.processTextWithVars(textCustom2, vars2);
+
+            rowsHTML += `
+              <div class="bilingual-clause-row">
+                <div class="bi-col"><p class="clause-p"><span class="clause-num">${displayNum}.</span> ${text1}</p></div>
+                <div class="bi-col"><p class="clause-p"><span class="clause-num">${displayNum}.</span> ${text2}</p></div>
+              </div>
+            `;
+          }
+        });
+
+        if (rowsHTML !== '') {
+          html += `
+            <div class="bilingual-clause-row" style="margin-top: 15px;">
+              <div class="bi-col"><h3 class="section-title" style="margin-top:0">${sec1.title}</h3></div>
+              <div class="bi-col"><h3 class="section-title" style="margin-top:0">${sec2.title}</h3></div>
+            </div>
+            ${rowsHTML}
+          `;
+        }
+      }
+    });
+
+    mainPage.innerHTML = html;
+    container.appendChild(mainPage);
+
+    this.renderAnnexes(container, l1, true, l2);
+  }
+
+  renderAnnexes(container, lang, isBilingual = false, l2 = null) {
+    const incA1 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_1 !== false) : true;
+    const incA2 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_2 !== false) : true;
+    const incA3 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_3 !== false) : true;
+
+    if (incA1) {
+      const a1 = document.createElement('div');
+      a1.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+      a1.innerHTML = this.buildAnnex1HTML(this.state, lang, isBilingual, l2);
+      container.appendChild(a1);
+    }
+    if (incA2) {
+      const a2 = document.createElement('div');
+      a2.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+      a2.innerHTML = this.buildAnnex2HTML(this.state, lang, isBilingual, l2);
+      container.appendChild(a2);
+    }
+    if (incA3) {
+      const a3 = document.createElement('div');
+      a3.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+      a3.innerHTML = this.buildAnnex3HTML(this.state, lang, isBilingual, l2);
+      container.appendChild(a3);
+    }
+  }
+
+  // Annex 1: Handover Act
+  buildAnnex1HTML(data, lang, isBilingual = false, l2 = null) {
+    const dict1 = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const dateFormatted1 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
+    const isReturn = data.handover.act_type === 'return';
+
+    const elNum = this.createPlaceholder(data.handover.meters.electricity.number, 'handover.meters.electricity.number', '№');
+    const elRead = this.createPlaceholder(data.handover.meters.electricity.reading, 'handover.meters.electricity.reading', lang === 'en' ? 'Reading' : (lang === 'ru' ? 'Показание' : 'ჩვენება'));
+    const gasNum = this.createPlaceholder(data.handover.meters.gas.number, 'handover.meters.gas.number', '№');
+    const gasRead = this.createPlaceholder(data.handover.meters.gas.reading, 'handover.meters.gas.reading', lang === 'en' ? 'Reading' : (lang === 'ru' ? 'Показание' : 'ჩვენება'));
+    const waterNum = this.createPlaceholder(data.handover.meters.cold_water.number, 'handover.meters.cold_water.number', '№');
+    const waterRead = this.createPlaceholder(data.handover.meters.cold_water.reading, 'handover.meters.cold_water.reading', lang === 'en' ? 'Reading' : (lang === 'ru' ? 'Показание' : 'ჩვენება'));
+
+    const getTexts = (l) => {
+      const isRet = data.handover.act_type === 'return';
+      let aType = isRet ? 'ბინის დაბრუნება გამქირავებლისათვის' : 'ბინის გადაცემა დამქირავებლისათვის';
+      let title = 'ბინის მიღება-ჩაბარების აქტი';
+      let label = 'დანართი №1';
+      let aTypeLbl = 'აქტის სახე';
+      let preamble = 'მხარეები ადასტურებენ, რომ წინამდებარე აქტის შედგენისას ბინა დათვალიერდა ერთობლივად და მასში აღწერილი მდგომარეობა შეესაბამება ფაქტობრივ მდგომარეობას.';
+      let s1 = '1. მრიცხველების ჩვენებები';
+      let s2 = '2. გასაღებები და წვდომის საშუალებები';
+      let s3 = '3. გამოვლენილი ნაკლი და დაზიანება';
+      let s4 = '4. ფოტო- და ვიდეოფიქსაცია';
+      let s5 = '5. დაბრუნებისას დამატებითი პირობები';
+      let s5Text = '5.1. ავეჯი და ტექნიკა დანართი №2-ის შესაბამისად სრულად და იმავე მდგომარეობითაა დაბრუნებული ბუნებრივი ცვეთის გათვალისწინებით.';
+      let s6 = '6. დასკვნა და დადასტურება';
+      let s6Text = isRet
+        ? 'დაბრუნებისას გამქირავებელი ადასტურებს ბინის მიღებას ამ აქტში მითითებული მდგომარეობით. ფარული ნაკლის გარდა მოგვიანებით სხვა პრეტენზია დაუშვებელია.'
+        : 'გადაცემისას დამქირავებელი ადასტურებს, რომ ბინა მიიღო გამოსაყენებლად ვარგის მდგომარეობაში, ამ აქტში აღწერილი ნაკლის გათვალისწინებით.';
+      let keys = `ბინის კარის გასაღები — <strong>${data.rules.keys_apartment || 2}</strong> ცალი, სადარბაზოს/ლიფტის გასაღები — <strong>${data.rules.keys_building || 2}</strong> ცალი.`;
+      let noDef = 'ნაკლი არ გამოვლენილა.';
+      let photoTxt = (data.handover.photos && data.handover.photos.length > 0)
+        ? `აქტს ერთვის ფოტოები — ${data.handover.photos.length} ცალი. ფიქსაცია წარმოადგენს ამ აქტის განუყოფელ ნაწილს.`
+        : 'ფიქსაცია არ განხორციელებულა.';
+
+      if (l === 'en') {
+        aType = isRet ? 'Apartment Return to Landlord' : 'Apartment Delivery to Tenant';
+        title = 'Apartment Handover and Acceptance Act';
+        label = 'Annex No. 1';
+        aTypeLbl = 'Act Type';
+        preamble = 'The Parties confirm that upon drawing up this Act, the Apartment was jointly inspected and its condition corresponds to the actual status described herein.';
+        s1 = '1. Utility Meter Readings';
+        s2 = '2. Keys and Access Cards';
+        s3 = '3. Identified Defects & Damages';
+        s4 = '4. Photo & Video Evidence';
+        s5 = '5. Additional Return Conditions';
+        s5Text = '5.1. All furniture and equipment under Annex No. 2 have been returned in full and in the same condition, accounting for normal wear and tear.';
+        s6 = '6. Conclusion & Confirmation';
+        s6Text = isRet
+          ? 'Upon return, the Landlord confirms receipt of the Apartment in the condition described herein. No further claims may be made except for latent defects.'
+          : 'Upon handover, the Tenant confirms receipt of the Apartment in a usable condition subject to the defects recorded herein.';
+        keys = `Apartment door keys — <strong>${data.rules.keys_apartment || 2}</strong> pcs, building/elevator keys — <strong>${data.rules.keys_building || 2}</strong> pcs.`;
+        noDef = 'No defects identified.';
+        photoTxt = (data.handover.photos && data.handover.photos.length > 0)
+          ? `Attached photos: ${data.handover.photos.length} item(s). Forms an integral part of this Act.`
+          : 'No photos attached.';
+      } else if (l === 'ru') {
+        aType = isRet ? 'Возврат квартиры Арендодателю' : 'Передача квартиры Арендатору';
+        title = 'Акт приема-передачи жилого помещения';
+        label = 'Приложение №1';
+        aTypeLbl = 'Вид акта';
+        preamble = 'Стороны подтверждают, что при составлении настоящего Акта Квартира была совместно осмотрена, и указанное состояние соответствует фактическому.';
+        s1 = '1. Показания счетчиков';
+        s2 = '2. Ключи и средства доступа';
+        s3 = '3. Выявленные дефекты и повреждения';
+        s4 = '4. Фото- и видеофиксация';
+        s5 = '5. Дополнительные условия возврата';
+        s5Text = '5.1. Имущество по Приложению №2 возвращено полностью в надлежащем состоянии с учетом естественного износа.';
+        s6 = '6. Заключение и подтверждение';
+        s6Text = isRet
+          ? 'При возврате Арендодатель подтверждает принятие Квартиры в указанном состоянии. За исключением скрытых дефектов, последующие претензии не принимаются.'
+          : 'При передаче Арендатор подтверждает принятие Квартиры в пригодном состоянии с учетом зафиксированных дефектов.';
+        keys = `Ключи от входной двери — <strong>${data.rules.keys_apartment || 2}</strong> шт, ключи от подъезда/лифта — <strong>${data.rules.keys_building || 2}</strong> шт.`;
+        noDef = 'Дефектов не обнаружено.';
+        photoTxt = (data.handover.photos && data.handover.photos.length > 0)
+          ? `Прилагаются фотографии — ${data.handover.photos.length} шт. Фотофиксация является неотъемлемой частью Акта.`
+          : 'Фотофиксация не проводилась.';
+      }
+
+      return { aType, title, label, aTypeLbl, preamble, s1, s2, s3, s4, s5, s5Text, s6, s6Text, keys, noDef, photoTxt };
+    };
+
+    const t1 = getTexts(lang);
+    const defects1 = (data.handover.defects && data.handover.defects.length > 0)
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', lang)}</li>`).join('')
+      : `<li>${t1.noDef}</li>`;
+
+    let photosMarkup = '';
+    if (data.handover.photos && data.handover.photos.length > 0) {
+      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${p}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
+    }
+
+    if (!isBilingual || !l2) {
+      let retBlock = isReturn ? `<h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.s5}</h4><p class="clause-p">${t1.s5Text}</p>` : '';
+      return `
+        <div class="doc-header-block annex-header">
+          <div class="annex-label">${t1.label}</div>
+          <h2 class="doc-title">${t1.title}</h2>
+          <div class="doc-meta-row" style="margin-bottom: 8px;">
+            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+            <div>${dateFormatted1}</div>
+          </div>
+          <div class="doc-meta-row">
+            <div>${t1.aTypeLbl}: <strong>${t1.aType}</strong></div>
+          </div>
+        </div>
+        <p class="clause-p">${t1.preamble}</p>
+
+        <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.s1}</h4>
+        <table class="doc-table">
+          <thead>
+            <tr><th>${lang === 'en' ? 'Utility' : (lang === 'ru' ? 'Коммунальная услуга' : 'კომუნალური')}</th><th>${lang === 'en' ? 'Meter No.' : (lang === 'ru' ? '№ счетчика' : 'მრიცხველის №')}</th><th>${lang === 'en' ? 'Reading' : (lang === 'ru' ? 'Показание' : 'ჩვენება')}</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>💡 ${lang === 'en' ? 'Electricity' : (lang === 'ru' ? 'Электричество' : 'ელექტროენერგია')}</td><td>${elNum}</td><td>${elRead}</td></tr>
+            <tr><td>🔥 ${lang === 'en' ? 'Natural Gas' : (lang === 'ru' ? 'Природный газ' : 'ბუნებრივი აირი')}</td><td>${gasNum}</td><td>${gasRead}</td></tr>
+            <tr><td>💧 ${lang === 'en' ? 'Cold Water' : (lang === 'ru' ? 'Холодная вода' : 'ცივი წყალი')}</td><td>${waterNum}</td><td>${waterRead}</td></tr>
+          </tbody>
+        </table>
+
+        <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.s2}</h4>
+        <p class="clause-p">${t1.keys}</p>
+
+        <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.s3}</h4>
+        <ul class="doc-list" style="margin-bottom:0">${defects1}</ul>
+
+        <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.s4}</h4>
+        <p class="clause-p">${t1.photoTxt}</p>
+        ${photosMarkup}
+
+        ${retBlock}
+
+        <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.s6}</h4>
+        <p class="clause-p">${t1.s6Text}</p>
+
+        ${this.buildSignaturesBlockHTML(data, lang)}
+      `;
+    }
+
+    // Bilingual Annex 1
+    const t2 = getTexts(l2);
+    const dict2 = UI_TRANSLATIONS[l2] || UI_TRANSLATIONS.en;
+    const dateFormatted2 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, l2) : '';
+    const defects2 = (data.handover.defects && data.handover.defects.length > 0)
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', l2)}</li>`).join('')
+      : `<li>${t2.noDef}</li>`;
+
+    let retBlockBi = isReturn ? `
+      <div class="bilingual-clause-row" style="margin-top: 12px;">
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.s5}</h4><p class="clause-p">${t1.s5Text}</p></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.s5}</h4><p class="clause-p">${t2.s5Text}</p></div>
+      </div>
+    ` : '';
+
+    const elLabelBi = l2 === 'ru' ? '💡 ელექტროენერგია / Электричество' : '💡 ელექტროენერგია / Electricity';
+    const gasLabelBi = l2 === 'ru' ? '🔥 ბუნებრივი აირი / Природный газ' : '🔥 ბუნებრივი აირი / Natural Gas';
+    const waterLabelBi = l2 === 'ru' ? '💧 ცივი წყალი / Холодная вода' : '💧 ცივი წყალი / Cold Water';
+    const colUtilBi = l2 === 'ru' ? 'კომუნალური / Услуга' : 'კომუნალური / Utility';
+    const colNumBi = l2 === 'ru' ? 'მრიცხველის № / № счетчика' : 'მრიცხველის № / Meter No.';
+    const colReadBi = l2 === 'ru' ? 'ჩვენება / Показание' : 'ჩვენება / Reading';
+
+    return `
+      <div class="bilingual-header-grid annex-header">
+        <div class="bi-col">
+          <div class="annex-label">${t1.label}</div>
+          <h2 class="doc-title">${t1.title}</h2>
+          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div><div>${dateFormatted1}</div></div>
+          <div class="doc-meta-row"><div>${t1.aTypeLbl}: <strong>${t1.aType}</strong></div></div>
+        </div>
+        <div class="bi-col">
+          <div class="annex-label">${t2.label}</div>
+          <h2 class="doc-title">${t2.title}</h2>
+          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${resolveTextForLang(data.property.address, l2) || '...'}</strong></div><div>${dateFormatted2}</div></div>
+          <div class="doc-meta-row"><div>${t2.aTypeLbl}: <strong>${t2.aType}</strong></div></div>
+        </div>
+      </div>
+
+      <div class="bilingual-clause-row">
+        <div class="bi-col"><p class="clause-p">${t1.preamble}</p></div>
+        <div class="bi-col"><p class="clause-p">${t2.preamble}</p></div>
+      </div>
+
+      <div class="bilingual-clause-row" style="margin-top: 10px;">
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.s1}</h4></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.s1}</h4></div>
+      </div>
+      <table class="doc-table">
+        <thead>
+          <tr><th>${colUtilBi}</th><th>${colNumBi}</th><th>${colReadBi}</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>${elLabelBi}</td><td>${elNum}</td><td>${elRead}</td></tr>
+          <tr><td>${gasLabelBi}</td><td>${gasNum}</td><td>${gasRead}</td></tr>
+          <tr><td>${waterLabelBi}</td><td>${waterNum}</td><td>${waterRead}</td></tr>
+        </tbody>
+      </table>
+
+      <div class="bilingual-clause-row" style="margin-top: 12px;">
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.s2}</h4><p class="clause-p">${t1.keys}</p></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.s2}</h4><p class="clause-p">${t2.keys}</p></div>
+      </div>
+
+      <div class="bilingual-clause-row" style="margin-top: 12px;">
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.s3}</h4><ul class="doc-list" style="margin-bottom:0">${defects1}</ul></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.s3}</h4><ul class="doc-list" style="margin-bottom:0">${defects2}</ul></div>
+      </div>
+
+      <div class="bilingual-clause-row" style="margin-top: 12px;">
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.s4}</h4><p class="clause-p">${t1.photoTxt}</p></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.s4}</h4><p class="clause-p">${t2.photoTxt}</p></div>
+      </div>
+      ${photosMarkup}
+
+      ${retBlockBi}
+
+      <div class="bilingual-clause-row" style="margin-top: 12px;">
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.s6}</h4><p class="clause-p">${t1.s6Text}</p></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.s6}</h4><p class="clause-p">${t2.s6Text}</p></div>
+      </div>
+
+      ${this.buildBilingualSignaturesBlock(data, lang, l2)}
+    `;
+  }
+
+  // Annex 2: Inventory List
+  buildAnnex2HTML(data, lang, isBilingual = false, l2 = null) {
+    const dict1 = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const items = (data.inventory || []).filter(item => item.description && item.description.trim() !== '');
+
+    const getCondText = (c, l) => {
+      if (l === 'en') {
+        if (c === 'new') return 'New';
+        if (c === 'fair') return 'Fair';
+        return 'Good';
+      } else if (l === 'ru') {
+        if (c === 'new') return 'Новое';
+        if (c === 'fair') return 'Удовл.';
+        return 'Хорошее';
+      } else {
+        if (c === 'new') return 'ახალი';
+        if (c === 'fair') return 'დამაკმაყოფილებელი';
+        return 'კარგი';
+      }
+    };
+
+    const getNotes = (l) => {
+      if (l === 'en') {
+        return {
+          label: 'Annex No. 2',
+          title: 'Furniture & Equipment Inventory List',
+          heading: 'Notes',
+          n1: '1. Items listed herein are transferred for temporary use and shall be returned upon expiration or termination of the Agreement.',
+          n2: '2. Any unlisted item brought into the Apartment is deemed the Tenant\'s property unless otherwise agreed in writing.',
+          empty: 'Inventory list is empty'
+        };
+      } else if (l === 'ru') {
+        return {
+          label: 'Приложение №2',
+          title: 'Опись мебели и техники',
+          heading: 'Примечания',
+          n1: '1. Указанное имущество передается во временное пользование и подлежит возврату при прекращении Договора.',
+          n2: '2. Не внесенное в опись имущество считается собственностью Арендатора, если не доказано иное.',
+          empty: 'Опись пуста'
+        };
+      } else {
+        return {
+          label: 'დანართი №2',
+          title: 'ავეჯისა და ტექნიკის ნუსხა',
+          heading: 'შენიშვნები',
+          n1: '1. ნუსხაში შეტანილი ნივთები გადაეცემა დამქირავებელს დროებით სარგებლობაში და ხელშეკრულების ვადის გასვლის ან შეწყვეტისას უბრუნდება გამქირავებელს.',
+          n2: '2. ნუსხაში არშეტანილი ნივთი დამქირავებლის საკუთრებად ითვლება, თუ გამქირავებელი წერილობით სხვა რამეს არ დაადასტურებს.',
+          empty: 'ნუსხა ცარიელია'
+        };
+      }
+    };
+
+    const t1 = getNotes(lang);
+
+    if (!isBilingual || !l2) {
+      let rows = items.map((item, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${resolveTextForLang(item.description || '', lang)}</strong></td>
+          <td>${item.quantity || '1'}</td>
+          <td>${item.serial || '—'}</td>
+          <td>${getCondText(item.condition, lang)}</td>
+          <td>${resolveTextForLang(item.note || '—', lang)}</td>
+        </tr>
+      `).join('');
+
+      if (rows === '') {
+        rows = `<tr><td colspan="6" style="text-align:center;">${t1.empty}</td></tr>`;
+      }
+
+      return `
+        <div class="doc-header-block annex-header">
+          <div class="annex-label">${t1.label}</div>
+          <h2 class="doc-title">${t1.title}</h2>
+          <div class="doc-meta-row">
+            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+          </div>
+        </div>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 25px;">№</th>
+              <th>${lang === 'en' ? 'Item Description' : (lang === 'ru' ? 'Наименование' : 'დასახელება')}</th>
+              <th style="width: 40px;">${lang === 'en' ? 'Qty' : (lang === 'ru' ? 'Кол.' : 'რაოდ.')}</th>
+              <th>${lang === 'en' ? 'Serial / Model No.' : (lang === 'ru' ? 'Серийный / Инв. №' : 'სერიული / ინვ. ნომერი')}</th>
+              <th style="width: 90px;">${lang === 'en' ? 'Condition' : (lang === 'ru' ? 'Состояние' : 'მდგომარეობა')}</th>
+              <th>${lang === 'en' ? 'Remarks' : (lang === 'ru' ? 'Примечание' : 'შენიშვნა')}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.heading}</h4>
+        <p class="clause-p">${t1.n1}<br>${t1.n2}</p>
+        ${this.buildSignaturesBlockHTML(data, lang)}
+      `;
+    }
+
+    // Bilingual Annex 2
+    const t2 = getNotes(l2);
+    const dict2 = UI_TRANSLATIONS[l2] || UI_TRANSLATIONS.en;
+
+    let rowsBi = items.map((item, i) => {
+      const desc1 = resolveTextForLang(item.description || '', lang);
+      const desc2 = resolveTextForLang(item.description || '', l2);
+      const descBi = desc1 === desc2 ? desc1 : `${desc1} / ${desc2}`;
+      const c1 = getCondText(item.condition, lang);
+      const c2 = getCondText(item.condition, l2);
+      const condBi = c1 === c2 ? c1 : `${c1} / ${c2}`;
+      const note1 = resolveTextForLang(item.note || '—', lang);
+      const note2 = resolveTextForLang(item.note || '—', l2);
+      const noteBi = (note1 === '—' && note2 === '—') ? '—' : (note1 === note2 ? note1 : `${note1} / ${note2}`);
+      return `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${descBi}</strong></td>
+          <td>${item.quantity || '1'}</td>
+          <td>${item.serial || '—'}</td>
+          <td>${condBi}</td>
+          <td>${noteBi}</td>
+        </tr>
+      `;
+    }).join('');
+
+    if (rowsBi === '') {
+      rowsBi = `<tr><td colspan="6" style="text-align:center;">${t1.empty} / ${t2.empty}</td></tr>`;
+    }
+
+    const colItemBi = l2 === 'ru' ? 'დასახელება / Наименование' : 'დასახელება / Item Description';
+    const colQtyBi = l2 === 'ru' ? 'რაოდ. / Кол.' : 'რაოდ. / Qty';
+    const colSerialBi = l2 === 'ru' ? 'სერიული № / Серийный №' : 'სერიული № / Serial No.';
+    const colCondBi = l2 === 'ru' ? 'მდგომარეობა / Состояние' : 'მდგომარეობა / Condition';
+    const colNoteBi = l2 === 'ru' ? 'შენიშვნა / Примечание' : 'შენიშვნა / Remarks';
+
+    return `
+      <div class="bilingual-header-grid annex-header">
+        <div class="bi-col">
+          <div class="annex-label">${t1.label}</div>
+          <h2 class="doc-title">${t1.title}</h2>
+          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div></div>
+        </div>
+        <div class="bi-col">
+          <div class="annex-label">${t2.label}</div>
+          <h2 class="doc-title">${t2.title}</h2>
+          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${resolveTextForLang(data.property.address, l2) || '...'}</strong></div></div>
+        </div>
+      </div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 25px;">№</th>
+            <th>${colItemBi}</th>
+            <th style="width: 50px;">${colQtyBi}</th>
+            <th>${colSerialBi}</th>
+            <th style="width: 120px;">${colCondBi}</th>
+            <th>${colNoteBi}</th>
+          </tr>
+        </thead>
+        <tbody>${rowsBi}</tbody>
+      </table>
+      <div class="bilingual-clause-row" style="margin-top: 14px;">
+        <div class="bi-col">
+          <h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.heading}</h4>
+          <p class="clause-p">${t1.n1}<br>${t1.n2}</p>
+        </div>
+        <div class="bi-col">
+          <h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.heading}</h4>
+          <p class="clause-p">${t2.n1}<br>${t2.n2}</p>
+        </div>
+      </div>
+      ${this.buildBilingualSignaturesBlock(data, lang, l2)}
+    `;
+  }
+
+  // Annex 3: Occupants List
+  buildAnnex3HTML(data, lang, isBilingual = false, l2 = null) {
+    const dict1 = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const occupants = (data.occupants || []).filter(o => o.name && o.name.trim() !== '');
+
+    const getTexts = (l) => {
+      if (l === 'en') {
+        return {
+          label: 'Annex No. 3',
+          title: 'Permitted Occupants List',
+          preamble: 'The Parties confirm that only the persons listed below are entitled to permanently reside in the Apartment. Hosting any other person permanently or for more than 7 consecutive calendar days requires prior written consent of the Landlord.',
+          termsHeading: 'Additional Terms',
+          t1: '1. Adult persons listed herein who execute the Agreement as Tenants are solidarily (jointly and severally) liable to the Landlord.',
+          t2: '2. Presence of minors does not impose direct contractual liability on them; liability remains with the Tenant.',
+          empty: 'No additional occupants listed',
+          colName: 'Full Name',
+          colId: 'ID / Passport No.',
+          colRel: 'Relationship'
+        };
+      } else if (l === 'ru') {
+        return {
+          label: 'Приложение №3',
+          title: 'Список проживающих лиц',
+          preamble: 'Стороны подтверждают, что право постоянного проживания в Квартире имеют только указанные ниже лица. Проживание иных лиц свыше 7 дней подряд допускается только с письменного согласия Арендодателя.',
+          termsHeading: 'Дополнительные условия',
+          t1: '1. Совершеннолетние лица, подписавшие Договор как Арендаторы, несут солидарную ответственность перед Арендодателем.',
+          t2: '2. Наличие несовершеннолетних лиц не возлагает на них договорную ответственность; ответственность несет Арендатор.',
+          empty: 'Дополнительные проживающие не указаны',
+          colName: 'Ф.И.О.',
+          colId: 'Личный / Паспорт №',
+          colRel: 'Отношение к Арендатору'
+        };
+      } else {
+        return {
+          label: 'დანართი №3',
+          title: 'მცხოვრებ პირთა ნუსხა',
+          preamble: 'მხარეები ადასტურებენ, რომ ბინაში მუდმივად ცხოვრების უფლება აქვთ მხოლოდ ქვემოთ მითითებულ პირებს. სხვა პირის მუდმივად ან 7 (შვიდ) ზედიზედ კალენდარულ დღეზე მეტი ვადით განთავსება დასაშვებია მხოლოდ გამქირავებლის წინასწარი წერილობითი თანხმობით.',
+          termsHeading: 'დამატებითი პირობები',
+          t1: '1. ნუსხაში მითითებული სრულწლოვანი პირები, რომლებიც ამავე დროს ხელშეკრულებას ხელს აწერენ როგორც დამქირავებელი, გამქირავებლის წინაშე სოლიდარულად აგებენ პასუხს.',
+          t2: '2. ნუსხაში მითითებული არასრულწლოვანის ყოფნა არ აკისრებს მას სახელშეკრულებო პასუხისმგებლობას; პასუხს აგებს დამქირავებელი.',
+          empty: 'დამატებითი მცხოვრები პირები არ არის',
+          colName: 'სახელი, გვარი',
+          colId: 'პ/ნ ან პასპორტი',
+          colRel: 'კავშირი დამქირავებელთან'
+        };
+      }
+    };
+
+    const t1 = getTexts(lang);
+
+    if (!isBilingual || !l2) {
+      let rows = occupants.map((occ, i) => `
+        <tr><td>${i + 1}</td><td><strong>${resolveTextForLang(occ.name || '', lang)}</strong></td><td>${occ.id || '—'}</td><td>${resolveTextForLang(occ.rel || '—', lang)}</td></tr>
+      `).join('');
+
+      if (rows === '') {
+        rows = `<tr><td colspan="4" style="text-align:center;">${t1.empty}</td></tr>`;
+      }
+
+      return `
+        <div class="doc-header-block annex-header">
+          <div class="annex-label">${t1.label}</div>
+          <h2 class="doc-title">${t1.title}</h2>
+          <div class="doc-meta-row">
+            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+          </div>
+        </div>
+        <p class="clause-p">${t1.preamble}</p>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 30px;">№</th>
+              <th>${t1.colName}</th>
+              <th>${t1.colId}</th>
+              <th>${t1.colRel}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">${t1.termsHeading}</h4>
+        <p class="clause-p">${t1.t1}<br>${t1.t2}</p>
+        ${this.buildSignaturesBlockHTML(data, lang)}
+      `;
+    }
+
+    // Bilingual Annex 3
+    const t2 = getTexts(l2);
+    const dict2 = UI_TRANSLATIONS[l2] || UI_TRANSLATIONS.en;
+
+    let rowsBi = occupants.map((occ, i) => {
+      const name1 = resolveTextForLang(occ.name || '', lang);
+      const name2 = resolveTextForLang(occ.name || '', l2);
+      const nameBi = name1 === name2 ? name1 : `${name1} / ${name2}`;
+      const rel1 = resolveTextForLang(occ.rel || '—', lang);
+      const rel2 = resolveTextForLang(occ.rel || '—', l2);
+      const relBi = (rel1 === '—' && rel2 === '—') ? '—' : (rel1 === rel2 ? rel1 : `${rel1} / ${rel2}`);
+      return `
+      <tr><td>${i + 1}</td><td><strong>${nameBi}</strong></td><td>${occ.id || '—'}</td><td>${relBi}</td></tr>
+    `;
+    }).join('');
+
+    if (rowsBi === '') {
+      rowsBi = `<tr><td colspan="4" style="text-align:center;">${t1.empty} / ${t2.empty}</td></tr>`;
+    }
+
+    const colNameBi = `${t1.colName} / ${t2.colName}`;
+    const colIdBi = `${t1.colId} / ${t2.colId}`;
+    const colRelBi = `${t1.colRel} / ${t2.colRel}`;
+
+    return `
+      <div class="bilingual-header-grid annex-header">
+        <div class="bi-col">
+          <div class="annex-label">${t1.label}</div>
+          <h2 class="doc-title">${t1.title}</h2>
+          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${data.property.address || '...'}</strong></div></div>
+        </div>
+        <div class="bi-col">
+          <div class="annex-label">${t2.label}</div>
+          <h2 class="doc-title">${t2.title}</h2>
+          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${data.property.address || '...'}</strong></div></div>
+        </div>
+      </div>
+      <div class="bilingual-clause-row">
+        <div class="bi-col"><p class="clause-p">${t1.preamble}</p></div>
+        <div class="bi-col"><p class="clause-p">${t2.preamble}</p></div>
+      </div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 30px;">№</th>
+            <th>${colNameBi}</th>
+            <th>${colIdBi}</th>
+            <th>${colRelBi}</th>
+          </tr>
+        </thead>
+        <tbody>${rowsBi}</tbody>
+      </table>
+      <div class="bilingual-clause-row" style="margin-top: 14px;">
+        <div class="bi-col">
+          <h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t1.termsHeading}</h4>
+          <p class="clause-p">${t1.t1}<br>${t1.t2}</p>
+        </div>
+        <div class="bi-col">
+          <h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${t2.termsHeading}</h4>
+          <p class="clause-p">${t2.t1}<br>${t2.t2}</p>
+        </div>
+      </div>
+      ${this.buildBilingualSignaturesBlock(data, lang, l2)}
+    `;
+  }
+
+  buildSignaturesBlockHTML(data, lang) {
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+
+    const landlordSig = data.landlord.signature
+      ? `<img src="${data.landlord.signature}" class="sig-img" alt="Landlord Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const tenantsSigBlocks = data.tenants.map((t, idx) => {
+      const sigContent = t.signature
+        ? `<img src="${t.signature}" class="sig-img" alt="Tenant Signature" />`
+        : `<div class="sig-line"></div>`;
+      const label = data.tenants.length > 1 ? `${dict['sig.tenant_sign']} #${idx + 1}` : dict['sig.tenant_sign'];
+      return `
+        <div class="sig-box">
+          <div class="sig-title">${label}</div>
+          <div class="sig-name"><strong>${resolveTextForLang(t.name, lang) || '...'}</strong> (ID: ${t.id || '...'})</div>
+          <div class="sig-space">${sigContent}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="doc-signatures-container">
+        <div class="sig-box">
+          <div class="sig-title">${dict['sig.landlord_sign']}</div>
+          <div class="sig-name"><strong>${resolveTextForLang(data.landlord.name, lang) || '...'}</strong> (ID: ${data.landlord.id || '...'})</div>
+          <div class="sig-space">${landlordSig}</div>
+        </div>
+        ${tenantsSigBlocks}
+      </div>
+    `;
+  }
+
+  buildBilingualSignaturesBlock(data, l1, l2) {
+    const dict1 = UI_TRANSLATIONS[l1] || UI_TRANSLATIONS.ka;
+    const dict2 = UI_TRANSLATIONS[l2] || (l2 === 'ru' ? UI_TRANSLATIONS.ru : UI_TRANSLATIONS.en);
+
+    const landlordSig = data.landlord.signature
+      ? `<img src="${data.landlord.signature}" class="sig-img" alt="Landlord Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const lName1 = resolveTextForLang(data.landlord.name, l1) || '...';
+    const lName2 = resolveTextForLang(data.landlord.name, l2) || '...';
+    const lNameBi = (l1 === l2 || lName1 === lName2) ? lName1 : `${lName1} / ${lName2}`;
+
+    const tenantsSigBlocks = data.tenants.map((t, idx) => {
+      const sigContent = t.signature
+        ? `<img src="${t.signature}" class="sig-img" alt="Tenant Signature" />`
+        : `<div class="sig-line"></div>`;
+      const label1 = data.tenants.length > 1 ? `${dict1['sig.tenant_sign']} #${idx + 1}` : dict1['sig.tenant_sign'];
+      const label2 = data.tenants.length > 1 ? `${dict2['sig.tenant_sign']} #${idx + 1}` : dict2['sig.tenant_sign'];
+      const tName1 = resolveTextForLang(t.name, l1) || '...';
+      const tName2 = resolveTextForLang(t.name, l2) || '...';
+      const tNameBi = (l1 === l2 || tName1 === tName2) ? tName1 : `${tName1} / ${tName2}`;
+      return `
+        <div class="sig-box">
+          <div class="sig-title">${label1} / ${label2}</div>
+          <div class="sig-name"><strong>${tNameBi}</strong> (ID: ${t.id || '...'})</div>
+          <div class="sig-space">${sigContent}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="doc-signatures-container" style="margin-top: 35px;">
+        <div class="sig-box">
+          <div class="sig-title">${dict1['sig.landlord_sign']} / ${dict2['sig.landlord_sign']}</div>
+          <div class="sig-name"><strong>${lNameBi}</strong> (ID: ${data.landlord.id || '...'})</div>
+          <div class="sig-space">${landlordSig}</div>
+        </div>
+        ${tenantsSigBlocks}
+      </div>
+    `;
+  }
+
+  bindHighlightClickHandlers() {
+    const missingPills = document.querySelectorAll('.doc-missing');
+    missingPills.forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        const path = e.currentTarget.getAttribute('data-focus-path');
+        if (!path) return;
+        const targetInput = document.querySelector(`[data-path="${path}"]`);
+        if (targetInput) {
+          const accItem = targetInput.closest('.accordion-item');
+          if (accItem && !accItem.classList.contains('open')) {
+            accItem.classList.add('open');
+          }
+          targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetInput.focus();
+          targetInput.classList.add('input-highlight-flash');
+          setTimeout(() => targetInput.classList.remove('input-highlight-flash'), 1500);
+        }
+      });
+    });
+  }
+}

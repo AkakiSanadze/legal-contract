@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>LegalTech — პროექტის შესახებ და FAQ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="standalone-page-body">
+
+  <div class="standalone-container">
+    <!-- Standalone Page Header -->
+    <header class="standalone-header">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <a href="index.html" class="standalone-back-btn" title="გენერატორში დაბრუნება">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span data-i18n="nav.back_to_app">← გენერატორი</span>
+        </a>
+        <div class="brand-area" style="display:flex;align-items:center;gap:0.4rem;">
+          <div class="logo-badge" style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--accent-blue);color:#fff;border-radius:6px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <strong style="font-size:1.05rem;font-weight:800;color:var(--text-main);">LegalTech</strong>
+          <span class="version-tag">2.5 Pro</span>
+        </div>
+      </div>
+
+      <div class="header-actions" style="display:flex;gap:0.4rem;align-items:center;">
+        <!-- Theme Selector -->
+        <select id="standalone-theme-select" class="header-select theme-select" aria-label="თემა">
+          <option value="system">💻 სისტემური</option>
+          <option value="light">☀️ ღია</option>
+          <option value="dark">🌙 მუქი</option>
+        </select>
+
+        <!-- UI Language Selector -->
+        <select id="standalone-lang-select" class="header-select" aria-label="UI Language">
+          <option value="ka">🇬🇪 KA</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="ru">🇷🇺 RU</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+      <div class="about-hero-top">
+        <div class="about-hero-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+        <div class="about-hero-title-wrap">
+          <h1 data-i18n="about.hero_title" style="font-size:1.35rem;font-weight:800;color:var(--text-main);margin:0;">საცხოვრებელი ბინის ქირავნობის იურიდიული ხელსაწყო</h1>
+          <div class="about-badge-row" style="margin-top:0.4rem;">
+            <span class="about-badge" data-i18n="about.badge_offline">🔒 100% ლოკალური & Offline</span>
+            <span class="about-badge" data-i18n="about.badge_law">⚖️ საქართველოს სამოქალაქო კოდექსი</span>
+            <span class="about-badge" data-i18n="about.badge_bilingual">🌐 ორენოვანი (GE / EN / RU)</span>
+            <span class="about-badge" data-i18n="about.badge_export">📄 PDF / Word / ბეჭდვა</span>
+          </div>
+        </div>
+      </div>
+      <p class="about-hero-subtitle" data-i18n="about.hero_subtitle" style="font-size:0.92rem;line-height:1.55;">LegalTech არის დამოუკიდებელი, პროფესიონალური იურიდიული პლატფორმა, რომელიც უზრუნველყოფს საქართველოს სამოქალაქო კოდექსთან სრულად შესაბამისი ქირავნობის ხელშეკრულებების, მიღება-ჩაბარების აქტებისა და ინვენტარის ნუსხის მომენტალურ გენერაციას.</p>
+    </section>
+
+    <!-- Key Capabilities Grid -->
+    <section>
+      <h2 class="about-section-heading" data-i18n="about.features_title" style="font-size:1.1rem;margin-bottom:0.75rem;">პროდუქტის ძირითადი შესაძლებლობები</h2>
+      <div class="about-features-grid">
+        <div class="about-feature-card">
+          <span class="feature-icon-badge">⚖️</span>
+          <h3 class="feature-card-title" data-i18n="about.feat1_title">იურიდიული სიზუსტე & დაცულობა</h3>
+          <p class="feature-card-desc" data-i18n="about.feat1_desc">12-მუხლიანი სრულფასოვანი ხელშეკრულება, შემუშავებული ქართული სამართლებრივი პრაქტიკისა და სამოქალაქო კოდექსის (531–575 მუხლები) საფუძველზე.</p>
+        </div>
+        <div class="about-feature-card">
+          <span class="feature-icon-badge">🌐</span>
+          <h3 class="feature-card-title" data-i18n="about.feat2_title">ორენოვანი (Bilingual) დოკუმენტები</h3>
+          <p class="feature-card-desc" data-i18n="about.feat2_desc">ქართულ-ინგლისური და ქართულ-რუსული პარალელური სვეტები უცხოელ დამქირავებლებთან ურთიერთობისთვის (ქართული ტექსტის იურიდიული უპირატესობით).</p>
+        </div>
+        <div class="about-feature-card">
+          <span class="feature-icon-badge">📷</span>
+          <h3 class="feature-card-title" data-i18n="about.feat3_title">3 ინტეგრირებული დანართი & ფოტოფიქსაცია</h3>
+          <p class="feature-card-desc" data-i18n="about.feat3_desc">დანართი №1 (მიღება-ჩაბარება & მრიცხველები), დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) და დანართი №3 (მცხოვრებ პირთა ნუსხა) ფოტოფიქსაციით.</p>
+        </div>
+        <div class="about-feature-card">
+          <span class="feature-icon-badge">🔒</span>
+          <h3 class="feature-card-title" data-i18n="about.feat4_title">სრული პრივატულობა (Client-Side)</h3>
+          <p class="feature-card-desc" data-i18n="about.feat4_desc">არცერთი პერსონალური მონაცემი, პირადი ნომერი თუ ხელმოწერა არ იგზავნება სერვერზე. ყველაფერი მუშავდება მხოლოდ თქვენს ბრაუზერში.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Working Principle -->
+    <section>
+      <h2 class="about-section-heading" data-i18n="about.principle_title" style="font-size:1.1rem;margin-bottom:0.75rem;">როგორ მუშაობს LegalTech? (მუშაობის პრინციპი)</h2>
+      <div class="workflow-steps-list">
+        <div class="workflow-step-card">
+          <div class="step-num-badge">1</div>
+          <div class="step-info-body">
+            <h3 class="step-title" data-i18n="about.step1_title">1. მონაცემთა შეყვანა & პრესეტები</h3>
+            <p class="step-desc" data-i18n="about.step1_desc">შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების (ვაკე/პრემიუმი, სტანდარტული, სტუდენტური) გამოყენებით.</p>
+          </div>
+        </div>
+        <div class="workflow-step-card">
+          <div class="step-num-badge">2</div>
+          <div class="step-info-body">
+            <h3 class="step-title" data-i18n="about.step2_title">2. Live Real-Time Preview</h3>
+            <p class="step-desc" data-i18n="about.step2_desc">თითოეული სიმბოლო და არჩევანი რეალურ დროში აისახება A4 სტანდარტის ოფიციალურ დოკუმენტზე მარჯვენა პანელში.</p>
+          </div>
+        </div>
+        <div class="workflow-step-card">
+          <div class="step-num-badge">3</div>
+          <div class="step-info-body">
+            <h3 class="step-title" data-i18n="about.step3_title">3. ენისა და ვალუტის მორგება</h3>
+            <p class="step-desc" data-i18n="about.step3_desc">აირჩიეთ სასურველი ენა (ქართული, ინგლისური, რუსული ან ორენოვანი) და ვალუტა (GEL, USD, EUR სებ-ის კურსის ოფიციალური დათქმით).</p>
+          </div>
+        </div>
+        <div class="workflow-step-card">
+          <div class="step-num-badge">4</div>
+          <div class="step-info-body">
+            <h3 class="step-title" data-i18n="about.step4_title">4. 3 დანართი & ფოტოფიქსაცია</h3>
+            <p class="step-desc" data-i18n="about.step4_desc">საჭიროების მიხედვით ჩართეთ დანართი №1 (მიღება-ჩაბარება), დანართი №2 (ინვენტარის ნუსხა) და დანართი №3 (მცხოვრებ პირთა სია).</p>
+          </div>
+        </div>
+        <div class="workflow-step-card">
+          <div class="step-num-badge">5</div>
+          <div class="step-info-body">
+            <h3 class="step-title" data-i18n="about.step5_title">5. ხელმოწერა, დრაფტები & ექსპორტი</h3>
+            <p class="step-desc" data-i18n="about.step5_desc">დააფიქსირეთ ელექტრონული ხელმოწერა სენსორით ან მაუსით, შეინახეთ მრავალი დრაფტი, დაბეჭდეთ, ჩამოტვირთეთ PDF ან Word (.docx) და გააზიარეთ დაშიფრული ბმულით.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Box -->
+    <div class="about-privacy-box">
+      <div class="privacy-icon">🛡️</div>
+      <div class="privacy-content">
+        <h3 data-i18n="about.privacy_title" style="font-size:0.92rem;font-weight:700;color:#059669;margin:0 0 0.3rem 0;">კონფიდენციალურობის გარანტია</h3>
+        <p data-i18n="about.privacy_text" style="font-size:0.82rem;line-height:1.45;color:var(--text-muted);margin:0;">LegalTech შექმნილია პრინციპით „Privacy-First“. აპლიკაცია არის სრულად Offline-First (PWA). მონაცემები ინახება მხოლოდ თქვენს მოწყობილობაზე (Local Storage) და არ გადაეცემა მესამე პირებს.</p>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section style="display:flex;flex-direction:column;gap:1rem;margin-top:0.5rem;">
+      <div>
+        <h2 class="about-section-heading" data-i18n="about.tab_faq" style="font-size:1.15rem;margin-bottom:0.35rem;">❓ ხშირად დასმული კითხვები (FAQ)</h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">პასუხები ყველაზე მნიშვნელოვან იურიდიულ, ფინანსურ და ტექნიკურ კითხვებზე</p>
+      </div>
+
+      <!-- FAQ Search & Filter -->
+      <div style="display:flex;flex-direction:column;gap:0.6rem;">
+        <div class="faq-search-wrapper">
+          <svg class="faq-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="standalone-faq-search" class="faq-search-input" placeholder="მოძებნეთ კითხვა ან საკვანძო სიტყვა..." data-i18n-placeholder="faq.search_placeholder" />
+        </div>
+
+        <div class="faq-filter-chips">
+          <button type="button" class="faq-chip active" data-faq-filter="all" data-i18n="faq.all_filter">ყველა კითხვა</button>
+          <button type="button" class="faq-chip" data-faq-filter="legal" data-i18n="faq.legal_filter">იურიდიული ძალა</button>
+          <button type="button" class="faq-chip" data-faq-filter="finance" data-i18n="faq.finance_filter">ფინანსები & ვალუტა</button>
+          <button type="button" class="faq-chip" data-faq-filter="security" data-i18n="faq.security_filter">უსაფრთხოება & ექსპორტი</button>
+        </div>
+      </div>
+
+      <!-- Accordion Items -->
+      <div class="faq-accordion-group" id="standalone-faq-accordion">
+        <!-- Q1 -->
+        <div class="faq-accordion-item open" data-faq-category="legal">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>⚖️</span>
+              <span data-i18n="faq.q1_title">აქვს თუ არა ამ ხელშეკრულებას იურიდიული ძალა?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q1_ans">
+            დიახ. ხელშეკრულება შედგენილია საქართველოს სამოქალაქო კოდექსის (მუხლები 531–575) და მოქმედი სასამართლო პრაქტიკის სრული დაცვით. მხარეთა მიერ ხელმოწერილი (მატერიალურად ან სენსორული ელექტრონული ხელმოწერით) ხელშეკრულება და მისი დანართები წარმოადგენს სრულფასოვან, იურიდიულად სავალდებულო დოკუმენტს სასამართლოსა და მესამე პირების წინაშე.
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-accordion-item" data-faq-category="legal">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>🏛️</span>
+              <span data-i18n="faq.q2_title">საჭიროა თუ არა ნოტარიუსი ან საჯარო რეესტრში რეგისტრაცია?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q2_ans">
+            საქართველოს კანონმდებლობით, საცხოვრებელი ბინის ქირავნობის ხელშეკრულებისთვის ნოტარიული დამოწმება სავალდებულო არ არის — მარტივი წერილობითი ხელმოწერილი ფორმა სრულიად საკმარისია. თუმცა, თუ ქირავნობის ვადა აღემატება 1 (ერთ) წელს, მიზანშეწონილია და კანონით ნებადართულია მისი რეგისტრაცია საჯარო რეესტრში მესამე პირთა წინაშე უფლების დასაცავად (დოკუმენტის მე-12 მუხლში გათვალისწინებულია რეესტრის ხარჯის განაწილების პუნქტი).
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-accordion-item" data-faq-category="legal">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>🌐</span>
+              <span data-i18n="faq.q3_title">როგორ მუშაობს ორენოვანი (Bilingual) ხელშეკრულება უცხოელებთან?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q3_ans">
+            თუ დამქირავებელი უცხო ქვეყნის მოქალაქეა, დოკუმენტის ენის ველში აირჩიეთ „ქართულ-ინგლისური“ ან „ქართულ-რუსული“. სისტემა შექმნის ორენოვან პარალელურ სვეტებს. ქართული კანონმდებლობის თანახმად, გათვალისწინებულია დათქმა, რომ უთანხმოების შემთხვევაში უპირატესი იურიდიული ძალა ენიჭება ქართულ ტექსტს, რაც მესაკუთრეს იცავს გაუგებრობებისგან.
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-accordion-item" data-faq-category="finance">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>💵</span>
+              <span data-i18n="faq.q4_title">როგორ რეგულირდება უცხოურ ვალუტაში (USD/EUR) ქირის გადახდა?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q4_ans">
+            საქართველოს სავალუტო რეგულაციებით ქვეყნის შიგნით ანგარიშსწორება ხდება ეროვნულ ვალუტაში (ლარში). ხელშეკრულების 2.1 მუხლში ავტომატურად ერთვება ოფიციალური დათქმა: USD ან EUR არჩევისას ანგარიშსწორება წარმოებს გადახდის დღეს საქართველოს ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით ლარში, რაც სრულად შეესაბამება კანონმდებლობას.
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-accordion-item" data-faq-category="legal">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>📋</span>
+              <span data-i18n="faq.q5_title">რა დანიშნულება აქვს 3 ინტეგრირებულ დანართს (მიღება-ჩაბარება, ინვენტარი, მცხოვრებლები)?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q5_ans">
+            დანართები წარმოადგენს ხელშეკრულების განუყოფელ ნაწილს: დანართი №1 (მიღება-ჩაბარების აქტი) აფიქსირებს მრიცხველების ჩვენებებს (დენი, გაზი, წყალი), გასაღებების რაოდენობას, დეფექტებსა და ფოტოებს; დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) დეტალურად აღწერს გადაცემულ ნივთებს, მოდელებსა და მდგომარეობას; დანართი №3 (მცხოვრებ პირთა ნუსხა) კი განსაზღვრავს ბინაში ცხოვრების უფლების მქონე პირებს და კრძალავს უცხო პირთა უნებართვო განთავსებას.
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="faq-accordion-item" data-faq-category="legal">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>👥</span>
+              <span data-i18n="faq.q6_title">რას ნიშნავს სოლიდარული პასუხისმგებლობა რამდენიმე დამქირავებლისას?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q6_ans">
+            თუ ბინას ერთდროულად რამდენიმე პირი (მაგ. მეგობრები, თანამცხოვრებლები) ქირაობს, ფორმაში შეგიძლიათ დაამატოთ რამდენიმე დამქირავებელი. სისტემა ავტომატურად ააქტიურებს სოლიდარული პასუხისმგებლობის მუხლს (4.3) — გამქირავებელს უფლება აქვს ქირისა და ზიანის სრული ანაზღაურება მოსთხოვოს ნებისმიერ მათგანს ცალ-ცალკე ან ყველას ერთად.
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="faq-accordion-item" data-faq-category="finance">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>💰</span>
+              <span data-i18n="faq.q7_title">რით განსხვავდება „ბოლო თვის ქირა“ „საგარანტიო დეპოზიტისგან“ და რა მოდელებია მხარდაჭერილი?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q7_ans">
+            გენერატორი მხარს უჭერს 4 ფინანსურ მოდელს: 1) პირველი და ბოლო თვე; 2) საგარანტიო დეპოზიტი; 3) პირველი + ბოლო + დეპოზიტი; 4) მხოლოდ პირველი თვე. საგარანტიო დეპოზიტი არ არის ბოლო თვის ქირა — იგი უზრუნველყოფს ქონების დაცვას და კომუნალურების დაფარვას. ხელშეკრულების თანახმად, ბინის დაბრუნებიდან 7 სამუშაო დღეში გამქირავებელი უბრუნებს დეპოზიტს დამქირავებელს ან წარუდგენს ხარჯების წერილობით გაანგარიშებას. გადახდის ვადაგადაცილებისთვის დაწესებულია პირგასამტეხლო (0.1% დღეში, მაქსიმუმ 20%).
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="faq-accordion-item" data-faq-category="security">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>✍️</span>
+              <span data-i18n="faq.q8_title">როგორ მუშაობს ელექტრონული ხელმოწერა სენსორულ ეკრანზე?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q8_ans">
+            აპლიკაციაში ჩაშენებულია ელექტრონული ხელმოწერის მოდული (Signature Pad). გამქირავებელსა და დამქირავებელ(ებ)ს შეუძლიათ ხელი მოაწერონ უშუალოდ მობილურის/ტაბლეტის სენსორულ ეკრანზე ან კომპიუტერის მაუსით. ხელმოწერა მომენტალურად და სუფთად თავსდება როგორც ხელშეკრულების ბოლოს, ასევე სამივე დანართის ხელმოწერის ველებში.
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="faq-accordion-item" data-faq-category="security">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>📑</span>
+              <span data-i18n="faq.q9_title">როგორ მუშაობს დრაფტების (მრავალი ხელშეკრულების) და მზა პრესეტების სისტემა?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q9_ans">
+            ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (ვაკე/პრემიუმი, სტანდარტული ოჯახი, სტუდენტური ბიუჯეტი, მოქნილი ვადა), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="faq-accordion-item" data-faq-category="security">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>🔐</span>
+              <span data-i18n="faq.q10_title">სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q10_ans">
+            LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ დაშიფრული Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.
+          </div>
+        </div>
+      </div>
+
+      <div id="standalone-faq-empty" class="faq-empty-state">
+        🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.
+      </div>
+    </section>
+
+    <!-- Standalone Footer -->
+    <footer class="standalone-footer">
+      <p style="margin:0 0 0.5rem 0;">LegalTech 2.5 Pro — საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების გენერატორი & იურიდიული ხელსაწყო</p>
+      <a href="index.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.4rem;text-decoration:none;font-size:0.84rem;padding:0.5rem 1.25rem;border-radius:var(--radius-pill);">
+        <span>ხელშეკრულების შექმნის დაწყება</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </footer>
+  </div>
+
+  <!-- Standalone Script -->
+  <script type="module">
+    import { UI_TRANSLATIONS } from './js/i18n.js';
+
+    // Theme Management
+    const themeSelect = document.getElementById('standalone-theme-select');
+    const savedTheme = localStorage.getItem('legal_contract_theme') || 'system';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    if (themeSelect) {
+      themeSelect.value = savedTheme;
+      themeSelect.addEventListener('change', (e) => {
+        const theme = e.target.value;
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('legal_contract_theme', theme);
+      });
+    }
+
+    // Language Management
+    const langSelect = document.getElementById('standalone-lang-select');
+    let currentLang = localStorage.getItem('legal_contract_ui_lang') || 'ka';
+    if (langSelect) {
+      langSelect.value = currentLang;
+      langSelect.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        localStorage.setItem('legal_contract_ui_lang', currentLang);
+        applyTranslations(currentLang);
+      });
+    }
+
+    function applyTranslations(lang) {
+      const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+    }
+
+    // FAQ Accordion Interaction
+    const accordion = document.getElementById('standalone-faq-accordion');
+    if (accordion) {
+      accordion.querySelectorAll('.faq-accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.closest('.faq-accordion-item');
+          item.classList.toggle('open');
+        });
+      });
+    }
+
+    // FAQ Search & Filter
+    const searchInput = document.getElementById('standalone-faq-search');
+    const filterChips = document.querySelectorAll('.faq-chip');
+    const emptyState = document.getElementById('standalone-faq-empty');
+
+    let activeFilter = 'all';
+
+    function filterFAQ() {
+      const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const items = accordion ? accordion.querySelectorAll('.faq-accordion-item') : [];
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const cat = item.getAttribute('data-faq-category');
+        const text = item.textContent.toLowerCase();
+        const matchesCategory = activeFilter === 'all' || cat === activeFilter;
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', filterFAQ);
+    }
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        activeFilter = e.currentTarget.getAttribute('data-faq-filter');
+        filterFAQ();
+      });
+    });
+
+    // Initial Translation load
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>

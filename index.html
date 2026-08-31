@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LegalTech">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https://fonts.googleapis.com https://fonts.gstatic.com;">
+  <title>LegalTech — ხელშეკრულებების გენერატორი</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/preview.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="logo-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>LegalTech</h1>
+            <span class="version-tag">2.5 Pro</span>
+          </div>
+          <p data-i18n="app.subtitle">საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები</p>
+        </div>
+      </div>
+
+      <!-- Drafts Switcher -->
+      <div class="drafts-manager-bar">
+        <span class="draft-icon">📁</span>
+        <select id="drafts-select" class="header-select draft-select" aria-label="ხელშეკრულებები"></select>
+        <button type="button" id="btn-new-draft" class="btn-action btn-new-draft-action" title="ახალი ხელშეკრულება">+</button>
+      </div>
+
+      <!-- Desktop Header Actions -->
+      <div class="header-actions desktop-only-actions">
+        <!-- Theme Selector (System / Dark / Light) -->
+        <select id="theme-select" class="header-select theme-select" aria-label="თემა">
+          <option value="system" data-i18n="theme.system">💻 სისტემური</option>
+          <option value="light" data-i18n="theme.light">☀️ ღია</option>
+          <option value="dark" data-i18n="theme.dark">🌙 მუქი</option>
+        </select>
+
+        <!-- UI Language -->
+        <select id="ui-lang-select" class="header-select" aria-label="UI Language">
+          <option value="ka">🇬🇪 KA</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="ru">🇷🇺 RU</option>
+        </select>
+
+        <!-- Share Link -->
+        <button type="button" id="btn-share-link" class="btn-action" title="ბმულის გაზიარება">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span data-i18n="nav.share_link">გაზიარება</span>
+        </button>
+
+        <!-- Word Export -->
+        <button type="button" id="btn-export-word" class="btn-action" title="Word DOCX ექსპორტი">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Word</span>
+        </button>
+
+        <!-- JSON Backup -->
+        <button type="button" id="btn-export-backup" class="btn-action" title="JSON ექსპორტი">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span data-i18n="nav.export_backup">ექსპორტი</span>
+        </button>
+
+        <button type="button" id="btn-import-backup" class="btn-action" title="JSON იმპორტი">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span data-i18n="nav.import_backup">იმპორტი</span>
+        </button>
+        <input type="file" id="import-backup-file" accept=".json" style="display:none;" />
+
+        <button type="button" id="btn-clear-data" class="btn-action btn-danger" title="მონაცემების გასუფთავება">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Trigger Button -->
+      <button type="button" id="btn-mobile-menu" class="btn-action btn-mobile-menu" aria-label="მენიუ" title="პარამეტრები და მოქმედებები">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Quick Presets Carousel -->
+    <div class="presets-banner">
+      <span class="preset-label" data-i18n="preset.title">სწრაფი შაბლონები:</span>
+      <button type="button" class="btn-preset" data-preset="standard" data-i18n="preset.standard">🏙️ 1-წლიანი</button>
+      <button type="button" class="btn-preset" data-preset="short_term" data-i18n="preset.short_term">⏳ 6-თვიანი</button>
+      <button type="button" class="btn-preset" data-preset="pet_friendly" data-i18n="preset.pet_friendly">🐾 Pet-Friendly</button>
+      <button type="button" class="btn-preset" data-preset="premium" data-i18n="preset.commercial">🏢 პრემიუმ USD</button>
+    </div>
+  </header>
+
+  <!-- Mobile Segmented Tabs Navigation -->
+  <div class="mobile-tabs-nav">
+    <button type="button" id="tab-form-btn" class="mobile-tab-btn active">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+      <span data-i18n="nav.form_tab">ფორმა</span>
+    </button>
+    <button type="button" id="tab-preview-btn" class="mobile-tab-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+      <span data-i18n="nav.preview_tab">დოკუმენტი</span>
+      <span class="mobile-tab-badge" id="mobile-preview-badge">Live</span>
+    </button>
+  </div>
+
+  <!-- Main 2-Column Workspace -->
+  <main class="workspace-wrapper">
+
+    <!-- LEFT COLUMN: Modern Accordion Form -->
+    <section class="form-column active-tab" id="form-column">
+
+      <!-- 1. Parties Section -->
+      <div class="accordion-item open">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">👥</span>
+            <span data-i18n="section.parties">1. ხელშეკრულების მხარეები</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-status-badge filled">მზადაა</span>
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="form-grid" style="margin-bottom: 1rem;">
+            <div class="form-group">
+              <label class="required" data-i18n="field.city">ქალაქი / დასახლება</label>
+              <input type="text" data-path="meta.city" placeholder="მაგ. თბილისი" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.agreement_date">ხელშეკრულების თარიღი</label>
+              <input type="date" data-path="meta.agreement_date" />
+            </div>
+          </div>
+
+          <!-- Landlord -->
+          <div class="dynamic-card">
+            <div class="dynamic-card-header">
+              <div class="card-tag landlord-tag">გამქირავებელი</div>
+              <h4 data-i18n="field.landlord_info">მესაკუთრის რეკვიზიტები</h4>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required" data-i18n="field.full_name">სრული სახელი და გვარი</label>
+                <input type="text" data-path="landlord.name" autocomplete="name" placeholder="გიორგი მაისურაძე" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.personal_id">პირადი ნომერი / პასპორტის №</label>
+                <input type="text" data-path="landlord.id" inputmode="numeric" placeholder="01024056789" />
+              </div>
+              <div class="form-group full-width">
+                <label class="required" data-i18n="field.legal_address">რეგისტრაციის მისამართი</label>
+                <input type="text" data-path="landlord.address" autocomplete="street-address" placeholder="თბილისი, ჭავჭავაძის გამზ. 15" />
+              </div>
+              <div class="form-group">
+                <label data-i18n="field.phone">ტელეფონი</label>
+                <input type="tel" data-path="landlord.phone" inputmode="tel" autocomplete="tel" placeholder="+995 599 11 22 33" />
+              </div>
+              <div class="form-group">
+                <label data-i18n="field.email">ელფოსტა</label>
+                <input type="email" data-path="landlord.email" inputmode="email" autocomplete="email" placeholder="landlord@example.com" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Tenants -->
+          <div id="tenants-container"></div>
+          <button type="button" id="add-tenant-btn" class="btn-secondary-add" data-i18n="field.add_tenant">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            დამატებითი დამქირავებელი (სოლიდარული)
+          </button>
+
+          <!-- Solidary Notice -->
+          <div id="solidary-notice" class="info-alert info" style="display: none; margin-top: 0.75rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span data-i18n="msg.solidary_notice">მრავალრიცხოვანი დამქირავებლის გამო ჩართულია სოლიდარული პასუხისმგებლობის მუხლი (4.3).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Property Section -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">🏠</span>
+            <span data-i18n="section.property">2. ბინის მონაცემები</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="required" data-i18n="field.address">ბინის ზუსტი მისამართი</label>
+              <input type="text" data-path="property.address" autocomplete="street-address" placeholder="თბილისი, ვაკე, ი. აბაშიძის ქ. 42, ბინა 10" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.cadastral_code">საკადასტრო კოდი</label>
+              <input type="text" data-path="property.cadastral_code" inputmode="numeric" placeholder="01.14.03.012.045.01.010" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.area">ფართობი (კვ.მ)</label>
+              <input type="number" data-path="property.area" inputmode="decimal" placeholder="85" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.rooms">ოთახების რაოდენობა</label>
+              <input type="number" data-path="property.rooms" inputmode="numeric" placeholder="3" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.floor">სართული / სართულიანობა</label>
+              <input type="text" data-path="property.floor" placeholder="4 / 8" />
+            </div>
+            <div class="toggle-group full-width">
+              <div class="toggle-info">
+                <span class="toggle-label">მოყვება დამატებითი ფართი (ავტოფარეხი / საპარკინგე / სათავსო)</span>
+                <span class="toggle-hint">თუ გამორთავთ, პუნქტი 1.3 სრულად ამოიშლება ხელშეკრულებიდან</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="property.has_additional_space" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="form-group full-width">
+              <label data-i18n="field.additional_space">დამატებითი სარგებლობის აღწერა</label>
+              <input type="text" data-path="property.additional_space" placeholder="საპარკინგე ადგილი №10" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Rent, Payment & Guarantee Section -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">💳</span>
+            <span data-i18n="section.rent">3. ქირა, წინასწარი გადახდა და გარანტია</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label data-i18n="currency.label">ქირის ვალუტა &amp; ეროვნული ბანკის კურსი</label>
+              <select data-path="rent.currency" class="currency-highlight-select">
+                <option value="GEL">₾ ლარი (GEL)</option>
+                <option value="USD">$ აშშ დოლარი (USD) — გადახდა სებ-ის კურსით</option>
+                <option value="EUR">€ ევრო (EUR) — გადახდა სებ-ის კურსით</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>წინასწარი გადახდის &amp; გარანტიის მოდელი</label>
+              <select data-path="rent.guarantee_type" id="guarantee-type-select">
+                <option value="first_last">⭐ პირველი და ბოლო თვის ქირა წინასწარ (ქართული პრაქტიკა)</option>
+                <option value="deposit">🛡️ პირველი თვის ქირა + საგარანტიო დეპოზიტი</option>
+                <option value="first_last_deposit">💎 პირველი + ბოლო თვე + საგარანტიო დეპოზიტი</option>
+                <option value="first_only">📄 მხოლოდ პირველი თვის ქირა (გარანტიის გარეშე)</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>ანგარიშსწორების ფორმა</label>
+              <select data-path="rent.payment_method">
+                <option value="bank">💳 უნაღდო გადარიცხვა (საბანკო ანგარიშზე)</option>
+                <option value="cash">💵 ნაღდი ანგარიშსწორება (ხელწერილით)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.rent_amount">თვიური ქირის ოდენობა</label>
+              <input type="number" data-path="rent.amount" inputmode="numeric" placeholder="1800" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.payment_day">გადახდის დღე (თარიღი)</label>
+              <input type="number" min="1" max="31" data-path="rent.payment_day" inputmode="numeric" placeholder="1" />
+            </div>
+            <div class="form-group" id="first-month-field">
+              <label class="required" data-i18n="field.first_month_rent">პირველი თვის ქირა</label>
+              <input type="number" data-path="rent.first_month_rent" inputmode="numeric" placeholder="1800" />
+            </div>
+            <div class="form-group" id="last-month-field">
+              <label class="required">ბოლო თვის წინასწარი ქირა</label>
+              <input type="number" data-path="rent.last_month_rent" inputmode="numeric" placeholder="1800" />
+            </div>
+            <div class="form-group" id="deposit-field" style="display:none;">
+              <label class="required" data-i18n="field.deposit_amount">საგარანტიო დეპოზიტის ოდენობა</label>
+              <input type="number" data-path="rent.deposit_amount" inputmode="numeric" placeholder="1800" />
+            </div>
+            <div class="form-group full-width">
+              <label class="required" data-i18n="field.bank_name">ბანკის დასახელება</label>
+              <input type="text" data-path="rent.bank_name" placeholder="საქართველოს ბანკი (Bank of Georgia)" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.iban">ანგარიში / IBAN</label>
+              <input type="text" data-path="rent.iban" placeholder="GE00BG0000000123456789" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.beneficiary">მიმღები</label>
+              <input type="text" data-path="rent.beneficiary" placeholder="გიორგი მაისურაძე" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Term Section -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">📅</span>
+            <span data-i18n="section.term">4. ხელშეკრულების ვადა</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required" data-i18n="field.start_date">დაწყების თარიღი</label>
+              <input type="date" data-path="term.start_date" />
+            </div>
+            <div class="form-group">
+              <label class="required" data-i18n="field.end_date">დასრულების თარიღი</label>
+              <input type="date" data-path="term.end_date" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="field.duration_months">ვადის ხანგრძლივობა (თვე)</label>
+              <input type="number" data-path="term.duration_months" placeholder="12" readonly class="readonly-input" />
+            </div>
+            <div class="toggle-group full-width">
+              <div class="toggle-info">
+                <span class="toggle-label">ვადის ავტომატური გაგრძელება (30-დღიანი შეტყობინებით)</span>
+                <span class="toggle-hint">თუ გამორთავთ, პუნქტი 7.3 მიუთითებს, რომ ვადა არ გრძელდება ავტომატურად</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="term.auto_renewal" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-group full-width">
+              <div class="toggle-info">
+                <span class="toggle-label">საჯარო რეესტრში რეგისტრაციის პუნქტი</span>
+                <span class="toggle-hint">თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="term.include_registration_clause" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="form-group full-width">
+              <label data-i18n="field.registration_cost_bearer">რეესტრის ხარჯის გადამხდელი</label>
+              <select data-path="term.registration_cost_bearer">
+                <option value="both" data-i18n="field.bearer_both">მხარეები თანაბრად (50/50)</option>
+                <option value="landlord" data-i18n="field.bearer_landlord">გამქირავებელი</option>
+                <option value="tenant" data-i18n="field.bearer_tenant">დამქირავებელი</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-group" style="margin-top: 0.75rem;">
+            <div class="toggle-info">
+              <span class="toggle-label" data-i18n="field.auto_renewal">ავტომატური გახანგრძლივება (თვე-თვეზე)</span>
+              <small class="toggle-hint">თუ არცერთი მხარე არ შეატყობინებს შეწყვეტას 30 დღით ადრე</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-path="term.auto_renewal" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="long-term-notice" class="info-alert warning" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span data-i18n="msg.long_term_warning">ყურადღება: ხელშეკრულების ვადა 1 წელზე მეტია. რეკომენდებულია საჯარო რეესტრში რეგისტრაცია.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Permitted Occupants -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">👨‍👩‍👧</span>
+            <span data-i18n="section.occupants">5. მცხოვრები პირები</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <p class="section-hint">
+            მიუთითეთ პირები, რომლებსაც აქვთ ბინაში მუდმივად ცხოვრების უფლება.
+          </p>
+          <div id="occupants-container"></div>
+          <button type="button" id="add-occupant-btn" class="btn-secondary-add" data-i18n="field.add_occupant">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            მცხოვრები პირის დამატება
+          </button>
+        </div>
+      </div>
+
+      <!-- 6. Rules & Policies -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">📜</span>
+            <span data-i18n="section.rules">6. წესები, პირობები და აკრძალვები</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-label" data-i18n="field.pets_allowed">ცხოველების ყოლა</div>
+              <small class="toggle-hint" data-i18n="field.pets_allowed_yes">დაშვებულია (წერილობითი თანხმობით)</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-path="rules.pets_allowed" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-label" data-i18n="field.smoking_allowed">მოწევა</div>
+              <small class="toggle-hint" data-i18n="field.smoking_allowed_yes">დაშვებულია მხოლოდ აივანზე/ტერასაზე</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-path="rules.smoking_allowed" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-label" data-i18n="field.sublease_allowed">ქვეიჯარა / Airbnb</div>
+              <small class="toggle-hint" data-i18n="field.sublease_allowed_yes">დაშვებულია წერილობითი თანხმობით</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-path="rules.sublease_allowed" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-grid" style="margin-top: 0.75rem;">
+            <div class="form-group">
+              <label data-i18n="field.keys_apartment">ბინის გასაღებები (ცალი)</label>
+              <input type="number" data-path="rules.keys_apartment" inputmode="numeric" placeholder="2" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="field.keys_building">სადარბაზოს ჩიპები (ცალი)</label>
+              <input type="number" data-path="rules.keys_building" inputmode="numeric" placeholder="2" />
+            </div>
+            <div class="form-group full-width">
+              <label data-i18n="field.quiet_hours">ხმაურის შეზღუდვის საათები</label>
+              <input type="text" data-path="rules.quiet_hours" placeholder="23:00 — 08:00" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Utilities -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">⚡</span>
+            <span data-i18n="section.utilities">7. კომუნალური გადასახადები</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <p class="section-hint">
+            მონიშნეთ გადასახადები, რომლებსაც იხდის დამქირავებელი:
+          </p>
+          <div class="checkbox-pill-grid">
+            <label class="checkbox-pill"><input type="checkbox" data-path="utilities.electricity" checked /> <span data-i18n="field.util_electricity">💡 ელექტროენერგია</span></label>
+            <label class="checkbox-pill"><input type="checkbox" data-path="utilities.water" checked /> <span data-i18n="field.util_water">💧 წყალი &amp; კანალიზაცია</span></label>
+            <label class="checkbox-pill"><input type="checkbox" data-path="utilities.gas" checked /> <span data-i18n="field.util_gas">🔥 ბუნებრივი აირი</span></label>
+            <label class="checkbox-pill"><input type="checkbox" data-path="utilities.cleaning" checked /> <span data-i18n="field.util_cleaning">🧹 დასუფთავება</span></label>
+            <label class="checkbox-pill"><input type="checkbox" data-path="utilities.maintenance" checked /> <span data-i18n="field.util_maintenance">🏢 სადარბაზოს მომსახურება</span></label>
+            <label class="checkbox-pill"><input type="checkbox" data-path="utilities.internet" checked /> <span data-i18n="field.util_internet">🌐 ინტერნეტი &amp; TV</span></label>
+            <label class="checkbox-pill"><input type="checkbox" data-path="utilities.elevator" checked /> <span data-i18n="field.util_elevator">🛗 ლიფტის მომსახურება</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Annexes Configuration -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">📎</span>
+            <span data-i18n="section.annexes">8. დანართების კონფიგურაცია</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="toggle-group">
+            <span class="toggle-label" data-i18n="field.include_annex_1">ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)</span>
+            <label class="switch">
+              <input type="checkbox" data-path="annexes.include_annex_1" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-group">
+            <span class="toggle-label" data-i18n="field.include_annex_2">ჩაირთოს დანართი №2 (ავეჯის ნუსხა)</span>
+            <label class="switch">
+              <input type="checkbox" data-path="annexes.include_annex_2" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-group">
+            <span class="toggle-label" data-i18n="field.include_annex_3">ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)</span>
+            <label class="switch">
+              <input type="checkbox" data-path="annexes.include_annex_3" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Annex 1 Data Details with Photo Upload -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">📋</span>
+            <span data-i18n="section.annex1">დანართი №1: მიღება-ჩაბარების აქტი &amp; ფოტოები</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label data-i18n="annex1.act_type">აქტის ტიპი</label>
+            <select data-path="handover.act_type">
+              <option value="delivery" data-i18n="annex1.act_type_delivery">გადაცემა (ქირავნობის დაწყებისას)</option>
+              <option value="return" data-i18n="annex1.act_type_return">დაბრუნება (ქირავნობის დასრულებისას)</option>
+            </select>
+          </div>
+
+          <h4 class="sub-heading" data-i18n="annex1.meters_title">მრიცხველების საწყისი ჩვენებები</h4>
+          <div class="form-grid" style="margin-bottom: 0.75rem;">
+            <div class="form-group">
+              <label>ელექტროენერგია (№ / ჩვენება)</label>
+              <div class="input-pair">
+                <input type="text" data-path="handover.meters.electricity.number" placeholder="№ E-984210" />
+                <input type="text" data-path="handover.meters.electricity.reading" inputmode="decimal" placeholder="ჩვენება (14520)" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ბუნებრივი აირი (№ / ჩვენება)</label>
+              <div class="input-pair">
+                <input type="text" data-path="handover.meters.gas.number" placeholder="№ G-77412" />
+                <input type="text" data-path="handover.meters.gas.reading" inputmode="decimal" placeholder="ჩვენება (1890)" />
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label>წყალი (№ / ჩვენება)</label>
+              <div class="input-pair">
+                <input type="text" data-path="handover.meters.cold_water.number" placeholder="№ W-33120" />
+                <input type="text" data-path="handover.meters.cold_water.reading" inputmode="decimal" placeholder="ჩვენება (342)" />
+              </div>
+            </div>
+          </div>
+
+          <h4 class="sub-heading" data-i18n="annex1.defects_title">არსებული ნაკლი და დაზიანებები</h4>
+          <div id="defects-container"></div>
+          <button type="button" id="add-defect-btn" class="btn-secondary-add" data-i18n="annex1.add_defect">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            დაზიანების ჩანაწერის დამატება
+          </button>
+
+          <!-- Photo Upload Section -->
+          <h4 class="sub-heading" style="margin-top: 1rem;" data-i18n="annex1.photos_title">📷 ფოტომასალის მიბმა აქტზე</h4>
+          <div id="photos-thumbnails-container" class="photos-grid-preview"></div>
+          <button type="button" id="btn-upload-photo" class="btn-secondary-add" style="margin-top: 0.5rem;" data-i18n="annex1.upload_photo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            + ფოტოს ატვირთვა (მრიცხველი / ნაკლი)
+          </button>
+          <input type="file" id="photo-file-input" accept="image/*" capture="environment" multiple style="display:none;" />
+        </div>
+      </div>
+
+      <!-- Annex 2 Inventory Details -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">🛋️</span>
+            <span data-i18n="section.annex2">დანართი №2: ავეჯისა და ტექნიკის ნუსხა</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="table-responsive-wrapper">
+            <table class="inventory-admin-table">
+              <thead>
+                <tr>
+                  <th data-i18n="annex2.col_item">ნივთი</th>
+                  <th style="width: 50px;" data-i18n="annex2.col_qty">რაოდ.</th>
+                  <th data-i18n="annex2.col_serial">სერია/მოდელი</th>
+                  <th style="width: 100px;" data-i18n="annex2.col_condition">მდგომარეობა</th>
+                  <th data-i18n="annex2.col_note">შენიშვნა</th>
+                  <th style="width: 30px;"></th>
+                </tr>
+              </thead>
+              <tbody id="inventory-tbody"></tbody>
+            </table>
+          </div>
+          <button type="button" id="add-inventory-btn" class="btn-secondary-add" data-i18n="annex2.add_item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            ნივთის დამატება
+          </button>
+        </div>
+      </div>
+
+      <!-- 9. Signatures Section -->
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">✍️</span>
+            <span data-i18n="section.signatures">9. ელექტრონული ხელმოწერა</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div id="signature-boxes-container" class="sig-boxes-grid"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Floating Quick Preview Trigger on Form Tab -->
+      <button type="button" id="floating-preview-fab" class="floating-preview-fab" title="დოკუმენტის გადახედვა">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>დოკუმენტის ნახვა</span>
+      </button>
+
+    </section>
+
+    <!-- RIGHT COLUMN: Document Live Preview (Single or Dual Column) -->
+    <section class="preview-column" id="preview-column">
+      <div class="preview-toolbar">
+        <div class="toolbar-group">
+          <div class="select-pill-wrapper">
+            <select id="preview-lang-select" class="header-select toolbar-select" aria-label="დოკუმენტის ენა">
+              <option value="ka">🇬🇪 ქართული</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="ru">🇷🇺 Русский</option>
+              <option value="ka_en">🇬🇪+🇬🇧 ქართულ-ინგლისური (ორენოვანი)</option>
+              <option value="ka_ru">🇬🇪+🇷🇺 ქართულ-რუსული (ორენოვანი)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-group zoom-group">
+          <button type="button" id="zoom-out-btn" class="btn-tool" title="Zoom Out">−</button>
+          <button type="button" id="zoom-reset-btn" class="btn-tool zoom-val" title="Reset Zoom">100%</button>
+          <button type="button" id="zoom-in-btn" class="btn-tool" title="Zoom In">+</button>
+          <button type="button" id="fit-width-btn" class="btn-tool" data-i18n="btn.fit_width">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+            მორგება
+          </button>
+        </div>
+
+        <div class="toolbar-group action-group">
+          <button type="button" id="btn-print-doc" class="btn-tool btn-primary-tool" data-i18n="btn.print">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            ბეჭდვა
+          </button>
+          <button type="button" id="btn-export-pdf" class="btn-tool btn-primary-tool" data-i18n="btn.export_pdf">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-viewport" id="preview-viewport">
+        <div id="paper-scale-wrapper">
+          <div id="preview-paper-container"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Preview Bottom Action Dock -->
+      <div id="mobile-preview-dock" class="mobile-preview-dock">
+        <button type="button" id="mobile-dock-pdf" class="mobile-dock-btn primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+          <span>PDF</span>
+        </button>
+        <button type="button" id="mobile-dock-print" class="mobile-dock-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>ბეჭდვა</span>
+        </button>
+        <button type="button" id="mobile-dock-share" class="mobile-dock-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>გაზიარება</span>
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- App Modern Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand-title">
+          <div class="logo-badge" style="width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--accent-blue);color:#fff;border-radius:5px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </div>
+          <strong style="font-size:0.92rem;font-weight:800;color:var(--text-main);">LegalTech</strong>
+          <span class="version-tag">2.5 Pro</span>
+        </div>
+        <p class="footer-desc" data-i18n="footer.desc">საქართველოს სამოქალაქო კოდექსთან (მუხლები 531–575) სრულად შესაბამისი საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების გენერატორი და იურიდიული ხელსაწყო.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <button type="button" id="footer-btn-about" class="footer-link-btn" title="პროექტის შესახებ">
+          <span data-i18n="about.tab_about">📖 პროექტის შესახებ</span>
+        </button>
+        <button type="button" id="footer-btn-faq" class="footer-link-btn" title="ხშირად დასმული კითხვები">
+          <span data-i18n="about.tab_faq">❓ ხშირად დასმული კითხვები</span>
+        </button>
+        <a href="about.html" target="_blank" class="footer-link-btn" title="ცალკე გვერდად გახსნა">
+          <span>🌐 about.html ↗</span>
+        </a>
+      </div>
+
+      <div class="footer-badge-col">
+        <span class="privacy-pill" style="font-size:0.73rem;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span data-i18n="privacy.banner">100% ლოკალური & კონფიდენციალური (localStorage)</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modern Mobile Action Drawer / Bottom Sheet -->
+  <div id="mobile-menu-drawer" class="mobile-drawer-backdrop">
+    <div class="mobile-drawer-content">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <span>⚙️ პარამეტრები და მოქმედებები</span>
+        </div>
+        <button type="button" id="btn-close-drawer" class="btn-close-modal" aria-label="დახურვა">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-section">
+          <label class="drawer-section-label">🎨 აპლიკაციის თემა</label>
+          <div class="drawer-grid-3">
+            <button type="button" class="drawer-btn-theme" data-theme-val="system">💻 სისტემური</button>
+            <button type="button" class="drawer-btn-theme" data-theme-val="light">☀️ ღია</button>
+            <button type="button" class="drawer-btn-theme" data-theme-val="dark">🌙 მუქი</button>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <label class="drawer-section-label">🌐 ინტერფეისის ენა</label>
+          <div class="drawer-grid-3">
+            <button type="button" class="drawer-btn-lang" data-lang-val="ka">🇬🇪 KA</button>
+            <button type="button" class="drawer-btn-lang" data-lang-val="en">🇬🇧 EN</button>
+            <button type="button" class="drawer-btn-lang" data-lang-val="ru">🇷🇺 RU</button>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <label class="drawer-section-label">⚡ დამატებითი ოპერაციები</label>
+          <button type="button" id="drawer-btn-about-faq" class="drawer-action-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span data-i18n="nav.about_faq">ℹ️ პროექტის შესახებ & FAQ</span>
+          </button>
+          <button type="button" id="drawer-btn-share" class="drawer-action-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span data-i18n="nav.share_link">ბმულის გაზიარება</span>
+          </button>
+          <button type="button" id="drawer-btn-word" class="drawer-action-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span data-i18n="nav.export_word">Word (DOCX) ექსპორტი</span>
+          </button>
+          <button type="button" id="drawer-btn-export-backup" class="drawer-action-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span data-i18n="nav.export_backup">მონაცემების ექსპორტი (JSON)</span>
+          </button>
+          <button type="button" id="drawer-btn-import-backup" class="drawer-action-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span data-i18n="nav.import_backup">მონაცემების იმპორტი (JSON)</span>
+          </button>
+          <button type="button" id="drawer-btn-clear" class="drawer-action-btn btn-danger-action">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span data-i18n="nav.clear_data">მონაცემების გასუფთავება</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Signature Modal (Adapted for Mobile Bottom-Sheet & Touch) -->
+  <div id="signature-modal" class="modal-backdrop">
+    <div class="modal-box signature-modal-box">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">✍️</span>
+          <h3 data-i18n="sig.open_pad">ელექტრონული ხელმოწერა</h3>
+        </div>
+        <button type="button" id="modal-sig-close" class="btn-close-modal" aria-label="დახურვა">✕</button>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="signature-canvas"></canvas>
+        <div class="canvas-hint">დახატეთ ხელმოწერა თითით ან მაუსით</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="modal-sig-clear" class="btn-secondary" data-i18n="sig.clear">გასუფთავება</button>
+        <button type="button" id="modal-sig-save" class="btn-primary" data-i18n="sig.save">დამაგრება</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Project & FAQ Modal -->
+  <div id="about-faq-modal" class="modal-backdrop">
+    <div class="modal-box about-faq-modal-box">
+      <div class="about-faq-modal-header">
+        <div class="modal-title-wrap">
+          <div class="logo-badge" style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--accent-blue);color:#fff;border-radius:6px;flex-shrink:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <h3 data-i18n="about.modal_title">LegalTech — პროექტის შესახებ და FAQ</h3>
+        </div>
+
+        <div class="about-faq-nav-tabs">
+          <button type="button" class="about-tab-btn active" data-target-pane="pane-about">
+            <span data-i18n="about.tab_about">📖 პროექტის შესახებ</span>
+          </button>
+          <button type="button" class="about-tab-btn" data-target-pane="pane-faq">
+            <span data-i18n="about.tab_faq">❓ ხშირად დასმული კითხვები</span>
+          </button>
+        </div>
+
+        <button type="button" id="btn-close-about-faq" class="btn-close-modal" aria-label="დახურვა">✕</button>
+      </div>
+
+      <div class="about-faq-modal-body">
+        <!-- TAB 1: ABOUT PROJECT -->
+        <div id="pane-about" class="about-tab-pane active">
+          <!-- Hero Section -->
+          <div class="about-hero">
+            <div class="about-hero-top">
+              <div class="about-hero-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
+              <div class="about-hero-title-wrap">
+                <h2 data-i18n="about.hero_title">საცხოვრებელი ბინის ქირავნობის იურიდიული ხელსაწყო</h2>
+                <div class="about-badge-row" style="margin-top:0.35rem;">
+                  <span class="about-badge" data-i18n="about.badge_offline">🔒 100% ლოკალური & Offline</span>
+                  <span class="about-badge" data-i18n="about.badge_law">⚖️ საქართველოს სამოქალაქო კოდექსი</span>
+                  <span class="about-badge" data-i18n="about.badge_bilingual">🌐 ორენოვანი (GE / EN / RU)</span>
+                  <span class="about-badge" data-i18n="about.badge_export">📄 PDF / Word / ბეჭდვა</span>
+                </div>
+              </div>
+            </div>
+            <p class="about-hero-subtitle" data-i18n="about.hero_subtitle">LegalTech არის დამოუკიდებელი, პროფესიონალური იურიდიული პლატფორმა, რომელიც უზრუნველყოფს საქართველოს სამოქალაქო კოდექსთან სრულად შესაბამისი ქირავნობის ხელშეკრულებების, მიღება-ჩაბარების აქტებისა და ინვენტარის ნუსხის მომენტალურ გენერაციას.</p>
+          </div>
+
+          <!-- Feature Cards -->
+          <div>
+            <h3 class="about-section-heading" data-i18n="about.features_title">პროდუქტის ძირითადი შესაძლებლობები</h3>
+            <div class="about-features-grid" style="margin-top:0.6rem;">
+              <div class="about-feature-card">
+                <span class="feature-icon-badge">⚖️</span>
+                <h4 class="feature-card-title" data-i18n="about.feat1_title">იურიდიული სიზუსტე & დაცულობა</h4>
+                <p class="feature-card-desc" data-i18n="about.feat1_desc">12-მუხლიანი სრულფასოვანი ხელშეკრულება, შემუშავებული ქართული სამართლებრივი პრაქტიკისა და სამოქალაქო კოდექსის (531–575 მუხლები) საფუძველზე.</p>
+              </div>
+              <div class="about-feature-card">
+                <span class="feature-icon-badge">🌐</span>
+                <h4 class="feature-card-title" data-i18n="about.feat2_title">ორენოვანი (Bilingual) დოკუმენტები</h4>
+                <p class="feature-card-desc" data-i18n="about.feat2_desc">ქართულ-ინგლისური და ქართულ-რუსული პარალელური სვეტები უცხოელ დამქირავებლებთან ურთიერთობისთვის (ქართული ტექსტის იურიდიული უპირატესობით).</p>
+              </div>
+              <div class="about-feature-card">
+                <span class="feature-icon-badge">📷</span>
+                <h4 class="feature-card-title" data-i18n="about.feat3_title">3 ინტეგრირებული დანართი & ფოტოფიქსაცია</h4>
+                <p class="feature-card-desc" data-i18n="about.feat3_desc">დანართი №1 (მიღება-ჩაბარება & მრიცხველები), დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) და დანართი №3 (მცხოვრებ პირთა ნუსხა) ფოტოფიქსაციით.</p>
+              </div>
+              <div class="about-feature-card">
+                <span class="feature-icon-badge">🔒</span>
+                <h4 class="feature-card-title" data-i18n="about.feat4_title">სრული პრივატულობა (Client-Side)</h4>
+                <p class="feature-card-desc" data-i18n="about.feat4_desc">არცერთი პერსონალური მონაცემი, პირადი ნომერი თუ ხელმოწერა არ იგზავნება სერვერზე. ყველაფერი მუშავდება მხოლოდ თქვენს ბრაუზერში.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Working Principle Timeline -->
+          <div>
+            <h3 class="about-section-heading" data-i18n="about.principle_title">როგორ მუშაობს LegalTech? (მუშაობის პრინციპი)</h3>
+            <div class="workflow-steps-list" style="margin-top:0.6rem;">
+              <div class="workflow-step-card">
+                <div class="step-num-badge">1</div>
+                <div class="step-info-body">
+                  <h4 class="step-title" data-i18n="about.step1_title">1. მონაცემთა შეყვანა & პრესეტები</h4>
+                  <p class="step-desc" data-i18n="about.step1_desc">შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების (ვაკე/პრემიუმი, სტანდარტული, სტუდენტური) გამოყენებით.</p>
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="step-num-badge">2</div>
+                <div class="step-info-body">
+                  <h4 class="step-title" data-i18n="about.step2_title">2. Live Real-Time Preview</h4>
+                  <p class="step-desc" data-i18n="about.step2_desc">თითოეული სიმბოლო და არჩევანი რეალურ დროში აისახება A4 სტანდარტის ოფიციალურ დოკუმენტზე მარჯვენა პანელში.</p>
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="step-num-badge">3</div>
+                <div class="step-info-body">
+                  <h4 class="step-title" data-i18n="about.step3_title">3. ენისა და ვალუტის მორგება</h4>
+                  <p class="step-desc" data-i18n="about.step3_desc">აირჩიეთ სასურველი ენა (ქართული, ინგლისური, რუსული ან ორენოვანი) და ვალუტა (GEL, USD, EUR სებ-ის კურსის ოფიციალური დათქმით).</p>
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="step-num-badge">4</div>
+                <div class="step-info-body">
+                  <h4 class="step-title" data-i18n="about.step4_title">4. 3 დანართი & ფოტოფიქსაცია</h4>
+                  <p class="step-desc" data-i18n="about.step4_desc">საჭიროების მიხედვით ჩართეთ დანართი №1 (მიღება-ჩაბარება), დანართი №2 (ინვენტარის ნუსხა) და დანართი №3 (მცხოვრებ პირთა სია).</p>
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="step-num-badge">5</div>
+                <div class="step-info-body">
+                  <h4 class="step-title" data-i18n="about.step5_title">5. ხელმოწერა, დრაფტები & ექსპორტი</h4>
+                  <p class="step-desc" data-i18n="about.step5_desc">დააფიქსირეთ ელექტრონული ხელმოწერა სენსორით ან მაუსით, შეინახეთ მრავალი დრაფტი, დაბეჭდეთ, ჩამოტვირთეთ PDF ან Word (.docx) და გააზიარეთ დაშიფრული ბმულით.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Privacy Box -->
+          <div class="about-privacy-box">
+            <div class="privacy-icon">🛡️</div>
+            <div class="privacy-content">
+              <h4 data-i18n="about.privacy_title">კონფიდენციალურობის გარანტია</h4>
+              <p data-i18n="about.privacy_text">LegalTech შექმნილია პრინციპით „Privacy-First“. აპლიკაცია არის სრულად Offline-First (PWA). მონაცემები ინახება მხოლოდ თქვენს მოწყობილობაზე (Local Storage) და არ გადაეცემა მესამე პირებს.</p>
+            </div>
+          </div>
+
+          <!-- Standalone Page Link -->
+          <div style="display:flex;justify-content:flex-end;">
+            <a href="about.html" target="_blank" class="btn-secondary" style="display:inline-flex;align-items:center;gap:0.35rem;text-decoration:none;font-size:0.78rem;">
+              <span>🌐 გახსენით ცალკე გვერდად (about.html)</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- TAB 2: FAQ ACCORDION -->
+        <div id="pane-faq" class="about-tab-pane">
+          <!-- Search & Filter Bar -->
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <div class="faq-search-wrapper">
+              <svg class="faq-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="faq-search-input" class="faq-search-input" placeholder="მოძებნეთ კითხვა ან საკვანძო სიტყვა..." data-i18n-placeholder="faq.search_placeholder" />
+            </div>
+
+            <div class="faq-filter-chips">
+              <button type="button" class="faq-chip active" data-faq-filter="all" data-i18n="faq.all_filter">ყველა კითხვა</button>
+              <button type="button" class="faq-chip" data-faq-filter="legal" data-i18n="faq.legal_filter">იურიდიული ძალა</button>
+              <button type="button" class="faq-chip" data-faq-filter="finance" data-i18n="faq.finance_filter">ფინანსები & ვალუტა</button>
+              <button type="button" class="faq-chip" data-faq-filter="security" data-i18n="faq.security_filter">უსაფრთხოება & ექსპორტი</button>
+            </div>
+          </div>
+
+          <!-- FAQ Items List -->
+          <div class="faq-accordion-group" id="faq-accordion-container">
+            <!-- Q1 -->
+            <div class="faq-accordion-item" data-faq-category="legal">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>⚖️</span>
+                  <span data-i18n="faq.q1_title">აქვს თუ არა ამ ხელშეკრულებას იურიდიული ძალა?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q1_ans">
+                დიახ. ხელშეკრულება შედგენილია საქართველოს სამოქალაქო კოდექსის (მუხლები 531–575) და მოქმედი სასამართლო პრაქტიკის სრული დაცვით. მხარეთა მიერ ხელმოწერილი (მატერიალურად ან სენსორული ელექტრონული ხელმოწერით) ხელშეკრულება და მისი დანართები წარმოადგენს სრულფასოვან, იურიდიულად სავალდებულო დოკუმენტს სასამართლოსა და მესამე პირების წინაშე.
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="faq-accordion-item" data-faq-category="legal">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>🏛️</span>
+                  <span data-i18n="faq.q2_title">საჭიროა თუ არა ნოტარიუსი ან საჯარო რეესტრში რეგისტრაცია?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q2_ans">
+                საქართველოს კანონმდებლობით, საცხოვრებელი ბინის ქირავნობის ხელშეკრულებისთვის ნოტარიული დამოწმება სავალდებულო არ არის — მარტივი წერილობითი ხელმოწერილი ფორმა სრულიად საკმარისია. თუმცა, თუ ქირავნობის ვადა აღემატება 1 (ერთ) წელს, მიზანშეწონილია და კანონით ნებადართულია მისი რეგისტრაცია საჯარო რეესტრში მესამე პირთა წინაშე უფლების დასაცავად (დოკუმენტის მე-12 მუხლში გათვალისწინებულია რეესტრის ხარჯის განაწილების პუნქტი).
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="faq-accordion-item" data-faq-category="legal">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>🌐</span>
+                  <span data-i18n="faq.q3_title">როგორ მუშაობს ორენოვანი (Bilingual) ხელშეკრულება უცხოელებთან?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q3_ans">
+                თუ დამქირავებელი უცხო ქვეყნის მოქალაქეა, დოკუმენტის ენის ველში აირჩიეთ „ქართულ-ინგლისური“ ან „ქართულ-რუსული“. სისტემა შექმნის ორენოვან პარალელურ სვეტებს. ქართული კანონმდებლობის თანახმად, გათვალისწინებულია დათქმა, რომ უთანხმოების შემთხვევაში უპირატესი იურიდიული ძალა ენიჭება ქართულ ტექსტს, რაც მესაკუთრეს იცავს გაუგებრობებისგან.
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="faq-accordion-item" data-faq-category="finance">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>💵</span>
+                  <span data-i18n="faq.q4_title">როგორ რეგულირდება უცხოურ ვალუტაში (USD/EUR) ქირის გადახდა?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q4_ans">
+                საქართველოს სავალუტო რეგულაციებით ქვეყნის შიგნით ანგარიშსწორება ხდება ეროვნულ ვალუტაში (ლარში). ხელშეკრულების 2.1 მუხლში ავტომატურად ერთვება ოფიციალური დათქმა: USD ან EUR არჩევისას ანგარიშსწორება წარმოებს გადახდის დღეს საქართველოს ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით ლარში, რაც სრულად შეესაბამება კანონმდებლობას.
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="faq-accordion-item" data-faq-category="legal">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>📋</span>
+                  <span data-i18n="faq.q5_title">რა დანიშნულება აქვს 3 ინტეგრირებულ დანართს (მიღება-ჩაბარება, ინვენტარი, მცხოვრებლები)?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q5_ans">
+                დანართები წარმოადგენს ხელშეკრულების განუყოფელ ნაწილს: დანართი №1 (მიღება-ჩაბარების აქტი) აფიქსირებს მრიცხველების ჩვენებებს (დენი, გაზი, წყალი), გასაღებების რაოდენობას, დეფექტებსა და ფოტოებს; დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) დეტალურად აღწერს გადაცემულ ნივთებს, მოდელებსა და მდგომარეობას; დანართი №3 (მცხოვრებ პირთა ნუსხა) კი განსაზღვრავს ბინაში ცხოვრების უფლების მქონე პირებს და კრძალავს უცხო პირთა უნებართვო განთავსებას.
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="faq-accordion-item" data-faq-category="legal">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>👥</span>
+                  <span data-i18n="faq.q6_title">რას ნიშნავს სოლიდარული პასუხისმგებლობა რამდენიმე დამქირავებლისას?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q6_ans">
+                თუ ბინას ერთდროულად რამდენიმე პირი (მაგ. მეგობრები, თანამცხოვრებლები) ქირაობს, ფორმაში შეგიძლიათ დაამატოთ რამდენიმე დამქირავებელი. სისტემა ავტომატურად ააქტიურებს სოლიდარული პასუხისმგებლობის მუხლს (4.3) — გამქირავებელს უფლება აქვს ქირისა და ზიანის სრული ანაზღაურება მოსთხოვოს ნებისმიერ მათგანს ცალ-ცალკე ან ყველას ერთად.
+              </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="faq-accordion-item" data-faq-category="finance">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>💰</span>
+                  <span data-i18n="faq.q7_title">რით განსხვავდება „ბოლო თვის ქირა“ „საგარანტიო დეპოზიტისგან“ და რა მოდელებია მხარდაჭერილი?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q7_ans">
+                გენერატორი მხარს უჭერს 4 ფინანსურ მოდელს: 1) პირველი და ბოლო თვე; 2) საგარანტიო დეპოზიტი; 3) პირველი + ბოლო + დეპოზიტი; 4) მხოლოდ პირველი თვე. საგარანტიო დეპოზიტი არ არის ბოლო თვის ქირა — იგი უზრუნველყოფს ქონების დაცვას და კომუნალურების დაფარვას. ხელშეკრულების თანახმად, ბინის დაბრუნებიდან 7 სამუშაო დღეში გამქირავებელი უბრუნებს დეპოზიტს დამქირავებელს ან წარუდგენს ხარჯების წერილობით გაანგარიშებას. გადახდის ვადაგადაცილებისთვის დაწესებულია პირგასამტეხლო (0.1% დღეში, მაქსიმუმ 20%).
+              </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="faq-accordion-item" data-faq-category="security">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>✍️</span>
+                  <span data-i18n="faq.q8_title">როგორ მუშაობს ელექტრონული ხელმოწერა სენსორულ ეკრანზე?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q8_ans">
+                აპლიკაციაში ჩაშენებულია ელექტრონული ხელმოწერის მოდული (Signature Pad). გამქირავებელსა და დამქირავებელ(ებ)ს შეუძლიათ ხელი მოაწერონ უშუალოდ მობილურის/ტაბლეტის სენსორულ ეკრანზე ან კომპიუტერის მაუსით. ხელმოწერა მომენტალურად და სუფთად თავსდება როგორც ხელშეკრულების ბოლოს, ასევე სამივე დანართის ხელმოწერის ველებში.
+              </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="faq-accordion-item" data-faq-category="security">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>📑</span>
+                  <span data-i18n="faq.q9_title">როგორ მუშაობს დრაფტების (მრავალი ხელშეკრულების) და მზა პრესეტების სისტემა?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q9_ans">
+                ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (ვაკე/პრემიუმი, სტანდარტული ოჯახი, სტუდენტური ბიუჯეტი, მოქნილი ვადა), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.
+              </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="faq-accordion-item" data-faq-category="security">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>🔐</span>
+                  <span data-i18n="faq.q10_title">სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q10_ans">
+                LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ დაშიფრული Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.
+              </div>
+            </div>
+          </div>
+
+          <div id="faq-empty-state" class="faq-empty-state">
+            🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bundle.js?v=5.3"></script>
+</body>
+</html>

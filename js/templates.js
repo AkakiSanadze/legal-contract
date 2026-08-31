@@ -1,0 +1,1041 @@
+/**
+ * Embedded Templates Module - Works seamlessly with file:// and http://
+ */
+
+export const TEMPLATES = {
+  ka: {
+  "meta": {
+    "title": "საცხოვრებელი ბინის ქირავნობის ხელშეკრულება",
+    "language": "ka",
+    "jurisdiction": "საქართველო",
+    "annex1_title": "დანართი №1 — ბინის მიღება-ჩაბარების აქტი",
+    "annex2_title": "დანართი №2 — ავეჯისა და ტექნიკის ნუსხა",
+    "annex3_title": "დანართი №3 — მცხოვრებ პირთა ნუსხა"
+  },
+  "sections": [
+    {
+      "id": "header",
+      "type": "header"
+    },
+    {
+      "id": "parties",
+      "type": "parties"
+    },
+    {
+      "id": "section_1",
+      "type": "section",
+      "title": "1. ხელშეკრულების საგანი და ქონების აღწერა",
+      "clauses": [
+        {
+          "id": "1.1",
+          "text": "გამქირავებელი გადასცემს დამქირავებელს დროებით სასყიდლიან სარგებლობაში საცხოვრებელ ფართს (ბინას), მდებარეს მისამართზე: {{address}}, საკადასტრო კოდი: {{cadastral_code}} (შემდგომში „ბინა“)."
+        },
+        {
+          "id": "1.2",
+          "text": "ბინის საერთო ფართობი შეადგენს {{area}} კვადრატულ მეტრს, იგი შედგება {{rooms}} ოთახისგან და მდებარეობს {{floor}} სართულზე."
+        },
+        {
+          "id": "1.3",
+          "text": "ბინასთან ერთად სარგებლობაში გადაეცემა: {{additional_space}}."
+        },
+        {
+          "id": "1.4",
+          "text": "ბინა გამოიყენება მხოლოდ საცხოვრებელი მიზნით. სხვა მიზნით გამოყენება, მათ შორის სამეწარმეო ან ადმინისტრაციული საქმიანობისთვის, დაუშვებელია გამქირავებლის წინასწარი წერილობითი თანხმობის გარეშე."
+        },
+        {
+          "id": "1.5",
+          "text": "გამქირავებელი ადასტურებს, რომ არის ბინის მესაკუთრე ან მისი გაქირავების კანონიერად უფლებამოსილი პირი და რომ ხელშეკრულების დადების მომენტისთვის არ არსებობს ისეთი სამართლებრივი დაბრკოლება, რომელიც დამქირავებელს შეუძლებელს გაუხდიდა ბინით სარგებლობას."
+        },
+        {
+          "id": "1.6",
+          "text": "ბინაში მუდმივად ცხოვრების უფლება აქვთ მხოლოდ შემდეგ პირებს: {{occupants_summary}}. სხვა პირის მუდმივად ან 7 (შვიდ) ზედიზედ კალენდარულ დღეზე მეტი ვადით განთავსება დასაშვებია მხოლოდ გამქირავებლის წინასწარი წერილობითი თანხმობით."
+        }
+      ]
+    },
+    {
+      "id": "section_2",
+      "type": "section",
+      "title": "2. ქირის ოდენობა, ანგარიშსწორება და დეპოზიტი",
+      "clauses": [
+        {
+          "id": "2.1",
+          "text": "ქირის ყოველთვიური ოდენობა შეადგენს {{rent_amount}} (სიტყვიერად: {{rent_amount_words}}) ლარს. ქირა იხდება ყოველი საანგარიშო თვის {{payment_day}} რიცხვამდე გამქირავებლის საბანკო ანგარიშზე უნაღდო გადარიცხვით."
+        },
+        {
+          "id": "2.2",
+          "text": "ქირის თანხა ჩაირიცხება შემდეგ ანგარიშზე: ბანკი — {{bank_name}}; ანგარიშის ნომერი / IBAN — {{iban}}; მიმღები — {{beneficiary}}."
+        },
+        {
+          "id": "2.3",
+          "text": "ვალდებულება შესრულებულად ითვლება თანხის გამქირავებლის ანგარიხზე ჩარიცხვის მომენტიდან. გადარიცხვის საკომისიო, თუ იგი წარმოიშობა, ეკისრება დამქირავებელს."
+        },
+        {
+          "id": "2.4",
+          "text": "ხელშეკრულების ხელმოწერისას დამქირავებელი იხდის: ა) პირველი საანგარიშო თვის ქირას — {{first_month_rent}} (სიტყვიერად: {{first_month_rent_words}}) ლარს; ბ) საგარანტიო დეპოზიტს — {{deposit_amount}} (სიტყვიერად: {{deposit_amount_words}}) ლარს."
+        },
+        {
+          "id": "2.5",
+          "text": "საგარანტიო დეპოზიტი წარმოადგენს დამქირავებლის ვალდებულებათა უზრუნველყოფის საშუალებას. იგი არ არის ბოლო საანგარიშო თვის ქირა და მისი ქირაში ჩათვლა დასაშვებია მხოლოდ მხარეთა წერილობითი შეთანხმებით. დეპოზიტზე პროცენტი არ ერიცხება."
+        },
+        {
+          "id": "2.6",
+          "text": "დეპოზიტიდან შეიძლება დაიფაროს: ბინისთვის, ავეჯისთვის ან ტექნიკისთვის მიყენებული ზიანი, რომელიც აღემატება ბუნებრივ ცვეთას; გადაუხდელი ქირა; გადაუხდელი კომუნალური და სხვა ამ ხელშეკრულებით გათვალისწინებული გადასახდელები; აგრეთვე ამ ხელშეკრულებით დარიცხული პირგასამტეხლო."
+        },
+        {
+          "id": "2.7",
+          "text": "ბინის გამქირავებლისთვის დაბრუნებიდან და მიღება-ჩაბარების აქტის ხელმოწერიდან 7 (შვიდი) სამუშაო დღის ვადაში გამქირავებელი უბრუნებს დამქირავებელს დეპოზიტს, ან წერილობით წარუდგენს დასაბუთებულ გაანგარიშებას დაკავებული თანხის შესახებ. კომუნალური გადასახადების საბოლოო ქვითრების მოლოდინში გამქირავებელი უფლებამოსილია დროებით დააკავოს გონივრული თანხა, მაგრამ არაუმეტეს 30 (ოცდაათი) კალენდარული დღისა ბინის დაბრუნებიდან; ნაშთი უბრუნდება დაუყოვნებლივ."
+        },
+        {
+          "id": "2.8",
+          "text": "თუ დასაკავებელი თანხა აღემატება დეპოზიტს, დამქირავებელი ვალდებულია სხვაობა აუნაზღაუროს გამქირავებელს წერილობითი გაანგარიშების წარდგენიდან 5 (ხუთი) სამუშაო დღის ვადაში."
+        },
+        {
+          "id": "2.9",
+          "text": "ქირის ან სხვა ფულადი ვალდებულების ვადაში გადაუხდელობის შემთხვევაში დამქირავებელი იხდის პირგასამტეხლოს ყოველ ვადაგადაცილებულ კალენდარულ დღეზე დავალიანებული თანხის 0,1 (ნული მთელი ერთი) პროცენტის ოდენობით. პირგასამტეხლოს ჯამური ოდენობა არ უნდა აღემატებოდეს შესაბამისი დავალიანების 20 (ოცი) პროცენტს. პირგასამტეხლოს დარიცხვა არ ათავისუფლებს დამქირავებელს ძირითადი ვალდებულების შესრულებისაგან."
+        }
+      ]
+    },
+    {
+      "id": "section_3",
+      "type": "section",
+      "title": "3. კომუნალური და სხვა ხარჯები",
+      "clauses": [
+        {
+          "id": "3.1",
+          "text": "დამქირავებელი საკუთარი სახსრებით, დადგენილ ვადებში იხდის ბინის სარგებლობასთან დაკავშირებულ კომუნალურ და მიმდინარე გადასახადებს, მათ შორის: {{utilities_list}}."
+        },
+        {
+          "id": "3.2",
+          "text": "უძრავი ქონების გადასახადი, კაპიტალური რემონტის შენატანი და თანამესაკუთრეთა კრების მიერ დადგენილი ის ხარჯი, რომელიც არ წარმოადგენს მიმდინარე კომუნალურ მომსახურებას, ეკისრება გამქირავებელს, თუ მხარეები წერილობით სხვა რამეზე არ შეთანხმდებიან."
+        },
+        {
+          "id": "3.3",
+          "text": "მრიცხველების ჩვენებები ფიქსირდება მიღება-ჩაბარების აქტში როგორც გადაცემის, ისე დაბრუნებისას."
+        },
+        {
+          "id": "3.4",
+          "text": "გამქირავებელი თავად აგებს პასუხს ქირიდან მიღებული შემოსავლის დაბეგვრაზე."
+        }
+      ]
+    },
+    {
+      "id": "section_4",
+      "type": "section",
+      "title": "4. მხარეთა უფლება-მოვალეობები",
+      "clauses": [
+        {
+          "id": "4.1",
+          "text": "გამქირავებელი ვალდებულია: ა) გადასცეს დამქირავებელს გამოსაყენებლად ვარგისი ბინა მიღება-ჩაბარების აქტით დაფიქსირებული მდგომარეობით; ბ) უზრუნველყოს დამქირავებლის მშვიდი და შეუფერხებელი სარგებლობა; გ) საკუთარი ხარჯით შეასრულოს კაპიტალური რემონტი და აღმოფხვრას იმ სისტემების არსებითი გაუმართაობა, რომლებიც არ არის გამოწვეული დამქირავებლის ბრალით; დ) ბინაში შევიდეს მხოლოდ დამქირავებლისათვის არანაკლებ 24 (ოცდაოთხი) საათით ადრე გაგზავნილი შეტყობინების საფუძველზე, გონივრულ დროს, გარდა ავარიის, ხანძრის, წყალდიდობის, გაზის ჟონვისა და სხვა გადაუდებელი აუცილებლობისა, რა შემთხვევაშიც შესვლა დასაშვებია დაუყოვნებლივ, ხოლო შეტყობინება უნდა მოხდეს რაც შეიძლება მალე."
+        },
+        {
+          "id": "4.2",
+          "text": "დამქირავებელი ვალდებულია: ა) გამოიყენოს ბინა მხოლოდ საცხოვრებელი მიზნით; ბ) დაიცვას სანიტარულ-ჰიგიენური, უსაფრთხოებისა და ხანძარსაწინააღმდეგო ნორმები, აგრეთვე კორპუსის შინაგანაწესი; გ) გაუფრთხილდეს ბინას, ავეჯსა და ტექნიკას და არ დაუშვას მათი გაუარესება ბუნებრივი ცვეთის გათვალისწინებით; დ) დროულად გადაიხადოს ქირა და ამ ხელშეკრულებით მასზე დაკისრებული სხვა გადასახდელები; ე) დაუყოვნებლივ შეატყობინოს გამქირავებელს ავარიის, არსებითი გაუმართაობის ან მესამე პირის მიერ უფლების წაყენების შესახებ; ვ) არ დაარღვიოს მეზობლების მშვიდობა, მათ შორის {{quiet_hours}} არ გამოსცეს ისეთი ხმაური, რომელიც არღვევს საცხოვრებელი გარემოს ჩვეულ პირობებს; ზ) ხელშეკრულების ვადის გასვლის ან შეწყვეტისას დააბრუნოს ბინა სუფთა, გამოსაყენებლად ვარგის მდგომარეობაში, გასაღებების სრული რაოდენობით, ბუნებრივი ცვეთის გათვალისწინებით."
+        },
+        {
+          "id": "4.3",
+          "condition": "multiple_tenants",
+          "text": "თუ დამქირავებელი ერთზე მეტი პირისაგან შედგება, ისინი გამქირავებლის წინაშე სოლიდარულად აგებენ პასუხს ამ ხელშეკრულებით გათვალისწინებული ყველა ვალდებულების შესრულებაზე. გამქირავებელი უფლებამოსილია სრული შესრულება მოსთხოვოს ნებისმიერ მათგანს."
+        },
+        {
+          "id": "4.4",
+          "text": "დამქირავებელი სრულად აგებს პასუხს საკუთარი ბრალით გამოწვეულ ზიანზე, მათ შორის წყალდიდობაზე, გაჟონვაზე და მეზობელი ფართებისთვის მიყენებულ ზიანზე."
+        }
+      ]
+    },
+    {
+      "id": "section_5",
+      "type": "section",
+      "title": "5. ბინით სარგებლობის წესები",
+      "clauses": [
+        {
+          "id": "5.1",
+          "text": "{{clause_5_1_text}}"
+        },
+        {
+          "id": "5.2",
+          "text": "{{clause_5_2_text}}"
+        },
+        {
+          "id": "5.3",
+          "text": "{{clause_5_3_text}}"
+        },
+        {
+          "id": "5.4",
+          "text": "დამქირავებელი ვალდებულია სათანადო მზრუნველობა გამოიჩინოს წყალმომარაგების, გათბობის, ბუნებრივი აირისა და ელექტრომომარაგების სისტემების მიმართ. ბინიდან 3 (სამ) კალენდარულ დღეზე მეტი ვადით არყოფნისას იგი ვალდებულია გადაკეტოს წყლის ცენტრალური შემომყვანი ონკანი, ხოლო ბუნებრივი აირის არსებობის შემთხვევაში — აგრეთვე გაზის შემომყვანი ვენტილი."
+        },
+        {
+          "id": "5.5",
+          "text": "ბინის გადაკეთება, სარემონტო სამუშაოები, კედლების შეღებვა, საკეტის გამოცვლა ან საინჟინრო სისტემებში ჩარევა დასაშვებია მხოლოდ გამქირავებლის წინასწარი წერილობითი თანხმობით. დამქირავებლის მიერ განხორციელებული გაუმჯობესება, თუ წერილობით სხვა რამე არ არის შეთანხმებული, რჩება ბინაზე და კომპენსაციას არ ექვემდებარება."
+        },
+        {
+          "id": "5.6",
+          "text": "გამქირავებელი გადასცემს დამქირავებელს ბინის {{keys_apartment}} ცალ გასაღებს და სადარბაზოს / ლიფტის {{keys_building}} ცალ გასაღებს / ჩიპს. დამატებითი ასლის დამზადება აკრძალულია გამქირავებლის წინასწარი წერილობითი თანხმობის გარეშე. საკეტის ნებადართული გამოცვლის შემთხვევაში ახალი გასაღების ასლი გადაეცემა გამქირავებელსაც."
+        }
+      ]
+    },
+    {
+      "id": "section_6",
+      "type": "section",
+      "title": "6. მიღება-ჩაბარება",
+      "clauses": [
+        {
+          "id": "6.1",
+          "text": "ბინის, ავეჯის, ტექნიკის, გასაღებებისა და მრიცხველების ჩვენებების ფაქტობრივი გადაცემა და დაბრუნება ხორციელდება მიღება-ჩაბარების აქტით, რომელიც წარმოადგენს ამ ხელშეკრულების განუყოფელ ნაწილს."
+        },
+        {
+          "id": "6.2",
+          "text": "აქტში მიეთითება: ბინის მდგომარეობა, არსებული ნაკლი, ავეჯისა და ტექნიკის ნუსხა, გასაღებების რაოდენობა და მრიცხველების ჩვენებები. მხარეები უფლებამოსილნი არიან აქტს დაურთონ ფოტო- ან ვიდეოფიქსაცია."
+        },
+        {
+          "id": "6.3",
+          "text": "ბინით სარგებლობა იწყება მიღება-ჩაბარების აქტის ხელმოწერის მომენტიდან, თუ აქტში სხვა თარიღი არ არის მითითებული."
+        },
+        {
+          "id": "6.4",
+          "text": "დაბრუნებისას ბუნებრივ ცვეთად არ ითვლება, სხვასთან ერთად: კედლების, იატაკის, ავეჯისა და ტექნიკის დაზიანება, ხვრელები, დამწვარი ან გატეხილი ზედაპირები, გამოუცვლელი დაკარგული ნივთი და გაუწმენდავი ფართი."
+        }
+      ]
+    },
+    {
+      "id": "section_7",
+      "type": "section",
+      "title": "7. ხელშეკრულების ვადა",
+      "clauses": [
+        {
+          "id": "7.1",
+          "text": "ხელშეკრულება ძალაში შედის მხარეთა ხელმოწერის მომენტიდან და მოქმედებს {{start_date}}-დან {{end_date}}-მდე, ანუ {{duration_months}} (სიტყვიერად: {{duration_months_words}}) თვის ვადით."
+        },
+        {
+          "id": "7.2",
+          "text": "ვადის განმავლობაში მხარეებს არ აქვთ უფლება ხელშეკრულება ცალმხრივად, უსაფუძვლოდ, ვადამდე შეწყვიტონ, გარდა ამ ხელშეკრულებით ან კანონით პირდაპირ გათვალისწინებული შემთხვევებისა. ვადამდე შეწყვეტა დასაშვებია მხარეთა წერილობითი შეთანხმებით."
+        },
+        {
+          "id": "7.3",
+          "text": "{{clause_7_3_text}}"
+        }
+      ]
+    },
+    {
+      "id": "section_8",
+      "type": "section",
+      "title": "8. ხელშეკრულების შეწყვეტა",
+      "clauses": [
+        {
+          "id": "8.1",
+          "text": "გამქირავებელი უფლებამოსილია ხელშეკრულება დაუყოვნებლივ, წერილობითი შეტყობინებით შეწყვიტოს, თუ დამქირავებელი: ა) ქირას ან ამ ხელშეკრულებით გათვალისწინებულ სხვა არსებით გადასახდელს არ იხდის 10 (ათი) კალენდარულ დღეზე მეტი ვადით; ბ) ბინას იყენებს არასაცხოვრებელი მიზნით; გ) არღვევს 5.1 პუნქტს (ქვექირავნობა / მოკლევადიანი გაქირავება); დ) ბინაში დააბინავებს პირს 1.6 პუნქტის დარღვევით; ე) ბინაში ახორციელებს უკანონო საქმიანობას."
+        },
+        {
+          "id": "8.2",
+          "text": "გამქირავებელი უფლებამოსილია ხელშეკრულება შეწყვიტოს წერილობითი გაფრთხილებისა და გამოსასწორებლად მიცემული 5 (ხუთი) კალენდარული დღის უშედეგოდ გასვლის შემდეგ, თუ დამქირავებელი: ა) აყენებს ბინას ან კორპუსს მატერიალურ ზიანს; ბ) განმეორებით არღვევს მეზობლების მშვიდობას; გ) არღვევს 5.2 ან 5.3 პუნქტს."
+        },
+        {
+          "id": "8.3",
+          "text": "დამქირავებელი უფლებამოსილია ხელშეკრულება წერილობითი შეტყობინებით შეწყვიტოს, თუ: ა) ბინა საცხოვრებლად უვარგისი გახდა გამქირავებლის ბრალით ან ისეთი მიზეზით, რომელიც დამქირავებელს არ ეკისრება; ბ) გამქირავებელი არსებითად ზღუდავს ბინით სარგებლობას; გ) გამქირავებელი, წერილობითი შეტყობინების შემდეგ, გონივრულ ვადაში არ აღმოფხვრის ისეთ ავარიას ან ნაკლს, რომელიც შეუძლებელს ხდის ნორმალურ საცხოვრებელ სარგებლობას."
+        },
+        {
+          "id": "8.4",
+          "text": "8.1 და 8.2 პუნქტებით შეწყვეტისას დამქირავებელი ვალდებულია ბინა გაათავისუფლოს შეტყობინებიდან 5 (ხუთი) კალენდარული დღის ვადაში, გადაიხადოს სარგებლობის ფაქტობრივი პერიოდის ქირა და კომუნალური გადასახადები და დააბრუნოს გასაღებები."
+        },
+        {
+          "id": "8.5",
+          "text": "თუ დამქირავებელი ბინას გაათავისუფლებს ამ ხელშეკრულებით გათვალისწინებული საფუძვლის ან მხარეთა წერილობითი შეთანხმების გარეშე, ან დატოვებს მას შეტყობინების ვადის დაუცველად, გამქირავებელი უფლებამოსილია დეპოზიტი სრულად დაიტოვოს პირგასამტეხლოს სახით. ეს არ გამორიცხავს სხვა ზიანის ანაზღაურების მოთხოვნას."
+        },
+        {
+          "id": "8.6",
+          "text": "თუ დამქირავებელი ხელშეკრულების ვადის გასვლის ან შეწყვეტის შემდეგ ბინას არ გაათავისუფლებს, იგი იხდის ყოველი ასეთი დღისთვის ქირის ორმაგ დღიურ ოდენობას, რომელიც გამოიანგარიშება თვიური ქირის ოცდაათზე გაყოფით და ორზე გამრავლებით, აგრეთვე კომუნალურ გადასახადებს. ეს არ ნიშნავს ხელშეკრულების გაგრძელებას."
+        },
+        {
+          "id": "8.7",
+          "text": "ხელშეკრულების შეწყვეტა არ ათავისუფლებს მხარეებს შეწყვეტამდე წარმოშობილი ვალდებულებებისაგან, მათ შორის გადაუხდელი ქირის, კომუნალური დავალიანებისა და დარიცხული პირგასამტეხლოსაგან."
+        }
+      ]
+    },
+    {
+      "id": "section_9",
+      "type": "section",
+      "title": "9. შეტყობინებები",
+      "clauses": [
+        {
+          "id": "9.1",
+          "text": "ამ ხელშეკრულებით გათვალისწინებული შეტყობინება წერილობითია, თუ იგი გადაცემულია ხელმოწერით დადასტურებით ან გაგზავნილია მხარის ამ ხელშეკრულებაში მითითებულ ელექტრონულ ფოსტაზე."
+        },
+        {
+          "id": "9.2",
+          "text": "ელექტრონულ ფოსტაზე გაგზავნილი შეტყობინება ჩაბარებულად ითვლება გაგზავნის მომდევნო სამუშაო დღეს, თუ არ მოსულა მიწოდების შეუძლებლობის ავტომატური შეტყობინება. ხელმოწერით გადაცემული შეტყობინება ჩაბარებულად ითვლება გადაცემის დღეს."
+        },
+        {
+          "id": "9.3",
+          "text": "მხარე ვალდებულია საკონტაქტო მონაცემების ცვლილება მეორე მხარეს 3 (სამი) სამუშაო დღის ვადაში წერილობით აცნობოს. არცნობის შედეგად გამოწვეულ რისკს აგებს ის მხარე, რომელმაც მონაცემი არ განაახლა."
+        }
+      ]
+    },
+    {
+      "id": "section_10",
+      "type": "section",
+      "title": "10. დაუძლეველი ძალა (ფორს-მაჟორი)",
+      "clauses": [
+        {
+          "id": "10.1",
+          "text": "მხარე თავისუფლდება პასუხისმგებლობისაგან ვალდებულების შეუსრულებლობის ან არაჯეროვანი შესრულებისთვის, თუ იგი გამოწვეულია დაუძლეველი ძალის გარემოებით — ისეთი არაჩვეულებრივი და გარდაუვალი მოვლენით, რომელიც არ ექვემდებარებოდა მხარის კონტროლს და რომლის გონივრულად განჭვრეტა ან თავიდან აცილება შეუძლებელი იყო."
+        },
+        {
+          "id": "10.2",
+          "text": "დაუძლეველი ძალის წარმოშობის შესახებ მხარე მეორე მხარეს აცნობებს 5 (ხუთი) კალენდარული დღის ვადაში და, მოთხოვნის შემთხვევაში, წარადგენს შესაბამის მტკიცებულებას."
+        },
+        {
+          "id": "10.3",
+          "text": "თუ დაუძლეველი ძალის გარემოება გრძელდება 60 (სამოცი) კალენდარულ დღეზე მეტ ხანს, ნებისმიერ მხარეს უფლება აქვს ხელშეკრულება შეწყვიტოს წერილობითი შეტყობინებით. ასეთ შემთხვევაში ხდება ფაქტობრივი სარგებლობის პერიოდის ანგარიშსწორება, ხოლო დეპოზიტი უბრუნდება ამ ხელშეკრულების 2.6–2.8 პუნქტების შესაბამისად."
+        }
+      ]
+    },
+    {
+      "id": "section_11",
+      "type": "section",
+      "title": "11. დავების გადაწყვეტა",
+      "clauses": [
+        {
+          "id": "11.1",
+          "text": "ხელშეკრულება რეგულირდება საქართველოს კანონმდებლობით."
+        },
+        {
+          "id": "11.2",
+          "text": "დავა წყდება მოლაპარაკებით. შეთანხმების მიუღწევლობის შემთხვევაში დავას განიხილავს საქართველოს საერთო სასამართლო ბინის ადგილმდებარეობის მიხედვით."
+        }
+      ]
+    },
+    {
+      "id": "section_12",
+      "type": "section",
+      "title": "12. დასკვნითი დებულებები",
+      "clauses": [
+        {
+          "id": "12.1",
+          "text": "მხარეები ადასტურებენ, რომ არიან ქმედუნარიანი, ხელშეკრულების პირობები გაცნობილი აქვთ და მას აფორმებენ თავისუფალი ნებით."
+        },
+        {
+          "id": "12.2",
+          "text": "ხელშეკრულება წარმოადგენს მხარეთა სრულ შეთანხმებას მის საგანზე და ცვლის მასზე ადრე არსებულ ნებისმიერ ზეპირ ან წერილობით შეთანხმებას."
+        },
+        {
+          "id": "12.3",
+          "text": "ხელშეკრულებაში ცვლილება ან დამატება ძალაშია მხოლოდ იმ შემთხვევაში, თუ იგი შედგენილია წერილობით და ხელმოწერილია მხარეების მიერ."
+        },
+        {
+          "id": "12.4",
+          "text": "თუ ხელშეკრულების რომელიმე დებულება ბათილად იქნა ცნობილი, ეს არ იწვევს დანარჩენი დებულებების ბათილობას."
+        },
+        {
+          "id": "12.5",
+          "text": "გამქირავებლის მიერ ბინის გასხვისების შემთხვევაში ხელშეკრულება ძალაში რჩება ახალი მესაკუთრის მიმართ კანონმდებლობით დადგენილი წესით."
+        },
+        {
+          "id": "12.6",
+          "text": "{{clause_12_6_text}}"
+        },
+        {
+          "id": "12.7",
+          "text": "ხელშეკრულების განუყოფელი ნაწილია: {{included_annexes_summary}}."
+        },
+        {
+          "id": "12.8",
+          "text": "ხელშეკრულება შედგენილია ქართულ ენაზე, თანაბარი იურიდიული ძალის მქონე 2 (ორ) ასლად, თითო ასლი — თითოეული მხარისათვის."
+        }
+      ]
+    },
+    {
+      "id": "signatures",
+      "type": "signatures"
+    }
+  ]
+},
+  en: {
+  "meta": {
+    "title": "Residential Apartment Lease Agreement",
+    "language": "en",
+    "jurisdiction": "Georgia",
+    "annex1_title": "Annex No. 1 — Apartment Handover and Acceptance Act",
+    "annex2_title": "Annex No. 2 — Inventory of Furniture and Appliances",
+    "annex3_title": "Annex No. 3 — List of Permitted Occupants"
+  },
+  "sections": [
+    {
+      "id": "header",
+      "type": "header"
+    },
+    {
+      "id": "parties",
+      "type": "parties"
+    },
+    {
+      "id": "section_1",
+      "type": "section",
+      "title": "1. Subject Matter of Agreement & Property Description",
+      "clauses": [
+        {
+          "id": "1.1",
+          "text": "The Landlord hereby grants to the Tenant the temporary paid use and occupancy of the residential premises (the \"Apartment\"), located at: {{address}}, Cadastral Code: {{cadastral_code}}."
+        },
+        {
+          "id": "1.2",
+          "text": "The total area of the Apartment is {{area}} sq. meters, comprising {{rooms}} room(s), located on the {{floor}} floor."
+        },
+        {
+          "id": "1.3",
+          "text": "Along with the Apartment, the following additional spaces/amenities are provided for use: {{additional_space}}."
+        },
+        {
+          "id": "1.4",
+          "text": "The Apartment shall be used exclusively for residential purposes. Any other use, including commercial, business, or administrative activities, is strictly prohibited without the prior written consent of the Landlord."
+        },
+        {
+          "id": "1.5",
+          "text": "The Landlord confirms being the lawful owner or authorized lessor of the Apartment and that as of the date of execution, no legal encumbrances exist that would impede the Tenant's peaceful possession."
+        },
+        {
+          "id": "1.6",
+          "text": "Only the following persons are entitled to reside permanently in the Apartment: {{occupants_summary}}. Housing any other person on a permanent basis or for more than 7 (seven) consecutive calendar days is permitted only with the Landlord's prior written consent."
+        }
+      ]
+    },
+    {
+      "id": "section_2",
+      "type": "section",
+      "title": "2. Rent Amount, Payment Terms & Security Deposit",
+      "clauses": [
+        {
+          "id": "2.1",
+          "text": "The monthly rent is set at GEL {{rent_amount}} (in words: {{rent_amount_words}} GEL). Rent shall be paid on or before the {{payment_day}} day of each billing month via non-cash wire transfer to the Landlord's designated bank account."
+        },
+        {
+          "id": "2.2",
+          "text": "Payment shall be transferred to: Bank — {{bank_name}}; Account / IBAN — {{iban}}; Beneficiary — {{beneficiary}}."
+        },
+        {
+          "id": "2.3",
+          "text": "The payment obligation is deemed satisfied upon crediting the funds to the Landlord's bank account. Any bank transfer fees shall be borne by the Tenant."
+        },
+        {
+          "id": "2.4",
+          "text": "Upon signing this Agreement, the Tenant shall pay: a) First month's advance rent — GEL {{first_month_rent}} (in words: {{first_month_rent_words}} GEL); b) Security deposit — GEL {{deposit_amount}} (in words: {{deposit_amount_words}} GEL)."
+        },
+        {
+          "id": "2.5",
+          "text": "The security deposit serves as a guarantee for the Tenant's obligations. It does not constitute the last month's rent and cannot be applied toward rent without the Landlord's written consent. The deposit earns no interest."
+        },
+        {
+          "id": "2.6",
+          "text": "The deposit may be applied to cover: damages to the Apartment, furniture, or equipment beyond normal wear and tear; unpaid rent; outstanding utilities or building maintenance fees; and contractual penalties."
+        },
+        {
+          "id": "2.7",
+          "text": "Within 7 (seven) business days following the return of the Apartment and execution of the Handover Act, the Landlord shall refund the deposit or provide a written itemized accounting of any withheld deductions. Pending final utility bills, the Landlord may hold a reasonable sum for up to 30 (thirty) calendar days, refunding the remainder immediately."
+        },
+        {
+          "id": "2.8",
+          "text": "If deductible damages or liabilities exceed the deposit, the Tenant shall pay the difference within 5 (five) business days of receiving the itemized claim."
+        },
+        {
+          "id": "2.9",
+          "text": "In case of late payment of rent or other monetary dues, the Tenant shall pay a late penalty of 0.1% (zero point one percent) of the overdue sum per day of delay. The aggregate penalty shall not exceed 20% (twenty percent) of the debt. Penalties do not relieve the Tenant of primary obligations."
+        }
+      ]
+    },
+    {
+      "id": "section_3",
+      "type": "section",
+      "title": "3. Utilities & Operational Costs",
+      "clauses": [
+        {
+          "id": "3.1",
+          "text": "The Tenant shall timely pay all utility and maintenance expenses associated with the use of the Apartment, including: {{utilities_list}}."
+        },
+        {
+          "id": "3.2",
+          "text": "Real estate property taxes, structural capital repair contributions, and homeowners association capital assessments shall be borne by the Landlord unless agreed otherwise in writing."
+        },
+        {
+          "id": "3.3",
+          "text": "Utility meter readings shall be recorded in the Handover Act at both handover and return of the premises."
+        },
+        {
+          "id": "3.4",
+          "text": "The Landlord is solely responsible for applicable income taxation arising from rental income under Georgian law."
+        }
+      ]
+    },
+    {
+      "id": "section_4",
+      "type": "section",
+      "title": "4. Rights & Obligations of the Parties",
+      "clauses": [
+        {
+          "id": "4.1",
+          "text": "The Landlord shall: a) Hand over the Apartment in habitable and fit condition as documented in the Handover Act; b) Ensure the Tenant's quiet and undisturbed enjoyment; c) At Landlord's expense, perform structural repairs and remediate essential system breakdowns not caused by Tenant's fault; d) Enter the premises only upon at least 24 (twenty-four) hours advance notice at a reasonable time, except in urgent emergencies (fire, flooding, gas leak, burst pipes) where entry is immediate with notice given as soon as practicable."
+        },
+        {
+          "id": "4.2",
+          "text": "The Tenant shall: a) Use the Apartment exclusively as a residence; b) Comply with sanitation, safety, fire prevention regulations and building rules; c) Exercise due care with property and appliances, preventing damage beyond normal wear and tear; d) Timely pay rent and utility fees; e) Promptly notify Landlord of any breakdowns, accidents, or third-party claims; f) Maintain neighborhood peace and avoid disruptive noise during {{quiet_hours}}; g) Upon expiration or termination, return the Apartment clean and in good working order with all keys."
+        },
+        {
+          "id": "4.3",
+          "condition": "multiple_tenants",
+          "text": "If the Tenant comprises more than one individual, they shall be jointly and severally liable (solidary liability) for all obligations arising under this Agreement. The Landlord may demand full performance from any one or all of them."
+        },
+        {
+          "id": "4.4",
+          "text": "The Tenant is fully liable for any damages caused by Tenant's fault or negligence, including water leakages, flooding, and damage to adjacent third-party properties."
+        }
+      ]
+    },
+    {
+      "id": "section_5",
+      "type": "section",
+      "title": "5. Rules of Occupancy & Covenants",
+      "clauses": [
+        {
+          "id": "5.1",
+          "text": "{{clause_5_1_text}}"
+        },
+        {
+          "id": "5.2",
+          "text": "{{clause_5_2_text}}"
+        },
+        {
+          "id": "5.3",
+          "text": "{{clause_5_3_text}}"
+        },
+        {
+          "id": "5.4",
+          "text": "The Tenant shall exercise due diligence regarding plumbing, heating, gas, and electrical systems. In case of absence from the Apartment for more than 3 (three) consecutive calendar days, the Tenant shall shut off the main water valve and the gas supply valve."
+        },
+        {
+          "id": "5.5",
+          "text": "Alterations, remodeling, painting, changing door locks, or modifying electrical/hydraulic systems are permitted only with prior written consent of the Landlord. Any authorized improvements become the property of the Landlord without compensation, unless agreed otherwise."
+        },
+        {
+          "id": "5.6",
+          "text": "The Landlord provides {{keys_apartment}} set(s) of apartment keys and {{keys_building}} set(s) of entrance / elevator keys / RFID chips. Duplicating keys is prohibited without Landlord's consent. If locks are changed with permission, a copy of the new key shall be immediately delivered to Landlord."
+        }
+      ]
+    },
+    {
+      "id": "section_6",
+      "type": "section",
+      "title": "6. Handover & Return Protocol",
+      "clauses": [
+        {
+          "id": "6.1",
+          "text": "Actual delivery and return of the Apartment, furniture, appliances, keys, and initial utility meter readings shall be documented in the Handover and Acceptance Act, which constitutes an integral part of this Agreement."
+        },
+        {
+          "id": "6.2",
+          "text": "The Handover Act details the baseline condition of premises, existing defects, itemized inventory, key counts, and meter readings. Photographic or video records may be appended."
+        },
+        {
+          "id": "6.3",
+          "text": "The lease term commences upon mutual signing of the Handover Act unless stated otherwise in the Act."
+        },
+        {
+          "id": "6.4",
+          "text": "Normal wear and tear does not include: gouges, holes in walls/doors, damaged fixtures, burnt or cracked surfaces, stained furniture, unreplaced lost items, or uncleaned premises."
+        }
+      ]
+    },
+    {
+      "id": "section_7",
+      "type": "section",
+      "title": "7. Term & Renewal",
+      "clauses": [
+        {
+          "id": "7.1",
+          "text": "This Agreement enters into force upon execution and shall remain in effect from {{start_date}} to {{end_date}}, spanning a term of {{duration_months}} (in words: {{duration_months_words}}) months."
+        },
+        {
+          "id": "7.2",
+          "text": "During this term, neither party may terminate the Agreement unilaterally without cause, except as expressly provided herein or under statutory law. Early termination is permissible by mutual written agreement."
+        },
+        {
+          "id": "7.3",
+          "text": "{{clause_7_3_text}}"
+        }
+      ]
+    },
+    {
+      "id": "section_8",
+      "type": "section",
+      "title": "8. Termination & Default",
+      "clauses": [
+        {
+          "id": "8.1",
+          "text": "The Landlord may terminate this Agreement immediately with written notice if the Tenant: a) Fails to pay rent or essential charges for more than 10 (ten) calendar days; b) Uses the Apartment for non-residential purposes; c) Violates clause 5.1 (unauthorized sublease/Airbnb); d) Accommodates unauthorized persons in breach of clause 1.6; e) Conducts unlawful or illicit activities."
+        },
+        {
+          "id": "8.2",
+          "text": "The Landlord may terminate upon written warning and failure to cure within 5 (five) calendar days if the Tenant: a) Causes physical damage to the property or building; b) Repeatedly disturbs neighbors' peace; c) Breaches clause 5.2 (pets) or 5.3 (smoking)."
+        },
+        {
+          "id": "8.3",
+          "text": "The Tenant may terminate with written notice if: a) The Apartment becomes uninhabitable due to Landlord's fault or external force; b) Landlord materially obstructs use; c) Landlord fails within reasonable time to remediate severe defects preventing normal living."
+        },
+        {
+          "id": "8.4",
+          "text": "Upon termination under clauses 8.1 or 8.2, the Tenant shall vacate the Apartment within 5 (five) calendar days, pay rent for actual occupancy and all utilities, and return keys."
+        },
+        {
+          "id": "8.5",
+          "text": "If the Tenant abandons the Apartment prematurely without legal grounds or without giving required contractual notice, the Landlord may forfeit the entire security deposit as liquidated damages without prejudice to claiming actual excess damages."
+        },
+        {
+          "id": "8.6",
+          "text": "If the Tenant fails to vacate upon lease expiration or termination, Tenant shall pay a holdover penalty equal to double the daily rent (monthly rent / 30 * 2) for each day of unauthorized stay plus utility costs. This does not constitute an extension."
+        },
+        {
+          "id": "8.7",
+          "text": "Termination does not discharge parties from pre-existing accrued liabilities, unpaid rents, utility balances, or contractual penalties."
+        }
+      ]
+    },
+    {
+      "id": "section_9",
+      "type": "section",
+      "title": "9. Notices & Communications",
+      "clauses": [
+        {
+          "id": "9.1",
+          "text": "All notices under this Agreement must be in writing, delivered against signed receipt or transmitted to the respective email addresses specified herein."
+        },
+        {
+          "id": "9.2",
+          "text": "Email notices are deemed delivered on the next business day following transmission, unless an automated non-delivery error is received. Hand-delivered notices are effective upon receipt."
+        },
+        {
+          "id": "9.3",
+          "text": "Each party shall notify the other of any change in contact details within 3 (three) business days. The defaulting party bears all associated risks of non-notification."
+        }
+      ]
+    },
+    {
+      "id": "section_10",
+      "type": "section",
+      "title": "10. Force Majeure",
+      "clauses": [
+        {
+          "id": "10.1",
+          "text": "A party shall be excused from liability for non-performance or improper performance caused by Force Majeure — extraordinary and unavoidable events beyond reasonable control that could not have been foreseen or prevented."
+        },
+        {
+          "id": "10.2",
+          "text": "The affected party shall notify the other within 5 (five) calendar days and, upon request, provide official documentation."
+        },
+        {
+          "id": "10.3",
+          "text": "If Force Majeure persists for more than 60 (sixty) calendar days, either party may terminate upon written notice. Accounts for actual occupancy will be settled and the deposit refunded pursuant to clauses 2.6–2.8."
+        }
+      ]
+    },
+    {
+      "id": "section_11",
+      "type": "section",
+      "title": "11. Governing Law & Dispute Resolution",
+      "clauses": [
+        {
+          "id": "11.1",
+          "text": "This Agreement shall be governed by and construed in accordance with the laws of Georgia."
+        },
+        {
+          "id": "11.2",
+          "text": "Disputes shall be resolved through good-faith negotiation. If unsettled, disputes shall be submitted to the courts of general jurisdiction of Georgia according to the location of the Apartment."
+        }
+      ]
+    },
+    {
+      "id": "section_12",
+      "type": "section",
+      "title": "12. Final Provisions",
+      "clauses": [
+        {
+          "id": "12.1",
+          "text": "The parties confirm full legal capacity, have read and understood all terms, and enter into this Agreement freely and voluntarily."
+        },
+        {
+          "id": "12.2",
+          "text": "This Agreement constitutes the entire understanding between the parties regarding the subject matter and supersedes all prior oral or written agreements."
+        },
+        {
+          "id": "12.3",
+          "text": "Any amendment or modification is valid only if made in writing and signed by both parties."
+        },
+        {
+          "id": "12.4",
+          "text": "If any provision is held invalid or unenforceable, the validity of the remaining provisions shall not be impaired."
+        },
+        {
+          "id": "12.5",
+          "text": "In the event of sale or transfer of ownership of the Apartment by the Landlord, this Agreement remains in full effect with respect to the new owner pursuant to Georgian law."
+        },
+        {
+          "id": "12.6",
+          "text": "{{clause_12_6_text}}"
+        },
+        {
+          "id": "12.7",
+          "text": "Integral annexes to this Agreement comprise: {{included_annexes_summary}}."
+        },
+        {
+          "id": "12.8",
+          "text": "This Agreement is executed in 2 (two) counterparts in the English language, each having equal legal force, one copy for each party."
+        }
+      ]
+    },
+    {
+      "id": "signatures",
+      "type": "signatures"
+    }
+  ]
+},
+  ru: {
+  "meta": {
+    "title": "Договор аренды жилой квартиры",
+    "language": "ru",
+    "jurisdiction": "Грузия",
+    "annex1_title": "Приложение № 1 — Акт приёма-передачи квартиры",
+    "annex2_title": "Приложение № 2 — Перечень мебели и техники",
+    "annex3_title": "Приложение № 3 — Перечень проживающих лиц"
+  },
+  "sections": [
+    {
+      "id": "header",
+      "type": "header"
+    },
+    {
+      "id": "parties",
+      "type": "parties"
+    },
+    {
+      "id": "section_1",
+      "type": "section",
+      "title": "1. Предмет договора и описание имущества",
+      "clauses": [
+        {
+          "id": "1.1",
+          "text": "Арендодатель передает Арендатору во временное возмездное пользование жилое помещение (квартиру), расположенную по адресу: {{address}}, кадастровый код: {{cadastral_code}} (далее — «Квартира»)."
+        },
+        {
+          "id": "1.2",
+          "text": "Общая площадь Квартиры составляет {{area}} кв. м, она состоит из {{rooms}} комнат(ы) и находится на {{floor}} этаже."
+        },
+        {
+          "id": "1.3",
+          "text": "Вместе с Квартирой в пользование передается: {{additional_space}}."
+        },
+        {
+          "id": "1.4",
+          "text": "Квартира используется исключительно для проживания. Использование в иных целях, в том числе для предпринимательской или административной деятельности, запрещено без предварительного письменного согласия Арендодателя."
+        },
+        {
+          "id": "1.5",
+          "text": "Арендодатель подтверждает, что является собственником или законным распорядителем Квартиры и на момент заключения договора отсутствуют юридические препятствия для пользования ею."
+        },
+        {
+          "id": "1.6",
+          "text": "Право постоянного проживания в Квартире имеют только следующие лица: {{occupants_summary}}. Проживание иных лиц на постоянной основе или на срок свыше 7 (семи) календарных дней подряд допускается только с предварительного письменного согласия Арендодателя."
+        }
+      ]
+    },
+    {
+      "id": "section_2",
+      "type": "section",
+      "title": "2. Размер арендной платы, порядок расчетов и депозит",
+      "clauses": [
+        {
+          "id": "2.1",
+          "text": "Ежемесячная арендная плата составляет {{rent_amount}} (прописью: {{rent_amount_words}}) лари. Оплата производится до {{payment_day}} числа каждого расчетного месяца безналичным перечислением на банковский счет Арендодателя."
+        },
+        {
+          "id": "2.2",
+          "text": "Реквизиты для оплаты: Банк — {{bank_name}}; Номер счета / IBAN — {{iban}}; Получатель — {{beneficiary}}."
+        },
+        {
+          "id": "2.3",
+          "text": "Обязательство по оплате считается исполненным с момента поступления средств на счет Арендодателя. Банковская комиссия за перевод возлагается на Арендатора."
+        },
+        {
+          "id": "2.4",
+          "text": "При подписании договора Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} (прописью: {{first_month_rent_words}}) лари; б) гарантийный депозит — {{deposit_amount}} (прописью: {{deposit_amount_words}}) лари."
+        },
+        {
+          "id": "2.5",
+          "text": "Гарантийный депозит обеспечивает исполнение обязательств Арендатора. Он не является оплатой за последний месяц аренды и может быть зачтен в счет аренды только по письменному согласию Арендодателя. Проценты на депозит не начисляются."
+        },
+        {
+          "id": "2.6",
+          "text": "Из депозита могут быть удержаны: ущерб, причиненный Квартире, мебели или технике сверх естественного износа; неоплаченная арендная плата; задолженность по коммунальным платежам; начисленная неустойка."
+        },
+        {
+          "id": "2.7",
+          "text": "В течение 7 (семи) рабочих дней после возврата Квартиры и подписания Акта приёма-передачи Арендодатель возвращает депозит либо предоставляет письменный обоснованный расчет удержаний. В ожидании итоговых коммунальных счетов Арендодатель вправе временно удержать разумную сумму сроком не более 30 дней; остаток возвращается незамедлительно."
+        },
+        {
+          "id": "2.8",
+          "text": "Если сумма удержаний превышает размер депозита, Арендатор обязан возместить разницу в течение 5 (пяти) рабочих дней со дня предъявления расчета."
+        },
+        {
+          "id": "2.9",
+          "text": "В случае просрочки оплаты аренды или иных платежей Арендатор выплачивает неустойку (пеню) в размере 0,1% (ноль целых одна десятая процента) от суммы задолженности за каждый день просрочки. Общий размер неустойки не может превышать 20% от суммы долга."
+        }
+      ]
+    },
+    {
+      "id": "section_3",
+      "type": "section",
+      "title": "3. Коммунальные и эксплуатационные расходы",
+      "clauses": [
+        {
+          "id": "3.1",
+          "text": "Арендатор за свой счет своевременно оплачивает коммунальные и текущие эксплуатационные расходы: {{utilities_list}}."
+        },
+        {
+          "id": "3.2",
+          "text": "Налог на имущество, взносы на капитальный ремонт и расходы товарищества собственников, не являющиеся текущими коммунальными услугами, возлагаются на Арендодателя."
+        },
+        {
+          "id": "3.3",
+          "text": "Показания счетчиков фиксируются в Акте приёма-передачи при передаче и возврате Квартиры."
+        },
+        {
+          "id": "3.4",
+          "text": "Арендодатель самостоятельно несет ответственность за налогообложение доходов от аренды."
+        }
+      ]
+    },
+    {
+      "id": "section_4",
+      "type": "section",
+      "title": "4. Права и обязанности сторон",
+      "clauses": [
+        {
+          "id": "4.1",
+          "text": "Арендодатель обязан: а) передать Квартиру в состоянии, пригодном для проживания; б) обеспечить спокойное пользование имуществом; в) за свой счет устранять существенные аварии и неисправности систем, возникшие не по вине Арендатора; г) посещать Квартиру только с предварительным уведомлением минимум за 24 часа в разумное время, кроме экстренных аварийных ситуаций."
+        },
+        {
+          "id": "4.2",
+          "text": "Арендатор обязан: а) использовать Квартиру только для проживания; б) соблюдать санитарные, пожарные нормы и правила дома; в) бережно относиться к имуществу и технике; г) вовремя вносить аренду и коммунальные платежи; д) незамедлительно сообщать об авариях; е) соблюдать тишину с {{quiet_hours}}; ж) по окончании срока вернуть Квартиру в чистом и исправном состоянии со всеми ключами."
+        },
+        {
+          "id": "4.3",
+          "condition": "multiple_tenants",
+          "text": "Если на стороне Арендатора выступают несколько лиц, они несут солидарную ответственность перед Арендодателем по всем обязательствам договора. Арендодатель вправе требовать полного исполнения от любого из них."
+        },
+        {
+          "id": "4.4",
+          "text": "Арендатор несет полную ответственность за ущерб, причиненный по его вине, включая затопления и ущерб третьим лицам."
+        }
+      ]
+    },
+    {
+      "id": "section_5",
+      "type": "section",
+      "title": "5. Правила пользования квартирой",
+      "clauses": [
+        {
+          "id": "5.1",
+          "text": "{{clause_5_1_text}}"
+        },
+        {
+          "id": "5.2",
+          "text": "{{clause_5_2_text}}"
+        },
+        {
+          "id": "5.3",
+          "text": "{{clause_5_3_text}}"
+        },
+        {
+          "id": "5.4",
+          "text": "Арендатор обязан проявлять должную заботу о водопроводе, отоплении, газе и электросетях. При отсутствии более 3 (трех) календарных дней необходимо перекрывать центральный кран подачи воды и газ."
+        },
+        {
+          "id": "5.5",
+          "text": "Перепланировка, покраска стен, замена замков или вмешательство в инженерные сети разрешены только с предварительного письменного согласия Арендодателя."
+        },
+        {
+          "id": "5.6",
+          "text": "Арендодатель передает Арендатору {{keys_apartment}} шт. ключей от квартиры и {{keys_building}} шт. ключей/чипов от подъезда/лифта. Изготовление дубликатов без согласия запрещено."
+        }
+      ]
+    },
+    {
+      "id": "section_6",
+      "type": "section",
+      "title": "6. Приём-передача имущества",
+      "clauses": [
+        {
+          "id": "6.1",
+          "text": "Фактическая передача и возврат Квартиры, мебели, техники, ключей и показаний счетчиков оформляются Актом приёма-передачи, являющимся неотъемлемой частью договора."
+        },
+        {
+          "id": "6.2",
+          "text": "В Акте фиксируются исходное состояние, имеющиеся дефекты, опись имущества, количество ключей и счетчики. Могут быть приложены фото/видеоматериалы."
+        },
+        {
+          "id": "6.3",
+          "text": "Срок аренды начинается с момента подписания Акта приёма-передачи."
+        },
+        {
+          "id": "6.4",
+          "text": "Естественным износом не признаются повреждения стен, пола, сломанная техника, прожоги, несмываемые пятна, утраченные предметы и неубранное помещение."
+        }
+      ]
+    },
+    {
+      "id": "section_7",
+      "type": "section",
+      "title": "7. Срок действия договора",
+      "clauses": [
+        {
+          "id": "7.1",
+          "text": "Договор вступает в силу с момента подписания и действует с {{start_date}} по {{end_date}}, сроком на {{duration_months}} (прописью: {{duration_months_words}}) месяцев."
+        },
+        {
+          "id": "7.2",
+          "text": "В течение срока действия стороны не вправе в одностороннем порядке без оснований расторгать договор, кроме случаев, предусмотренных законом или данным договором."
+        },
+        {
+          "id": "7.3",
+          "text": "{{clause_7_3_text}}"
+        }
+      ]
+    },
+    {
+      "id": "section_8",
+      "type": "section",
+      "title": "8. Расторжение договора и санкции",
+      "clauses": [
+        {
+          "id": "8.1",
+          "text": "Арендодатель вправе расторгнуть договор немедленно с письменным уведомлением, если Арендатор: а) задерживает оплату аренды более чем на 10 календарных дней; б) использует Квартиру не по назначению; в) нарушает п. 5.1 (субаренда); г) вселяет посторонних лиц в нарушение п. 1.6; д) ведет незаконную деятельность."
+        },
+        {
+          "id": "8.2",
+          "text": "Арендодатель вправе расторгнуть договор после предупреждения и 5 дней на исправление, если Арендатор: а) причиняет ущерб имуществу; б) регулярно нарушает покой соседей; в) нарушает правила о животных или курении."
+        },
+        {
+          "id": "8.3",
+          "text": "Арендатор вправе расторгнуть договор, если: а) Квартира стала непригодной для проживания не по его вине; б) Арендодатель существенно препятствует пользованию; в) Арендодатель не устраняет критические аварии."
+        },
+        {
+          "id": "8.4",
+          "text": "При расторжении по п. 8.1 или 8.2 Арендатор обязан освободить помещение в течение 5 дней, погасить все долги и вернуть ключи."
+        },
+        {
+          "id": "8.5",
+          "text": "При досрочном самовольном выезде Арендатора без установленных оснований и без соблюдения сроков уведомления Арендодатель вправе удержать депозит в качестве штрафа."
+        },
+        {
+          "id": "8.6",
+          "text": "При не освобождении Квартиры в срок Арендатор выплачивает двойную суточную арендную плату за каждый день просрочки плюс коммунальные расходы."
+        },
+        {
+          "id": "8.7",
+          "text": "Расторжение договора не освобождает от обязательств по погашению накопившихся долгов и пени."
+        }
+      ]
+    },
+    {
+      "id": "section_9",
+      "type": "section",
+      "title": "9. Уведомления и связь",
+      "clauses": [
+        {
+          "id": "9.1",
+          "text": "Уведомления направляются в письменной форме под расписку либо по электронной почте, указанной в реквизитах."
+        },
+        {
+          "id": "9.2",
+          "text": "Электронное письмо считается доставленным на следующий рабочий день после отправки."
+        },
+        {
+          "id": "9.3",
+          "text": "Об изменении контактов стороны уведомляют друг друга в течение 3 рабочих дней."
+        }
+      ]
+    },
+    {
+      "id": "section_10",
+      "type": "section",
+      "title": "10. Форс-мажор",
+      "clauses": [
+        {
+          "id": "10.1",
+          "text": "Стороны освобождаются от ответственности за неисполнение обязательств при наступлении обстоятельств непреодолимой силы."
+        },
+        {
+          "id": "10.2",
+          "text": "О форс-мажоре сторона уведомляет в течение 5 календарных дней с предоставлением подтверждающих документов."
+        },
+        {
+          "id": "10.3",
+          "text": "При длительности форс-мажора свыше 60 дней любая сторона вправе расторгнуть договор с возвратом депозита по п. 2.6–2.8."
+        }
+      ]
+    },
+    {
+      "id": "section_11",
+      "type": "section",
+      "title": "11. Применимое право и разрешение споров",
+      "clauses": [
+        {
+          "id": "11.1",
+          "text": "Договор регулируется законодательством Грузии."
+        },
+        {
+          "id": "11.2",
+          "text": "Споры разрешаются путем переговоров, а при недостижении согласия — общими судами Грузии по месту нахождения Квартиры."
+        }
+      ]
+    },
+    {
+      "id": "section_12",
+      "type": "section",
+      "title": "12. Заключительные положения",
+      "clauses": [
+        {
+          "id": "12.1",
+          "text": "Стороны подтверждают свою дееспособность и добровольность заключения договора."
+        },
+        {
+          "id": "12.2",
+          "text": "Договор составляет полное соглашение сторон и отменяет все предыдущие договоренности."
+        },
+        {
+          "id": "12.3",
+          "text": "Любые изменения и дополнения действительны только в письменной форме за подписью обеих сторон."
+        },
+        {
+          "id": "12.4",
+          "text": "Недействительность отдельного пункта не влечет недействительности договора в целом."
+        },
+        {
+          "id": "12.5",
+          "text": "При смене собственника Квартиры договор сохраняет силу для нового владельца в соответствии с законом."
+        },
+        {
+          "id": "12.6",
+          "text": "{{clause_12_6_text}}"
+        },
+        {
+          "id": "12.7",
+          "text": "Неотъемлемой частью договора являются: {{included_annexes_summary}}."
+        },
+        {
+          "id": "12.8",
+          "text": "Договор составлен на русском языке в 2 (двух) экземплярах, имеющих равную юридическую силу, по одному для каждой из сторон."
+        }
+      ]
+    },
+    {
+      "id": "signatures",
+      "type": "signatures"
+    }
+  ]
+}
+};

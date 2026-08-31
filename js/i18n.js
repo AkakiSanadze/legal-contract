@@ -1,0 +1,1338 @@
+/**
+ * Multi-language Legal Contract Generator - I18N Engine
+ * Supports Georgian (ka), English (en), Russian (ru) + Currencies (GEL, USD, EUR)
+ */
+
+export const UI_TRANSLATIONS = {
+  ka: {
+    // Header & Meta
+    "app.title": "LegalTech",
+    "app.subtitle": "საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები",
+    "nav.form_tab": "ფორმა",
+    "nav.preview_tab": "დოკუმენტი",
+    "nav.language": "ინტერფეისის ენა",
+    "nav.preview_lang": "დოკუმენტის ენა",
+    "nav.help": "დახმარება",
+    "nav.clear_data": "გასუფთავება",
+    "nav.export_backup": "JSON ექსპორტი",
+    "nav.import_backup": "JSON იმპორტი",
+    "nav.share_link": "ბმულის გაზიარება",
+    "nav.export_word": "Word (DOCX)",
+    "nav.drafts": "დრაფტები",
+    "theme.system": "💻 სისტემური",
+    "theme.light": "☀️ ღია",
+    "theme.dark": "🌙 მუქი",
+
+    // Dual language preview options
+    "lang.ka": "🇬🇪 ქართული",
+    "lang.en": "🇬🇧 English",
+    "lang.ru": "🇷🇺 Русский",
+    "lang.ka_en": "🇬🇪+🇬🇧 ქართულ-ინგლისური (ორენოვანი)",
+    "lang.ka_ru": "🇬🇪+🇷🇺 ქართულ-რუსული (ორენოვანი)",
+
+    // Presets
+    "preset.title": "სწრაფი შაბლონები:",
+    "preset.standard": "🏙️ სტანდარტული 1-წლიანი",
+    "preset.short_term": "⏳ 6-თვიანი მოკლე ვადა",
+    "preset.pet_friendly": "🐾 Pet-Friendly (ცხოველებით)",
+    "preset.commercial": "🏢 პრემიუმ აპარტამენტი",
+
+    // Drafts
+    "drafts.title": "შენახული ხელშეკრულებები",
+    "drafts.new": "+ ახალი ხელშეკრულება",
+    "drafts.duplicate": "დუბლირება",
+    "drafts.delete": "წაშლა",
+    "drafts.current": "აქტიური",
+
+    // Currencies
+    "currency.gel": "₾ ლარი (GEL)",
+    "currency.usd": "$ აშშ დოლარი (USD) სებ-ის კურსით",
+    "currency.eur": "€ ევრო (EUR) სებ-ის კურსით",
+    "currency.label": "ქირის ვალუტა",
+
+    // Accordion Sections
+    "section.parties": "1. ხელშეკრულების მხარეები",
+    "section.property": "2. ბინის მონაცემები",
+    "section.rent": "3. ქირა, დეპოზიტი და რეკვიზიტები",
+    "section.term": "4. ხელშეკრულების ვადა",
+    "section.occupants": "5. მცხოვრები პირები",
+    "section.rules": "6. წესები, პირობები და აკრძალვები",
+    "section.utilities": "7. კომუნალური გადასახადები",
+    "section.annexes": "8. დანართების კონფიგურაცია",
+    "section.annex1": "დანართი №1: მიღება-ჩაბარების აქტი",
+    "section.annex2": "დანართი №2: ავეჯისა და ტექნიკის ნუსხა",
+    "section.signatures": "9. ელექტრონული ხელმოწერა",
+
+    // Form Fields
+    "field.city": "ქალაქი / დასახლება",
+    "field.agreement_date": "ხელშეკრულების თარიღი",
+    "field.landlord_info": "მესაკუთრის რეკვიზიტები",
+    "field.tenant_info": "დამქირავებლის მონაცემები",
+    "field.full_name": "სრული სახელი და გვარი",
+    "field.personal_id": "პირადი ნომერი / პასპორტის №",
+    "field.legal_address": "რეგისტრაციის მისამართი",
+    "field.phone": "ტელეფონი",
+    "field.email": "ელფოსტა",
+    "field.add_tenant": "+ დამატებითი დამქირავებელი (სოლიდარული)",
+    "field.remove_tenant": "წაშლა",
+
+    "field.address": "ბინის ზუსტი მისამართი",
+    "field.cadastral_code": "საკადასტრო კოდი",
+    "field.area": "ფართობი (კვ.მ)",
+    "field.rooms": "ოთახების რაოდენობა",
+    "field.floor": "სართული / სართულიანობა",
+    "field.additional_space": "დამატებითი სარგებლობა",
+
+    "field.rent_amount": "თვიური ქირის ოდენობა",
+    "field.rent_amount_words": "ქირა სიტყვიერად",
+    "field.payment_day": "გადახდის დღე (თარიღი)",
+    "field.first_month_rent": "პირველი თვის ქირა",
+    "field.deposit_amount": "საგარანტიო დეპოზიტის ოდენობა",
+    "field.deposit_amount_words": "დეპოზიტი სიტყვიერად",
+    "field.bank_name": "ბანკის დასახელება",
+    "field.iban": "ანგარიში / IBAN",
+    "field.beneficiary": "მიმღები",
+
+    "field.start_date": "დაწყების თარიღი",
+    "field.end_date": "დასრულების თარიღი",
+    "field.duration_months": "ვადის ხანგრძლივობა (თვე)",
+    "field.duration_months_words": "ხანგრძლივობა სიტყვიერად",
+    "field.auto_renewal": "ავტომატური გახანგრძლივება (თვე-თვეზე)",
+    "field.registration_cost_bearer": "რეესტრის ხარჯის გადამხდელი",
+    "field.bearer_landlord": "გამქირავებელი",
+    "field.bearer_tenant": "დამქირავებელი",
+    "field.bearer_both": "მხარეები თანაბრად (50/50)",
+
+    "field.occupant_name": "სახელი, გვარი",
+    "field.occupant_id": "პირადი ნომერი",
+    "field.occupant_rel": "ნათესაური / სხვა კავშირი",
+    "field.add_occupant": "+ მცხოვრები პირის დამატება",
+
+    "field.pets_allowed": "ცხოველების ყოლა",
+    "field.pets_allowed_yes": "დაშვებულია (წერილობითი თანხმობით)",
+    "field.pets_allowed_no": "აკრძალულია",
+    "field.smoking_allowed": "მოწევა",
+    "field.smoking_allowed_yes": "დაშვებულია (მხოლოდ აივანზე/ტერასაზე)",
+    "field.smoking_allowed_no": "სრულად აკრძალულია ბინაში და აივანზე",
+    "field.sublease_allowed": "ქვეიჯარა / Airbnb",
+    "field.sublease_allowed_yes": "დაშვებულია წერილობითი თანხმობით",
+    "field.sublease_allowed_no": "კატეგორიულად აკრძალულია",
+    "field.quiet_hours": "ხმაურის შეზღუდვის საათები",
+    "field.keys_apartment": "ბინის გასაღებები (ცალი)",
+    "field.keys_building": "სადარბაზოს ჩიპები (ცალი)",
+
+    "field.util_electricity": "ელექტროენერგია",
+    "field.util_water": "წყალი & კანალიზაცია",
+    "field.util_gas": "ბუნებრივი აირი",
+    "field.util_cleaning": "დასუფთავება",
+    "field.util_maintenance": "სადარბაზოს მომსახურება",
+    "field.util_internet": "ინტერნეტი & TV",
+    "field.util_elevator": "ლიფტის მომსახურება",
+
+    "field.include_annex_1": "ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)",
+    "field.include_annex_2": "ჩაირთოს დანართი №2 (ავეჯის ნუსხა)",
+    "field.include_annex_3": "ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)",
+
+    // Annex 1
+    "annex1.act_type": "აქტის ტიპი",
+    "annex1.act_type_delivery": "გადაცემა (ქირავნობის დაწყებისას)",
+    "annex1.act_type_return": "დაბრუნება (ქირავნობის დასრულებისას)",
+    "annex1.meters_title": "მრიცხველების საწყისი ჩვენებები",
+    "annex1.meter_num": "მრიცხველის №",
+    "annex1.meter_reading": "ჩვენება",
+    "annex1.cleanliness": "სისუფთავის მდგომარეობა",
+    "annex1.clean_yes": "სუფთა და დალაგებული",
+    "annex1.clean_no": "საჭიროებს დასუფთავებას",
+    "annex1.defects_title": "არსებული ნაკლი და დაზიანებები",
+    "annex1.defect_placeholder": "აღწერეთ დაზიანება (მაგ. ნაკაწრი იატაკზე)",
+    "annex1.add_defect": "+ დაზიანების ჩანაწერის დამატება",
+    "annex1.photos_title": "📷 ფოტომასალის მიბმა აქტზე",
+    "annex1.upload_photo": "+ ფოტოს ატვირთვა",
+
+    // Annex 2
+    "annex2.inventory_title": "ავეჯის, ტექნიკისა და ინვენტარის ცხრილი",
+    "annex2.col_item": "ნივთი",
+    "annex2.col_qty": "რაოდ.",
+    "annex2.col_serial": "სერია/მოდელი",
+    "annex2.col_condition": "მდგომარეობა",
+    "annex2.col_note": "შენიშვნა",
+    "annex2.cond_good": "ახალი / უნაკლო",
+    "annex2.cond_normal": "კარგი / გამართული",
+    "annex2.cond_used": "ნახმარი (ცვეთით)",
+    "annex2.add_item": "+ ნივთის დამატება",
+
+    // Signatures
+    "sig.landlord_sign": "გამქირავებლის ხელმოწერა",
+    "sig.tenant_sign": "დამქირავებლის ხელმოწერა",
+    "sig.open_pad": "ხელის მოწერა Canvas-ზე",
+    "sig.clear": "გასუფთავება",
+    "sig.save": "დამაგრება",
+    "sig.close": "დახურვა",
+    "sig.has_signature": "ხელმოწერა დაფიქსირებულია ✓",
+
+    // Buttons
+    "btn.save": "შენახვა",
+    "btn.export_pdf": "PDF ექსპორტი",
+    "btn.print": "ბეჭდვა",
+    "btn.zoom_in": "+",
+    "btn.zoom_out": "−",
+    "btn.zoom_reset": "100%",
+    "btn.fit_width": "⛶ მორგება",
+    "preview.missing_field": "ცარიელი ველი: ",
+    "preview.click_to_fill": "დააკლიკეთ შესავსებად",
+
+    // Alerts
+    "msg.saved_ok": "მონაცემები შენახულია!",
+    "msg.cleared_ok": "ყველა ველი გასუფთავდა!",
+    "msg.confirm_clear": "ნამდვილად გსურთ ყველა შეყვანილი მონაცემის წაშლა?",
+    "msg.backup_exported": "სარეზერვო JSON ფაილი ჩამოიტვირთა!",
+    "msg.backup_imported": "მონაცემები წარმატებით აღდგა!",
+    "msg.link_copied": "დაშიფრული ბმული დაკოპირდა ბუფერში!",
+    "msg.preset_applied": "შაბლონი წარმატებით გააქტიურდა!",
+    "msg.draft_saved": "დრაფტი შენახულია!",
+    "msg.long_term_warning": "ყურადღება: ხელშეკრულების ვადა 1 წელზე მეტია. რეკომენდებულია საჯარო რეესტრში რეგისტრაცია.",
+    "msg.solidary_notice": "მრავალრიცხოვანი დამქირავებლის გამო ჩართულია სოლიდარული პასუხისმგებლობის მუხლი (4.3).",
+    "privacy.banner": "100% ლოკალური & კონფიდენციალური (localStorage)",
+
+    // About & FAQ
+    "nav.about_faq": "პროექტის შესახებ & FAQ",
+    "footer.desc": "საქართველოს სამოქალაქო კოდექსთან (მუხლები 531–575) სრულად შესაბამისი საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების გენერატორი და იურიდიული ხელსაწყო.",
+    "about.modal_title": "LegalTech — პროექტის შესახებ და FAQ",
+    "about.tab_about": "📖 პროექტის შესახებ",
+    "about.tab_faq": "❓ ხშირად დასმული კითხვები",
+    "about.hero_title": "საცხოვრებელი ბინის ქირავნობის იურიდიული ხელსაწყო",
+    "about.hero_subtitle": "LegalTech არის დამოუკიდებელი, პროფესიონალური იურიდიული პლატფორმა, რომელიც უზრუნველყოფს საქართველოს სამოქალაქო კოდექსთან (მუხლები 531–575) სრულად შესაბამისი 12-მუხლიანი ქირავნობის ხელშეკრულებების, 3 ინტეგრირებული დანართის, სენსორული ხელმოწერებისა და მრავალდრაფტიანი მართვის მომენტალურ გენერაციას.",
+    "about.badge_offline": "🔒 100% ლოკალური & Offline",
+    "about.badge_law": "⚖️ საქართველოს სამოქალაქო კოდექსი",
+    "about.badge_bilingual": "🌐 ორენოვანი (GE / EN / RU)",
+    "about.badge_export": "📄 PDF / Word / ბეჭდვა",
+
+    "about.features_title": "პროდუქტის ძირითადი შესაძლებლობები",
+    "about.feat1_title": "იურიდიული სიზუსტე & დაცულობა",
+    "about.feat1_desc": "12-მუხლიანი სრულფასოვანი ხელშეკრულება, შემუშავებული ქართული სამართლებრივი პრაქტიკისა და სამოქალაქო კოდექსის (531–575 მუხლები) საფუძველზე.",
+    "about.feat2_title": "ორენოვანი (Bilingual) დოკუმენტები",
+    "about.feat2_desc": "ქართულ-ინგლისური და ქართულ-რუსული პარალელური სვეტები უცხოელ დამქირავებლებთან ურთიერთობისთვის (ქართული ტექსტის იურიდიული უპირატესობით).",
+    "about.feat3_title": "3 ინტეგრირებული დანართი & ფოტოფიქსაცია",
+    "about.feat3_desc": "დანართი №1 (მიღება-ჩაბარება & მრიცხველები), დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) და დანართი №3 (მცხოვრებ პირთა ნუსხა) ფოტოფიქსაციით.",
+    "about.feat4_title": "სრული პრივატულობა (Client-Side)",
+    "about.feat4_desc": "არცერთი პერსონალური მონაცემი, პირადი ნომერი თუ ხელმოწერა არ იგზავნება სერვერზე. ყველაფერი მუშავდება მხოლოდ თქვენს ბრაუზერში.",
+
+    "about.principle_title": "როგორ მუშაობს LegalTech? (მუშაობის პრინციპი)",
+    "about.step1_title": "1. მონაცემთა შეყვანა & პრესეტები",
+    "about.step1_desc": "შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების (ვაკე/პრემიუმი, სტანდარტული, სტუდენტური) გამოყენებით.",
+    "about.step2_title": "2. Live Real-Time Preview",
+    "about.step2_desc": "თითოეული სიმბოლო და არჩევანი რეალურ დროში აისახება A4 სტანდარტის ოფიციალურ დოკუმენტზე მარჯვენა პანელში.",
+    "about.step3_title": "3. ენისა და ვალუტის მორგება",
+    "about.step3_desc": "აირჩიეთ სასურველი ენა (ქართული, ინგლისური, რუსული ან ორენოვანი) და ვალუტა (GEL, USD, EUR სებ-ის კურსის ოფიციალური დათქმით).",
+    "about.step4_title": "4. 3 დანართი & ფოტოფიქსაცია",
+    "about.step4_desc": "საჭიროების მიხედვით ჩართეთ დანართი №1 (მიღება-ჩაბარება), დანართი №2 (ინვენტარის ნუსხა) და დანართი №3 (მცხოვრებ პირთა სია).",
+    "about.step5_title": "5. ხელმოწერა, დრაფტები & ექსპორტი",
+    "about.step5_desc": "დააფიქსირეთ ელექტრონული ხელმოწერა სენსორით ან მაუსით, შეინახეთ მრავალი დრაფტი, დაბეჭდეთ, ჩამოტვირთეთ PDF ან Word (.docx) და გააზიარეთ დაშიფრული ბმულით.",
+
+    "about.privacy_title": "კონფიდენციალურობის გარანტია",
+    "about.privacy_text": "LegalTech შექმნილია პრინციპით „Privacy-First“. აპლიკაცია არის სრულად Offline-First (PWA). მონაცემები ინახება მხოლოდ თქვენს მოწყობილობაზე (Local Storage) და არ გადაეცემა მესამე პირებს.",
+
+    "faq.search_placeholder": "მოძებნეთ კითხვა ან საკვანძო სიტყვა...",
+    "faq.all_filter": "ყველა კითხვა",
+    "faq.legal_filter": "იურიდიული ძალა",
+    "faq.finance_filter": "ფინანსები & ვალუტა",
+    "faq.security_filter": "უსაფრთხოება & ექსპორტი",
+
+    "faq.q1_title": "აქვს თუ არა ამ ხელშეკრულებას იურიდიული ძალა?",
+    "faq.q1_ans": "დიახ. ხელშეკრულება შედგენილია საქართველოს სამოქალაქო კოდექსის (მუხლები 531–575) და მოქმედი სასამართლო პრაქტიკის სრული დაცვით. მხარეთა მიერ ხელმოწერილი (მატერიალურად ან სენსორული ელექტრონული ხელმოწერით) ხელშეკრულება და მისი დანართები წარმოადგენს სრულფასოვან, იურიდიულად სავალდებულო დოკუმენტს სასამართლოსა და მესამე პირების წინაშე.",
+
+    "faq.q2_title": "საჭიროა თუ არა ნოტარიუსი ან საჯარო რეესტრში რეგისტრაცია?",
+    "faq.q2_ans": "საქართველოს კანონმდებლობით, საცხოვრებელი ბინის ქირავნობის ხელშეკრულებისთვის ნოტარიული დამოწმება სავალდებულო არ არის — მარტივი წერილობითი ხელმოწერილი ფორმა სრულიად საკმარისია. თუმცა, თუ ქირავნობის ვადა აღემატება 1 (ერთ) წელს, მიზანშეწონილია და კანონით ნებადართულია მისი რეგისტრაცია საჯარო რეესტრში მესამე პირთა წინაშე უფლების დასაცავად (დოკუმენტის მე-12 მუხლში გათვალისწინებულია რეესტრის ხარჯის განაწილების პუნქტი).",
+
+    "faq.q3_title": "როგორ მუშაობს ორენოვანი (Bilingual) ხელშეკრულება უცხოელებთან?",
+    "faq.q3_ans": "თუ დამქირავებელი უცხო ქვეყნის მოქალაქეა, დოკუმენტის ენის ველში აირჩიეთ „ქართულ-ინგლისური“ ან „ქართულ-რუსული“. სისტემა შექმნის ორენოვან პარალელურ სვეტებს. ქართული კანონმდებლობის თანახმად, გათვალისწინებულია დათქმა, რომ უთანხმოების შემთხვევაში უპირატესი იურიდიული ძალა ენიჭება ქართულ ტექსტს, რაც მესაკუთრეს იცავს გაუგებრობებისგან.",
+
+    "faq.q4_title": "როგორ რეგულირდება უცხოურ ვალუტაში (USD/EUR) ქირის გადახდა?",
+    "faq.q4_ans": "საქართველოს სავალუტო რეგულაციებით ქვეყნის შიგნით ანგარიშსწორება ხდება ეროვნულ ვალუტაში (ლარში). ხელშეკრულების 2.1 მუხლში ავტომატურად ერთვება ოფიციალური დათქმა: USD ან EUR არჩევისას ანგარიშსწორება წარმოებს გადახდის დღეს საქართველოს ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით ლარში, რაც სრულად შეესაბამება კანონმდებლობას.",
+
+    "faq.q5_title": "რა დანიშნულება აქვს 3 ინტეგრირებულ დანართს (მიღება-ჩაბარება, ინვენტარი, მცხოვრებლები)?",
+    "faq.q5_ans": "დანართები წარმოადგენს ხელშეკრულების განუყოფელ ნაწილს: დანართი №1 (მიღება-ჩაბარების აქტი) აფიქსირებს მრიცხველების ჩვენებებს (დენი, გაზი, წყალი), გასაღებების რაოდენობას, დეფექტებსა და ფოტოებს; დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) დეტალურად აღწერს გადაცემულ ნივთებს, მოდელებსა და მდგომარეობას; დანართი №3 (მცხოვრებ პირთა ნუსხა) კი განსაზღვრავს ბინაში ცხოვრების უფლების მქონე პირებს და კრძალავს უცხო პირთა უნებართვო განთავსებას.",
+
+    "faq.q6_title": "რას ნიშნავს სოლიდარული პასუხისმგებლობა რამდენიმე დამქირავებლისას?",
+    "faq.q6_ans": "თუ ბინას ერთდროულად რამდენიმე პირი (მაგ. მეგობრები, თანამცხოვრებლები) ქირაობს, ფორმაში შეგიძლიათ დაამატოთ რამდენიმე დამქირავებელი. სისტემა ავტომატურად ააქტიურებს სოლიდარული პასუხისმგებლობის მუხლს (4.3) — გამქირავებელს უფლება აქვს ქირისა და ზიანის სრული ანაზღაურება მოსთხოვოს ნებისმიერ მათგანს ცალ-ცალკე ან ყველას ერთად.",
+
+    "faq.q7_title": "რით განსხვავდება „ბოლო თვის ქირა“ „საგარანტიო დეპოზიტისგან“ და რა მოდელებია მხარდაჭერილი?",
+    "faq.q7_ans": "გენერატორი მხარს უჭერს 4 ფინანსურ მოდელს: 1) პირველი და ბოლო თვე; 2) საგარანტიო დეპოზიტი; 3) პირველი + ბოლო + დეპოზიტი; 4) მხოლოდ პირველი თვე. საგარანტიო დეპოზიტი არ არის ბოლო თვის ქირა — იგი უზრუნველყოფს ქონების დაცვას და კომუნალურების დაფარვას. ხელშეკრულების თანახმად, ბინის დაბრუნებიდან 7 სამუშაო დღეში გამქირავებელი უბრუნებს დეპოზიტს დამქირავებელს ან წარუდგენს ხარჯების წერილობით გაანგარიშებას. გადახდის ვადაგადაცილებისთვის დაწესებულია პირგასამტეხლო (0.1% დღეში, მაქსიმუმ 20%).",
+
+    "faq.q8_title": "როგორ მუშაობს ელექტრონული ხელმოწერა სენსორულ ეკრანზე?",
+    "faq.q8_ans": "აპლიკაციაში ჩაშენებულია ელექტრონული ხელმოწერის მოდული (Signature Pad). გამქირავებელსა და დამქირავებელ(ებ)ს შეუძლიათ ხელი მოაწერონ უშუალოდ მობილურის/ტაბლეტის სენსორულ ეკრანზე ან კომპიუტერის მაუსით. ხელმოწერა მომენტალურად და სუფთად თავსდება როგორც ხელშეკრულების ბოლოს, ასევე სამივე დანართის ხელმოწერის ველებში.",
+
+    "faq.q9_title": "როგორ მუშაობს დრაფტების (მრავალი ხელშეკრულების) და მზა პრესეტების სისტემა?",
+    "faq.q9_ans": "ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (ვაკე/პრემიუმი, სტანდარტული ოჯახი, სტუდენტური ბიუჯეტი, მოქნილი ვადა), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.",
+
+    "faq.q10_title": "სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?",
+    "faq.q10_ans": "LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ დაშიფრული Share Link მეორე მხარესთან მომენტალურად გასაგზავნად."
+  },
+
+  en: {
+    "app.title": "LegalTech",
+    "app.subtitle": "Residential Apartment Lease Agreement & Annexes",
+    "nav.form_tab": "Form",
+    "nav.preview_tab": "Document",
+    "nav.language": "Language",
+    "nav.preview_lang": "Document Language",
+    "nav.help": "Help",
+    "nav.clear_data": "Clear",
+    "nav.export_backup": "Export JSON",
+    "nav.import_backup": "Import JSON",
+    "nav.share_link": "Share Link",
+    "nav.export_word": "Word (DOCX)",
+    "nav.drafts": "Drafts",
+    "theme.system": "💻 System",
+    "theme.light": "☀️ Light",
+    "theme.dark": "🌙 Dark",
+
+    "lang.ka": "🇬🇪 Georgian",
+    "lang.en": "🇬🇧 English",
+    "lang.ru": "🇷🇺 Russian",
+    "lang.ka_en": "🇬🇪+🇬🇧 Georgian-English (Bilingual)",
+    "lang.ka_ru": "🇬🇪+🇷🇺 Georgian-Russian (Bilingual)",
+
+    "preset.title": "Quick Presets:",
+    "preset.standard": "🏙️ Standard 1-Year",
+    "preset.short_term": "⏳ 6-Month Term",
+    "preset.pet_friendly": "🐾 Pet-Friendly",
+    "preset.commercial": "🏢 Premium Apartment",
+
+    "drafts.title": "Saved Agreements",
+    "drafts.new": "+ New Agreement",
+    "drafts.duplicate": "Duplicate",
+    "drafts.delete": "Delete",
+    "drafts.current": "Active",
+
+    "currency.gel": "₾ Georgian Lari (GEL)",
+    "currency.usd": "$ US Dollar (USD) at NBG rate",
+    "currency.eur": "€ Euro (EUR) at NBG rate",
+    "currency.label": "Rent Currency",
+
+    "section.parties": "1. Parties to the Agreement",
+    "section.property": "2. Property Specifications",
+    "section.rent": "3. Rent, Deposit & Banking",
+    "section.term": "4. Term & Duration",
+    "section.occupants": "5. Permitted Occupants",
+    "section.rules": "6. Rules & Covenants",
+    "section.utilities": "7. Utilities & Expenses",
+    "section.annexes": "8. Annexes Configuration",
+    "section.annex1": "Annex No. 1: Handover & Acceptance Act",
+    "section.annex2": "Annex No. 2: Furniture & Inventory",
+    "section.signatures": "9. Digital Signatures",
+
+    "field.city": "City / Location",
+    "field.agreement_date": "Agreement Date",
+    "field.landlord_info": "Landlord Information",
+    "field.tenant_info": "Tenant Information",
+    "field.full_name": "Full Name",
+    "field.personal_id": "Personal ID / Passport No.",
+    "field.legal_address": "Registered Address",
+    "field.phone": "Phone",
+    "field.email": "Email",
+    "field.add_tenant": "+ Additional Tenant (Joint Liability)",
+    "field.remove_tenant": "Remove",
+
+    "field.address": "Exact Apartment Address",
+    "field.cadastral_code": "Cadastral Code",
+    "field.area": "Area (sq.m)",
+    "field.rooms": "Number of Rooms",
+    "field.floor": "Floor / Total",
+    "field.additional_space": "Additional Space (Parking etc.)",
+
+    "field.rent_amount": "Monthly Rent",
+    "field.rent_amount_words": "Rent in Words",
+    "field.payment_day": "Payment Day (Due Date)",
+    "field.first_month_rent": "First Month Advance Rent",
+    "field.deposit_amount": "Security Deposit",
+    "field.deposit_amount_words": "Deposit in Words",
+    "field.bank_name": "Bank Name",
+    "field.iban": "Account / IBAN",
+    "field.beneficiary": "Beneficiary",
+
+    "field.start_date": "Start Date",
+    "field.end_date": "End Date",
+    "field.duration_months": "Duration (Months)",
+    "field.duration_months_words": "Duration in Words",
+    "field.auto_renewal": "Auto-Renewal (Month-to-month)",
+    "field.registration_cost_bearer": "Public Registry Fee Bearer",
+    "field.bearer_landlord": "Landlord",
+    "field.bearer_tenant": "Tenant",
+    "field.bearer_both": "Parties equally (50/50)",
+
+    "field.occupant_name": "Full Name",
+    "field.occupant_id": "Personal ID / Passport",
+    "field.occupant_rel": "Relationship",
+    "field.add_occupant": "+ Add Occupant",
+
+    "field.pets_allowed": "Keeping Pets",
+    "field.pets_allowed_yes": "Permitted (with written consent)",
+    "field.pets_allowed_no": "Prohibited",
+    "field.smoking_allowed": "Smoking",
+    "field.smoking_allowed_yes": "Permitted (balcony only)",
+    "field.smoking_allowed_no": "Strictly prohibited",
+    "field.sublease_allowed": "Sublease / Airbnb",
+    "field.sublease_allowed_yes": "Permitted (with written consent)",
+    "field.sublease_allowed_no": "Strictly prohibited",
+    "field.quiet_hours": "Quiet Hours",
+    "field.keys_apartment": "Apartment Keys (Qty)",
+    "field.keys_building": "Building Keys/Chips (Qty)",
+
+    "field.util_electricity": "Electricity",
+    "field.util_water": "Water & Sewage",
+    "field.util_gas": "Natural Gas",
+    "field.util_cleaning": "Cleaning / Waste",
+    "field.util_maintenance": "Building Maintenance",
+    "field.util_internet": "Internet & TV",
+    "field.util_elevator": "Elevator Service",
+
+    "field.include_annex_1": "Include Annex No. 1 (Handover Act)",
+    "field.include_annex_2": "Include Annex No. 2 (Inventory)",
+    "field.include_annex_3": "Include Annex No. 3 (Occupants)",
+
+    "annex1.act_type": "Act Type",
+    "annex1.act_type_delivery": "Delivery (Commencement)",
+    "annex1.act_type_return": "Return (Termination)",
+    "annex1.meters_title": "Initial Meter Readings",
+    "annex1.meter_num": "Meter No.",
+    "annex1.meter_reading": "Reading",
+    "annex1.cleanliness": "Cleanliness",
+    "annex1.clean_yes": "Clean and orderly",
+    "annex1.clean_no": "Requires cleaning",
+    "annex1.defects_title": "Pre-existing Defects",
+    "annex1.defect_placeholder": "Describe defect",
+    "annex1.add_defect": "+ Add Defect Record",
+    "annex1.photos_title": "📷 Photo Attachments",
+    "annex1.upload_photo": "+ Upload Photo",
+
+    "annex2.inventory_title": "Furniture, Fixtures & Appliances Table",
+    "annex2.col_item": "Item Description",
+    "annex2.col_qty": "Qty",
+    "annex2.col_serial": "Serial / Model",
+    "annex2.col_condition": "Condition",
+    "annex2.col_note": "Notes",
+    "annex2.cond_good": "New / Flawless",
+    "annex2.cond_normal": "Good / Functional",
+    "annex2.cond_used": "Used (Normal wear)",
+    "annex2.add_item": "+ Add Item",
+
+    "sig.landlord_sign": "Landlord's Signature",
+    "sig.tenant_sign": "Tenant's Signature",
+    "sig.open_pad": "Sign on Canvas",
+    "sig.clear": "Clear",
+    "sig.save": "Attach",
+    "sig.close": "Close",
+    "sig.has_signature": "Signature Recorded ✓",
+
+    "btn.save": "Save",
+    "btn.export_pdf": "Export PDF",
+    "btn.print": "Print",
+    "btn.zoom_in": "+",
+    "btn.zoom_out": "−",
+    "btn.zoom_reset": "100%",
+    "btn.fit_width": "⛶ Fit",
+    "preview.missing_field": "Empty: ",
+    "preview.click_to_fill": "Click to fill",
+
+    "msg.saved_ok": "Data saved successfully!",
+    "msg.cleared_ok": "All fields cleared!",
+    "msg.confirm_clear": "Are you sure you want to clear all contract data?",
+    "msg.backup_exported": "Backup JSON exported!",
+    "msg.backup_imported": "Data restored from JSON backup!",
+    "msg.link_copied": "Encrypted share link copied to clipboard!",
+    "msg.preset_applied": "Preset template applied!",
+    "msg.draft_saved": "Draft saved!",
+    "msg.long_term_warning": "Notice: Lease duration exceeds 1 year. Public Registry registration is recommended.",
+    "msg.solidary_notice": "Joint and Several liability clause (4.3) active due to multiple tenants.",
+    "privacy.banner": "100% Local & Private (localStorage)",
+
+    // About & FAQ
+    "nav.about_faq": "About & FAQ",
+    "footer.desc": "Residential Apartment Lease Agreement Generator & Legal Toolkit fully compliant with the Civil Code of Georgia (Articles 531–575).",
+    "about.modal_title": "LegalTech — About Project & FAQ",
+    "about.tab_about": "📖 About Project",
+    "about.tab_faq": "❓ Frequently Asked Questions",
+    "about.hero_title": "Professional Legal Toolkit for Apartment Rentals",
+    "about.hero_subtitle": "LegalTech is a standalone, privacy-first legal application providing instant generation of residential lease agreements, handover & inspection acts (with photo attachments & utility meters), and inventory lists in full compliance with the Civil Code of Georgia.",
+    "about.badge_offline": "🔒 100% Client-Side & Offline",
+    "about.badge_law": "⚖️ Civil Code of Georgia",
+    "about.badge_bilingual": "🌐 Bilingual (GE / EN / RU)",
+    "about.badge_export": "📄 PDF / Word / Print Ready",
+
+    "about.features_title": "Key Features & Capabilities",
+    "about.feat1_title": "Legal Accuracy & Protection",
+    "about.hero_subtitle": "LegalTech is an independent professional legal platform that provides instant generation of residential lease agreements compliant with the Civil Code of Georgia (Articles 531–575), 3 integral annexes, digital touchscreen signatures, and multi-draft management.",
+    "about.badge_offline": "🔒 100% Local & Offline",
+    "about.badge_law": "⚖️ Civil Code of Georgia",
+    "about.badge_bilingual": "🌐 Bilingual (GE / EN / RU)",
+    "about.badge_export": "📄 PDF / Word / Print",
+
+    "about.features_title": "Key Platform Capabilities",
+    "about.feat1_title": "Legal Precision & Enforceability",
+    "about.feat1_desc": "Comprehensive 12-section contract tailored according to Georgian Civil Law (Articles 531–575) and active legal practice.",
+    "about.feat2_title": "Bilingual Side-by-Side Documents",
+    "about.feat2_desc": "Georgian-English and Georgian-Russian side-by-side columns designed for international tenants, with Georgian text holding legal precedence.",
+    "about.feat3_title": "3 Integral Annexes & Photo Attachments",
+    "about.feat3_desc": "Annex #1 (Handover Act & utility meters), Annex #2 (Inventory List of furniture/appliances), and Annex #3 (Permitted Occupants List) with photo verification.",
+    "about.feat4_title": "100% Client-Side Privacy",
+    "about.feat4_desc": "Zero data transmission to external servers. All personal IDs, names, addresses, and signatures stay strictly in your browser.",
+
+    "about.principle_title": "How Does LegalTech Work? (Working Principle)",
+    "about.step1_title": "1. Input Data & Real Estate Presets",
+    "about.step1_desc": "Input details in the intuitive smart form or apply pre-configured real estate presets (Vake Luxury, Standard Family, Student Budget) with 1 click.",
+    "about.step2_title": "2. Real-Time Live Preview",
+    "about.step2_desc": "Every keystroke immediately renders onto an A4 document layout with accurate typography and formatting.",
+    "about.step3_title": "3. Language & Currency Options",
+    "about.step3_desc": "Choose your language (Georgian, English, Russian, or Bilingual) and currency (GEL, USD, EUR with official NBG rate clause).",
+    "about.step4_title": "4. 3 Annexes & Photo Attachments",
+    "about.step4_desc": "Toggle Annex #1 (Handover Act), Annex #2 (Inventory list), and Annex #3 (Occupants list) as needed.",
+    "about.step5_title": "5. Sign, Manage Drafts & Export",
+    "about.step5_desc": "Add electronic signatures with touchscreen or mouse, save multiple drafts, print directly, save as PDF or Word (.docx), or share via encrypted link.",
+
+    "about.privacy_title": "Privacy & Security Guarantee",
+    "about.privacy_text": "LegalTech is built privacy-first and offline-ready (PWA). Your data is stored only on your device (LocalStorage) and is never transmitted to third parties.",
+
+    "faq.search_placeholder": "Search questions or keywords...",
+    "faq.all_filter": "All Questions",
+    "faq.legal_filter": "Legal Validity",
+    "faq.finance_filter": "Finances & Currency",
+    "faq.security_filter": "Security & Export",
+
+    "faq.q1_title": "Does this lease agreement have full legal force?",
+    "faq.q1_ans": "Yes. The contract is crafted in strict accordance with the Civil Code of Georgia (Articles 531-575) and standard judicial practice. Once signed by both parties (physically or via touchscreen digital signature), it constitutes a fully legally binding and enforceable contract in court.",
+
+    "faq.q2_title": "Is notarization or Public Registry registration mandatory?",
+    "faq.q2_ans": "Under Georgian law, notarization of a residential lease agreement is not required — a simple written agreement signed by the parties is fully valid. However, for leases exceeding 1 (one) year, registration with the National Agency of Public Registry is permitted and advisable to protect tenant rights against third parties (clause 12.6 specifies registration cost sharing).",
+
+    "faq.q3_title": "How does the bilingual agreement work for foreign tenants?",
+    "faq.q3_ans": "If the tenant is a foreign citizen, select 'Georgian-English' or 'Georgian-Russian' in the document language selector. The generator outputs parallel side-by-side columns. Pursuant to Georgian legal practice, the Georgian column retains legal precedence in the event of discrepancies.",
+
+    "faq.q4_title": "How is foreign currency (USD/EUR) handled under Georgian law?",
+    "faq.q4_ans": "Georgian financial regulations require internal settlements in Georgian Lari (GEL). When USD or EUR is selected, clause 2.1 automatically embeds a mandatory stipulation that payment shall be executed in GEL at the official National Bank of Georgia (NBG) exchange rate on the payment day.",
+
+    "faq.q5_title": "What is the purpose of the 3 integral Annexes (Handover, Inventory, Occupants)?",
+    "faq.q5_ans": "The annexes form an integral part of the Agreement: Annex No. 1 (Handover Act) records utility meter readings (electricity, gas, water), key counts, initial cleanliness, defects, and photos; Annex No. 2 (Inventory List) details all furniture and appliances with serial numbers and condition; Annex No. 3 (Occupants List) lists all permitted residents and prevents unauthorized subleasing.",
+
+    "faq.q6_title": "What does solidary (joint and several) liability mean for multiple tenants?",
+    "faq.q6_ans": "When multiple individuals rent an apartment together, you can add multiple tenants. The system automatically activates the solidary liability clause (4.3), enabling the landlord to demand full performance of rental and damage obligations from any individual tenant or all of them collectively.",
+
+    "faq.q7_title": "How do security deposits, last month rent, and penalties differ?",
+    "faq.q7_ans": "The generator supports 4 financial guarantee models: 1) First & Last Month; 2) Security Deposit; 3) First + Last + Deposit; 4) First Month only. A security deposit is not rent — it protects against property damage and unpaid utilities, refundable within 7 business days. Overdue payments incur a 0.1% daily penalty (capped at 20%).",
+
+    "faq.q8_title": "How does the touchscreen electronic signature work?",
+    "faq.q8_ans": "The application includes an in-browser digital Signature Pad. Landlords and tenants can sign directly on mobile/tablet touchscreens or using a desktop mouse. Signatures are automatically and cleanly embedded into the contract and all three annex signature blocks.",
+
+    "faq.q9_title": "How does the multi-contract Drafts and Presets system work?",
+    "faq.q9_ans": "From the top navigation bar, you can create unlimited drafts (e.g. for different rental apartments), save them, rename, or duplicate them. Pre-configured real estate presets (Vake Luxury, Standard Family, Student Budget, Short-Term) allow you to pre-fill all legal and financial parameters in a single click.",
+
+    "faq.q10_title": "Where is my data stored and how does export (PDF, Word, Share Link) work?",
+    "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate an encrypted Share Link to send to the other party."
+  },
+
+  ru: {
+    "app.title": "LegalTech",
+    "app.subtitle": "Договор аренды жилой квартиры и приложения",
+    "nav.form_tab": "Форма",
+    "nav.preview_tab": "Документ",
+    "nav.language": "Язык",
+    "nav.preview_lang": "Язык документа",
+    "nav.help": "Помощь",
+    "nav.clear_data": "Очистить",
+    "nav.export_backup": "Экспорт JSON",
+    "nav.import_backup": "Импорт JSON",
+    "nav.share_link": "Поделиться",
+    "nav.export_word": "Word (DOCX)",
+    "nav.drafts": "Договоры",
+
+    "lang.ka": "🇬🇪 Грузинский",
+    "lang.en": "🇬🇧 Английский",
+    "lang.ru": "🇷🇺 Русский",
+    "lang.ka_en": "🇬🇪+🇬🇧 Грузинско-Английский (Двуязычный)",
+    "lang.ka_ru": "🇬🇪+🇷🇺 Грузинско-Русский (Двуязычный)",
+
+    "preset.title": "Быстрые шаблоны:",
+    "preset.standard": "🏙️ Стандартный 1 год",
+    "preset.short_term": "⏳ 6 месяцев",
+    "preset.pet_friendly": "🐾 С животными (Pet-Friendly)",
+    "preset.commercial": "🏢 Премиум квартира",
+
+    "drafts.title": "Сохраненные договоры",
+    "drafts.new": "+ Новый договор",
+    "drafts.duplicate": "Дублировать",
+    "drafts.delete": "Удалить",
+    "drafts.current": "Активный",
+
+    "currency.gel": "₾ Грузинский лари (GEL)",
+    "currency.usd": "$ Доллар США (USD) по курсу НБГ",
+    "currency.eur": "€ Евро (EUR) по курсу НБГ",
+    "currency.label": "Валюта аренды",
+
+    "section.parties": "1. Стороны договора",
+    "section.property": "2. Характеристики квартиры",
+    "section.rent": "3. Аренда, депозит и реквизиты",
+    "section.term": "4. Срок аренды",
+    "section.occupants": "5. Проживающие лица",
+    "section.rules": "6. Правила проживания",
+    "section.utilities": "7. Коммунальные услуги",
+    "section.annexes": "8. Настройка приложений",
+    "section.annex1": "Приложение № 1: Акт приёма-передачи",
+    "section.annex2": "Приложение № 2: Опись имущества",
+    "section.signatures": "9. Электронная подпись",
+
+    "field.city": "Город",
+    "field.agreement_date": "Дата договора",
+    "field.landlord_info": "Данные Арендодателя",
+    "field.tenant_info": "Данные Арендатора",
+    "field.full_name": "ФИО (полностью)",
+    "field.personal_id": "Личный номер / Паспорт",
+    "field.legal_address": "Адрес регистрации",
+    "field.phone": "Телефон",
+    "field.email": "Email",
+    "field.add_tenant": "+ Дополнительный арендатор (солидарно)",
+    "field.remove_tenant": "Удалить",
+
+    "field.address": "Точный адрес квартиры",
+    "field.cadastral_code": "Кадастровый код",
+    "field.area": "Площадь (кв. м)",
+    "field.rooms": "Комнат",
+    "field.floor": "Этаж / Этажность",
+    "field.additional_space": "Дополнительное пользование (паркинг и т.д.)",
+
+    "field.rent_amount": "Размер аренды",
+    "field.rent_amount_words": "Аренда прописью",
+    "field.payment_day": "День оплаты",
+    "field.first_month_rent": "Аренда за 1-й месяц",
+    "field.deposit_amount": "Гарантийный депозит",
+    "field.deposit_amount_words": "Депозит прописью",
+    "field.bank_name": "Банк",
+    "field.iban": "Счет / IBAN",
+    "field.beneficiary": "Получатель",
+
+    "field.start_date": "Дата начала",
+    "field.end_date": "Дата окончания",
+    "field.duration_months": "Срок (месяцев)",
+    "field.duration_months_words": "Срок прописью",
+    "field.auto_renewal": "Автопродление (помесячно)",
+    "field.registration_cost_bearer": "Плательщик сбора за регистрацию",
+    "field.bearer_landlord": "Арендодатель",
+    "field.bearer_tenant": "Арендатор",
+    "field.bearer_both": "Стороны поровну (50/50)",
+
+    "field.occupant_name": "ФИО проживающего",
+    "field.occupant_id": "Личный номер",
+    "field.occupant_rel": "Родство",
+    "field.add_occupant": "+ Добавить проживающего",
+
+    "field.pets_allowed": "Домашние животные",
+    "field.pets_allowed_yes": "Разрешено (по письменному согласию)",
+    "field.pets_allowed_no": "Запрещено",
+    "field.smoking_allowed": "Курение",
+    "field.smoking_allowed_yes": "Разрешено (только балкон)",
+    "field.smoking_allowed_no": "Категорически запрещено",
+    "field.sublease_allowed": "Субаренда / Airbnb",
+    "field.sublease_allowed_yes": "Разрешено (по письменному согласию)",
+    "field.sublease_allowed_no": "Категорически запрещено",
+    "field.quiet_hours": "Часы тишины",
+    "field.keys_apartment": "Ключи от квартиры (шт.)",
+    "field.keys_building": "Ключи/чипы от подъезда (шт.)",
+
+    "field.util_electricity": "Электроэнергия",
+    "field.util_water": "Водоснабжение",
+    "field.util_gas": "Газ",
+    "field.util_cleaning": "Мусор и уборка",
+    "field.util_maintenance": "Обслуживание дома",
+    "field.util_internet": "Интернет & TV",
+    "field.util_elevator": "Лифт",
+
+    "field.include_annex_1": "Включить Приложение № 1 (Акт)",
+    "field.include_annex_2": "Включить Приложение № 2 (Опись)",
+    "field.include_annex_3": "Включить Приложение № 3 (Проживающие)",
+
+    "annex1.act_type": "Тип акта",
+    "annex1.act_type_delivery": "Передача (в начале аренды)",
+    "annex1.act_type_return": "Возврат (в конце аренды)",
+    "annex1.meters_title": "Показания счетчиков",
+    "annex1.meter_num": "№ счетчика",
+    "annex1.meter_reading": "Показание",
+    "annex1.cleanliness": "Чистота",
+    "annex1.clean_yes": "Чистое и убранное",
+    "annex1.clean_no": "Требуется уборка",
+    "annex1.defects_title": "Имеющиеся дефекты",
+    "annex1.defect_placeholder": "Опишите дефект",
+    "annex1.add_defect": "+ Добавить дефект",
+    "annex1.photos_title": "📷 Фотоматериалы к акту",
+    "annex1.upload_photo": "+ Загрузить фото",
+
+    "annex2.inventory_title": "Опись мебели и техники",
+    "annex2.col_item": "Предмет",
+    "annex2.col_qty": "Кол-во",
+    "annex2.col_serial": "Серия/Модель",
+    "annex2.col_condition": "Состояние",
+    "annex2.col_note": "Примечание",
+    "annex2.cond_good": "Новое / Отличное",
+    "annex2.cond_normal": "Хорошее / Исправное",
+    "annex2.cond_used": "Бывшее в употреблении",
+    "annex2.add_item": "+ Добавить предмет",
+
+    "sig.landlord_sign": "Подпись Арендодателя",
+    "sig.tenant_sign": "Подпись Арендатора",
+    "sig.open_pad": "Распишитесь на Canvas",
+    "sig.clear": "Очистить",
+    "sig.save": "Прикрепить",
+    "sig.close": "Закрыть",
+    "sig.has_signature": "Подпись зафиксирована ✓",
+
+    "btn.save": "Сохранить",
+    "btn.export_pdf": "Экспорт PDF",
+    "btn.print": "Печать",
+    "btn.zoom_in": "+",
+    "btn.zoom_out": "−",
+    "btn.zoom_reset": "100%",
+    "btn.fit_width": "⛶ По ширине",
+    "preview.missing_field": "Не заполнено: ",
+    "preview.click_to_fill": "Нажмите для заполнения",
+
+    "msg.saved_ok": "Данные сохранены!",
+    "msg.cleared_ok": "Все поля очищены!",
+    "msg.confirm_clear": "Вы уверены, что хотите удалить все данные?",
+    "msg.backup_exported": "Файл JSON экспортирован!",
+    "msg.backup_imported": "Данные восстановлены из JSON!",
+    "msg.link_copied": "Зашифрованная ссылка скопирована!",
+    "msg.preset_applied": "Шаблон успешно применен!",
+    "msg.draft_saved": "Договор сохранен!",
+    "msg.long_term_warning": "Внимание: Срок аренды превышает 1 год. Рекомендуется регистрация в Публичном реестре.",
+    "msg.solidary_notice": "Включен пункт о солидарной ответственности (4.3) из-за нескольких арендаторов.",
+    "privacy.banner": "100% Локально и Конфиденциально (localStorage)",
+
+    // About & FAQ
+    "nav.about_faq": "О проекте и FAQ",
+    "footer.desc": "Генератор договоров аренды жилья и правовой инструмент в строгом соответствии с Гражданским кодексом Грузии (ст. 531–575).",
+    "about.modal_title": "LegalTech — О проекте и FAQ",
+    "about.tab_about": "📖 О проекте",
+    "about.tab_faq": "❓ Часто задаваемые вопросы",
+    "about.hero_title": "Юридический инструмент для аренды жилья в Грузии",
+    "about.hero_subtitle": "LegalTech — это автономная профессиональная платформа для мгновенной генерации юридически выверенных договоров аренды жилья (ст. 531–575 ГК Грузии), 3 встроенных приложений, цифровых подписей на экране и управления множеством черновиков.",
+    "about.badge_offline": "🔒 100% Локально & Offline",
+    "about.badge_law": "⚖️ Гражданский кодекс Грузии",
+    "about.badge_bilingual": "🌐 Двуязычные (GE / EN / RU)",
+    "about.badge_export": "📄 PDF / Word / Печать",
+
+    "about.features_title": "Ключевые возможности продукта",
+    "about.feat1_title": "Юридическая точность и защита",
+    "about.feat1_desc": "Полноценный договор из 12 разделов, составленный на основе Гражданского кодекса Грузии (ст. 531–575) и судебной практики.",
+    "about.feat2_title": "Двуязычные параллельные колонки",
+    "about.feat2_desc": "Грузинско-английские и грузинско-русские документы для иностранных арендаторов (с юридическим приоритетом грузинского текста).",
+    "about.feat3_title": "3 встроенных приложения и фотофиксация",
+    "about.feat3_desc": "Приложение №1 (Акт приема-передачи и счетчики), Приложение №2 (Опись мебели/техники) и Приложение №3 (Список проживающих) с фотоконтролем.",
+    "about.feat4_title": "100% Конфиденциальность (Client-Side)",
+    "about.feat4_desc": "Данные не передаются на внешние серверы. Все персональные номера, имена и подписи хранятся только в вашем браузере.",
+
+    "about.principle_title": "Как работает LegalTech? (Принцип работы)",
+    "about.step1_title": "1. Заполнение данных & Пресеты",
+    "about.step1_desc": "Интерактивная умная форма или быстрая загрузка готовых шаблонов (Люкс/Ваке, Стандартный, Студенческий) в 1 клик.",
+    "about.step2_title": "2. Real-Time Live Preview",
+    "about.step2_desc": "Любое изменение мгновенно отображается на макете официального документа формата A4 в правой панели.",
+    "about.step3_title": "3. Выбор языка и валюты",
+    "about.step3_desc": "Выбирайте язык (грузинский, английский, русский или двуязычный) и валюту (GEL, USD, EUR с официальной оговоркой по курсу НБГ).",
+    "about.step4_title": "4. 3 приложения и фотофиксация",
+    "about.step4_desc": "Подключайте Приложение №1 (Акт приема-передачи), Приложение №2 (Опись мебели/техники) и Приложение №3 (Список проживающих).",
+    "about.step5_title": "5. Подпись, драфты и экспорт",
+    "about.step5_desc": "Добавляйте электронную подпись на экране или мышью, управляйте несколькими договорами, печатайте, сохраняйте в PDF или Word (.docx) и делитесь ссылкой.",
+
+    "about.privacy_title": "Гарантия конфиденциальности",
+    "about.privacy_text": "LegalTech работает по принципу Privacy-First и Offline-Ready (PWA). Ваши данные хранятся исключительно на вашем устройстве (LocalStorage).",
+
+    "faq.search_placeholder": "Поиск вопросов или ключевых слов...",
+    "faq.all_filter": "Все вопросы",
+    "faq.legal_filter": "Юридическая сила",
+    "faq.finance_filter": "Оплата и валюта",
+    "faq.security_filter": "Безопасность и экспорт",
+
+    "faq.q1_title": "Имеет ли данный договор юридическую силу?",
+    "faq.q1_ans": "Да. Договор составлен в строгом соответствии с Гражданским кодексом Грузии (статьи 531-575) и судебной практикой. Подписанный обеими сторонами (на бумаге или электронно на экране), он является полноценным юридически обязывающим документом в суде и перед третьими лицами.",
+
+    "faq.q2_title": "Нужно ли заверять у нотариуса или регистрировать в Реестре?",
+    "faq.q2_ans": "Законодательство Грузии не требует нотариального заверения договора аренды жилья — достаточно простой письменной формы. Однако, если срок аренды превышает 1 год, регистрация в Публичном реестре возможна и рекомендуется для защиты прав перед третьими лицами (пункт 12.6).",
+
+    "faq.q3_title": "Как работает двуязычный договор для иностранцев?",
+    "faq.q3_ans": "Если арендатор — иностранный гражданин, выберите «Грузинско-английский» или «Грузинско-русский». Система сформирует параллельные колонки. В соответствии с практикой, юридический приоритет сохраняется за грузинским текстом, что защищает собственника.",
+
+    "faq.q4_title": "Как регулируется аренда в иностранной валюте (USD/EUR)?",
+    "faq.q4_ans": "В Грузии расчеты внутри страны производятся в лари (GEL). При выборе USD или EUR в пункт 2.1 автоматически включается оговорка об оплате в GEL по официальному курсу Национального банка Грузии на день платежа.",
+
+    "faq.q5_title": "Для чего нужны 3 приложения (Акт приема-передачи, Опись, Список проживающих)?",
+    "faq.q5_ans": "Приложения являются неотъемлемой частью договора: Приложение №1 (Акт приема-передачи) фиксирует показания счетчиков (свет, газ, вода), ключи, дефекты и фото; Приложение №2 (Опись) подробно описывает технику и мебель с номерами и состоянием; Приложение №3 (Проживающие) определяет круг лиц, имеющих право проживания.",
+
+    "faq.q6_title": "Что означает солидарная ответственность нескольких арендаторов?",
+    "faq.q6_ans": "Если квартиру арендуют несколько человек, система автоматически включает пункт 4.3 о солидарной ответственности — арендодатель вправе требовать полную оплату и возмещение ущерба с любого из них или со всех вместе.",
+
+    "faq.q7_title": "Чем отличается «последний месяц» от «гарантийного депозита»?",
+    "faq.q7_ans": "Генератор поддерживает 4 финансовые модели: 1) Первый и последний месяц; 2) Гарантийный депозит; 3) Первый + последний + депозит; 4) Только первый месяц. Депозит не является арендой — он обеспечивает сохранность имущества и коммунальные, подлежит возврату за 7 рабочих дней. За просрочку установлена неустойка 0.1% в день.",
+
+    "faq.q8_title": "Как работает электронная подпись на сенсорном экране?",
+    "faq.q8_ans": "В приложение встроен модуль цифровой подписи (Signature Pad). Стороны могут расписаться прямо на экране смартфона/планшета или мышью. Подписи автоматически и аккуратно вставляются в договор и во все три приложения.",
+
+    "faq.q9_title": "Как работает система черновиков (драфтов) и готовых пресетов?",
+    "faq.q9_ans": "В верхней панели можно создавать неограниченное количество черновиков (для разных квартир), переключаться между ними и дублировать. Также доступны готовые пресеты (Люкс/Ваке, Стандартный, Студенческий), заполняющие параметры в 1 клик.",
+
+    "faq.q10_title": "Где сохраняются данные и как экспортировать документ (PDF, Word, Share Link)?",
+    "faq.q10_ans": "LegalTech работает на 100% локально (Client-Side) и оффлайн (PWA). Данные не передаются на сервер. Вы можете скачать чистый A4 PDF, распечатать, экспортировать в Word (.docx), создать резервную копию JSON или зашифрованную ссылку."
+  }
+};
+
+/**
+ * Georgian Number to Words with Currency
+ */
+export function numberToWordsKa(num, currency = 'GEL') {
+  if (num === null || num === undefined || isNaN(num) || num === '') return '';
+  num = Math.floor(Math.abs(Number(num)));
+  if (num === 0) return 'ნული';
+
+  const ones = [
+    '', 'ერთი', 'ორი', 'სამი', 'ოთხი', 'ხუთი', 'ექვსი', 'შვიდი', 'რვა', 'ცხრა',
+    'ათი', 'თერთმეტი', 'თორმეტი', 'ცამეტი', 'თოთხმეტი', 'თხუთმეტი', 'თექვსმეტი',
+    'ჩვიდმეტი', 'თვრამეტი', 'ცხრამეტი'
+  ];
+
+  const tensPrefix = {
+    20: 'ოც',
+    40: 'ორმოც',
+    60: 'სამოც',
+    80: 'ოთხმოც'
+  };
+
+  function convertUpTo99(n) {
+    if (n < 20) return ones[n];
+    let base = Math.floor(n / 20) * 20;
+    let rem = n % 20;
+    let prefix = tensPrefix[base];
+    if (rem === 0) {
+      return prefix + 'ი';
+    } else {
+      return prefix + 'და' + ones[rem];
+    }
+  }
+
+  function convertUpTo999(n) {
+    let hundredDigit = Math.floor(n / 100);
+    let rem = n % 100;
+    let hundredStr = '';
+
+    if (hundredDigit === 1) hundredStr = (rem > 0) ? 'ას' : 'ასი';
+    else if (hundredDigit === 2) hundredStr = (rem > 0) ? 'ორას' : 'ორასი';
+    else if (hundredDigit === 3) hundredStr = (rem > 0) ? 'სამას' : 'სამასი';
+    else if (hundredDigit === 4) hundredStr = (rem > 0) ? 'ოთხას' : 'ოთხასი';
+    else if (hundredDigit === 5) hundredStr = (rem > 0) ? 'ხუთას' : 'ხუთასი';
+    else if (hundredDigit === 6) hundredStr = (rem > 0) ? 'ექვსას' : 'ექვსასი';
+    else if (hundredDigit === 7) hundredStr = (rem > 0) ? 'შვიდას' : 'შვიდასი';
+    else if (hundredDigit === 8) hundredStr = (rem > 0) ? 'რვაას' : 'რვაასი';
+    else if (hundredDigit === 9) hundredStr = (rem > 0) ? 'ცხრაას' : 'ცხრაასი';
+
+    if (hundredDigit > 0 && rem > 0) {
+      return hundredStr + ' ' + convertUpTo99(rem);
+    } else if (hundredDigit > 0) {
+      return hundredStr;
+    } else {
+      return convertUpTo99(rem);
+    }
+  }
+
+  let millions = Math.floor(num / 1000000);
+  let thousands = Math.floor((num % 1000000) / 1000);
+  let remainder = num % 1000;
+
+  let result = '';
+
+  if (millions > 0) {
+    let mStr = convertUpTo999(millions);
+    if (mStr.endsWith('ი') && millions > 1) {
+      mStr = mStr.slice(0, -1);
+    }
+    result += (millions === 1 ? 'ერთი მილიონ' : mStr + ' მილიონ');
+    result += (thousands > 0 || remainder > 0) ? ' ' : 'ი';
+  }
+
+  if (thousands > 0) {
+    if (thousands === 1) {
+      result += (remainder > 0 ? 'ათას ' : 'ათასი');
+    } else {
+      let tStr = convertUpTo999(thousands);
+      if (tStr.endsWith('ი')) {
+        tStr = tStr.slice(0, -1);
+      }
+      result += tStr + (remainder > 0 ? ' ათას ' : ' ათასი');
+    }
+  }
+
+  if (remainder > 0) {
+    result += convertUpTo999(remainder);
+  }
+
+  return result.trim();
+}
+
+/**
+ * English Number to Words
+ */
+export function numberToWordsEn(num) {
+  if (num === null || num === undefined || isNaN(num) || num === '') return '';
+  num = Math.floor(Math.abs(Number(num)));
+  if (num === 0) return 'zero';
+
+  const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+    'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+  function convertChunk(n) {
+    let str = '';
+    if (n >= 100) {
+      str += ones[Math.floor(n / 100)] + ' hundred ';
+      n %= 100;
+    }
+    if (n >= 20) {
+      str += tens[Math.floor(n / 10)] + (n % 10 !== 0 ? '-' + ones[n % 10] : '');
+    } else if (n > 0) {
+      str += ones[n];
+    }
+    return str.trim();
+  }
+
+  let millions = Math.floor(num / 1000000);
+  let thousands = Math.floor((num % 1000000) / 1000);
+  let remainder = num % 1000;
+
+  let parts = [];
+  if (millions > 0) parts.push(convertChunk(millions) + ' million');
+  if (thousands > 0) parts.push(convertChunk(thousands) + ' thousand');
+  if (remainder > 0) parts.push(convertChunk(remainder));
+
+  return parts.join(' ');
+}
+
+/**
+ * Russian Number to Words
+ */
+export function numberToWordsRu(num) {
+  if (num === null || num === undefined || isNaN(num) || num === '') return '';
+  num = Math.floor(Math.abs(Number(num)));
+  if (num === 0) return 'ноль';
+
+  const onesM = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять',
+    'десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+  const onesF = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять',
+    'десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+  const tens = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+  const hundreds = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+
+  function convertChunk(n, isFeminine = false) {
+    let str = '';
+    let h = Math.floor(n / 100);
+    let rem = n % 100;
+    if (h > 0) str += hundreds[h] + ' ';
+
+    let onesArr = isFeminine ? onesF : onesM;
+    if (rem >= 20) {
+      str += tens[Math.floor(rem / 10)] + ' ' + onesArr[rem % 10];
+    } else if (rem > 0) {
+      str += onesArr[rem];
+    }
+    return str.trim();
+  }
+
+  let millions = Math.floor(num / 1000000);
+  let thousands = Math.floor((num % 1000000) / 1000);
+  let remainder = num % 1000;
+
+  let parts = [];
+  if (millions > 0) {
+    let mStr = convertChunk(millions, false);
+    let lastDigit = millions % 10;
+    let lastTwo = millions % 100;
+    let suffix = 'миллионов';
+    if (lastTwo < 10 || lastTwo > 20) {
+      if (lastDigit === 1) suffix = 'миллион';
+      else if (lastDigit >= 2 && lastDigit <= 4) suffix = 'миллиона';
+    }
+    parts.push(mStr + ' ' + suffix);
+  }
+
+  if (thousands > 0) {
+    let tStr = convertChunk(thousands, true);
+    let lastDigit = thousands % 10;
+    let lastTwo = thousands % 100;
+    let suffix = 'тысяч';
+    if (lastTwo < 10 || lastTwo > 20) {
+      if (lastDigit === 1) suffix = 'тысяча';
+      else if (lastDigit >= 2 && lastDigit <= 4) suffix = 'тысячи';
+    }
+    parts.push(tStr + ' ' + suffix);
+  }
+
+  if (remainder > 0) {
+    parts.push(convertChunk(remainder, false));
+  }
+
+  return parts.join(' ');
+}
+
+export function numberToWords(num, lang = 'ka') {
+  if (lang === 'ka') return numberToWordsKa(num);
+  if (lang === 'en') return numberToWordsEn(num);
+  if (lang === 'ru') return numberToWordsRu(num);
+  return String(num);
+}
+
+export function formatDate(dateStr, lang = 'ka') {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return dateStr;
+
+  const months = {
+    ka: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+  };
+
+  const day = d.getDate();
+  const month = (months[lang] || months.ka)[d.getMonth()];
+  const year = d.getFullYear();
+
+  if (lang === 'ka') return `${day} ${month}, ${year} წ.`;
+  if (lang === 'en') return `${month} ${day}, ${year}`;
+  if (lang === 'ru') return `${day} ${month} ${year} г.`;
+  return `${year}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+/**
+ * Georgian to Latin Transliteration (Official Georgian National Standard)
+ */
+export function transliterateKaToEn(text) {
+  if (!text || typeof text !== 'string') return text || '';
+  const KA_TO_EN = {
+    'ა': 'a', 'ბ': 'b', 'გ': 'g', 'დ': 'd', 'ე': 'e', 'ვ': 'v', 'ზ': 'z', 'თ': 't',
+    'ი': 'i', 'კ': 'k', 'ლ': 'l', 'მ': 'm', 'ნ': 'n', 'ო': 'o', 'პ': 'p', 'ჟ': 'zh',
+    'რ': 'r', 'ს': 's', 'ტ': 't', 'უ': 'u', 'ფ': 'p', 'ქ': 'k', 'ღ': 'gh', 'ყ': 'q',
+    'შ': 'sh', 'ჩ': 'ch', 'ც': 'ts', 'ძ': 'dz', 'წ': 'ts', 'ჭ': 'ch', 'ხ': 'kh', 'ჯ': 'j', 'ჰ': 'h'
+  };
+
+  return text.split(/(\s+|[.,;:\-—"'/()№#]+)/).map(segment => {
+    let converted = '';
+    for (let i = 0; i < segment.length; i++) {
+      const char = segment[i];
+      if (KA_TO_EN[char] !== undefined) {
+        let replacement = KA_TO_EN[char];
+        if (i === 0 && replacement.length > 0) {
+          replacement = replacement.charAt(0).toUpperCase() + replacement.slice(1);
+        }
+        converted += replacement;
+      } else {
+        converted += char;
+      }
+    }
+    return converted;
+  }).join('');
+}
+
+/**
+ * Georgian to Cyrillic Transliteration (Phonetic Russian Standard)
+ */
+export function transliterateKaToRu(text) {
+  if (!text || typeof text !== 'string') return text || '';
+  const KA_TO_RU = {
+    'ა': 'а', 'ბ': 'б', 'გ': 'г', 'დ': 'д', 'ე': 'е', 'ვ': 'в', 'ზ': 'з', 'თ': 'т',
+    'ი': 'и', 'კ': 'к', 'ლ': 'л', 'მ': 'м', 'ნ': 'н', 'ო': 'о', 'პ': 'п', 'ჟ': 'ж',
+    'რ': 'р', 'ს': 'с', 'ტ': 'т', 'უ': 'у', 'ფ': 'п', 'ქ': 'к', 'ღ': 'г', 'ყ': 'к',
+    'შ': 'ш', 'ჩ': 'ч', 'ც': 'ц', 'ძ': 'дз', 'წ': 'ц', 'ჭ': 'ч', 'ხ': 'х', 'ჯ': 'дж', 'ჰ': 'г'
+  };
+
+  return text.split(/(\s+|[.,;:\-—"'/()№#]+)/).map(segment => {
+    let converted = '';
+    for (let i = 0; i < segment.length; i++) {
+      const char = segment[i];
+      if (KA_TO_RU[char] !== undefined) {
+        let replacement = KA_TO_RU[char];
+        if (i === 0 && replacement.length > 0) {
+          replacement = replacement.charAt(0).toUpperCase() + replacement.slice(1);
+        }
+        converted += replacement;
+      } else {
+        converted += char;
+      }
+    }
+    return converted;
+  }).join('');
+}
+
+/**
+ * Comprehensive Smart Translation Dictionary for Real Estate & Legal Data
+ */
+export const SMART_TRANSLATION_DICTIONARY = {
+  // Cities & Regions
+  "თბილისი": { en: "Tbilisi", ru: "Тбилиси" },
+  "ბათუმი": { en: "Batumi", ru: "Батуми" },
+  "ქუთაისი": { en: "Kutaisi", ru: "Кутаиси" },
+  "რუსთავი": { en: "Rustavi", ru: "Рустави" },
+  "თელავი": { en: "Telavi", ru: "Телави" },
+  "გორი": { en: "Gori", ru: "Гори" },
+  "ზუგდიდი": { en: "Zugdidi", ru: "Зугдиди" },
+  "ფოთი": { en: "Poti", ru: "Поти" },
+  "მცხეთა": { en: "Mtskheta", ru: "Мцхета" },
+  "ქობულეთი": { en: "Kobuleti", ru: "Кобулети" },
+  "ბაკურიანი": { en: "Bakuriani", ru: "Бакуриани" },
+  "გუდაური": { en: "Gudauri", ru: "Гудаури" },
+  "ბორჯომი": { en: "Borjomi", ru: "Боржоми" },
+  "სიღნაღი": { en: "Sighnaghi", ru: "Сигнахи" },
+
+  // Districts
+  "ვაკე": { en: "Vake", ru: "Ваке" },
+  "საბურთალო": { en: "Saburtalo", ru: "Сабуртало" },
+  "ვერა": { en: "Vera", ru: "Вера" },
+  "მთაწმინდა": { en: "Mtatsminda", ru: "Мтацминда" },
+  "ისანი": { en: "Isani", ru: "Исани" },
+  "სამგორი": { en: "Samgori", ru: "Самгори" },
+  "დიდუბე": { en: "Didube", ru: "Дидубе" },
+  "ჩუღურეთი": { en: "Chugureti", ru: "Чугурети" },
+  "გლდანი": { en: "Gldani", ru: "Глдани" },
+  "ნაძალადევი": { en: "Nadzaladevi", ru: "Надзаладеви" },
+  "დიღომი": { en: "Dighomi", ru: "Дигоми" },
+  "ორთაჭალა": { en: "Ortachala", ru: "Ортачала" },
+  "ავლაბარი": { en: "Avlabari", ru: "Авлабари" },
+
+  // Street & Address Elements
+  "ქ. თბილისი": { en: "Tbilisi", ru: "г. Тбилиси" },
+  "ქ. ბათუმი": { en: "Batumi", ru: "г. Батуми" },
+  "ქ. ქუთაისი": { en: "Kutaisi", ru: "г. Кутаиси" },
+  "ქ. რუსთავი": { en: "Rustavi", ru: "г. Рустави" },
+  "გამზ.": { en: "Ave.", ru: "пр." },
+  "გამზირი": { en: "Avenue", ru: "проспект" },
+  "ქ.": { en: "St.", ru: "ул." },
+  "ქუჩა": { en: "Street", ru: "улица" },
+  "შესახვევი": { en: "Lane", ru: "переулок" },
+  "ჩიხი": { en: "Cul-de-sac", ru: "тупик" },
+  "ბინა": { en: "Apt.", ru: "кв." },
+  "სართული": { en: "Floor", ru: "этаж" },
+  "სადარბაზო": { en: "Entrance", ru: "подъезд" },
+  "კორპუსი": { en: "Building", ru: "корпус" },
+
+  // Additional Spaces
+  "საპარკინგე ადგილი №10": { en: "Parking space #10", ru: "Парковочное место №10" },
+  "საპარკინგე ადგილი": { en: "Parking space", ru: "Парковочное место" },
+  "ავტოსადგომი": { en: "Parking space", ru: "Парковка" },
+  "სარდაფი": { en: "Basement / Storage room", ru: "Подвал / Кладовая" },
+  "სხვენი": { en: "Attic", ru: "Чердак" },
+  "ავტოფარეხი": { en: "Garage", ru: "Гараж" },
+  "აივანი": { en: "Balcony", ru: "Балкон" },
+  "ტერასა": { en: "Terrace", ru: "Терраса" },
+  "ეზო": { en: "Yard", ru: "Двор" },
+  "საკუჭნაო": { en: "Storage room", ru: "Кладовая" },
+
+  // Relationships (Occupants)
+  "მეუღლე": { en: "Spouse", ru: "Супруг(а)" },
+  "ცოლი": { en: "Wife", ru: "Жена" },
+  "ქმარი": { en: "Husband", ru: "Муж" },
+  "შვილი": { en: "Child", ru: "Сын/Дочь" },
+  "ვაჟი": { en: "Son", ru: "Сын" },
+  "ქალიშვილი": { en: "Daughter", ru: "Дочь" },
+  "მშობელი": { en: "Parent", ru: "Родитель" },
+  "დედა": { en: "Mother", ru: "Мать" },
+  "მამა": { en: "Father", ru: "Отец" },
+  "და": { en: "Sister", ru: "Сестра" },
+  "ძმა": { en: "Brother", ru: "Брат" },
+  "მეგობარი": { en: "Friend", ru: "Друг" },
+  "თანამცხოვრები": { en: "Partner / Cohabitant", ru: "Сожитель / Партнер" },
+  "პარტნიორი": { en: "Partner", ru: "Партнер" },
+  "ნათესავი": { en: "Relative", ru: "Родственник" },
+  "კოლეგა": { en: "Colleague", ru: "Коллега" },
+
+  // Inventory Items (Appliances & Furniture)
+  "მაცივარი": { en: "Refrigerator", ru: "Холодильник" },
+  "მაცივარი (Samsung No-Frost)": { en: "Refrigerator (Samsung No-Frost)", ru: "Холодильник (Samsung No-Frost)" },
+  "სარეცხი მანქანა": { en: "Washing machine", ru: "Стиральная машина" },
+  "სარეცხი მანქანა (LG 7kg)": { en: "Washing machine (LG 7kg)", ru: "Стиральная машина (LG 7kg)" },
+  "ჭურჭლის სარეცხი მანქანა": { en: "Dishwasher", ru: "Посудомоечная машина" },
+  "გაზქურა / ღუმელი (Bosch)": { en: "Gas stove / Oven (Bosch)", ru: "Газовая плита / Духовка (Bosch)" },
+  "გაზქურა / ღუმელი": { en: "Gas stove / Oven", ru: "Газовая плита / Духовка" },
+  "გაზქურა": { en: "Gas stove", ru: "Газовая плита" },
+  "ღუმელი": { en: "Oven", ru: "Духовка" },
+  "მიკროტალღური ღუმელი": { en: "Microwave oven", ru: "Микроволновая печь" },
+  "მიკროტალღური": { en: "Microwave", ru: "Микроволновка" },
+  "კონდიციონერი": { en: "Air Conditioner", ru: "Кондиционер" },
+  "კონდიციონერი (Midea Inverter 12k)": { en: "Air conditioner (Midea Inverter 12k)", ru: "Кондиционер (Midea Inverter 12k)" },
+  "ტელევიზორი": { en: "Television (TV)", ru: "Телевизор" },
+  "ტელევიზორი (Sony 55\" 4K Smart)": { en: "Television (Sony 55\" 4K Smart)", ru: "Телевизор (Sony 55\" 4K Smart)" },
+  "ცენტრალური გათბობის ქვაბი": { en: "Central heating boiler", ru: "Котел центрального отопления" },
+  "ცენტრალური გათბობის ქვაბი (Ariston)": { en: "Central heating boiler (Ariston)", ru: "Котел центрального отопления (Ariston)" },
+  "გათბობის ქვაბი": { en: "Heating boiler", ru: "Отопительный котел" },
+  "გამათბობელი": { en: "Water heater / Boiler", ru: "Обогреватель / Бойлер" },
+  "დივანი": { en: "Sofa", ru: "Диван" },
+  "დივანი გასაშლელი": { en: "Folding sofa / Sofa bed", ru: "Раскладной диван" },
+  "დივანი გასაშლელი (რუხი ნაჭერი)": { en: "Folding sofa bed (Grey fabric)", ru: "Раскладной диван (Серая ткань)" },
+  "საწოლი": { en: "Bed", ru: "Кровать" },
+  "ორსაწოლიანი საწოლი": { en: "Double bed", ru: "Двуспальная кровать" },
+  "ორსაწოლიანი საწოლი მატრასით (160x200)": { en: "Double bed with mattress (160x200)", ru: "Двуспальная кровать с матрасом (160x200)" },
+  "ერთსაწოლიანი საწოლი": { en: "Single bed", ru: "Односпальная кровать" },
+  "მატრასი": { en: "Mattress", ru: "Матрас" },
+  "გარდერობი": { en: "Wardrobe", ru: "Шкаф / Гардероб" },
+  "გარდერობი (3-კარიანი სარკით)": { en: "Wardrobe (3-door with mirror)", ru: "Шкаф (3-дверный с зеркалом)" },
+  "კარადა": { en: "Cupboard / Closet", ru: "Шкаф" },
+  "სასადილო მაგიდა და 4 სკამი": { en: "Dining table and 4 chairs", ru: "Обеденный стол и 4 стула" },
+  "სასადილო მაგიდა": { en: "Dining table", ru: "Обеденный стол" },
+  "სამუშაო მაგიდა": { en: "Desk", ru: "Письменный стол" },
+  "ჟურნალის მაგიდა": { en: "Coffee table", ru: "Журнальный столик" },
+  "მაგიდა": { en: "Table", ru: "Стол" },
+  "სკამი": { en: "Chair", ru: "Стул" },
+  "სკამები": { en: "Chairs", ru: "Стулья" },
+  "სავარძელი": { en: "Armchair", ru: "Кресло" },
+  "ტუმბო": { en: "Nightstand", ru: "Тумбочка" },
+  "კომოდი": { en: "Dresser / Chest of drawers", ru: "Комод" },
+  "Wi-Fi როუტერი": { en: "Wi-Fi router", ru: "Wi-Fi роутер" },
+  "Wi-Fi როუტერი (TP-Link)": { en: "Wi-Fi router (TP-Link)", ru: "Wi-Fi роутер (TP-Link)" },
+  "მტვერსასრუტი": { en: "Vacuum cleaner", ru: "Пылесос" },
+  "უთო": { en: "Iron", ru: "Утюг" },
+  "ელექტრო ჩაიდანი": { en: "Electric kettle", ru: "Электрочайник" },
+  "გამწოვი": { en: "Range hood", ru: "Вытяжка" },
+
+  // Inventory Notes & Remarks
+  "მუშა მდგომარეობაში": { en: "In working condition", ru: "В рабочем состоянии" },
+  "გამართული": { en: "Fully operational", ru: "Исправный" },
+  "უნაკლო": { en: "Flawless", ru: "Без дефектов" },
+  "სუფთა": { en: "Clean", ru: "Чистый" },
+  "ახალი": { en: "New", ru: "Новое" },
+  "პულტით": { en: "With remote control", ru: "С пультом" },
+  "პულტით და სადგამით": { en: "With remote and stand", ru: "С пультом и подставкой" },
+  "ორთოპედიული": { en: "Orthopedic", ru: "Ортопедический" },
+  "ხის": { en: "Wood / Wooden", ru: "Деревянный" },
+  "საძინებელში": { en: "In bedroom", ru: "В спальне" },
+  "მისაღებში": { en: "In living room", ru: "В гостиной" },
+  "სამზარეულოში": { en: "In kitchen", ru: "На кухне" },
+  "კვების ბლოკით": { en: "With power adapter", ru: "С блоком питания" },
+  "2 ბალიშით": { en: "With 2 pillows", ru: "С 2 подушками" },
+
+  // Handover & Defects
+  "მცირე ნაკაწრი მისაღები ოთახის იატაკზე კუთხეში": { en: "Minor scratch on living room floor in the corner", ru: "Небольшая царапина на полу гостиной в углу" },
+  "ნაკაწრი იატაკზე": { en: "Scratch on the floor", ru: "Царапина на полу" },
+  "ნაკაწრი": { en: "Scratch", ru: "Царапина" },
+  "ლაქა": { en: "Stain", ru: "Пятно" },
+  "ბზარი": { en: "Crack", ru: "Трещина" },
+  "დაზიანება": { en: "Damage", ru: "Повреждение" },
+
+  // Banks
+  "საქართველოს ბანკი (Bank of Georgia)": { en: "Bank of Georgia", ru: "Банк Грузии (Bank of Georgia)" },
+  "საქართველოს ბანკი": { en: "Bank of Georgia", ru: "Банк Грузии" },
+  "თიბისი ბანკი": { en: "TBC Bank", ru: "TBC Банк" },
+  "თიბისი": { en: "TBC Bank", ru: "ТБС Банк" },
+  "ლიბერთი ბანკი": { en: "Liberty Bank", ru: "Либерти Банк" },
+  "ბაზისბანკი": { en: "Basisbank", ru: "Базисбанк" },
+  "კრედო ბანკი": { en: "Credo Bank", ru: "Кредо Банк" },
+  "პროკრედიტ ბანკი": { en: "ProCredit Bank", ru: "ПроКредит Банк" },
+  "ტერაბანკი": { en: "TeraBank", ru: "ТераБанк" },
+  "ხალიკ ბანკი": { en: "Halyk Bank", ru: "Халык Банк" },
+  "იშბანკი": { en: "Isbank Georgia", ru: "Ишбанк" },
+  "სილქ ბანკი": { en: "Silk Bank", ru: "Силк Банк" }
+};
+
+/**
+ * Universal Multi-Language Text Resolver
+ * Handles slash-separated segments (ka/en/ru), smart dictionary lookup, and auto-transliteration
+ */
+
+export function resolveTextForLang(rawText, targetLang = 'ka') {
+  if (rawText === undefined || rawText === null) return '';
+  let str = String(rawText).trim();
+  if (str === '' || str === '-') return str;
+
+  // 1. Check for slash-separated multilingual input (e.g. "Georgian / English" or "Georgian / English / Russian")
+  if (str.includes('/')) {
+    const parts = str.split('/').map(p => p.trim());
+    if (parts.length >= 3) {
+      if (targetLang === 'ka') return parts[0];
+      if (targetLang === 'en') return parts[1];
+      if (targetLang === 'ru') return parts[2];
+      return parts[0];
+    } else if (parts.length === 2) {
+      if (targetLang === 'ka') return parts[0];
+      if (targetLang === 'en') return parts[1];
+      if (targetLang === 'ru') {
+        if (SMART_TRANSLATION_DICTIONARY[parts[0]] && SMART_TRANSLATION_DICTIONARY[parts[0]].ru) {
+          return SMART_TRANSLATION_DICTIONARY[parts[0]].ru;
+        }
+        return transliterateKaToRu(parts[0]);
+      }
+      return parts[0];
+    }
+  }
+
+  // 2. If target is Georgian, return as is
+  if (targetLang === 'ka') {
+    return str;
+  }
+
+  // 3. Exact match in smart dictionary
+  if (SMART_TRANSLATION_DICTIONARY[str] && SMART_TRANSLATION_DICTIONARY[str][targetLang]) {
+    return SMART_TRANSLATION_DICTIONARY[str][targetLang];
+  }
+
+  // 4. Case-insensitive dictionary match
+  const lowerStr = str.toLowerCase();
+  for (const [key, trans] of Object.entries(SMART_TRANSLATION_DICTIONARY)) {
+    if (key.toLowerCase() === lowerStr && trans[targetLang]) {
+      return trans[targetLang];
+    }
+  }
+
+  // 5. Partial phrase replacement for common entities (e.g. addresses, compound inventory items)
+  let transformed = str;
+
+  // Replace leading city prefixes first
+  const cityPrefixes = [
+    { ka: /^ქ\.\s*თბილისი[,\s]*/i, en: "Tbilisi, ", ru: "г. Тбилиси, " },
+    { ka: /^ქ\.\s*ბათუმი[,\s]*/i, en: "Batumi, ", ru: "г. Батуми, " },
+    { ka: /^ქ\.\s*ქუთაისი[,\s]*/i, en: "Kutaisi, ", ru: "г. Кутаისი, " },
+    { ka: /^ქ\.\s*რუსთავი[,\s]*/i, en: "Rustavi, ", ru: "г. Рустави, " },
+    { ka: /^ქ\.\s*/i, en: "City of ", ru: "г. " }
+  ];
+
+  for (const rep of cityPrefixes) {
+    if (rep.ka.test(transformed)) {
+      transformed = transformed.replace(rep.ka, rep[targetLang]);
+      break;
+    }
+  }
+
+  // Replace other address components
+  const addressComponents = [
+    { ka: /(?:^|[\s,])გამზ\.\s*/gi, en: " Ave. ", ru: " пр. " },
+    { ka: /(?:^|[\s,])გამზირი(?:$|[\s,])/gi, en: " Avenue ", ru: " проспект " },
+    { ka: /(?:^|[\s,])ქ\.\s*/gi, en: " St. ", ru: " ул. " },
+    { ka: /(?:^|[\s,])ქუჩა(?:$|[\s,])/gi, en: " Street ", ru: " улица " },
+    { ka: /(?:^|[\s,])შესახვევი(?:$|[\s,])/gi, en: " Lane ", ru: " переулок " },
+    { ka: /(?:^|[\s,])ჩიხი(?:$|[\s,])/gi, en: " Cul-de-sac ", ru: " тупик " },
+    { ka: /(?:^|[\s,])ბინა\s*/gi, en: " Apt. ", ru: " кв. " },
+    { ka: /(?:^|[\s,])სართული\s*/gi, en: " Floor ", ru: " этаж " },
+    { ka: /(?:^|[\s,])სადარბაზო\s*/gi, en: " Entrance ", ru: " подъезд " }
+  ];
+
+  for (const rep of addressComponents) {
+    if (rep.ka.test(transformed)) {
+      transformed = transformed.replace(rep.ka, (match) => {
+        const hasComma = match.trim().startsWith(',');
+        return (hasComma ? ', ' : ' ') + rep[targetLang].trim() + ' ';
+      });
+    }
+  }
+
+  transformed = transformed.replace(/\s+/g, ' ').replace(/\s+,/g, ',').replace(/^,\s*/, '').trim();
+
+  // 6. If contains Georgian characters, apply smart transliteration
+  const containsGeorgian = /[\u10A0-\u10FF]/.test(transformed);
+  if (containsGeorgian) {
+    if (targetLang === 'en') {
+      return transliterateKaToEn(transformed);
+    } else if (targetLang === 'ru') {
+      return transliterateKaToRu(transformed);
+    }
+  }
+
+  return transformed;
+}
