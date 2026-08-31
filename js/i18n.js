@@ -198,12 +198,12 @@ export const UI_TRANSLATIONS = {
 
     // About & FAQ
     "nav.about_faq": "პროექტის შესახებ & FAQ",
-    "footer.desc": "საქართველოს სამოქალაქო კოდექსთან (მუხლები 531–575) სრულად შესაბამისი საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების გენერატორი და იურიდიული ხელსაწყო.",
+    "footer.desc": "საქართველოს სამოქალაქო კოდექსთან სრულად შესაბამისი საცხოვრებელი ბინისა და კომერციული ფართის იჯარის ხელშეკრულებების გენერატორი და იურიდიული ხელსაწყო.",
     "about.modal_title": "LegalTech — პროექტის შესახებ და FAQ",
     "about.tab_about": "📖 პროექტის შესახებ",
     "about.tab_faq": "❓ ხშირად დასმული კითხვები",
-    "about.hero_title": "საცხოვრებელი ბინის ქირავნობის იურიდიული ხელსაწყო",
-    "about.hero_subtitle": "LegalTech არის დამოუკიდებელი, პროფესიონალური იურიდიული პლატფორმა, რომელიც უზრუნველყოფს საქართველოს სამოქალაქო კოდექსთან (მუხლები 531–575) სრულად შესაბამისი 12-მუხლიანი ქირავნობის ხელშეკრულებების, 3 ინტეგრირებული დანართის, სენსორული ხელმოწერებისა და მრავალდრაფტიანი მართვის მომენტალურ გენერაციას.",
+    "about.hero_title": "საცხოვრებელი და კომერციული იჯარის იურიდიული ხელსაწყო",
+    "about.hero_subtitle": "LegalTech არის დამოუკიდებელი, პროფესიონალური იურიდიული პლატფორმა, რომელიც უზრუნველყოფს საქართველოს სამოქალაქო კოდექსთან სრულად შესაბამისი საცხოვრებელი (12-მუხლიანი) და კომერციული (15-მუხლიანი) იჯარის ხელშეკრულებების, ინტეგრირებული დანართების, სენსორული ხელმოწერებისა და მრავალდრაფტიანი მართვის მომენტალურ გენერაციას.",
     "about.badge_offline": "🔒 100% ლოკალური & Offline",
     "about.badge_law": "⚖️ საქართველოს სამოქალაქო კოდექსი",
     "about.badge_bilingual": "🌐 ორენოვანი (GE / EN / RU)",
@@ -211,23 +211,23 @@ export const UI_TRANSLATIONS = {
 
     "about.features_title": "პროდუქტის ძირითადი შესაძლებლობები",
     "about.feat1_title": "იურიდიული სიზუსტე & დაცულობა",
-    "about.feat1_desc": "12-მუხლიანი სრულფასოვანი ხელშეკრულება, შემუშავებული ქართული სამართლებრივი პრაქტიკისა და სამოქალაქო კოდექსის (531–575 მუხლები) საფუძველზე.",
+    "about.feat1_desc": "სრულფასოვანი საცხოვრებელი და კომერციული ხელშეკრულებები (დღგ, ინდექსაცია, CAM ხარჯები, თავდებობა), შემუშავებული ქართული სამართლებრივი პრაქტიკისა და სამოქალაქო კოდექსის საფუძველზე.",
     "about.feat2_title": "ორენოვანი (Bilingual) დოკუმენტები",
     "about.feat2_desc": "ქართულ-ინგლისური და ქართულ-რუსული პარალელური სვეტები უცხოელ დამქირავებლებთან ურთიერთობისთვის (ქართული ტექსტის იურიდიული უპირატესობით).",
     "about.feat3_title": "3 ინტეგრირებული დანართი & ფოტოფიქსაცია",
-    "about.feat3_desc": "დანართი №1 (მიღება-ჩაბარება & მრიცხველები), დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) და დანართი №3 (მცხოვრებ პირთა ნუსხა) ფოტოფიქსაციით.",
+    "about.feat3_desc": "დანართი №1 (მიღება-ჩაბარება & მრიცხველები), დანართი №2 (ავეჯისა და აღჭურვილობის ნუსხა) და დანართი №3 (მცხოვრებლები / სოლიდარული თავდებობა) ფოტოფიქსაციით.",
     "about.feat4_title": "სრული პრივატულობა (Client-Side)",
     "about.feat4_desc": "არცერთი პერსონალური მონაცემი, პირადი ნომერი თუ ხელმოწერა არ იგზავნება სერვერზე. ყველაფერი მუშავდება მხოლოდ თქვენს ბრაუზერში.",
 
     "about.principle_title": "როგორ მუშაობს LegalTech? (მუშაობის პრინციპი)",
     "about.step1_title": "1. მონაცემთა შეყვანა & პრესეტები",
-    "about.step1_desc": "შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების (ვაკე/პრემიუმი, სტანდარტული, სტუდენტური) გამოყენებით.",
+    "about.step1_desc": "შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების (ვაკე/პრემიუმი, საოფისე, სავაჭრო, სტანდარტული) გამოყენებით.",
     "about.step2_title": "2. Live Real-Time Preview",
     "about.step2_desc": "თითოეული სიმბოლო და არჩევანი რეალურ დროში აისახება A4 სტანდარტის ოფიციალურ დოკუმენტზე მარჯვენა პანელში.",
     "about.step3_title": "3. ენისა და ვალუტის მორგება",
     "about.step3_desc": "აირჩიეთ სასურველი ენა (ქართული, ინგლისური, რუსული ან ორენოვანი) და ვალუტა (GEL, USD, EUR სებ-ის კურსის ოფიციალური დათქმით).",
     "about.step4_title": "4. 3 დანართი & ფოტოფიქსაცია",
-    "about.step4_desc": "საჭიროების მიხედვით ჩართეთ დანართი №1 (მიღება-ჩაბარება), დანართი №2 (ინვენტარის ნუსხა) და დანართი №3 (მცხოვრებ პირთა სია).",
+    "about.step4_desc": "საჭიროების მიხედვით ჩართეთ დანართი №1 (მიღება-ჩაბარება), დანართი №2 (ინვენტარის ნუსხა) და დანართი №3 (მცხოვრებლები ან თავდებობა).",
     "about.step5_title": "5. ხელმოწერა, დრაფტები & ექსპორტი",
     "about.step5_desc": "დააფიქსირეთ ელექტრონული ხელმოწერა სენსორით ან მაუსით, შეინახეთ მრავალი დრაფტი, დაბეჭდეთ, ჩამოტვირთეთ PDF ან Word (.docx) და გააზიარეთ დაშიფრული ბმულით.",
 
@@ -252,8 +252,8 @@ export const UI_TRANSLATIONS = {
     "faq.q4_title": "როგორ რეგულირდება უცხოურ ვალუტაში (USD/EUR) ქირის გადახდა?",
     "faq.q4_ans": "საქართველოს სავალუტო რეგულაციებით ქვეყნის შიგნით ანგარიშსწორება ხდება ეროვნულ ვალუტაში (ლარში). ხელშეკრულების 2.1 მუხლში ავტომატურად ერთვება ოფიციალური დათქმა: USD ან EUR არჩევისას ანგარიშსწორება წარმოებს გადახდის დღეს საქართველოს ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით ლარში, რაც სრულად შეესაბამება კანონმდებლობას.",
 
-    "faq.q5_title": "რა დანიშნულება აქვს 3 ინტეგრირებულ დანართს (მიღება-ჩაბარება, ინვენტარი, მცხოვრებლები)?",
-    "faq.q5_ans": "დანართები წარმოადგენს ხელშეკრულების განუყოფელ ნაწილს: დანართი №1 (მიღება-ჩაბარების აქტი) აფიქსირებს მრიცხველების ჩვენებებს (დენი, გაზი, წყალი), გასაღებების რაოდენობას, დეფექტებსა და ფოტოებს; დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) დეტალურად აღწერს გადაცემულ ნივთებს, მოდელებსა და მდგომარეობას; დანართი №3 (მცხოვრებ პირთა ნუსხა) კი განსაზღვრავს ბინაში ცხოვრების უფლების მქონე პირებს და კრძალავს უცხო პირთა უნებართვო განთავსებას.",
+    "faq.q5_title": "რა დანიშნულება აქვს 3 ინტეგრირებულ დანართს (მიღება-ჩაბარება, ინვენტარი, მცხოვრებლები / თავდებობა)?",
+    "faq.q5_ans": "დანართები წარმოადგენს ხელშეკრულების განუყოფელ ნაწილს: დანართი №1 (მიღება-ჩაბარების აქტი) აფიქსირებს მრიცხველების ჩვენებებს (დენი, გაზი, წყალი), გასაღებებს, დაშვების ბარათებს, დეფექტებსა და ფოტოებს; დანართი №2 (ავეჯისა და აღჭურვილობის ნუსხა) დეტალურად აღწერს გადაცემულ ნივთებს, მოდელებსა და მდგომარეობას; დანართი №3 კი საცხოვრებლისას განსაზღვრავს მცხოვრებ პირთა ნუსხას, ხოლო კომერციულისას — მესამე პირის სოლიდარული თავდებობის ხელშეკრულებას.",
 
     "faq.q6_title": "რას ნიშნავს სოლიდარული პასუხისმგებლობა რამდენიმე დამქირავებლისას?",
     "faq.q6_ans": "თუ ბინას ერთდროულად რამდენიმე პირი (მაგ. მეგობრები, თანამცხოვრებლები) ქირაობს, ფორმაში შეგიძლიათ დაამატოთ რამდენიმე დამქირავებელი. სისტემა ავტომატურად ააქტიურებს სოლიდარული პასუხისმგებლობის მუხლს (4.3) — გამქირავებელს უფლება აქვს ქირისა და ზიანის სრული ანაზღაურება მოსთხოვოს ნებისმიერ მათგანს ცალ-ცალკე ან ყველას ერთად.",
@@ -284,6 +284,16 @@ export const UI_TRANSLATIONS = {
 
     "faq.q15_title": "ვის ეკისრება ბინის გაქირავებიდან მიღებული შემოსავლის გადასახადის (5%) გადახდა?",
     "faq.q15_ans": "საქართველოს საგადასახადო კოდექსის თანახმად, ფიზიკური პირის მიერ საცხოვრებელი ფართის გაქირავებისას საშემოსავლო გადასახადი შეადგენს შეღავათიან 5%-ს (ნაცვლად სტანდარტული 20%-ისა). ამ გადასახადის დეკლარირება და გადახდა წარმოადგენს გამქირავებლის (მესაკუთრის) ვალდებულებას. ამისათვის მესაკუთრე უნდა დარეგისტრირდეს შემოსავლების სამსახურის (rs.ge) პორტალზე „ბინის გამქირავებელ ფიზიკურ პირად“.",
+
+    "faq.q16_title": "რა თავისებურებები აქვს კომერციული ფართის იჯარის ხელშეკრულებას (დღგ, ინდექსაცია, CAM)?",
+    "faq.q16_ans": "კომერციული იჯარა მოიცავს ბიზნეს-სპეციფიკურ პირობებს: 1) დღგ-ის რეგულირება (შეიცავს თუ ემატება დღგ); 2) წლიური ინდექსაცია (ქირის გადახედვა ყოველ 12 თვეში); 3) CAM (საერთო სარგებლობის ფართების საექსპლუატაციო ხარჯების) პროპორციული განაწილება; 4) სარემონტო/Fit-out საშეღავათო პერიოდი; 5) მესამე პირის სოლიდარული თავდებობა (დანართი №3); 6) სამოქალაქო პასუხისმგებლობის დაზღვევა.",
+
+    "faq.q17_title": "როგორ ხდება საცხოვრებელ და კომერციულ ხელშეკრულებებს შორის გადართვა?",
+    "faq.q17_ans": "ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი ბინა“ / „🏢 კომერციული ფართი“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, შესაბამის სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.",
+
+    "faq.q18_title": "რა გადასახადები მოქმედებს კომერციული ფართის იჯარისას (დღგ, საშემოსავლო)?",
+    "faq.q18_ans": "საცხოვრებლის 5%-იანი შეღავათისგან განსხვავებით, კომერციული ფართის იჯარისას: 1) ფიზიკური პირის მიერ გაქირავებისას საშემოსავლო გადასახადი შეადგენს 20%-ს (რომელსაც ხშირად იურიდიული პირი იკავებს გადახდის წყაროსთან); 2) დღგ-ის გადამხდელი მეიჯარის შემთხვევაში ემატება 18% დღგ. ხელშეკრულების მე-3 მუხლი საშუალებას გაძლევთ მკაფიოდ დააფიქსიროთ დღგ-ის სტატუსი.",
+
     "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
     "progress.label": "შევსების პროგრესი:",
     "progress.filled": "შევსებულია",
@@ -481,20 +491,12 @@ export const UI_TRANSLATIONS = {
 
     // About & FAQ
     "nav.about_faq": "About & FAQ",
-    "footer.desc": "Residential Apartment Lease Agreement Generator & Legal Toolkit fully compliant with the Civil Code of Georgia (Articles 531–575).",
+    "footer.desc": "Residential & Commercial Lease Agreement Generator & Legal Toolkit compliant with the Civil Code of Georgia.",
     "about.modal_title": "LegalTech — About Project & FAQ",
     "about.tab_about": "📖 About Project",
     "about.tab_faq": "❓ Frequently Asked Questions",
-    "about.hero_title": "Professional Legal Toolkit for Apartment Rentals",
-    "about.hero_subtitle": "LegalTech is a standalone, privacy-first legal application providing instant generation of residential lease agreements, handover & inspection acts (with photo attachments & utility meters), and inventory lists in full compliance with the Civil Code of Georgia.",
-    "about.badge_offline": "🔒 100% Client-Side & Offline",
-    "about.badge_law": "⚖️ Civil Code of Georgia",
-    "about.badge_bilingual": "🌐 Bilingual (GE / EN / RU)",
-    "about.badge_export": "📄 PDF / Word / Print Ready",
-
-    "about.features_title": "Key Features & Capabilities",
-    "about.feat1_title": "Legal Accuracy & Protection",
-    "about.hero_subtitle": "LegalTech is an independent professional legal platform that provides instant generation of residential lease agreements compliant with the Civil Code of Georgia (Articles 531–575), 3 integral annexes, digital touchscreen signatures, and multi-draft management.",
+    "about.hero_title": "Professional Legal Toolkit for Residential & Commercial Leases",
+    "about.hero_subtitle": "LegalTech is an independent professional legal platform that provides instant generation of residential (12-section) and commercial (15-section) lease agreements, integral annexes, digital touchscreen signatures, and multi-draft management in full compliance with Georgian Law.",
     "about.badge_offline": "🔒 100% Local & Offline",
     "about.badge_law": "⚖️ Civil Code of Georgia",
     "about.badge_bilingual": "🌐 Bilingual (GE / EN / RU)",
@@ -502,23 +504,23 @@ export const UI_TRANSLATIONS = {
 
     "about.features_title": "Key Platform Capabilities",
     "about.feat1_title": "Legal Precision & Enforceability",
-    "about.feat1_desc": "Comprehensive 12-section contract tailored according to Georgian Civil Law (Articles 531–575) and active legal practice.",
+    "about.feat1_desc": "Comprehensive contracts for residential rentals and commercial leases (VAT, Indexation, CAM charges, Solidary Guarantee) tailored according to Georgian Civil Law and judicial practice.",
     "about.feat2_title": "Bilingual Side-by-Side Documents",
     "about.feat2_desc": "Georgian-English and Georgian-Russian side-by-side columns designed for international tenants, with Georgian text holding legal precedence.",
     "about.feat3_title": "3 Integral Annexes & Photo Attachments",
-    "about.feat3_desc": "Annex #1 (Handover Act & utility meters), Annex #2 (Inventory List of furniture/appliances), and Annex #3 (Permitted Occupants List) with photo verification.",
+    "about.feat3_desc": "Annex #1 (Handover Act & utility meters), Annex #2 (Inventory List of furniture/equipment), and Annex #3 (Occupants List or Third-Party Guarantee Agreement) with photo verification.",
     "about.feat4_title": "100% Client-Side Privacy",
     "about.feat4_desc": "Zero data transmission to external servers. All personal IDs, names, addresses, and signatures stay strictly in your browser.",
 
     "about.principle_title": "How Does LegalTech Work? (Working Principle)",
-    "about.step1_title": "1. Input Data & Real Estate Presets",
-    "about.step1_desc": "Input details in the intuitive smart form or apply pre-configured real estate presets (Vake Luxury, Standard Family, Student Budget) with 1 click.",
+    "about.step1_title": "1. Input Data & Presets",
+    "about.step1_desc": "Input details in the intuitive smart form or apply pre-configured real estate presets (Office Lease, Retail Store, Vake Luxury, Standard) with 1 click.",
     "about.step2_title": "2. Real-Time Live Preview",
     "about.step2_desc": "Every keystroke immediately renders onto an A4 document layout with accurate typography and formatting.",
     "about.step3_title": "3. Language & Currency Options",
     "about.step3_desc": "Choose your language (Georgian, English, Russian, or Bilingual) and currency (GEL, USD, EUR with official NBG rate clause).",
     "about.step4_title": "4. 3 Annexes & Photo Attachments",
-    "about.step4_desc": "Toggle Annex #1 (Handover Act), Annex #2 (Inventory list), and Annex #3 (Occupants list) as needed.",
+    "about.step4_desc": "Toggle Annex #1 (Handover Act), Annex #2 (Inventory list), and Annex #3 (Occupants list or Guarantee Agreement) as needed.",
     "about.step5_title": "5. Sign, Manage Drafts & Export",
     "about.step5_desc": "Add electronic signatures with touchscreen or mouse, save multiple drafts, print directly, save as PDF or Word (.docx), or share via secure link.",
 
@@ -543,8 +545,8 @@ export const UI_TRANSLATIONS = {
     "faq.q4_title": "How is foreign currency (USD/EUR) handled under Georgian law?",
     "faq.q4_ans": "Georgian financial regulations require internal settlements in Georgian Lari (GEL). When USD or EUR is selected, clause 2.1 automatically embeds a mandatory stipulation that payment shall be executed in GEL at the official National Bank of Georgia (NBG) exchange rate on the payment day.",
 
-    "faq.q5_title": "What is the purpose of the 3 integral Annexes (Handover, Inventory, Occupants)?",
-    "faq.q5_ans": "The annexes form an integral part of the Agreement: Annex No. 1 (Handover Act) records utility meter readings (electricity, gas, water), key counts, initial cleanliness, defects, and photos; Annex No. 2 (Inventory List) details all furniture and appliances with serial numbers and condition; Annex No. 3 (Occupants List) lists all permitted residents and prevents unauthorized subleasing.",
+    "faq.q5_title": "What is the purpose of the 3 integral Annexes (Handover, Inventory, Occupants / Guarantee)?",
+    "faq.q5_ans": "The annexes form an integral part of the Agreement: Annex No. 1 (Handover Act) records utility meter readings (electricity, gas, water), key counts, access cards, defects, and photos; Annex No. 2 (Inventory List) details furniture and equipment with condition; Annex No. 3 provides permitted occupants (for residential) or solidary third-party guarantee agreement (for commercial).",
 
     "faq.q6_title": "What does solidary (joint and several) liability mean for multiple tenants?",
     "faq.q6_ans": "When multiple individuals rent an apartment together, you can add multiple tenants. The system automatically activates the solidary liability clause (4.3), enabling the landlord to demand full performance of rental and damage obligations from any individual tenant or all of them collectively.",
@@ -556,7 +558,7 @@ export const UI_TRANSLATIONS = {
     "faq.q8_ans": "The application includes an in-browser digital Signature Pad. Landlords and tenants can sign directly on mobile/tablet touchscreens or using a desktop mouse. Signatures are automatically and cleanly embedded into the contract and all three annex signature blocks.",
 
     "faq.q9_title": "How does the multi-contract Drafts and Presets system work?",
-    "faq.q9_ans": "From the top navigation bar, you can create unlimited drafts (e.g. for different rental apartments), save them, rename, or duplicate them. Pre-configured real estate presets (Vake Luxury, Standard Family, Student Budget, Short-Term) allow you to pre-fill all legal and financial parameters in a single click.",
+    "faq.q9_ans": "From the top navigation bar, you can create unlimited drafts (e.g. for different rental apartments), save them, rename, or duplicate them. Pre-configured real estate presets (Office Lease, Retail, Vake Luxury, Standard Family) allow you to pre-fill all legal and financial parameters in a single click.",
 
     "faq.q10_title": "Where is my data stored and how does export (PDF, Word, Share Link) work?",
     "faq.q10_ans": "LegalTech operates 100% locally (Client-Side) and offline (PWA). No personal data or signatures are ever sent to a remote server. You can export clean A4 PDFs, print directly, download editable Word (.docx) documents, create JSON backups, or generate a secure Share Link to send to the other party.",
@@ -568,13 +570,23 @@ export const UI_TRANSLATIONS = {
     "faq.q12_ans": "Under Clause 2.3 of the Agreement, the Landlord is obligated to provide at least 10 calendar days prior written notice before changing bank account details. Otherwise, payment to the previously designated account is deemed valid fulfillment of rental obligations.",
 
     "faq.q13_title": "How to clear form data or restore/load initial sample template?",
-    "faq.q13_ans": "To completely empty all form fields, click the 'Clear Data' button (trash icon in header or mobile menu). If you want to restore or load the complete demonstration dataset, click '🏙️ Standard 1-Year' (or any other preset in the Quick Presets banner), or select '📋 Sample Data' in the mobile drawer. The system will instantly populate all fields, inventory items, and annexes with a pre-filled sample agreement.",
+    "faq.q13_ans": "To completely empty all form fields, click the 'Clear Data' button (trash icon in header or mobile menu). If you want to restore or load the complete demonstration dataset, click any preset in the Quick Presets banner, or select '📋 Sample Data' in the mobile drawer.",
 
     "faq.q14_title": "Under what conditions can the lease agreement be terminated early?",
     "faq.q14_ans": "By default, the agreement allows early termination if either party provides at least 30 calendar days' prior written notice (including electronic communication). If the tenant vacates without adhering to the 30-day notice period, the landlord is entitled to retain the security deposit as compensation for damages and vacancy.",
 
     "faq.q15_title": "Who is responsible for paying the 5% rental income tax in Georgia?",
     "faq.q15_ans": "Under the Tax Code of Georgia, income tax on residential property rented by individuals is set at a preferential rate of 5% (instead of the standard 20%). Declaring and paying this tax is the sole obligation of the Landlord (property owner). To benefit from this rate, the owner must register as a residential landlord on the Revenue Service portal (rs.ge).",
+
+    "faq.q16_title": "What specific clauses exist in Commercial Lease Agreements (VAT, Indexation, CAM)?",
+    "faq.q16_ans": "Commercial leases feature business-critical terms: 1) VAT treatment (included vs. plus VAT); 2) Annual indexation (rent review every 12 months); 3) Proportional CAM (common area maintenance) fees; 4) Fit-out / rent-free improvement grace period; 5) Third-party solidary guarantee agreement (Annex No. 3); 6) Commercial general liability insurance.",
+
+    "faq.q17_title": "How do I switch between Residential and Commercial lease contracts?",
+    "faq.q17_ans": "Use the Document Type dropdown in the top navigation bar ('🏠 Residential Apartment' / '🏢 Commercial Space') to switch with 1 click. The app dynamically adapts input fields, sample drafts, presets, annexes, and the A4 document template.",
+
+    "faq.q18_title": "What taxes apply to Commercial Leases in Georgia (VAT, Income Tax)?",
+    "faq.q18_ans": "Unlike the preferential 5% rate for residential rentals: 1) Individual lessors renting commercial property are subject to standard 20% income tax (often withheld at source by corporate lessees); 2) VAT-registered lessors apply standard 18% VAT. Section 3 allows you to clearly specify the VAT arrangement.",
+
     "faq.empty_state": "🔍 No questions found matching your search.",
     "progress.label": "Form Completion:",
     "progress.filled": "Completed",
@@ -769,12 +781,12 @@ export const UI_TRANSLATIONS = {
 
     // About & FAQ
     "nav.about_faq": "О проекте и FAQ",
-    "footer.desc": "Генератор договоров аренды жилья и правовой инструмент в строгом соответствии с Гражданским кодексом Грузии (ст. 531–575).",
+    "footer.desc": "Генератор договоров жилой и коммерческой аренды в строгом соответствии с Гражданским кодексом Грузии.",
     "about.modal_title": "LegalTech — О проекте и FAQ",
     "about.tab_about": "📖 О проекте",
     "about.tab_faq": "❓ Часто задаваемые вопросы",
-    "about.hero_title": "Юридический инструмент для аренды жилья в Грузии",
-    "about.hero_subtitle": "LegalTech — это автономная профессиональная платформа для мгновенной генерации юридически выверенных договоров аренды жилья (ст. 531–575 ГК Грузии), 3 встроенных приложений, цифровых подписей на экране и управления множеством черновиков.",
+    "about.hero_title": "Юридический инструмент для жилой и коммерческой аренды в Грузии",
+    "about.hero_subtitle": "LegalTech — это автономная профессиональная платформа для мгновенной генерации договоров аренды жилья (12 статей) и коммерческих помещений (15 статей), встроенных приложений, цифровых подписей и управления черновиками.",
     "about.badge_offline": "🔒 100% Локально & Offline",
     "about.badge_law": "⚖️ Гражданский кодекс Грузии",
     "about.badge_bilingual": "🌐 Двуязычные (GE / EN / RU)",
@@ -782,23 +794,23 @@ export const UI_TRANSLATIONS = {
 
     "about.features_title": "Ключевые возможности продукта",
     "about.feat1_title": "Юридическая точность и защита",
-    "about.feat1_desc": "Полноценный договор из 12 разделов, составленный на основе Гражданского кодекса Грузии (ст. 531–575) и судебной практики.",
+    "about.feat1_desc": "Полноценные договоры жилой и коммерческой аренды (НДС, индексация, расходы CAM, поручительство), составленные на основе ГК Грузии и судебной практики.",
     "about.feat2_title": "Двуязычные параллельные колонки",
     "about.feat2_desc": "Грузинско-английские и грузинско-русские документы для иностранных арендаторов (с юридическим приоритетом грузинского текста).",
     "about.feat3_title": "3 встроенных приложения и фотофиксация",
-    "about.feat3_desc": "Приложение №1 (Акт приема-передачи и счетчики), Приложение №2 (Опись мебели/техники) и Приложение №3 (Список проживающих) с фотоконтролем.",
+    "about.feat3_desc": "Приложение №1 (Акт приема-передачи), Приложение №2 (Опись мебели/оборудования) и Приложение №3 (Список проживающих или Договор поручительства) с фотоконтролем.",
     "about.feat4_title": "100% Конфиденциальность (Client-Side)",
     "about.feat4_desc": "Данные не передаются на внешние серверы. Все персональные номера, имена и подписи хранятся только в вашем браузере.",
 
     "about.principle_title": "Как работает LegalTech? (Принцип работы)",
     "about.step1_title": "1. Заполнение данных & Пресеты",
-    "about.step1_desc": "Интерактивная умная форма или быстрая загрузка готовых шаблонов (Люкс/Ваке, Стандартный, Студенческий) в 1 клик.",
+    "about.step1_desc": "Интерактивная умная форма или быстрая загрузка готовых шаблонов (Офис, Магазин, Люкс/Ваке, Стандартный) в 1 клик.",
     "about.step2_title": "2. Real-Time Live Preview",
     "about.step2_desc": "Любое изменение мгновенно отображается на макете официального документа формата A4 в правой панели.",
     "about.step3_title": "3. Выбор языка и валюты",
     "about.step3_desc": "Выбирайте язык (грузинский, английский, русский или двуязычный) и валюту (GEL, USD, EUR с официальной оговоркой по курсу НБГ).",
     "about.step4_title": "4. 3 приложения и фотофиксация",
-    "about.step4_desc": "Подключайте Приложение №1 (Акт приема-передачи), Приложение №2 (Опись мебели/техники) и Приложение №3 (Список проживающих).",
+    "about.step4_desc": "Подключайте Приложение №1 (Акт приема-передачи), Приложение №2 (Опись имущества) и Приложение №3 (Проживающие или Поручительство).",
     "about.step5_title": "5. Подпись, драфты и экспорт",
     "about.step5_desc": "Добавляйте электронную подпись на экране или мышью, управляйте несколькими договорами, печатайте, сохраняйте в PDF или Word (.docx) и делитесь ссылкой.",
 
@@ -823,8 +835,8 @@ export const UI_TRANSLATIONS = {
     "faq.q4_title": "Как регулируется аренда в иностранной валюте (USD/EUR)?",
     "faq.q4_ans": "В Грузии расчеты внутри страны производятся в лари (GEL). При выборе USD или EUR в пункт 2.1 автоматически включается оговорка об оплате в GEL по официальному курсу Национального банка Грузии на день платежа.",
 
-    "faq.q5_title": "Для чего нужны 3 приложения (Акт приема-передачи, Опись, Список проживающих)?",
-    "faq.q5_ans": "Приложения являются неотъемлемой частью договора: Приложение №1 (Акт приема-передачи) фиксирует показания счетчиков (свет, газ, вода), ключи, дефекты и фото; Приложение №2 (Опись) подробно описывает технику и мебель с номерами и состоянием; Приложение №3 (Проживающие) определяет круг лиц, имеющих право проживания.",
+    "faq.q5_title": "Для чего нужны 3 приложения (Акт приема-передачи, Опись, Список проживающих / Поручительство)?",
+    "faq.q5_ans": "Приложения являются неотъемлемой частью договора: Приложение №1 (Акт приема-передачи) фиксирует счетчики (свет, газ, вода), ключи, дефекты и фото; Приложение №2 (Опись) подробно описывает технику и мебель; Приложение №3 для жилья фиксирует список проживающих, а для коммерческой аренды — договор солидарного поручительства.",
 
     "faq.q6_title": "Что означает солидарная ответственность нескольких арендаторов?",
     "faq.q6_ans": "Если квартиру арендуют несколько человек, система автоматически включает пункт 4.3 о солидарной ответственности — арендодатель вправе требовать полную оплату и возмещение ущерба с любого из них или со всех вместе.",
@@ -836,7 +848,7 @@ export const UI_TRANSLATIONS = {
     "faq.q8_ans": "В приложение встроен модуль цифровой подписи (Signature Pad). Стороны могут расписаться прямо на экране смартфона/планшета или мышью. Подписи автоматически и аккуратно вставляются в договор и во все три приложения.",
 
     "faq.q9_title": "Как работает система черновиков (драфтов) и готовых пресетов?",
-    "faq.q9_ans": "В верхней панели можно создавать неограниченное количество черновиков (для разных квартир), переключаться между ними и дублировать. Также доступны готовые пресеты (Люкс/Ваке, Стандартный, Студенческий), заполняющие параметры в 1 клик.",
+    "faq.q9_ans": "В верхней панели можно создавать неограниченное количество черновиков (для разных помещений), переключаться между ними и дублировать. Также доступны готовые пресеты (Офис, Торговля, Люкс/Ваке, Стандартный), заполняющие параметры в 1 клик.",
 
     "faq.q10_title": "Где сохраняются данные и как экспортировать документ (PDF, Word, Share Link)?",
     "faq.q10_ans": "LegalTech работает на 100% локально (Client-Side) и оффлайн (PWA). Данные не передаются на сервер. Вы можете скачать чистый A4 PDF, распечатать, экспортировать в Word (.docx), создать резервную копию JSON или зашифрованную ссылку.",
@@ -848,13 +860,23 @@ export const UI_TRANSLATIONS = {
     "faq.q12_ans": "Согласно пункту 2.3 Договора, Арендодатель обязан письменно уведомить Арендатора об изменении банковских реквизитов не менее чем за 10 календарных дней. В противном случае оплата по прежним реквизитам считается надлежащим исполнением обязательств.",
 
     "faq.q13_title": "Как очистить форму или вернуть/загрузить исходный образец данных?",
-    "faq.q13_ans": "Чтобы полностью очистить все поля формы, нажмите кнопку «Очистить» (иконка корзины в верхней панели или мобильном меню). Если вы хотите вернуть или загрузить исходный заполненный образец данных, нажмите «🏙️ Стандартный 1 год» (или любой другой пресет в верхней панели быстрых шаблонов) либо выберите «📋 Образец данных» в мобильном меню (Drawer). Система мгновенно заполнит все поля, опись инвентаря и приложения готовым образцом договора.",
+    "faq.q13_ans": "Чтобы полностью очистить все поля формы, нажмите кнопку «Очистить» (иконка корзины в верхней панели или мобильном меню). Если вы хотите вернуть или загрузить исходный заполненный образец данных, нажмите любой пресет в панели быстрых шаблонов либо выберите «📋 Образец данных» в мобильном меню.",
 
     "faq.q14_title": "На каких условиях возможно досрочное расторжение договора?",
     "faq.q14_ans": "По умолчанию договор предусматривает право досрочного расторжения при условии письменного (в т.ч. электронного) уведомления другой стороны минимум за 30 календарных дней. Если арендатор съезжает без соблюдения срока предупреждения, арендодатель имеет право удержать гарантийный депозит в качестве компенсации ущерба.",
 
     "faq.q15_title": "Кто обязан платить 5% подоходный налог от сдачи жилья в Грузии?",
     "faq.q15_ans": "Согласно Налоговому кодексу Грузии, подоходный налог при сдаче жилья физическим лицом составляет льготные 5% (вместо стандартных 20%). Декларирование и уплата данного налога является обязанностью арендодателя (собственника). Для этого собственнику необходимо зарегистрироваться на портале Налоговой службы (rs.ge) в качестве арендодателя жилья.",
+
+    "faq.q16_title": "Какие особенности у договора аренды коммерческой недвижимости (НДС, Индексация, CAM)?",
+    "faq.q16_ans": "Коммерческая аренда включает деловые условия: 1) Учет НДС (включает или без НДС); 2) Ежегодная индексация (пересмотр ставки каждые 12 месяцев); 3) Распределение эксплуатационных расходов CAM; 4) Арендные каникулы (Fit-out период на ремонт); 5) Договор поручительства третьего лица (Приложение №3); 6) Страхование гражданской ответственности.",
+
+    "faq.q17_title": "Как переключаться между договорами жилой и коммерческой аренды?",
+    "faq.q17_ans": "С помощью выпадающего списка «Тип документа» в верхней панели («🏠 Жилая квартира» / «🏢 Коммерческое помещение») переключение происходит в 1 клик. Система автоматически адаптирует поля формы, образцы данных, пресеты, приложения и шаблон A4.",
+
+    "faq.q18_title": "Какие налоги действуют при аренде коммерческой недвижимости (НДС, подоходный)?",
+    "faq.q18_ans": "В отличие от льготных 5% для жилья: 1) При сдаче коммерческого помещения физлицом подоходный налог составляет стандартные 20% (часто удерживается юрлицом-арендатором у источника выплаты); 2) Для плательщиков НДС начисляется 18% НДС. Статья 3 договора позволяет зафиксировать статус НДС.",
+
     "faq.empty_state": "🔍 Вопрос по вашему запросу не найден.",
     "progress.label": "Прогресс заполнения:",
     "progress.filled": "Заполнено",

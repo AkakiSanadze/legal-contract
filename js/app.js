@@ -5,7 +5,18 @@
 
 import { UI_TRANSLATIONS } from './i18n.js';
 import { TEMPLATES } from './templates.js';
-import { StorageManager, DraftsManager, PresetsManager, LinkShare, DEFAULT_FORM_DATA, EMPTY_FORM_DATA, getEmptyFormData, deepMerge } from './storage.js';
+import { 
+  StorageManager, 
+  DraftsManager, 
+  PresetsManager, 
+  LinkShare, 
+  DEFAULT_FORM_DATA, 
+  DEFAULT_RESIDENTIAL_DATA,
+  DEFAULT_COMMERCIAL_DATA,
+  EMPTY_FORM_DATA, 
+  getEmptyFormData, 
+  deepMerge 
+} from './storage.js';
 import { FormController } from './form.js';
 import { DocumentPreview } from './preview.js';
 import { SignaturePad } from './signature.js';
@@ -56,35 +67,25 @@ class App {
       this.renderSignatureBoxes();
     });
 
-    // Initial render
+    // 4. Document Type Switcher Dropdown in Header
+    const docTypeSelect = document.getElementById('doctype-select');
+    if (docTypeSelect) {
+      docTypeSelect.value = this.state.meta.docType || 'residential_lease';
+      docTypeSelect.addEventListener('change', (e) => {
+        this.switchDocType(e.target.value);
+      });
+    }
+
+    // Initial render & sync
+    this.applyTranslations(this.state.meta.uiLanguage || 'ka');
+    this.formController.updateDocTypeVisibility();
+    this.updateDocTypeUI(this.state.meta.docType || 'residential_lease');
     this.preview.update(this.state);
     this.renderSignatureBoxes();
     this.renderPhotoThumbnails();
-    this.applyTranslations(this.state.meta.uiLanguage || 'ka');
     this.initDraftsDropdown();
     this.initThemeManager();
-
-    // 4. Quick Presets
-    document.querySelectorAll('.btn-preset').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const pType = e.currentTarget.getAttribute('data-preset');
-        const pData = PresetsManager.getPreset(pType);
-        const preservedMeta = {
-          uiLanguage: this.state.meta.uiLanguage || 'ka',
-          previewLanguage: this.state.meta.previewLanguage || 'ka',
-          theme: this.state.meta.theme || 'system'
-        };
-        this.state = JSON.parse(JSON.stringify(pData));
-        this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
-        StorageManager.saveData(this.state);
-        this.formController.state = this.state;
-        this.formController.updateAllFieldsFromState();
-        this.preview.update(this.state);
-        this.renderSignatureBoxes();
-        this.renderPhotoThumbnails();
-        this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.preset_applied']);
-      });
-    });
+    this.renderPresets();
 
     // 5. Header Actions (Share Link, Word Export, Backup, Clear)
     const shareBtn = document.getElementById('btn-share-link');
@@ -354,6 +355,8 @@ class App {
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
+        this.formController.updateDocTypeVisibility();
+        this.updateDocTypeUI(this.state.meta.docType);
         this.preview.update(this.state);
         this.renderSignatureBoxes();
         this.renderPhotoThumbnails();
@@ -394,6 +397,154 @@ class App {
     this.preview.update(this.state);
   }
 
+  switchDocType(newType) {
+    const isCommercial = newType === 'commercial_lease';
+    const allDrafts = DraftsManager.listDrafts();
+    
+    // Look for the most recently updated draft of the requested type
+    let targetDraft = allDrafts
+      .filter(d => d.docType === newType || (d.data && d.data.meta && d.data.meta.docType === newType))
+      .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))[0];
+    
+    if (targetDraft) {
+      DraftsManager.setActiveDraftId(targetDraft.id);
+      this.state = deepMerge(
+        isCommercial ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA,
+        targetDraft.data
+      );
+      this.state.meta.docType = newType;
+    } else {
+      // If user doesn't have ANY draft of this type, create one
+      const newName = isCommercial ? 'ვაკის კომერციული ფართი' : 'ვაკის ბინა (საცხოვრებელი)';
+      targetDraft = DraftsManager.createNewDraft(newName, newType);
+      this.state = targetDraft.data;
+      this.state.meta.docType = newType;
+    }
+
+    StorageManager.saveData(this.state);
+
+    this.formController.state = this.state;
+    this.formController.updateAllFieldsFromState();
+    this.formController.updateDocTypeVisibility();
+    this.updateDocTypeUI(newType);
+    this.preview.update(this.state);
+    this.renderSignatureBoxes();
+    this.renderPhotoThumbnails();
+    this.initDraftsDropdown();
+
+    const msg = isCommercial
+      ? '🏢 ჩაიტვირთა კომერციული ფართის იჯარის ხელშეკრულება და ველები'
+      : '🏠 ჩაიტვირთა საცხოვრებელი ბინის ქირავნობის ხელშეკრულება';
+    this.showToast(msg);
+  }
+
+  updateDocTypeUI(docType) {
+    const isCommercial = docType === 'commercial_lease';
+
+    // Update Header Subtitle
+    const subtitleEl = document.querySelector('[data-i18n="app.subtitle"]');
+    if (subtitleEl) {
+      subtitleEl.textContent = isCommercial
+        ? 'კომერციული ფართის იჯარის ხელშეკრულება და დანართები'
+        : 'საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები';
+    }
+
+    // Update Doctype Dropdown value
+    const docTypeSelect = document.getElementById('doctype-select');
+    if (docTypeSelect && docTypeSelect.value !== docType) {
+      docTypeSelect.value = docType;
+    }
+
+    // Update Section Accordion Titles
+    const s1Title = document.querySelector('.accordion-item:nth-of-type(1) [data-i18n="section.parties"]');
+    if (s1Title) s1Title.textContent = isCommercial ? '1. ხელშეკრულების მხარეები (მეიჯარე / მოიჯარე)' : '1. ხელშეკრულების მხარეები';
+
+    const s2Title = document.querySelector('.accordion-item:nth-of-type(2) [data-i18n="section.property"]');
+    if (s2Title) s2Title.textContent = isCommercial ? '2. კომერციული ფართის მონაცემები & საქმიანობის მიზანი' : '2. ბინის მონაცემები';
+
+    const s3Title = document.querySelector('.accordion-item:nth-of-type(3) [data-i18n="section.rent"]');
+    if (s3Title) s3Title.textContent = isCommercial ? '3. საიჯარო ქირა, დღგ, ინდექსაცია & CAM ხარჯები' : '3. ქირა, წინასწარი გადახდა და გარანტია';
+
+    const s4Title = document.querySelector('.accordion-item:nth-of-type(4) [data-i18n="section.term"]');
+    if (s4Title) s4Title.textContent = isCommercial ? '4. ვადა, დაზღვევა, თავდებობა და შეწყვეტის პირობები' : '4. ხელშეკრულების ვადა';
+
+    // Update Annex Toggles (Section 8)
+    const tAnn1 = document.getElementById('label-toggle-annex1');
+    if (tAnn1) tAnn1.textContent = isCommercial ? 'ჩაირთოს დანართი №1 (ფართის მიღება-ჩაბარების აქტი)' : 'ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)';
+    
+    const tAnn2 = document.getElementById('label-toggle-annex2');
+    if (tAnn2) tAnn2.textContent = isCommercial ? 'ჩაირთოს დანართი №2 (ინვენტარისა და აღჭურვილობის ნუსხა)' : 'ჩაირთოს დანართი №2 (ავეჯის ნუსხა)';
+
+    const tAnn3 = document.getElementById('label-toggle-annex3');
+    if (tAnn3) tAnn3.textContent = isCommercial ? 'ჩაირთოს დანართი №3 (სოლიდარული თავდებობის ხელშეკრულება)' : 'ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)';
+
+    // Update Annex Accordion Titles
+    const titleAnn1 = document.getElementById('title-annex1');
+    if (titleAnn1) titleAnn1.textContent = isCommercial ? 'დანართი №1: ფართის მიღება-ჩაბარების აქტი & ფოტოები' : 'დანართი №1: მიღება-ჩაბარების აქტი & ფოტოები';
+
+    const iconAnn1 = document.getElementById('icon-annex1');
+    if (iconAnn1) iconAnn1.textContent = isCommercial ? '🏢' : '📋';
+
+    const titleAnn2 = document.getElementById('title-annex2');
+    if (titleAnn2) titleAnn2.textContent = isCommercial ? 'დანართი №2: ინვენტარისა და აღჭურვილობის ნუსხა' : 'დანართი №2: ავეჯისა და ტექნიკის ნუსხა';
+
+    const iconAnn2 = document.getElementById('icon-annex2');
+    if (iconAnn2) iconAnn2.textContent = isCommercial ? '🖨️' : '🛋️';
+
+    // Re-render presets for this document type
+    this.renderPresets();
+  }
+
+  renderPresets() {
+    const banner = document.querySelector('.presets-banner');
+    if (!banner) return;
+    const isCommercial = this.state.meta && this.state.meta.docType === 'commercial_lease';
+
+    if (isCommercial) {
+      banner.innerHTML = `
+        <span class="preset-label">სწრაფი შაბლონები:</span>
+        <button type="button" class="btn-preset" data-preset="commercial_office">🏢 საოფისე იჯარა</button>
+        <button type="button" class="btn-preset" data-preset="commercial_retail">🛍️ სავაჭრო / მაღაზია</button>
+        <button type="button" class="btn-preset" data-preset="commercial_premium">🏦 პრემიუმ ბიზნეს იჯარა</button>
+      `;
+    } else {
+      banner.innerHTML = `
+        <span class="preset-label">სწრაფი შაბლონები:</span>
+        <button type="button" class="btn-preset" data-preset="standard">🏙️ 1-წლიანი ბინა</button>
+        <button type="button" class="btn-preset" data-preset="short_term">⏳ 6-თვიანი მოკლე ვადა</button>
+        <button type="button" class="btn-preset" data-preset="pet_friendly">🐾 Pet-Friendly</button>
+        <button type="button" class="btn-preset" data-preset="premium_residential">💎 პრემიუმ USD</button>
+      `;
+    }
+
+    banner.querySelectorAll('.btn-preset').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const pType = e.currentTarget.getAttribute('data-preset');
+        this.applyPreset(pType);
+      });
+    });
+  }
+
+  applyPreset(pType) {
+    const pData = PresetsManager.getPreset(pType);
+    const preservedMeta = {
+      uiLanguage: this.state.meta.uiLanguage || 'ka',
+      previewLanguage: this.state.meta.previewLanguage || 'ka',
+      theme: this.state.meta.theme || 'system'
+    };
+    this.state = JSON.parse(JSON.stringify(pData));
+    this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
+    StorageManager.saveData(this.state);
+    this.formController.state = this.state;
+    this.formController.updateAllFieldsFromState();
+    this.formController.updateDocTypeVisibility();
+    this.updateDocTypeUI(this.state.meta.docType);
+    this.preview.update(this.state);
+    this.renderSignatureBoxes();
+    this.renderPhotoThumbnails();
+    this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.preset_applied'] || 'შაბლონი ჩაიტვირთა!');
+  }
+
   initDraftsDropdown() {
     const draftsSelect = document.getElementById('drafts-select');
     const btnNewDraft = document.getElementById('btn-new-draft');
@@ -406,47 +557,59 @@ class App {
     drafts.forEach(d => {
       const opt = document.createElement('option');
       opt.value = d.id;
-      opt.textContent = d.name;
+      const isComm = d.docType === 'commercial_lease' || (d.data && d.data.meta && d.data.meta.docType === 'commercial_lease');
+      const icon = isComm ? '🏢' : '🏠';
+      opt.textContent = `${icon} ${d.name}`;
       if (d.id === activeId) opt.selected = true;
       draftsSelect.appendChild(opt);
     });
 
-    draftsSelect.addEventListener('change', (e) => {
+    draftsSelect.onchange = (e) => {
       const targetId = e.target.value;
       const allDrafts = DraftsManager.listDrafts();
       const selected = allDrafts.find(d => d.id === targetId);
       if (selected) {
         DraftsManager.setActiveDraftId(targetId);
-        this.state = deepMerge(EMPTY_FORM_DATA, selected.data);
+        const isComm = selected.docType === 'commercial_lease' || (selected.data && selected.data.meta && selected.data.meta.docType === 'commercial_lease');
+        const baseModel = isComm ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA;
+        this.state = deepMerge(baseModel, selected.data);
+        this.state.meta.docType = isComm ? 'commercial_lease' : 'residential_lease';
+        StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
+        this.formController.updateDocTypeVisibility();
+        this.updateDocTypeUI(this.state.meta.docType);
         this.preview.update(this.state);
         this.renderSignatureBoxes();
         this.renderPhotoThumbnails();
         this.showToast(`ჩაიტვირთა: ${selected.name}`);
       }
-    });
+    };
 
     if (btnNewDraft) {
-      btnNewDraft.addEventListener('click', () => {
-        const name = prompt('შეიყვანეთ ახალი ხელშეკრულების სახელი:', `ხელშეკრულება #${drafts.length + 1}`);
+      btnNewDraft.onclick = () => {
+        const currentDocType = this.state.meta?.docType || 'residential_lease';
+        const defaultName = currentDocType === 'commercial_lease' 
+          ? `კომერციული იჯარა #${drafts.length + 1}` 
+          : `საცხოვრებელი ბინა #${drafts.length + 1}`;
+        const name = prompt('შეიყვანეთ ახალი ხელშეკრულების სახელი:', defaultName);
         if (!name) return;
-        const newD = DraftsManager.createNewDraft(name);
-        this.state = getEmptyFormData({
-          uiLanguage: this.state.meta.uiLanguage || 'ka',
-          previewLanguage: this.state.meta.previewLanguage || 'ka',
-          theme: this.state.meta.theme || 'system'
-        });
+        const newD = DraftsManager.createNewDraft(name, currentDocType);
+        this.state = currentDocType === 'commercial_lease'
+          ? JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
+          : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+          
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
+        this.formController.updateDocTypeVisibility();
+        this.updateDocTypeUI(currentDocType);
         this.preview.update(this.state);
         this.renderSignatureBoxes();
         this.renderPhotoThumbnails();
         this.initDraftsDropdown();
-        this.initThemeManager();
         this.showToast(`შეიქმნა: ${newD.name}`);
-      });
+      };
     }
   }
 
@@ -480,32 +643,77 @@ class App {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const isCommercial = this.state.meta && this.state.meta.docType === 'commercial_lease';
+    const comm = this.state.commercial || {};
 
-    // Landlord box
-    const lBox = document.createElement('div');
-    lBox.className = 'sig-card';
-    const landlordName = this.state.landlord.name || '...';
-    lBox.innerHTML = `
-      <h4>${dict['sig.landlord_sign']} (${landlordName})</h4>
-      <div class="sig-status">${this.state.landlord.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
-      <button type="button" class="btn-secondary" id="btn-sign-landlord">${dict['sig.open_pad']}</button>
-    `;
-    lBox.querySelector('#btn-sign-landlord').addEventListener('click', () => this.openSignatureModal('landlord'));
-    container.appendChild(lBox);
-
-    // Tenant boxes
-    this.state.tenants.forEach((tenant, idx) => {
-      const tBox = document.createElement('div');
-      tBox.className = 'sig-card';
-      const label = this.state.tenants.length > 1 ? `${dict['sig.tenant_sign']} #${idx + 1}` : dict['sig.tenant_sign'];
-      tBox.innerHTML = `
-        <h4>${label} (${tenant.name || '...'})</h4>
-        <div class="sig-status">${tenant.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
-        <button type="button" class="btn-secondary" id="btn-sign-tenant-${idx}">${dict['sig.open_pad']}</button>
+    if (isCommercial) {
+      // Lessor box
+      const lBox = document.createElement('div');
+      lBox.className = 'sig-card';
+      const lessorName = comm.lessor_legal_form || comm.lessor_rep_name || 'მეიჯარე';
+      const lessorSig = comm.lessor_signature || this.state.landlord.signature;
+      lBox.innerHTML = `
+        <h4>მეიჯარის ხელმოწერა (${lessorName})</h4>
+        <div class="sig-status">${lessorSig ? '✓ ' + dict['sig.has_signature'] : ''}</div>
+        <button type="button" class="btn-secondary" id="btn-sign-lessor">${dict['sig.open_pad']}</button>
       `;
-      tBox.querySelector(`#btn-sign-tenant-${idx}`).addEventListener('click', () => this.openSignatureModal({ type: 'tenant', idx }));
-      container.appendChild(tBox);
-    });
+      lBox.querySelector('#btn-sign-lessor').addEventListener('click', () => this.openSignatureModal('lessor'));
+      container.appendChild(lBox);
+
+      // Lessee box
+      const lesBox = document.createElement('div');
+      lesBox.className = 'sig-card';
+      const lesseeName = comm.lessee_legal_form || comm.lessee_rep_name || 'მოიჯარე';
+      const lesseeSig = comm.lessee_signature || (this.state.tenants && this.state.tenants[0]?.signature);
+      lesBox.innerHTML = `
+        <h4>მოიჯარის ხელმოწერა (${lesseeName})</h4>
+        <div class="sig-status">${lesseeSig ? '✓ ' + dict['sig.has_signature'] : ''}</div>
+        <button type="button" class="btn-secondary" id="btn-sign-lessee">${dict['sig.open_pad']}</button>
+      `;
+      lesBox.querySelector('#btn-sign-lessee').addEventListener('click', () => this.openSignatureModal('lessee'));
+      container.appendChild(lesBox);
+
+      // Guarantor box if enabled
+      if (comm.guarantor_enabled) {
+        const gBox = document.createElement('div');
+        gBox.className = 'sig-card';
+        const gName = comm.guarantor_name || 'თავდები';
+        const gSig = comm.guarantor_signature;
+        gBox.innerHTML = `
+          <h4>თავდების ხელმოწერა (${gName})</h4>
+          <div class="sig-status">${gSig ? '✓ ' + dict['sig.has_signature'] : ''}</div>
+          <button type="button" class="btn-secondary" id="btn-sign-guarantor">${dict['sig.open_pad']}</button>
+        `;
+        gBox.querySelector('#btn-sign-guarantor').addEventListener('click', () => this.openSignatureModal('guarantor'));
+        container.appendChild(gBox);
+      }
+    } else {
+      // Landlord box
+      const lBox = document.createElement('div');
+      lBox.className = 'sig-card';
+      const landlordName = this.state.landlord.name || '...';
+      lBox.innerHTML = `
+        <h4>${dict['sig.landlord_sign']} (${landlordName})</h4>
+        <div class="sig-status">${this.state.landlord.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
+        <button type="button" class="btn-secondary" id="btn-sign-landlord">${dict['sig.open_pad']}</button>
+      `;
+      lBox.querySelector('#btn-sign-landlord').addEventListener('click', () => this.openSignatureModal('landlord'));
+      container.appendChild(lBox);
+
+      // Tenant boxes
+      this.state.tenants.forEach((tenant, idx) => {
+        const tBox = document.createElement('div');
+        tBox.className = 'sig-card';
+        const label = this.state.tenants.length > 1 ? `${dict['sig.tenant_sign']} #${idx + 1}` : dict['sig.tenant_sign'];
+        tBox.innerHTML = `
+          <h4>${label} (${tenant.name || '...'})</h4>
+          <div class="sig-status">${tenant.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
+          <button type="button" class="btn-secondary" id="btn-sign-tenant-${idx}">${dict['sig.open_pad']}</button>
+        `;
+        tBox.querySelector(`#btn-sign-tenant-${idx}`).addEventListener('click', () => this.openSignatureModal({ type: 'tenant', idx }));
+        container.appendChild(tBox);
+      });
+    }
   }
 
   setLanguage(lang) {
@@ -572,6 +780,9 @@ class App {
         el.setAttribute('placeholder', dict[key]);
       }
     });
+    if (this.state && this.state.meta) {
+      this.updateDocTypeUI(this.state.meta.docType || 'residential_lease');
+    }
   }
 
   initAboutFaqModal() {
@@ -735,8 +946,20 @@ class App {
     if (saveBtn) {
       saveBtn.addEventListener('click', () => {
         const dataUrl = this.sigPad.toDataURL();
+        if (!this.state.commercial) this.state.commercial = {};
+
         if (this.currentSigTarget === 'landlord') {
           this.state.landlord.signature = dataUrl;
+        } else if (this.currentSigTarget === 'lessor') {
+          this.state.landlord.signature = dataUrl;
+          this.state.commercial.lessor_signature = dataUrl;
+        } else if (this.currentSigTarget === 'lessee') {
+          if (this.state.tenants && this.state.tenants[0]) {
+            this.state.tenants[0].signature = dataUrl;
+          }
+          this.state.commercial.lessee_signature = dataUrl;
+        } else if (this.currentSigTarget === 'guarantor') {
+          this.state.commercial.guarantor_signature = dataUrl;
         } else if (this.currentSigTarget && this.currentSigTarget.type === 'tenant') {
           this.state.tenants[this.currentSigTarget.idx].signature = dataUrl;
         }
@@ -760,8 +983,15 @@ class App {
     modal.classList.add('open');
     setTimeout(() => {
       this.sigPad.setupCanvas();
+      const comm = this.state.commercial || {};
       if (target === 'landlord' && this.state.landlord.signature) {
         this.sigPad.loadDataURL(this.state.landlord.signature);
+      } else if (target === 'lessor' && (comm.lessor_signature || this.state.landlord.signature)) {
+        this.sigPad.loadDataURL(comm.lessor_signature || this.state.landlord.signature);
+      } else if (target === 'lessee' && (comm.lessee_signature || (this.state.tenants && this.state.tenants[0]?.signature))) {
+        this.sigPad.loadDataURL(comm.lessee_signature || this.state.tenants[0].signature);
+      } else if (target === 'guarantor' && comm.guarantor_signature) {
+        this.sigPad.loadDataURL(comm.guarantor_signature);
       } else if (target && target.type === 'tenant' && this.state.tenants[target.idx] && this.state.tenants[target.idx].signature) {
         this.sigPad.loadDataURL(this.state.tenants[target.idx].signature);
       } else {

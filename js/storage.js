@@ -2,12 +2,14 @@
  * LocalStorage, Drafts & Data Model Manager
  */
 
-export const STORAGE_KEY = 'legal_contract_generator_v2';
-export const DRAFTS_KEY = 'legal_contract_drafts_v2';
-export const ACTIVE_DRAFT_KEY = 'legal_contract_active_draft_id';
+export const STORAGE_KEY = 'legal_contract_generator_v3';
+export const DRAFTS_KEY = 'legal_contract_drafts_v3';
+export const ACTIVE_DRAFT_KEY = 'legal_contract_active_draft_id_v3';
 
-export const DEFAULT_FORM_DATA = {
+export const DEFAULT_RESIDENTIAL_DATA = {
   meta: {
+    docType: 'residential_lease',
+    contract_number: '№ RES-01/2026',
     uiLanguage: 'ka',
     previewLanguage: 'ka',
     theme: 'system',
@@ -43,10 +45,10 @@ export const DEFAULT_FORM_DATA = {
   },
   rent: {
     currency: 'GEL',
-    payment_method: 'bank', // 'bank' or 'cash'
-    guarantee_type: 'first_last', // 'first_last', 'deposit', 'first_last_deposit', 'first_only'
+    payment_method: 'bank',
+    guarantee_type: 'first_last',
     has_deposit: false,
-    last_month_rent: '1800', // 'GEL', 'USD', 'EUR'
+    last_month_rent: '1800',
     amount: '1800',
     payment_day: '1',
     first_month_rent: '1800',
@@ -89,7 +91,7 @@ export const DEFAULT_FORM_DATA = {
     include_annex_3: true
   },
   handover: {
-    act_type: 'delivery', // 'delivery' or 'return'
+    act_type: 'delivery',
     meters: {
       electricity: { number: 'E-984210', reading: '14520' },
       cold_water: { number: 'W-33120', reading: '342' },
@@ -100,25 +102,206 @@ export const DEFAULT_FORM_DATA = {
     defects: [
       { description: 'მცირე ნაკაწრი მისაღები ოთახის იატაკზე კუთხეში' }
     ],
-    photos: [] // Base64 image data strings
+    keys_count: '2',
+    photos: []
   },
   inventory: [
-    { description: 'მაცივარი (Samsung No-Frost)', quantity: '1', serial: 'RB34T602FSA', condition: 'good', note: 'მუშა მდგომარეობაში' },
-    { description: 'სარეცხი მანქანა (LG 7kg)', quantity: '1', serial: 'F2J3HS2W', condition: 'good', note: 'უნაკლო' },
-    { description: 'გაზქურა / ღუმელი (Bosch)', quantity: '1', serial: 'HGA128D20', condition: 'good', note: 'სუფთა' },
-    { description: 'კონდიციონერი (Midea Inverter 12k)', quantity: '1', serial: 'MSAFB-12HRN1', condition: 'good', note: 'პულტით' },
-    { description: 'ცენტრალური გათბობის ქვაბი (Ariston)', quantity: '1', serial: 'CLAS X 24', condition: 'good', note: 'გამართული' },
-    { description: 'ტელევიზორი (Sony 55" 4K Smart)', quantity: '1', serial: 'KD-55X80J', condition: 'good', note: 'პულტით და სადგამით' },
-    { description: 'დივანი გასაშლელი (რუხი ნაჭერი)', quantity: '1', serial: '', condition: 'good', note: '2 ბალიშით' },
-    { description: 'ორსაწოლიანი საწოლი მატრასით (160x200)', quantity: '1', serial: '', condition: 'good', note: 'ორთოპედიული' },
-    { description: 'გარდერობი (3-კარიანი სარკით)', quantity: '1', serial: '', condition: 'good', note: 'საძინებელში' },
-    { description: 'სასადილო მაგიდა და 4 სკამი', quantity: '1', serial: '', condition: 'good', note: 'ხის' },
-    { description: 'Wi-Fi როუტერი (TP-Link)', quantity: '1', serial: 'Archer C6', condition: 'good', note: 'კვების ბლოკით' }
+    { description: 'მაცივარი Samsung (No Frost)', quantity: '1', serial: 'SN-994102', condition: 'ideal', note: 'ახალი' },
+    { description: 'სარეცხი მანქანა Bosch 7kg', quantity: '1', serial: 'SN-332104', condition: 'normal', note: 'მუშა მდგომარეობაში' },
+    { description: 'კონდიციონერი Gree Inverter', quantity: '1', serial: 'SN-110294', condition: 'ideal', note: 'დისტანციური პულტით' },
+    { description: 'ტელევიზორი LG 55" 4K Smart TV', quantity: '1', serial: 'SN-884210', condition: 'ideal', note: 'პულტით და კედლის საკიდით' }
+  ],
+  commercial: {}
+};
+
+export const DEFAULT_COMMERCIAL_DATA = {
+  meta: {
+    docType: 'commercial_lease',
+    contract_number: '№ COM-01/2026',
+    uiLanguage: 'ka',
+    previewLanguage: 'ka',
+    theme: 'system',
+    city: 'თბილისი',
+    agreement_date: new Date().toISOString().split('T')[0]
+  },
+  landlord: {
+    name: 'შპს „ვაკე პლაზა დეველოპმენტი“',
+    id: '405128944',
+    address: 'ქ. თბილისი, ვაკე, ი. ჭავჭავაძის გამზ. №37M',
+    phone: '+995 32 2 40 50 60',
+    email: 'leasing@vakeplaza.ge',
+    signature: ''
+  },
+  tenants: [
+    {
+      name: 'შპს „ნექსთ ჯენერეიშენ თექნოლოჯის“',
+      id: '406214556',
+      address: 'ქ. თბილისი, საბურთალო, ალ. ყაზბეგის გამზ. №24',
+      phone: '+995 599 44 77 88',
+      email: 'contact@nextgen-tech.ge',
+      signature: ''
+    }
+  ],
+  commercial: {
+    lessor_legal_form: 'შპს „ვაკე პლაზა დეველოპმენტი“',
+    lessor_id: '405128944',
+    lessor_vat_id: '405128944',
+    lessor_has_vat: true,
+    lessor_address: 'ქ. თბილისი, ვაკე, ი. ჭავჭავაძის გამზ. №37M, ბიზნეს ცენტრი',
+    lessor_phone: '+995 32 2 40 50 60',
+    lessor_email: 'leasing@vakeplaza.ge',
+    lessor_rep_title: 'გენერალური დირექტორის',
+    lessor_rep_name: 'ირაკლი კობიაშვილი',
+    lessor_signature: '',
+
+    lessee_legal_form: 'შპს „ნექსთ ჯენერეიშენ თექნოლოჯის“',
+    lessee_id: '406214556',
+    lessee_vat_id: '406214556',
+    lessee_has_vat: true,
+    lessee_address: 'ქ. თბილისი, საბურთალო, ალ. ყაზბეგის გამზ. №24',
+    lessee_phone: '+995 599 44 77 88',
+    lessee_email: 'contact@nextgen-tech.ge',
+    lessee_rep_title: 'დირექტორის',
+    lessee_rep_name: 'ნიკოლოზ გელოვანი',
+    lessee_signature: '',
+
+    cadastral_purpose: 'არასაცხოვრებელი / კომერციული საოფისე',
+    additional_area: 'საპარკინგე ადგილი №12 და №13 (მიწისქვეშა პარკინგი, სართული -1)',
+    common_areas: 'ცენტრალური ჰოლი, სამგზავრო და სატვირთო ლიფტები, სადარბაზო, მიმღები სივრცე',
+    business_purpose: 'საინფორმაციო ტექნოლოგიების, პროგრამული უზრუნველყოფის და საკონსულტაციო საოფისე საქმიანობა',
+    operating_hours: '08:00 — 22:00',
+    has_signage_permission: true,
+    sublease_allowed: false,
+
+    tax_condition_type: 'includes_vat',
+    tax_condition: 'შეიცავს კანონით დადგენილ დღგ-ს',
+    first_month_rent: '2800',
+    last_month_rent_prepaid: false,
+    last_month_rent: '2800',
+
+    fitout_enabled: true,
+    fitout_days: '14',
+    fitout_rent_condition: 'არ ირიცხება',
+
+    indexation_enabled: true,
+    indexation_period: '12',
+    indexation_percent: '5',
+    indexation_method: 'ყოველ 12 თვეში 5%-ით ინდექსაცია',
+
+    cam_enabled: true,
+    cam_rule: 'ფართის საერთო ფართობის პროპორციულად (1 კვ.მ = 3.5 GEL)',
+    cam_payer: 'მოიჯარე',
+    reimburse_days: '5',
+    shortage_days: '5',
+    deposit_return_days: '7',
+
+    liability_insurance_amount: '50 000',
+    insurance_proof_days: '10',
+
+    guarantor_enabled: false,
+    guarantor_name: 'გიორგი ასათიანი',
+    guarantor_id: '01024099881',
+    guarantor_signature: '',
+
+    return_condition: 'მიღებისას არსებული მდგომარეობით, ბუნებრივი ცვეთის გათვალისწინებით',
+    cure_days: '7',
+    nonpayment_days: '10',
+    vacate_days: '10',
+
+    early_exit_enabled: true,
+    early_exit_notice: '60',
+    early_exit_penalty: '1 (ერთი) თვის საიჯარო ქირის ოდენობით',
+
+    meter_electricity_no: 'E-88912',
+    meter_gas_no: 'G-33104',
+    meter_water_no: 'W-99411',
+    keys_count: '4',
+    access_chips: '6',
+    alarm_access: 'უსაფრთხოების დაშვების კოდები და ბარათები გადაცემულია სრულად',
+    defects_list: 'არ აღენიშნება, ფართი შეესაბამება საექსპლუატაციო სტანდარტებს',
+    photo_fix: 'ფოტოფიქსაცია დართულია ელექტრონულად (მიღება-ჩაბარების აქტი)'
+  },
+  property: {
+    address: 'ქ. თბილისი, ვაკე, ი. ჭავჭავაძის გამზ. №37M, ბიზნეს ცენტრი „ვაკე პლაზა“, სართული 4, საოფისე ფართი №402',
+    cadastral_code: '01.14.05.022.012.01.402',
+    area: '150',
+    rooms: '5',
+    floor: '4 / 12',
+    has_additional_space: true,
+    additional_space: 'საპარკინგე ადგილი №12 და №13'
+  },
+  rent: {
+    currency: 'USD',
+    payment_method: 'bank',
+    guarantee_type: 'deposit',
+    has_deposit: true,
+    last_month_rent: '2800',
+    amount: '2800',
+    payment_day: '5',
+    first_month_rent: '2800',
+    deposit_amount: '5600',
+    bank_name: 'თიბისი ბანკი (TBC Bank)',
+    iban: 'GE78TB7700000123456789',
+    beneficiary: 'შპს „ვაკე პლაზა დეველოპმენტი“'
+  },
+  term: {
+    start_date: new Date().toISOString().split('T')[0],
+    end_date: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    duration_months: '12',
+    auto_renewal: true,
+    include_registration_clause: true,
+    registration_cost_bearer: 'both'
+  },
+  occupants: [],
+  rules: {
+    pets_allowed: false,
+    smoking_allowed: false,
+    sublease_allowed: false,
+    quiet_hours: '22:00 — 08:00',
+    keys_apartment: '3',
+    keys_building: '4'
+  },
+  utilities: {
+    electricity: true,
+    water: true,
+    gas: true,
+    cleaning: true,
+    maintenance: true,
+    internet: true,
+    elevator: true
+  },
+  annexes: {
+    include_annex_1: true,
+    include_annex_2: true,
+    include_annex_3: false
+  },
+  handover: {
+    act_type: 'delivery',
+    meters: {
+      electricity: { number: 'E-99210', reading: '35400' },
+      cold_water: { number: 'W-12055', reading: '840' },
+      hot_water: { number: '', reading: '' },
+      gas: { number: 'G-44102', reading: '3100' }
+    },
+    cleanliness: 'clean_yes',
+    defects: [],
+    keys_count: '3',
+    photos: []
+  },
+  inventory: [
+    { description: 'საოფისე სამუშაო მაგიდები (Workstation)', quantity: '12', serial: 'WS-2026', condition: 'ideal', note: 'ერგონომიული' },
+    { description: 'საოფისე სავარძლები (Executive & Mesh)', quantity: '14', serial: 'CH-880', condition: 'ideal', note: 'შავი' },
+    { description: 'საკონფერენციო მაგიდა და 8 სკამი', quantity: '1', serial: 'CONF-01', condition: 'ideal', note: 'მუხის ზედაპირით' },
+    { description: 'კონდიცირების ცენტრალური სისტემა VRF', quantity: '2', serial: 'VRF-440', condition: 'ideal', note: 'სრულად გამართული' }
   ]
 };
 
+export const DEFAULT_FORM_DATA = DEFAULT_RESIDENTIAL_DATA;
+
 export const EMPTY_FORM_DATA = {
   meta: {
+    docType: 'residential_lease',
+    contract_number: '',
     uiLanguage: 'ka',
     previewLanguage: 'ka',
     theme: 'system',
@@ -143,6 +326,82 @@ export const EMPTY_FORM_DATA = {
       signature: ''
     }
   ],
+  commercial: {
+    lessor_legal_form: '',
+    lessor_id: '',
+    lessor_vat_id: '',
+    lessor_has_vat: false,
+    lessor_address: '',
+    lessor_phone: '',
+    lessor_email: '',
+    lessor_rep_title: '',
+    lessor_rep_name: '',
+
+    lessee_legal_form: '',
+    lessee_id: '',
+    lessee_vat_id: '',
+    lessee_has_vat: false,
+    lessee_address: '',
+    lessee_phone: '',
+    lessee_email: '',
+    lessee_rep_title: '',
+    lessee_rep_name: '',
+
+    cadastral_purpose: 'არასაცხოვრებელი / კომერციული',
+    additional_area: '',
+    common_areas: '',
+    business_purpose: '',
+    operating_hours: '',
+    has_signage_permission: true,
+    sublease_allowed: false,
+
+    tax_condition_type: 'includes_vat',
+    tax_condition: '',
+    first_month_rent: '',
+    last_month_rent_prepaid: false,
+    last_month_rent: '',
+
+    fitout_enabled: false,
+    fitout_days: '',
+    fitout_rent_condition: '',
+
+    indexation_enabled: false,
+    indexation_period: '12',
+    indexation_percent: '',
+    indexation_method: '',
+
+    cam_enabled: false,
+    cam_rule: '',
+    cam_payer: 'მოიჯარე',
+    reimburse_days: '5',
+    shortage_days: '5',
+    deposit_return_days: '7',
+
+    liability_insurance_amount: '',
+    insurance_proof_days: '10',
+
+    guarantor_enabled: false,
+    guarantor_name: '',
+    guarantor_id: '',
+
+    return_condition: 'მიღებისას არსებული მდგომარეობით, ბუნებრივი ცვეთის გათვალისწინებით',
+    cure_days: '7',
+    nonpayment_days: '10',
+    vacate_days: '10',
+
+    early_exit_enabled: false,
+    early_exit_notice: '60',
+    early_exit_penalty: '',
+
+    meter_electricity_no: '',
+    meter_gas_no: '',
+    meter_water_no: '',
+    keys_count: '2',
+    access_chips: '',
+    alarm_access: '',
+    defects_list: '',
+    photo_fix: ''
+  },
   property: {
     address: '',
     cadastral_code: '',
@@ -341,6 +600,8 @@ export class StorageManager {
     if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
       sanitized.meta = JSON.parse(JSON.stringify(EMPTY_FORM_DATA.meta));
     }
+    sanitized.meta.docType = ['residential_lease', 'commercial_lease'].includes(sanitized.meta.docType) ? sanitized.meta.docType : 'residential_lease';
+    sanitized.meta.contract_number = typeof sanitized.meta.contract_number === 'string' ? sanitized.meta.contract_number : '№ 01/2026';
     sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
     sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
 
@@ -411,13 +672,21 @@ export class DraftsManager {
     try {
       const raw = localStorage.getItem(DRAFTS_KEY);
       if (!raw) {
-        // Initialize with default draft
+        // Initialize with default starter drafts for both document types
         const initList = [
           {
-            id: 'draft_default',
-            name: 'ვაკის ბინა (სტანდარტული)',
+            id: 'draft_residential_default',
+            name: 'ვაკის ბინა (საცხოვრებელი)',
+            docType: 'residential_lease',
             updatedAt: new Date().toISOString(),
-            data: JSON.parse(JSON.stringify(DEFAULT_FORM_DATA))
+            data: JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA))
+          },
+          {
+            id: 'draft_commercial_default',
+            name: 'ვაკის კომერციული ფართი',
+            docType: 'commercial_lease',
+            updatedAt: new Date().toISOString(),
+            data: JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
           }
         ];
         localStorage.setItem(DRAFTS_KEY, JSON.stringify(initList));
@@ -434,21 +703,26 @@ export class DraftsManager {
   }
 
   static getActiveDraftId() {
-    return localStorage.getItem(ACTIVE_DRAFT_KEY) || 'draft_default';
+    return localStorage.getItem(ACTIVE_DRAFT_KEY) || 'draft_residential_default';
   }
 
   static setActiveDraftId(id) {
     localStorage.setItem(ACTIVE_DRAFT_KEY, id);
   }
 
-  static createNewDraft(name = 'ახალი ხელშეკრულება') {
+  static createNewDraft(name = 'ახალი ხელშეკრულება', docType = 'residential_lease') {
     const drafts = this.listDrafts();
     const newId = 'draft_' + Date.now();
+    const starterData = docType === 'commercial_lease' 
+      ? JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
+      : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+      
     const newDraft = {
       id: newId,
       name: name,
+      docType: docType,
       updatedAt: new Date().toISOString(),
-      data: getEmptyFormData()
+      data: starterData
     };
     drafts.push(newDraft);
     this.saveDraftsList(drafts);
@@ -464,6 +738,7 @@ export class DraftsManager {
     const cloned = {
       id: newId,
       name: newName || `${target.name} (ასლი)`,
+      docType: target.docType || (target.data && target.data.meta && target.data.meta.docType) || 'residential_lease',
       updatedAt: new Date().toISOString(),
       data: JSON.parse(JSON.stringify(target.data))
     };
@@ -474,7 +749,7 @@ export class DraftsManager {
 
   static deleteDraft(id) {
     let drafts = this.listDrafts();
-    if (drafts.length <= 1) return false; // Prevent deleting last draft
+    if (drafts.length <= 1) return false;
     drafts = drafts.filter(d => d.id !== id);
     this.saveDraftsList(drafts);
     if (this.getActiveDraftId() === id) {
@@ -488,6 +763,7 @@ export class DraftsManager {
     const idx = drafts.findIndex(d => d.id === id);
     if (idx !== -1) {
       drafts[idx].data = JSON.parse(JSON.stringify(data));
+      drafts[idx].docType = data?.meta?.docType || 'residential_lease';
       drafts[idx].updatedAt = new Date().toISOString();
       this.saveDraftsList(drafts);
     }
@@ -506,33 +782,87 @@ export class DraftsManager {
 
 export class PresetsManager {
   static getPreset(type) {
-    const base = JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
-    if (type === 'standard') {
+    if (type === 'commercial_office' || type === 'commercial') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA));
+      base.meta.docType = 'commercial_lease';
+      base.rent.currency = 'USD';
+      base.rent.amount = '3500';
+      base.rent.deposit_amount = '3500';
+      base.commercial.business_purpose = 'საოფისე და საკონსულტაციო საქმიანობა';
+      base.commercial.fitout_enabled = true;
+      base.commercial.indexation_enabled = true;
+      base.commercial.cam_enabled = true;
+      return base;
+    } else if (type === 'commercial_retail') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA));
+      base.meta.docType = 'commercial_lease';
+      base.property.address = 'ქ. თბილისი, პეკინის გამზ. №18 (სავაჭრო ფართი, 1 სართული)';
+      base.property.area = '120';
+      base.rent.currency = 'USD';
+      base.rent.amount = '4500';
+      base.rent.deposit_amount = '9000';
+      base.commercial.business_purpose = 'სავაჭრო ობიექტი / ბრენდული მაღაზია';
+      base.commercial.operating_hours = '10:00 — 22:00';
+      base.commercial.fitout_days = '30';
+      base.commercial.fitout_enabled = true;
+      base.commercial.indexation_enabled = true;
+      base.commercial.indexation_percent = '7';
+      base.commercial.cam_enabled = true;
+      return base;
+    } else if (type === 'commercial_premium') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA));
+      base.meta.docType = 'commercial_lease';
+      base.property.address = 'ქ. თბილისი, ჭავჭავაძის გამზ. №37 (Axis Towers Business Center, 15 სართული)';
+      base.property.area = '320';
+      base.rent.currency = 'USD';
+      base.rent.amount = '7500';
+      base.rent.deposit_amount = '15000';
+      base.commercial.business_purpose = 'საერთაშორისო კომპანიის სათავო ოფისი';
+      base.commercial.guarantor_enabled = true;
+      base.commercial.guarantor_name = 'შპს „გლობალ ჰოლდინგი“';
+      base.commercial.guarantor_id = '405001122';
+      base.commercial.fitout_enabled = true;
+      base.commercial.indexation_enabled = true;
+      base.commercial.cam_enabled = true;
+      return base;
+    } else if (type === 'short_term') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+      base.meta.docType = 'residential_lease';
+      base.term.duration_months = '6';
+      base.term.auto_renewal = false;
+      base.rent.currency = 'GEL';
+      base.rent.deposit_amount = String(Number(base.rent.amount) * 2);
+      return base;
+    } else if (type === 'pet_friendly') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+      base.meta.docType = 'residential_lease';
+      base.rules.pets_allowed = true;
+      base.rules.smoking_allowed = true;
+      base.rent.currency = 'USD';
+      base.rent.deposit_amount = String(Number(base.rent.amount) * 1.5);
+      return base;
+    } else if (type === 'premium_residential') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+      base.meta.docType = 'residential_lease';
+      base.property.address = 'ქ. თბილისი, მთაწმინდა, რუსთაველის გამზ. №12, აპარტამენტი 5';
+      base.property.area = '140';
+      base.property.rooms = '4';
+      base.rent.currency = 'USD';
+      base.rent.amount = '2500';
+      base.rent.deposit_amount = '5000';
+      return base;
+    } else {
+      // standard residential
+      const base = JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+      base.meta.docType = 'residential_lease';
       base.term.duration_months = '12';
       base.term.auto_renewal = true;
       base.rent.currency = 'GEL';
       base.rules.pets_allowed = false;
       base.rules.smoking_allowed = false;
       base.rules.sublease_allowed = false;
-    } else if (type === 'short_term') {
-      base.term.duration_months = '6';
-      base.term.auto_renewal = false;
-      base.rent.currency = 'GEL';
-      base.rent.deposit_amount = String(Number(base.rent.amount) * 2);
-    } else if (type === 'pet_friendly') {
-      base.rules.pets_allowed = true;
-      base.rules.smoking_allowed = true;
-      base.rent.currency = 'USD';
-      base.rent.deposit_amount = String(Number(base.rent.amount) * 1.5);
-    } else if (type === 'commercial' || type === 'premium') {
-      base.rent.currency = 'USD';
-      base.rent.amount = '2500';
-      base.rent.deposit_amount = '2500';
-      base.rules.pets_allowed = true;
-      base.rules.smoking_allowed = true;
-      base.rules.sublease_allowed = true;
+      return base;
     }
-    return base;
   }
 }
 

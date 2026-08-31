@@ -6,6 +6,7 @@
 
 import { UI_TRANSLATIONS, numberToWords, formatDate, resolveTextForLang } from './i18n.js';
 import { StorageManager } from './storage.js';
+import { DOCUMENT_TEMPLATES, COMMERCIAL_TEMPLATES } from './templates.js';
 
 export class DocumentPreview {
   constructor(previewContainer, templates) {
@@ -246,8 +247,24 @@ export class DocumentPreview {
     return `<span class="doc-missing" data-focus-path="${fallbackPath}" title="${emptyNotice}${label || ''}">[ ${label || '...'} ]</span>`;
   }
 
+  getActiveTemplateBundle() {
+    const docType = this.state?.meta?.docType || 'residential_lease';
+    return DOCUMENT_TEMPLATES[docType] || DOCUMENT_TEMPLATES['residential_lease'];
+  }
+
   // Dynamic Clause Filter: checks if an optional clause is active
-  isClauseActive(sectionId, clauseId, data) {
+  isClauseActive(sectionId, clauseId, data, clauseObj = null) {
+    // Check explicit clause condition string if present
+    if (clauseObj && clauseObj.condition) {
+      const cond = clauseObj.condition;
+      if (cond === 'commercial.fitout_enabled') return Boolean(data.commercial && data.commercial.fitout_enabled);
+      if (cond === 'commercial.indexation_enabled') return Boolean(data.commercial && data.commercial.indexation_enabled);
+      if (cond === 'commercial.cam_enabled') return Boolean(data.commercial && data.commercial.cam_enabled);
+      if (cond === 'commercial.guarantor_enabled') return Boolean(data.commercial && data.commercial.guarantor_enabled);
+      if (cond === 'commercial.early_exit_enabled') return Boolean(data.commercial && data.commercial.early_exit_enabled);
+      if (cond === 'multiple_tenants') return Boolean(data.tenants && data.tenants.length > 1);
+    }
+
     // 1.3 Additional space
     if (clauseId === '1.3') {
       return data.property.has_additional_space !== false &&
@@ -482,9 +499,44 @@ export class DocumentPreview {
       currencyLabel = lang === 'en' ? 'GEL (₾)' : (lang === 'ru' ? 'лари (₾)' : 'ლარი (₾)');
     }
 
+    const comm = data.commercial || {};
+
+    const currencyExchangeClause = curr !== 'GEL'
+      ? (lang === 'en'
+          ? `Payments shall be executed in the national currency (GEL) at the official exchange rate determined by the National Bank of Georgia on the date of payment. The obligation is denominated in ${curr}, and settled in GEL.`
+          : (lang === 'ru'
+              ? `Расчеты производятся в национальной валюте (лари) по официальному курсу Национального банка Грузии на день оплаты. Обязательство выражено в ${curr}, а перечисление осуществляется в лари.`
+              : `ანგარიშსწორება წარმოებს ეროვნულ ვალუტაში (ლარში), გადახდის დღეს საქართველოს ეროვნული ბანკის ოფიციალური გაცვლითი კურსით. ვალდებულების ოდენობა განისაზღვრება ${curr}-ში, ხოლო ჩარიცხვა სრულდება ლარში.`))
+      : (lang === 'en' ? 'Payments shall be made in national currency (GEL).' : (lang === 'ru' ? 'Расчеты производятся в национальной валюте (лари).' : 'ანგარიშსწორება წარმოებს ეროვნულ ვალუტაში (ლარში).'));
+
+    const commLastMonthClause = comm.last_month_rent_prepaid
+      ? (lang === 'en'
+          ? `; c) Last month's rent in advance — ${this.createPlaceholder(comm.last_month_rent || data.rent.amount, 'commercial.last_month_rent', rentLabel, lang)} ${currencyLabel}`
+          : (lang === 'ru'
+              ? `; в) арендную плату за последний месяц авансом — ${this.createPlaceholder(comm.last_month_rent || data.rent.amount, 'commercial.last_month_rent', rentLabel, lang)} ${currencyLabel}`
+              : `; გ) ბოლო საანგარიშო თვის ქირას წინასწარ — ${this.createPlaceholder(comm.last_month_rent || data.rent.amount, 'commercial.last_month_rent', rentLabel, lang)} ${currencyLabel}`))
+      : '';
+
+    const commAutoRenewalClause = data.term.auto_renewal
+      ? (lang === 'en'
+          ? 'If neither Party gives written notice to the other Party at least 30 calendar days prior to the expiration of the term stating its intent not to renew, the Agreement shall automatically be renewed for a period of 12 months under the same terms.'
+          : (lang === 'ru'
+              ? 'Если ни одна из Сторон не уведомит другую в письменной форме не менее чем за 30 календарных дней до истечения срока об отказе от продления, Договор автоматически продлевается на 12 месяцев на тех же условиях.'
+              : 'თუ არცერთი მხარე არ შეატყობინებს მეორეს ვადის გასვლამდე 30 კალენდარული დღით ადრე, რომ არ სურს გაგრძელება, ხელშეკრულება ავტომატურად გრძელდება 12 თვით იმავე პირობებით.'))
+      : (lang === 'en' ? 'The term of the Agreement shall not renew automatically.' : (lang === 'ru' ? 'Срок действия Договора автоматически не продлевается.' : 'ხელშეკრულების ვადა ავტომატურად არ გრძელდება.'));
+
+    const commAdditionalAreaClause = comm.additional_area
+      ? (lang === 'en'
+          ? `Together with the Premises, the Tenant is granted use of: ${this.createPlaceholder(comm.additional_area, 'commercial.additional_area', addSpaceLabel, lang)}.`
+          : (lang === 'ru'
+              ? `Вместе с Помещением в пользование передается: ${this.createPlaceholder(comm.additional_area, 'commercial.additional_area', addSpaceLabel, lang)}.`
+              : `ფართთან ერთად მოიჯარეს სარგებლობაში გადაეცემა: ${this.createPlaceholder(comm.additional_area, 'commercial.additional_area', addSpaceLabel, lang)}.`))
+      : '';
+
     return {
       '{{city}}': this.createPlaceholder(data.meta.city, 'meta.city', cityLabel, lang),
       '{{agreement_date}}': this.createPlaceholder(data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '', 'meta.agreement_date', dateLabel, lang),
+      '{{contract_number}}': this.createPlaceholder(data.meta.contract_number || '№ 01/2026', 'meta.contract_number', '№', lang),
       
       '{{address}}': this.createPlaceholder(data.property.address, 'property.address', addrLabel, lang),
       '{{cadastral_code}}': this.createPlaceholder(data.property.cadastral_code, 'property.cadastral_code', cadLabel, lang),
@@ -502,8 +554,8 @@ export class DocumentPreview {
       '{{rent_amount_words}}': this.createPlaceholder(data.rent.amount ? numberToWords(data.rent.amount, lang, curr) : '', 'rent.amount', '', lang),
       '{{payment_day}}': this.createPlaceholder(data.rent.payment_day, 'rent.payment_day', payDayLabel, lang),
       
-      '{{first_month_rent}}': this.createPlaceholder(data.rent.first_month_rent, 'rent.first_month_rent', rentLabel, lang),
-      '{{first_month_rent_words}}': this.createPlaceholder(data.rent.first_month_rent ? numberToWords(data.rent.first_month_rent, lang, curr) : '', 'rent.first_month_rent', '', lang),
+      '{{first_month_rent}}': this.createPlaceholder(data.rent.first_month_rent || comm.first_month_rent || data.rent.amount, 'rent.first_month_rent', rentLabel, lang),
+      '{{first_month_rent_words}}': this.createPlaceholder((data.rent.first_month_rent || comm.first_month_rent || data.rent.amount) ? numberToWords(data.rent.first_month_rent || comm.first_month_rent || data.rent.amount, lang, curr) : '', 'rent.first_month_rent', '', lang),
       '{{last_month_rent}}': this.createPlaceholder(data.rent.last_month_rent || data.rent.amount, 'rent.last_month_rent', rentLabel, lang),
       '{{last_month_rent_words}}': this.createPlaceholder((data.rent.last_month_rent || data.rent.amount) ? numberToWords(data.rent.last_month_rent || data.rent.amount, lang, curr) : '', 'rent.last_month_rent', '', lang),
       
@@ -512,7 +564,8 @@ export class DocumentPreview {
 
       '{{bank_name}}': this.createPlaceholder(data.rent.bank_name, 'rent.bank_name', bankLabel, lang),
       '{{iban}}': this.createPlaceholder(data.rent.iban, 'rent.iban', ibanLabel, lang),
-      '{{beneficiary}}': this.createPlaceholder(data.rent.beneficiary, 'rent.beneficiary', benLabel, lang),
+      '{{beneficiary}}': this.createPlaceholder(data.rent.beneficiary || comm.lessor_rep_name || comm.lessor_legal_form, 'rent.beneficiary', benLabel, lang),
+      '{{account_holder}}': this.createPlaceholder(data.rent.beneficiary || comm.lessor_rep_name || comm.lessor_legal_form, 'rent.beneficiary', benLabel, lang),
 
       '{{start_date}}': this.createPlaceholder(data.term.start_date ? formatDate(data.term.start_date, lang) : '', 'term.start_date', sDateLabel, lang),
       '{{end_date}}': this.createPlaceholder(data.term.end_date ? formatDate(data.term.end_date, lang) : '', 'term.end_date', eDateLabel, lang),
@@ -531,7 +584,38 @@ export class DocumentPreview {
       '{{clause_5_3_text}}': data.rules.sublease_allowed ? allowedText : prohibitedText,
       '{{clause_7_3_text}}': regCostText,
       '{{clause_12_6_cost_bearer}}': regCostText,
-      '{{clause_12_6_text}}': regCostText
+      '{{clause_12_6_text}}': regCostText,
+
+      // Commercial Lease placeholders
+      '{{commercial.cadastral_purpose}}': this.createPlaceholder(comm.cadastral_purpose || 'არასაცხოვრებელი / კომერციული', 'commercial.cadastral_purpose', 'დანიშნულება', lang),
+      '{{commercial_additional_area_clause}}': commAdditionalAreaClause,
+      '{{commercial.common_areas}}': this.createPlaceholder(comm.common_areas || 'შესასვლელი ჰოლი, ლიფტები, სადარბაზო', 'commercial.common_areas', 'საერთო სივრცეები', lang),
+      '{{commercial.business_purpose}}': this.createPlaceholder(comm.business_purpose || 'საოფისე და საკონსულტაციო საქმიანობა', 'commercial.business_purpose', 'საქმიანობის მიზანი', lang),
+      '{{commercial.operating_hours}}': this.createPlaceholder(comm.operating_hours || '08:00 — 22:00', 'commercial.operating_hours', 'სამუშაო საათები', lang),
+      '{{commercial.tax_condition}}': this.createPlaceholder(comm.tax_condition || 'შეიცავს კანონით დადგენილ დღგ-ს', 'commercial.tax_condition', 'დღგ-ს სტატუსი', lang),
+      '{{commercial_currency_exchange_clause}}': currencyExchangeClause,
+      '{{commercial_last_month_clause}}': commLastMonthClause,
+      '{{commercial.fitout_days}}': this.createPlaceholder(comm.fitout_days || '14', 'commercial.fitout_days', '14', lang),
+      '{{commercial.fitout_rent_condition}}': this.createPlaceholder(comm.fitout_rent_condition || 'არ ირიცხება', 'commercial.fitout_rent_condition', 'არ ირიცხება', lang),
+      '{{commercial.indexation_period}}': this.createPlaceholder(comm.indexation_period || '12', 'commercial.indexation_period', '12', lang),
+      '{{commercial.indexation_method}}': this.createPlaceholder(comm.indexation_method || 'ყოველ 12 თვეში 5%-ით გაზრდა', 'commercial.indexation_method', 'მეთოდი', lang),
+      '{{commercial.shortage_days}}': this.createPlaceholder(comm.shortage_days || '5', 'commercial.shortage_days', '5', lang),
+      '{{commercial.deposit_return_days}}': this.createPlaceholder(comm.deposit_return_days || '7', 'commercial.deposit_return_days', '7', lang),
+      '{{commercial.cam_rule}}': this.createPlaceholder(comm.cam_rule || 'ფართის საერთო ფართობის პროპორციულად', 'commercial.cam_rule', 'წესი', lang),
+      '{{commercial.cam_payer}}': this.createPlaceholder(comm.cam_payer || 'მოიჯარე', 'commercial.cam_payer', 'გადამხდელი', lang),
+      '{{commercial.reimburse_days}}': this.createPlaceholder(comm.reimburse_days || '5', 'commercial.reimburse_days', '5', lang),
+      '{{commercial.guarantor_name}}': this.createPlaceholder(comm.guarantor_name || 'სანდრო კვარაცხელია', 'commercial.guarantor_name', 'თავდები', lang),
+      '{{commercial.guarantor_id}}': this.createPlaceholder(comm.guarantor_id || '01015055443', 'commercial.guarantor_id', 'პ/ნ ან ს/კ', lang),
+      '{{commercial.return_condition}}': this.createPlaceholder(comm.return_condition || 'მიღებისას არსებული მდგომარეობით, ბუნებრივი ცვეთის გათვალისწინებით', 'commercial.return_condition', 'მდგომარეობა', lang),
+      '{{commercial.liability_insurance_amount}}': this.createPlaceholder(comm.liability_insurance_amount || '50 000', 'commercial.liability_insurance_amount', '50 000', lang),
+      '{{commercial.insurance_proof_days}}': this.createPlaceholder(comm.insurance_proof_days || '10', 'commercial.insurance_proof_days', '10', lang),
+      '{{commercial_auto_renewal_clause}}': commAutoRenewalClause,
+      '{{commercial.early_exit_notice}}': this.createPlaceholder(comm.early_exit_notice || '60', 'commercial.early_exit_notice', '60', lang),
+      '{{commercial.early_exit_penalty}}': this.createPlaceholder(comm.early_exit_penalty || '1 თვის ქირის ოდენობით', 'commercial.early_exit_penalty', 'პირგასამტეხლო', lang),
+      '{{commercial.nonpayment_days}}': this.createPlaceholder(comm.nonpayment_days || '10', 'commercial.nonpayment_days', '10', lang),
+      '{{commercial.cure_days}}': this.createPlaceholder(comm.cure_days || '7', 'commercial.cure_days', '7', lang),
+      '{{commercial.vacate_days}}': this.createPlaceholder(comm.vacate_days || '10', 'commercial.vacate_days', '10', lang),
+      '{{commercial_included_annex_3_mention}}': comm.guarantor_enabled ? ', დანართი №3 (თავდებობა)' : ''
     };
   }
 
@@ -594,8 +678,75 @@ export class DocumentPreview {
     }
   }
 
+  renderCommercialPartiesPreamble(data, lang, vars) {
+    const comm = data.commercial || {};
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+
+    const lessorName = this.createPlaceholder(comm.lessor_legal_form || comm.lessor_rep_name, 'commercial.lessor_legal_form', 'მეიჯარის დასახელება', lang);
+    const lessorId = this.createPlaceholder(comm.lessor_id, 'commercial.lessor_id', 'ს/კ ან პ/ნ', lang);
+    const lessorAddr = this.createPlaceholder(comm.lessor_address, 'commercial.lessor_address', 'მისამართი', lang);
+    const lessorPhone = this.createPlaceholder(comm.lessor_phone, 'commercial.lessor_phone', 'ტელეფონი', lang);
+    const lessorEmail = this.createPlaceholder(comm.lessor_email, 'commercial.lessor_email', 'ელფოსტა', lang);
+    const lessorVat = comm.lessor_has_vat && comm.lessor_vat_id ? `, დღგ-ის გადამხდელის №: ${this.createPlaceholder(comm.lessor_vat_id, 'commercial.lessor_vat_id', 'დღგ №', lang)}` : '';
+    const lessorRep = (comm.lessor_rep_name && comm.lessor_rep_name.trim() !== '') ? `, წარმოდგენილი მისი ${this.createPlaceholder(comm.lessor_rep_title || 'დირექტორის', 'commercial.lessor_rep_title', 'თანამდებობა', lang)} ${this.createPlaceholder(comm.lessor_rep_name, 'commercial.lessor_rep_name', 'წარმომადგენელი', lang)} მიერ` : '';
+
+    const lesseeName = this.createPlaceholder(comm.lessee_legal_form || comm.lessee_rep_name, 'commercial.lessee_legal_form', 'მოიჯარის დასახელება', lang);
+    const lesseeId = this.createPlaceholder(comm.lessee_id, 'commercial.lessee_id', 'ს/კ ან პ/ნ', lang);
+    const lesseeAddr = this.createPlaceholder(comm.lessee_address, 'commercial.lessee_address', 'მისამართი', lang);
+    const lesseePhone = this.createPlaceholder(comm.lessee_phone, 'commercial.lessee_phone', 'ტელეფონი', lang);
+    const lesseeEmail = this.createPlaceholder(comm.lessee_email, 'commercial.lessee_email', 'ელფოსტა', lang);
+    const lesseeVat = comm.lessee_has_vat && comm.lessee_vat_id ? `, დღგ-ის გადამხდელის №: ${this.createPlaceholder(comm.lessee_vat_id, 'commercial.lessee_vat_id', 'დღგ №', lang)}` : '';
+    const lesseeRep = (comm.lessee_rep_name && comm.lessee_rep_name.trim() !== '') ? `, წარმოდგენილი მისი ${this.createPlaceholder(comm.lessee_rep_title || 'დირექტორის', 'commercial.lessee_rep_title', 'თანამდებობა', lang)} ${this.createPlaceholder(comm.lessee_rep_name, 'commercial.lessee_rep_name', 'წარმომადგენელი', lang)} მიერ` : '';
+
+    return `
+      <div class="doc-parties-block">
+        <p class="clause-p">საქართველოს სამოქალაქო კოდექსის შესაბამისად, ერთის მხრივ,</p>
+        <p class="clause-p"><strong>${lessorName}</strong> (პ/ნ ან ს/კ: ${lessorId}, იურიდიული/რეგისტრაციის მისამართი: ${lessorAddr}, ტელ: ${lessorPhone}, ელფოსტა: ${lessorEmail}${lessorVat})${lessorRep}, შემდგომში <strong>„მეიჯარე“</strong>,</p>
+        <p class="clause-p" style="margin-top: 6px;">და მეორეს მხრივ,</p>
+        <p class="clause-p"><strong>${lesseeName}</strong> (პ/ნ ან ს/კ: ${lesseeId}, იურიდიული/რეგისტრაციის მისამართი: ${lesseeAddr}, ტელ: ${lesseePhone}, ელფოსტა: ${lesseeEmail}${lesseeVat})${lesseeRep}, შემდგომში <strong>„მოიჯარე“</strong>,</p>
+        <p class="clause-p" style="margin-top: 6px;">ხოლო ორივე ერთად — <strong>„მხარეები“</strong>, ვდებთ წინამდებარე ხელშეკრულებას შემდეგ პირობებზე:</p>
+      </div>
+    `;
+  }
+
+  buildCommercialSignaturesBlockHTML(data, lang) {
+    const comm = data.commercial || {};
+    const lessorSig = data.landlord.signature
+      ? `<img src="${data.landlord.signature}" class="sig-img" alt="Lessor Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const lesseeSig = (data.tenants && data.tenants[0] && data.tenants[0].signature)
+      ? `<img src="${data.tenants[0].signature}" class="sig-img" alt="Lessee Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const guarantorBlock = comm.guarantor_enabled ? `
+      <div class="sig-box">
+        <div class="sig-title">თავდები</div>
+        <div class="sig-name"><strong>${comm.guarantor_name || '...'}</strong> (ID: ${comm.guarantor_id || '...'})</div>
+        <div class="sig-space"><div class="sig-line"></div></div>
+      </div>
+    ` : '';
+
+    return `
+      <div class="doc-signatures-container" style="margin-top: 25px;">
+        <div class="sig-box">
+          <div class="sig-title">მეიჯარე</div>
+          <div class="sig-name"><strong>${comm.lessor_legal_form || comm.lessor_rep_name || data.landlord.name || '...'}</strong> (ID: ${comm.lessor_id || data.landlord.id || '...'})</div>
+          <div class="sig-space">${lessorSig}</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-title">მოიჯარე</div>
+          <div class="sig-name"><strong>${comm.lessee_legal_form || comm.lessee_rep_name || (data.tenants && data.tenants[0]?.name) || '...'}</strong> (ID: ${comm.lessee_id || (data.tenants && data.tenants[0]?.id) || '...'})</div>
+          <div class="sig-space">${lesseeSig}</div>
+        </div>
+        ${guarantorBlock}
+      </div>
+    `;
+  }
+
   renderSingleAgreement(container, lang) {
-    const tmpl = this.templates[lang] || this.templates.ka;
+    const bundle = this.getActiveTemplateBundle();
+    const tmpl = bundle[lang] || bundle.ka;
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
     const vars = this.buildResolvedVariables(this.state, lang);
 
@@ -606,11 +757,13 @@ export class DocumentPreview {
     let secCounter = 0;
 
     tmpl.sections.forEach(section => {
-      if (section.type === 'header') {
+      if (section.type === 'header' || section.type === 'commercial_header') {
+        const contractNo = this.state.meta.contract_number ? `<div style="font-size:12px; font-weight:700; margin-top:2px;">ხელშეკრულების №: ${vars['{{contract_number}}']}</div>` : '';
         html += `
           <div class="doc-header-block">
             <h1 class="doc-title">${tmpl.meta.title}</h1>
-            <div class="doc-meta-row">
+            ${contractNo}
+            <div class="doc-meta-row" style="margin-top: 6px;">
               <div>${dict['field.city']}: <strong>${vars['{{city}}']}</strong></div>
               <div>${vars['{{agreement_date}}']}</div>
             </div>
@@ -618,8 +771,12 @@ export class DocumentPreview {
         `;
       } else if (section.type === 'parties') {
         html += this.renderPartiesPreamble(this.state, lang, vars);
+      } else if (section.type === 'commercial_parties') {
+        html += this.renderCommercialPartiesPreamble(this.state, lang, vars);
       } else if (section.type === 'signatures') {
         html += this.buildSignaturesBlockHTML(this.state, lang);
+      } else if (section.type === 'commercial_signatures') {
+        html += this.buildCommercialSignaturesBlockHTML(this.state, lang);
       } else if (section.type === 'section') {
         secCounter++;
         // Extract section number from id (e.g. section_1 -> 1)
@@ -629,7 +786,7 @@ export class DocumentPreview {
         let activeClauseIdx = 0;
 
         section.clauses.forEach(clause => {
-          if (this.isClauseActive(section.id, clause.id, this.state)) {
+          if (this.isClauseActive(section.id, clause.id, this.state, clause)) {
             activeClauseIdx++;
             const displayNum = `${sNum}.${activeClauseIdx}`;
             const customizedText = this.getCustomClauseText(clause.id, clause.text, this.state, lang);
@@ -651,8 +808,12 @@ export class DocumentPreview {
   }
 
   renderBilingualAgreement(container, l1, l2) {
-    const t1 = this.templates[l1] || this.templates.ka;
-    const t2 = this.templates[l2] || (l2 === 'ru' ? this.templates.ru : this.templates.en);
+    const bundle = this.getActiveTemplateBundle();
+    const t1 = bundle[l1] || bundle.ka;
+    let t2 = bundle[l2] || (l2 === 'ru' ? bundle.ru : bundle.en);
+    if (!t2 || !t2.sections || t2.sections.length === 0) {
+      t2 = t1;
+    }
     const dict1 = UI_TRANSLATIONS[l1] || UI_TRANSLATIONS.ka;
     const dict2 = UI_TRANSLATIONS[l2] || (l2 === 'ru' ? UI_TRANSLATIONS.ru : UI_TRANSLATIONS.en);
 
@@ -666,29 +827,35 @@ export class DocumentPreview {
     let secCounter = 0;
 
     t1.sections.forEach((sec1, idx) => {
-      const sec2 = t2.sections[idx] || sec1;
+      const sec2 = (t2.sections && t2.sections[idx]) ? t2.sections[idx] : sec1;
       
-      if (sec1.type === 'header') {
+      if (sec1.type === 'header' || sec1.type === 'commercial_header') {
+        const cNum1 = vars1['{{contract_number}}'] || vars1['{{meta.contract_number}}'] || '';
+        const cNum2 = vars2['{{contract_number}}'] || vars2['{{meta.contract_number}}'] || '';
+        const cNumHtml1 = cNum1 ? `<div class="doc-contract-number">${dict1['field.contract_num'] || 'ხელშეკრულების №'}: <strong>${cNum1}</strong></div>` : '';
+        const cNumHtml2 = cNum2 ? `<div class="doc-contract-number">${dict2['field.contract_num'] || 'ხელშეკრულების №'}: <strong>${cNum2}</strong></div>` : '';
         html += `
           <div class="bilingual-header-grid">
             <div class="bi-col">
               <h1 class="doc-title">${t1.meta.title}</h1>
+              ${cNumHtml1}
               <div class="doc-meta-row"><div>${dict1['field.city']}: <strong>${vars1['{{city}}']}</strong></div><div>${vars1['{{agreement_date}}']}</div></div>
             </div>
             <div class="bi-col">
               <h1 class="doc-title">${t2.meta.title}</h1>
+              ${cNumHtml2}
               <div class="doc-meta-row"><div>${dict2['field.city']}: <strong>${vars2['{{city}}']}</strong></div><div>${vars2['{{agreement_date}}']}</div></div>
             </div>
           </div>
         `;
-      } else if (sec1.type === 'parties') {
+      } else if (sec1.type === 'parties' || sec1.type === 'commercial_parties') {
         html += `
           <div class="bilingual-clause-row">
             <div class="bi-col">${this.renderPartiesPreamble(this.state, l1, vars1)}</div>
             <div class="bi-col">${this.renderPartiesPreamble(this.state, l2, vars2)}</div>
           </div>
         `;
-      } else if (sec1.type === 'signatures') {
+      } else if (sec1.type === 'signatures' || sec1.type === 'commercial_signatures') {
         html += this.buildBilingualSignaturesBlock(this.state, l1, l2);
       } else if (sec1.type === 'section') {
         secCounter++;
@@ -774,67 +941,106 @@ export class DocumentPreview {
     const waterNum = this.createPlaceholder(data.handover.meters.cold_water.number, 'handover.meters.cold_water.number', '№');
     const waterRead = this.createPlaceholder(data.handover.meters.cold_water.reading, 'handover.meters.cold_water.reading', lang === 'en' ? 'Reading' : (lang === 'ru' ? 'Показание' : 'ჩვენება'));
 
+    const isCommercial = data.meta && data.meta.docType === 'commercial_lease';
+    const comm = data.commercial || {};
+
     const getTexts = (l) => {
       const isRet = data.handover.act_type === 'return';
-      let aType = isRet ? 'ბინის დაბრუნება გამქირავებლისათვის' : 'ბინის გადაცემა დამქირავებლისათვის';
-      let title = 'ბინის მიღება-ჩაბარების აქტი';
+      let aType = isCommercial
+        ? (isRet ? 'კომერციული ფართის დაბრუნება მეიჯარისათვის' : 'კომერციული ფართის გადაცემა მოიჯარისათვის')
+        : (isRet ? 'ბინის დაბრუნება გამქირავებლისათვის' : 'ბინის გადაცემა დამქირავებლისათვის');
+      let title = isCommercial ? 'კომერციული ფართის მიღება-ჩაბარების აქტი' : 'ბინის მიღება-ჩაბარების აქტი';
       let label = 'დანართი №1';
       let aTypeLbl = 'აქტის სახე';
-      let preamble = 'მხარეები ადასტურებენ, რომ წინამდებარე აქტის შედგენისას ბინა დათვალიერდა ერთობლივად და მასში აღწერილი მდგომარეობა შეესაბამება ფაქტობრივ მდგომარეობას.';
+      let preamble = isCommercial
+        ? 'მხარეები ადასტურებენ, რომ წინამდებარე აქტის შედგენისას კომერციული ფართი დათვალიერდა ერთობლივად და მასში აღწერილი მდგომარეობა შეესაბამება ფაქტობრივ მდგომარეობას.'
+        : 'მხარეები ადასტურებენ, რომ წინამდებარე აქტის შედგენისას ბინა დათვალიერდა ერთობლივად და მასში აღწერილი მდგომარეობა შეესაბამება ფაქტობრივ მდგომარეობას.';
       let s1 = '1. მრიცხველების ჩვენებები';
-      let s2 = '2. გასაღებები და წვდომის საშუალებები';
+      let s2 = isCommercial ? '2. გასაღებები, დაშვების ბარათები და სიგნალიზაცია' : '2. გასაღებები და წვდომის საშუალებები';
       let s3 = '3. გამოვლენილი ნაკლი და დაზიანება';
       let s4 = '4. ფოტო- და ვიდეოფიქსაცია';
       let s5 = '5. დაბრუნებისას დამატებითი პირობები';
-      let s5Text = '5.1. ავეჯი და ტექნიკა დანართი №2-ის შესაბამისად სრულად და იმავე მდგომარეობითაა დაბრუნებული ბუნებრივი ცვეთის გათვალისწინებით.';
+      let s5Text = isCommercial
+        ? '5.1. ინვენტარი და აღჭურვილობა დანართი №2-ის შესაბამისად სრულად და იმავე მდგომარეობითაა დაბრუნებული ბუნებრივი ცვეთის გათვალისწინებით.'
+        : '5.1. ავეჯი და ტექნიკა დანართი №2-ის შესაბამისად სრულად და იმავე მდგომარეობითაა დაბრუნებული ბუნებრივი ცვეთის გათვალისწინებით.';
       let s6 = '6. დასკვნა და დადასტურება';
-      let s6Text = isRet
-        ? 'დაბრუნებისას გამქირავებელი ადასტურებს ბინის მიღებას ამ აქტში მითითებული მდგომარეობით. ფარული ნაკლის გარდა მოგვიანებით სხვა პრეტენზია დაუშვებელია.'
-        : 'გადაცემისას დამქირავებელი ადასტურებს, რომ ბინა მიიღო გამოსაყენებლად ვარგის მდგომარეობაში, ამ აქტში აღწერილი ნაკლის გათვალისწინებით.';
-      let keys = `ბინის კარის გასაღები — <strong>${data.rules.keys_apartment || 2}</strong> ცალი, სადარბაზოს/ლიფტის გასაღები — <strong>${data.rules.keys_building || 2}</strong> ცალი.`;
+      let s6Text = isCommercial
+        ? (isRet
+          ? 'დაბრუნებისას მეიჯარე ადასტურებს ფართის მიღებას ამ აქტში მითითებული მდგომარეობით. ფარული ნაკლის გარდა მოგვიანებით სხვა პრეტენზია დაუშვებელია.'
+          : 'გადაცემისას მოიჯარე ადასტურებს, რომ ფართი მიიღო საიჯარო საქმიანობისთვის გამოსაყენებელ მდგომარეობაში, ამ აქტში აღწერილი ნაკლის გათვალისწინებით.')
+        : (isRet
+          ? 'დაბრუნებისას გამქირავებელი ადასტურებს ბინის მიღებას ამ აქტში მითითებული მდგომარეობით. ფარული ნაკლის გარდა მოგვიანებით სხვა პრეტენზია დაუშვებელია.'
+          : 'გადაცემისას დამქირავებელი ადასტურებს, რომ ბინა მიიღო გამოსაყენებლად ვარგის მდგომარეობაში, ამ აქტში აღწერილი ნაკლის გათვალისწინებით.');
+      let keys = isCommercial
+        ? `ფართის გასაღები — <strong>${comm.keys_count || 4}</strong> ცალი, ელექტრონული დაშვების ბარათები/ჩიპები — <strong>${comm.access_chips || 6}</strong> ცალი, დაცვის სიგნალიზაცია/წვდომა — <strong>${comm.alarm_access || 'გადაცემულია სრულად'}</strong>.`
+        : `ბინის კარის გასაღები — <strong>${data.rules.keys_apartment || 2}</strong> ცალი, სადარბაზოს/ლიფტის გასაღები — <strong>${data.rules.keys_building || 2}</strong> ცალი.`;
       let noDef = 'ნაკლი არ გამოვლენილა.';
       let photoTxt = (data.handover.photos && data.handover.photos.length > 0)
         ? `აქტს ერთვის ფოტოები — ${data.handover.photos.length} ცალი. ფიქსაცია წარმოადგენს ამ აქტის განუყოფელ ნაწილს.`
         : 'ფიქსაცია არ განხორციელებულა.';
 
       if (l === 'en') {
-        aType = isRet ? 'Apartment Return to Landlord' : 'Apartment Delivery to Tenant';
-        title = 'Apartment Handover and Acceptance Act';
+        aType = isCommercial
+          ? (isRet ? 'Commercial Premises Return to Lessor' : 'Commercial Premises Delivery to Lessee')
+          : (isRet ? 'Apartment Return to Landlord' : 'Apartment Delivery to Tenant');
+        title = isCommercial ? 'Commercial Premises Handover and Acceptance Act' : 'Apartment Handover and Acceptance Act';
         label = 'Annex No. 1';
         aTypeLbl = 'Act Type';
-        preamble = 'The Parties confirm that upon drawing up this Act, the Apartment was jointly inspected and its condition corresponds to the actual status described herein.';
+        preamble = isCommercial
+          ? 'The Parties confirm that upon drawing up this Act, the Commercial Premises were jointly inspected and their condition corresponds to the actual status described herein.'
+          : 'The Parties confirm that upon drawing up this Act, the Apartment was jointly inspected and its condition corresponds to the actual status described herein.';
         s1 = '1. Utility Meter Readings';
-        s2 = '2. Keys and Access Cards';
+        s2 = isCommercial ? '2. Keys, Access Cards & Security Codes' : '2. Keys and Access Cards';
         s3 = '3. Identified Defects & Damages';
         s4 = '4. Photo & Video Evidence';
         s5 = '5. Additional Return Conditions';
-        s5Text = '5.1. All furniture and equipment under Annex No. 2 have been returned in full and in the same condition, accounting for normal wear and tear.';
+        s5Text = isCommercial
+          ? '5.1. All inventory and equipment under Annex No. 2 have been returned in full and in the same condition, accounting for normal wear and tear.'
+          : '5.1. All furniture and equipment under Annex No. 2 have been returned in full and in the same condition, accounting for normal wear and tear.';
         s6 = '6. Conclusion & Confirmation';
-        s6Text = isRet
-          ? 'Upon return, the Landlord confirms receipt of the Apartment in the condition described herein. No further claims may be made except for latent defects.'
-          : 'Upon handover, the Tenant confirms receipt of the Apartment in a usable condition subject to the defects recorded herein.';
-        keys = `Apartment door keys — <strong>${data.rules.keys_apartment || 2}</strong> pcs, building/elevator keys — <strong>${data.rules.keys_building || 2}</strong> pcs.`;
+        s6Text = isCommercial
+          ? (isRet
+            ? 'Upon return, the Lessor confirms receipt of the Premises in the condition described herein. No further claims may be made except for latent defects.'
+            : 'Upon handover, the Lessee confirms receipt of the Premises in a usable commercial condition subject to the defects recorded herein.')
+          : (isRet
+            ? 'Upon return, the Landlord confirms receipt of the Apartment in the condition described herein. No further claims may be made except for latent defects.'
+            : 'Upon handover, the Tenant confirms receipt of the Apartment in a usable condition subject to the defects recorded herein.');
+        keys = isCommercial
+          ? `Premises keys — <strong>${comm.keys_count || 4}</strong> pcs, electronic access cards/chips — <strong>${comm.access_chips || 6}</strong> pcs, alarm/access — <strong>${comm.alarm_access || 'fully transferred'}</strong>.`
+          : `Apartment door keys — <strong>${data.rules.keys_apartment || 2}</strong> pcs, building/elevator keys — <strong>${data.rules.keys_building || 2}</strong> pcs.`;
         noDef = 'No defects identified.';
         photoTxt = (data.handover.photos && data.handover.photos.length > 0)
           ? `Attached photos: ${data.handover.photos.length} item(s). Forms an integral part of this Act.`
           : 'No photos attached.';
       } else if (l === 'ru') {
-        aType = isRet ? 'Возврат квартиры Арендодателю' : 'Передача квартиры Арендатору';
-        title = 'Акт приема-передачи жилого помещения';
+        aType = isCommercial
+          ? (isRet ? 'Возврат коммерческого помещения Арендодателю' : 'Передача коммерческого помещения Арендатору')
+          : (isRet ? 'Возврат квартиры Арендодателю' : 'Передача квартиры Арендатору');
+        title = isCommercial ? 'Акт приема-передачи коммерческого помещения' : 'Акт приема-передачи жилого помещения';
         label = 'Приложение №1';
         aTypeLbl = 'Вид акта';
-        preamble = 'Стороны подтверждают, что при составлении настоящего Акта Квартира была совместно осмотрена, и указанное состояние соответствует фактическому.';
+        preamble = isCommercial
+          ? 'Стороны подтверждают, что при составлении настоящего Акта Коммерческое помещение было совместно осмотрено, и указанное состояние соответствует фактическому.'
+          : 'Стороны подтверждают, что при составлении настоящего Акта Квартира была совместно осмотрена, и указанное состояние соответствует фактическому.';
         s1 = '1. Показания счетчиков';
-        s2 = '2. Ключи и средства доступа';
+        s2 = isCommercial ? '2. Ключи, карты доступа и сигнализация' : '2. Ключи и средства доступа';
         s3 = '3. Выявленные дефекты и повреждения';
         s4 = '4. Фото- и видеофиксация';
         s5 = '5. Дополнительные условия возврата';
-        s5Text = '5.1. Имущество по Приложению №2 возвращено полностью в надлежащем состоянии с учетом естественного износа.';
+        s5Text = isCommercial
+          ? '5.1. Оборудование и инвентарь по Приложению №2 возвращены полностью в надлежащем состоянии с учетом естественного износа.'
+          : '5.1. Имущество по Приложению №2 возвращено полностью в надлежащем состоянии с учетом естественного износа.';
         s6 = '6. Заключение и подтверждение';
-        s6Text = isRet
-          ? 'При возврате Арендодатель подтверждает принятие Квартиры в указанном состоянии. За исключением скрытых дефектов, последующие претензии не принимаются.'
-          : 'При передаче Арендатор подтверждает принятие Квартиры в пригодном состоянии с учетом зафиксированных дефектов.';
-        keys = `Ключи от входной двери — <strong>${data.rules.keys_apartment || 2}</strong> шт, ключи от подъезда/лифта — <strong>${data.rules.keys_building || 2}</strong> шт.`;
+        s6Text = isCommercial
+          ? (isRet
+            ? 'При возврате Арендодатель подтверждает принятие Помещения в указанном состоянии. За исключением скрытых дефектов, последующие претензии не принимаются.'
+            : 'При передаче Арендатор подтверждает принятие Помещения в пригодном состоянии с учетом зафиксированных дефектов.')
+          : (isRet
+            ? 'При возврате Арендодатель подтверждает принятие Квартиры в указанном состоянии. За исключением скрытых дефектов, последующие претензии не принимаются.'
+            : 'При передаче Арендатор подтверждает принятие Квартиры в пригодном состоянии с учетом зафиксированных дефектов.');
+        keys = isCommercial
+          ? `Ключи от помещения — <strong>${comm.keys_count || 4}</strong> шт, карты/чипы доступа — <strong>${comm.access_chips || 6}</strong> шт, сигнализация — <strong>${comm.alarm_access || 'передана полностью'}</strong>.`
+          : `Ключи от входной двери — <strong>${data.rules.keys_apartment || 2}</strong> шт, ключи от подъезда/лифта — <strong>${data.rules.keys_building || 2}</strong> шт.`;
         noDef = 'Дефектов не обнаружено.';
         photoTxt = (data.handover.photos && data.handover.photos.length > 0)
           ? `Прилагаются фотографии — ${data.handover.photos.length} шт. Фотофиксация является неотъемлемой частью Акта.`
@@ -1007,32 +1213,46 @@ export class DocumentPreview {
       }
     };
 
+    const isCommercial = data.meta && data.meta.docType === 'commercial_lease';
+
     const getNotes = (l) => {
       if (l === 'en') {
         return {
           label: 'Annex No. 2',
-          title: 'Furniture & Equipment Inventory List',
-          heading: 'Notes',
-          n1: '1. Items listed herein are transferred for temporary use and shall be returned upon expiration or termination of the Agreement.',
-          n2: '2. Any unlisted item brought into the Apartment is deemed the Tenant\'s property unless otherwise agreed in writing.',
+          title: isCommercial ? 'Inventory and Equipment List' : 'Furniture & Equipment Inventory List',
+          heading: isCommercial ? 'Terms & Conditions' : 'Notes',
+          n1: isCommercial
+            ? '1. Inventory, fixtures, and technical equipment listed herein are transferred for temporary commercial use and shall be returned to the Lessor upon expiration or termination of the Agreement.'
+            : '1. Items listed herein are transferred for temporary use and shall be returned upon expiration or termination of the Agreement.',
+          n2: isCommercial
+            ? '2. The Lessee is fully responsible for the proper maintenance and operational safety of the equipment, accounting for normal wear and tear.'
+            : '2. Any unlisted item brought into the Apartment is deemed the Tenant\'s property unless otherwise agreed in writing.',
           empty: 'Inventory list is empty'
         };
       } else if (l === 'ru') {
         return {
           label: 'Приложение №2',
-          title: 'Опись мебели и техники',
-          heading: 'Примечания',
-          n1: '1. Указанное имущество передается во временное пользование и подлежит возврату при прекращении Договора.',
-          n2: '2. Не внесенное в опись имущество считается собственностью Арендатора, если не доказано иное.',
+          title: isCommercial ? 'Опись инвентаря и оборудования' : 'Опись мебели и техники',
+          heading: isCommercial ? 'Условия и примечания' : 'Примечания',
+          n1: isCommercial
+            ? '1. Указанный инвентарь и оборудование передаются во временное пользование и подлежат возврату Арендодателю при прекращении Договора.'
+            : '1. Указанное имущество передается во временное пользование и подлежит возврату при прекращении Договора.',
+          n2: isCommercial
+            ? '2. Арендатор несет ответственность за сохранность и надлежащую эксплуатацию оборудования с учетом естественного износа.'
+            : '2. Не внесенное в опись имущество считается собственностью Арендатора, если не доказано иное.',
           empty: 'Опись пуста'
         };
       } else {
         return {
           label: 'დანართი №2',
-          title: 'ავეჯისა და ტექნიკის ნუსხა',
-          heading: 'შენიშვნები',
-          n1: '1. ნუსხაში შეტანილი ნივთები გადაეცემა დამქირავებელს დროებით სარგებლობაში და ხელშეკრულების ვადის გასვლის ან შეწყვეტისას უბრუნდება გამქირავებელს.',
-          n2: '2. ნუსხაში არშეტანილი ნივთი დამქირავებლის საკუთრებად ითვლება, თუ გამქირავებელი წერილობით სხვა რამეს არ დაადასტურებს.',
+          title: isCommercial ? 'ინვენტარისა და აღჭურვილობის ნუსხა' : 'ავეჯისა და ტექნიკის ნუსხა',
+          heading: isCommercial ? 'შენიშვნები და ვალდებულებები' : 'შენიშვნები',
+          n1: isCommercial
+            ? '1. ნუსხაში შეტანილი ინვენტარი, ტექნიკური დანადგარები და აღჭურვილობა გადაეცემა მოიჯარეს დროებით სარგებლობაში და იჯარის შეწყვეტისას უბრუნდება მეიჯარეს.'
+            : '1. ნუსხაში შეტანილი ნივთები გადაეცემა დამქირავებელს დროებით სარგებლობაში და ხელშეკრულების ვადის გასვლის ან შეწყვეტისას უბრუნდება გამქირავებელს.',
+          n2: isCommercial
+            ? '2. მოიჯარე პასუხისმგებელია გადაცემული ინვენტარისა და აღჭურვილობის მოვლა-პატრონობასა და გამართულ ექსპლუატაციაზე, ბუნებრივი ცვეთის გათვალისწინებით.'
+            : '2. ნუსხაში არშეტანილი ნივთი დამქირავებლის საკუთრებად ითვლება, თუ გამქირავებელი წერილობით სხვა რამეს არ დაადასტურებს.',
           empty: 'ნუსხა ცარიელია'
         };
       }
@@ -1162,6 +1382,48 @@ export class DocumentPreview {
   // Annex 3: Occupants List
   buildAnnex3HTML(data, lang, isBilingual = false, l2 = null) {
     const dict1 = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const isCommercial = data.meta && data.meta.docType === 'commercial_lease';
+    const comm = data.commercial || {};
+
+    if (isCommercial) {
+      const gName = this.createPlaceholder(comm.guarantor_name || 'სანდრო კვარაცხელია', 'commercial.guarantor_name', 'თავდების სახელი', lang);
+      const gId = this.createPlaceholder(comm.guarantor_id || '01015055443', 'commercial.guarantor_id', 'პ/ნ ან ს/კ', lang);
+      const lessorName = comm.lessor_legal_form || comm.lessor_rep_name || data.landlord.name || '...';
+      const lesseeName = comm.lessee_legal_form || comm.lessee_rep_name || (data.tenants && data.tenants[0]?.name) || '...';
+
+      return `
+        <div class="doc-header-block annex-header">
+          <div class="annex-label">დანართი №3</div>
+          <h2 class="doc-title">სოლიდარული თავდებობის ხელშეკრულება</h2>
+          <div class="doc-meta-row">
+            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+            <div>${data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : ''}</div>
+          </div>
+        </div>
+        <div class="doc-parties-block">
+          <p class="clause-p">წინამდებარე დანართით, <strong>${gName}</strong> (პ/ნ ან ს/კ: ${gId}), შემდგომში <strong>„თავდები“</strong>, უპირობოდ და სოლიდარულად იღებს ვალდებულებას მეიჯარის (<strong>${lessorName}</strong>) წინაშე, რომ სრულად აგებს პასუხს მოიჯარის (<strong>${lesseeName}</strong>) მიერ ძირითადი ხელშეკრულებით ნაკისრი ყველა ფულადი და სხვა ვალდებულების ჯეროვან და დროულ შესრულებაზე.</p>
+        </div>
+        <div class="doc-section">
+          <h3 class="section-title">თავდებობის პირობები</h3>
+          <p class="clause-p"><span class="clause-num">1.</span> თავდებობა წარმოადგენს სოლიდარულ პასუხისმგებლობას. მეიჯარე უფლებამოსილია მოიჯარის მიერ ქირის, პირგასამტეხლოს, კომუნალური დავალიანების ან მიყენებული ზიანის გადაუხდელობის შემთხვევაში, თანხის გადახდა პირდაპირ მოსთხოვოს თავდებს მოიჯარისთვის წინასწარი იძულებითი აღსრულების მოთხოვნის გარეშე.</p>
+          <p class="clause-p"><span class="clause-num">2.</span> თავდებობა ძალაშია ძირითადი იჯარის ხელშეკრულების მოქმედების მთელი ვადის განმავლობაში და წყდება მოიჯარის მიერ ყველა ვალდებულების სრული დაფარვის მომენტიდან.</p>
+          <p class="clause-p"><span class="clause-num">3.</span> თავდები ადასტურებს, რომ სრულად გაეცნო ძირითადი ხელშეკრულების ყველა პირობას და ეთანხმება მათ.</p>
+        </div>
+        <div class="doc-signatures-container" style="margin-top: 30px;">
+          <div class="sig-box">
+            <div class="sig-title">თავდები</div>
+            <div class="sig-name"><strong>${comm.guarantor_name || '...'}</strong> (ID: ${comm.guarantor_id || '...'})</div>
+            <div class="sig-space"><div class="sig-line"></div></div>
+          </div>
+          <div class="sig-box">
+            <div class="sig-title">მეიჯარე</div>
+            <div class="sig-name"><strong>${lessorName}</strong></div>
+            <div class="sig-space">${data.landlord.signature ? `<img src="${data.landlord.signature}" class="sig-img" alt="Signature" />` : `<div class="sig-line"></div>`}</div>
+          </div>
+        </div>
+      `;
+    }
+
     const occupants = (data.occupants || []).filter(o => o.name && o.name.trim() !== '');
 
     const getTexts = (l) => {

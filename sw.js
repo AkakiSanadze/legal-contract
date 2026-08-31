@@ -1,4 +1,4 @@
-const CACHE_NAME = "legal-contract-cache-v7";
+const CACHE_NAME = "legal-contract-cache-v16";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -7,17 +7,6 @@ const ASSETS_TO_CACHE = [
   "./css/preview.css",
   "./css/responsive.css",
   "./js/bundle.js",
-  "./js/app.js",
-  "./js/i18n.js",
-  "./js/templates.js",
-  "./js/storage.js",
-  "./js/signature.js",
-  "./js/form.js",
-  "./js/preview.js",
-  "./js/pdf.js",
-  "./templates/rental-ka.json",
-  "./templates/rental-en.json",
-  "./templates/rental-ru.json",
   "./manifest.json",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -50,9 +39,37 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  // Network first for HTML, JS and CSS so updates are loaded immediately
+  if (
+    event.request.mode === 'navigate' ||
+    event.request.destination === 'script' ||
+    event.request.destination === 'style' ||
+    event.request.destination === 'document'
+  ) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache first for static assets (images, fonts)
   event.respondWith(
     caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
+      return response || fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+        }
+        return networkResponse;
+      });
     })
   );
 });

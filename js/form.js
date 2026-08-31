@@ -18,8 +18,29 @@ export class FormController {
     this.renderDynamicDefects();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
+    this.updateDocTypeVisibility();
     this.validateForm();
     this.updateFormProgress();
+  }
+
+  updateDocTypeVisibility() {
+    const isCommercial = this.state.meta && this.state.meta.docType === 'commercial_lease';
+    const resParties = document.getElementById('residential-parties-block');
+    const comParties = document.getElementById('commercial-parties-block');
+    if (resParties) resParties.classList.toggle('hidden', isCommercial);
+    if (comParties) comParties.classList.toggle('hidden', !isCommercial);
+
+    document.querySelectorAll('.commercial-only').forEach(el => {
+      el.classList.toggle('hidden', !isCommercial);
+    });
+    document.querySelectorAll('.residential-only').forEach(el => {
+      el.classList.toggle('hidden', isCommercial);
+    });
+
+    const docTypeSelect = document.getElementById('doctype-select');
+    if (docTypeSelect && docTypeSelect.value !== this.state.meta.docType) {
+      docTypeSelect.value = this.state.meta.docType || 'residential_lease';
+    }
   }
 
   initAccordions() {
@@ -53,14 +74,26 @@ export class FormController {
         let val = input.type === 'checkbox' ? input.checked : input.value;
         this.setDeepValue(this.state, path, val);
 
-        if (path === 'rent.amount') {
+        if (path === 'meta.docType') {
+          this.updateDocTypeVisibility();
+        } else if (path === 'annexes.include_annex_3') {
+          if (this.state.meta && this.state.meta.docType === 'commercial_lease') {
+            if (!this.state.commercial) this.state.commercial = {};
+            this.state.commercial.guarantor_enabled = Boolean(val);
+            document.querySelectorAll('[data-path="commercial.guarantor_enabled"]').forEach(g => { g.checked = Boolean(val); });
+          }
+        } else if (path === 'commercial.guarantor_enabled') {
+          if (!this.state.annexes) this.state.annexes = {};
+          this.state.annexes.include_annex_3 = Boolean(val);
+          document.querySelectorAll('[data-path="annexes.include_annex_3"]').forEach(a => { a.checked = Boolean(val); });
+        } else if (path === 'rent.amount') {
           this.syncRentAmounts(val);
         } else if (path === 'rent.guarantee_type') {
           this.updateGuaranteeVisibility();
           this.syncRentAmounts(val);
         } else if (path === 'term.start_date' || path === 'term.end_date') {
           this.calculateDatesAndDuration();
-    this.updateGuaranteeVisibility();
+          this.updateGuaranteeVisibility();
         }
 
         this.triggerChange();
@@ -69,6 +102,8 @@ export class FormController {
       input.addEventListener('input', handleUpdate);
       input.addEventListener('change', handleUpdate);
     });
+
+    // Note: doctype-select is handled exclusively by app.js switchDocType()
 
     // Add Tenant button
     const addTenantBtn = document.getElementById('add-tenant-btn');
@@ -333,20 +368,6 @@ export class FormController {
     });
   }
 
-  syncRentAmounts(val) {
-    if (!val) return;
-    this.state.rent.first_month_rent = val;
-    this.state.rent.last_month_rent = val;
-    this.state.rent.deposit_amount = val;
-
-    const firstInput = document.querySelector('[data-path="rent.first_month_rent"]');
-    const lastInput = document.querySelector('[data-path="rent.last_month_rent"]');
-    const depInput = document.querySelector('[data-path="rent.deposit_amount"]');
-    if (firstInput) firstInput.value = val;
-    if (lastInput) lastInput.value = val;
-    if (depInput) depInput.value = val;
-  }
-
   updateGuaranteeVisibility() {
     const type = this.state.rent.guarantee_type || 'first_last';
     const firstFld = document.getElementById('first-month-field');
@@ -391,6 +412,7 @@ export class FormController {
     this.renderDynamicDefects();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
+    this.updateDocTypeVisibility();
     this.validateForm();
     this.updateFormProgress();
   }
@@ -507,24 +529,49 @@ export class FormController {
   }
 
   updateFormProgress() {
-    const requiredChecks = [
-      Boolean((this.state.meta.city || '').trim()),
-      Boolean((this.state.meta.agreement_date || '').trim()),
-      Boolean((this.state.landlord.name || '').trim()),
-      Boolean((this.state.landlord.id || '').trim()),
-      Boolean((this.state.landlord.address || '').trim()),
-      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].name || '').trim()),
-      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].id || '').trim()),
-      Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].address || '').trim()),
-      Boolean((this.state.property.address || '').trim()),
-      Boolean((this.state.property.cadastral_code || '').trim()),
-      Boolean((this.state.property.area || '').trim()),
-      Boolean((this.state.property.rooms || '').trim()),
-      Boolean((this.state.rent.amount || '').trim()),
-      Boolean((this.state.rent.payment_day || '').trim()),
-      Boolean((this.state.term.start_date || '').trim()),
-      Boolean((this.state.term.end_date || '').trim())
-    ];
+    const isCommercial = this.state.meta && this.state.meta.docType === 'commercial_lease';
+    const comm = this.state.commercial || {};
+
+    let requiredChecks = [];
+    if (isCommercial) {
+      requiredChecks = [
+        Boolean((this.state.meta.city || '').trim()),
+        Boolean((this.state.meta.agreement_date || '').trim()),
+        Boolean((comm.lessor_legal_form || '').trim()),
+        Boolean((comm.lessor_id || '').trim()),
+        Boolean((comm.lessor_address || '').trim()),
+        Boolean((comm.lessee_legal_form || '').trim()),
+        Boolean((comm.lessee_id || '').trim()),
+        Boolean((comm.lessee_address || '').trim()),
+        Boolean((this.state.property.address || '').trim()),
+        Boolean((this.state.property.cadastral_code || '').trim()),
+        Boolean((this.state.property.area || '').trim()),
+        Boolean((comm.business_purpose || '').trim()),
+        Boolean((this.state.rent.amount || '').trim()),
+        Boolean((this.state.rent.payment_day || '').trim()),
+        Boolean((this.state.term.start_date || '').trim()),
+        Boolean((this.state.term.end_date || '').trim())
+      ];
+    } else {
+      requiredChecks = [
+        Boolean((this.state.meta.city || '').trim()),
+        Boolean((this.state.meta.agreement_date || '').trim()),
+        Boolean((this.state.landlord.name || '').trim()),
+        Boolean((this.state.landlord.id || '').trim()),
+        Boolean((this.state.landlord.address || '').trim()),
+        Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].name || '').trim()),
+        Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].id || '').trim()),
+        Boolean(this.state.tenants && this.state.tenants[0] && (this.state.tenants[0].address || '').trim()),
+        Boolean((this.state.property.address || '').trim()),
+        Boolean((this.state.property.cadastral_code || '').trim()),
+        Boolean((this.state.property.area || '').trim()),
+        Boolean((this.state.property.rooms || '').trim()),
+        Boolean((this.state.rent.amount || '').trim()),
+        Boolean((this.state.rent.payment_day || '').trim()),
+        Boolean((this.state.term.start_date || '').trim()),
+        Boolean((this.state.term.end_date || '').trim())
+      ];
+    }
 
     const filled = requiredChecks.filter(Boolean).length;
     const percent = Math.round((filled / requiredChecks.length) * 100);
