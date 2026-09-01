@@ -51,6 +51,7 @@
           <option value="residential_lease">🏠 საცხოვრებელი ბინა</option>
           <option value="commercial_lease">🏢 კომერციული ფართი</option>
           <option value="vehicle_sale">🚗 ავტომობილის ნასყიდობა</option>
+          <option value="employment_contract">💼 შრომითი ხელშეკრულება</option>
         </select>
       </div>
 
@@ -473,6 +474,88 @@
                 </div>
               </div>
             </div>
+          
+          <!-- Employment Parties Block -->
+          <div id="employment-parties-block" class="employment-only hidden">
+            <!-- Employer -->
+            <div class="dynamic-card mb-4">
+              <div class="dynamic-card-header">
+                <div class="card-tag landlord-tag">🏢 დამსაქმებელი (კომპანია / ორგანიზაცია)</div>
+                <h4>დამსაქმებლის რეკვიზიტები</h4>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="required">დამსაქმებლის დასახელება / სახელი</label>
+                  <input type="text" data-path="employer.name" placeholder="შპს „ინოვაციური ტექნოლოგიები“ ან გიორგი მაისურაძე" />
+                </div>
+                <div class="form-group">
+                  <label class="required">სამართლებრივი ფორმა</label>
+                  <input type="text" data-path="employer.legal_form" placeholder="შპს / სს / ინდ. მეწარმე / ფიზიკური პირი" />
+                </div>
+                <div class="form-group">
+                  <label class="required">საიდენტიფიკაციო კოდი / პ/ნ</label>
+                  <input type="text" data-path="employer.id" placeholder="405123456 ან 01024056789" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="required">იურიდიული / რეგისტრაციის მისამართი</label>
+                  <input type="text" data-path="employer.address" placeholder="ქ. თბილისი, ი. ჭავჭავაძის გამზ. №37მ" />
+                </div>
+                <div class="form-group">
+                  <label class="required">წარმომადგენლის თანამდებობა</label>
+                  <input type="text" data-path="employer.rep_title" placeholder="დირექტორი / გენერალური დირექტორი" />
+                </div>
+                <div class="form-group">
+                  <label class="required">წარმომადგენლის სახელი და გვარი</label>
+                  <input type="text" data-path="employer.rep_name" placeholder="გიორგი მაისურაძე" />
+                </div>
+                <div class="form-group">
+                  <label>ტელეფონი</label>
+                  <input type="tel" data-path="employer.phone" placeholder="+995 32 2 10 20 30" />
+                </div>
+                <div class="form-group">
+                  <label>ელფოსტა (შეტყობინებებისთვის)</label>
+                  <input type="email" data-path="employer.email" placeholder="hr@company.ge" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Employee -->
+            <div class="dynamic-card">
+              <div class="dynamic-card-header">
+                <div class="card-tag tenant-tag">👤 დასაქმებული (თანამშრომელი)</div>
+                <h4>დასაქმებულის რეკვიზიტები</h4>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="required">დასაქმებულის სახელი და გვარი</label>
+                  <input type="text" data-path="employee.name" placeholder="ნიკოლოზ ბერიძე" />
+                </div>
+                <div class="form-group">
+                  <label class="required">პირადი ნომერი (11 ციფრი)</label>
+                  <input type="text" data-path="employee.id" placeholder="01024098765" maxlength="11" />
+                </div>
+                <div class="form-group">
+                  <label class="required">ტელეფონი</label>
+                  <input type="tel" data-path="employee.phone" placeholder="+995 599 12 34 56" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="required">ფაქტობრივი / რეგისტრაციის მისამართი</label>
+                  <input type="text" data-path="employee.address" placeholder="ქ. თბილისი, ვაჟა-ფშაველას გამზ. №20, ბინა 45" />
+                </div>
+                <div class="form-group">
+                  <label class="required">ელფოსტა</label>
+                  <input type="email" data-path="employee.email" placeholder="employee@gmail.com" />
+                </div>
+                <div class="form-group">
+                  <label>მომსახურე ბანკი</label>
+                  <input type="text" data-path="employee.bank_name" placeholder="საქართველოს ბანკი / თიბისი ბანკი" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="required">საბანკო ანგარიში (IBAN — ხელფასისთვის)</label>
+                  <input type="text" data-path="employee.iban" placeholder="GE00BG0000000123456789" style="text-transform: uppercase;" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -639,6 +722,46 @@
           </div>
         </div>
       </div>
+
+      
+          <!-- Employment Position & Scope Block -->
+          <div id="employment-position-block" class="employment-only hidden">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="required">თანამდებობა / პოზიცია (Job Title)</label>
+                <input type="text" data-path="employment.position" placeholder="უფროსი პროგრამული ინჟინერი / გაყიდვების მენეჯერი" />
+              </div>
+              <div class="form-group">
+                <label class="required">სტრუქტურული ერთეული / დეპარტამენტი</label>
+                <input type="text" data-path="employment.department" placeholder="პროგრამული უზრუნველყოფის დეპარტამენტი" />
+              </div>
+              <div class="form-group">
+                <label class="required">უშუალო ხელმძღვანელის თანამდებობა</label>
+                <input type="text" data-path="employment.supervisor_title" placeholder="ტექნიკური დირექტორი (CTO) / განყოფილების უფროსი" />
+              </div>
+              <div class="form-group">
+                <label>უშუალო ხელმძღვანელის სახელი და გვარი</label>
+                <input type="text" data-path="employment.supervisor_name" placeholder="დავით კვარაცხელია" />
+              </div>
+              <div class="form-group">
+                <label class="required">სამუშაო ფორმატი</label>
+                <select data-path="employment.workplace_format" id="employment-workplace-format">
+                  <option value="office">🏢 საოფისე / ფიზიკური დასწრება</option>
+                  <option value="remote">💻 სრულად დისტანციური (Remote)</option>
+                  <option value="hybrid" selected>🔄 ჰიბრიდული (ოფისი + დისტანციური)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">სამუშაო ადგილი / მისამართი</label>
+                <input type="text" data-path="employment.workplace_address" placeholder="ქ. თბილისი, ი. ჭავჭავაძის გამზ. №37მ და დისტანციურად" />
+              </div>
+              <div class="form-group full-width">
+                <label class="required">ძირითადი ფუნქცია-მოვალეობების მოკლე აღწერა</label>
+                <textarea data-path="employment.job_duties" rows="3" placeholder="პროგრამული სისტემების არქიტექტურის შექმნა, კოდის წერა, ტესტირება და დეველოპერთა გუნდის მენტორობა"></textarea>
+                <span class="field-hint">დეტალური მოვალეობები გაიწერება დანართ №1-ში (სამუშაოს აღწერილობა)</span>
+              </div>
+            </div>
+          </div>
 
       <!-- 3. Rent, Payment & Guarantee Section -->
       <div class="accordion-item">
@@ -871,6 +994,65 @@
         </div>
       </div>
 
+      
+          <!-- Employment Salary & Taxes Block -->
+          <div id="employment-salary-block" class="employment-only hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">ყოველთვიური ხელფასი (შრომის ანაზღაურება)</label>
+                <input type="number" data-path="employment.salary" placeholder="4500" min="0" step="10" />
+              </div>
+              <div class="form-group">
+                <label class="required">ვალუტა</label>
+                <select data-path="employment.currency">
+                  <option value="GEL">ლარი (₾)</option>
+                  <option value="USD">აშშ დოლარი ($)</option>
+                  <option value="EUR">ევრო (€)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required">ხელფასის დაბეგვრის მოდელი</label>
+                <select data-path="employment.salary_type" id="employment-salary-type-select">
+                  <option value="gross">💼 დარიცხული (Gross — გადასახადების ჩათვლით)</option>
+                  <option value="net">💵 ხელზე ასაღები (Net — სუფთა თანხა)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required">ხელფასის გაცემის რიცხვი</label>
+                <select data-path="employment.salary_pay_day">
+                  <option value="1">თითოეული თვის 1 რიცხვამდე</option>
+                  <option value="5" selected>თითოეული თვის 5 რიცხვამდე</option>
+                  <option value="10">თითოეული თვის 10 რიცხვამდე</option>
+                  <option value="15">თითოეული თვის 15 რიცხვამდე</option>
+                  <option value="25">თითოეული თვის 25 რიცხვამდე</option>
+                  <option value="last_day">თვის ბოლო სამუშაო დღეს</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Gross/Net Explanatory Banner -->
+            <div id="salary-tax-info-banner" class="info-banner" style="margin-top: 12px; font-size: 0.85rem; padding: 10px; border-radius: 8px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); color: #1e40af;">
+              ℹ️ <strong>დაბეგვრის წესი:</strong> დამსაქმებელი მოქმედებს როგორც საგადასახადო აგენტი და ხელფასიდან კანონით დადგენილი წესით აკავებს და ბიუჯეტში გადარიცხავს საშემოსავლო გადასახადს (20%) და საპენსიო შენატანს (2%+2%).
+            </div>
+
+            <!-- Bonus Toggle -->
+            <div class="toggle-group full-width toggle-group-mt">
+              <div class="toggle-info">
+                <span class="toggle-label">დამატებითი ბონუსი / პრემია (KPI)</span>
+                <span class="toggle-hint">თუ ჩართულია, ხელშეკრულებაში დაემატება ბონუსის გაცემის პირობა</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="employment.bonus_enabled" id="employment-bonus-toggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="employment-bonus-block" class="form-group full-width mt-2">
+              <label>ბონუსის / პრემიის პირობები და პერიოდულობა</label>
+              <input type="text" data-path="employment.bonus_conditions" placeholder="კვარტალური ბონუსი კომპანიის მიზნებისა და ინდივიდუალური KPI მაჩვენებლების შესრულების მიხედვით" />
+            </div>
+          </div>
+
       <!-- 4. Term Section -->
       <div class="accordion-item">
         <div class="accordion-header">
@@ -1053,6 +1235,90 @@
           </div>
         </div>
       </div>
+
+      
+          <!-- Employment Term, Probation & Vacation Block -->
+          <div id="employment-term-block" class="employment-only hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">მუშაობის დაწყების თარიღი</label>
+                <input type="date" data-path="employment.start_date" />
+              </div>
+              <div class="form-group">
+                <label class="required">ხელშეკრულების ვადიანობა</label>
+                <select data-path="employment.term_type" id="employment-term-type-select">
+                  <option value="indefinite" selected>♾️ განუსაზღვრელი ვადით (უვადო — ძირითადი წესი)</option>
+                  <option value="fixed_term">📅 განსაზღვრული ვადით (კანონისმიერი საფუძვლით)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Fixed-term fields -->
+            <div id="employment-fixed-term-block" class="hidden toggle-group-mt-sm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="required">ვადის გასვლის თარიღი</label>
+                  <input type="date" data-path="employment.end_date" />
+                </div>
+                <div class="form-group">
+                  <label class="required">განსაზღვრული ვადის საფუძველი (შრომის კოდექსი მუხ. 12/13)</label>
+                  <select data-path="employment.fixed_term_reason">
+                    <option value="კონკრეტული პროექტის / სამუშაოს შესრულების ხანგრძლივობა">კონკრეტული პროექტის / სამუშაოს ხანგრძლივობა</option>
+                    <option value="სეზონური სამუშაოს შესრულება">სეზონური სამუშაოს შესრულება</option>
+                    <option value="დროებით არმყოფი დასაქმებულის ჩანაცვლება">დროებით არმყოფი თანამშრომლის ჩანაცვლება</option>
+                    <option value="სამუშაოს მოცულობის დროებითი გაზრდა">სამუშაოს მოცულობის დროებითი გაზრდა</option>
+                    <option value="სტაჟირება / პროფესიული მომზადება">სტაჟირება / პროფესიული მომზადება</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Probation toggle -->
+            <div class="toggle-group full-width toggle-group-mt">
+              <div class="toggle-info">
+                <span class="toggle-label">გამოსაცდელი ვადა (Probation Period)</span>
+                <span class="toggle-hint">მაქსიმუმ 6 თვე; ანაზღაურებადია; შეწყვეტა 3-დღიანი წერილობითი შეტყობინებით</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="employment.probation_enabled" id="employment-probation-toggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="employment-probation-months-block" class="form-group mt-2">
+              <label class="required">გამოსაცდელი ვადის ხანგრძლივობა</label>
+              <select data-path="employment.probation_months">
+                <option value="1">1 თვე</option>
+                <option value="2">2 თვე</option>
+                <option value="3" selected>3 თვე (სტანდარტული)</option>
+                <option value="6">6 თვე (კანონით დაშვებული მაქსიმუმი)</option>
+              </select>
+            </div>
+
+            <!-- Vacations -->
+            <h4 class="sub-heading sub-heading-mt">🏖️ შვებულების გარანტიები და კონფიდენციალურობა</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">ანაზღაურებადი შვებულება (სამუშაო დღე წელიწადში)</label>
+                <input type="number" data-path="employment.paid_vacation_days" value="24" min="24" />
+                <span class="field-hint">შრომის კოდექსის მინიმუმია 24 სამუშაო დღე</span>
+              </div>
+              <div class="form-group">
+                <label class="required">არაანაზღაურებადი შვებულება (კალენდარული დღე)</label>
+                <input type="number" data-path="employment.unpaid_vacation_days" value="15" min="15" />
+                <span class="field-hint">შრომის კოდექსის მინიმუმია 15 კალენდარული დღე</span>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">კონფიდენციალურობის დაცვის ვადა შეწყვეტის შემდეგ (წლები)</label>
+                <select data-path="employment.confidentiality_duration">
+                  <option value="1">1 წელი</option>
+                  <option value="2">2 წელი</option>
+                  <option value="3" selected>3 წელი (რეკომენდებული)</option>
+                  <option value="5">5 წელი</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
       <!-- 5. Permitted Occupants (Residential only) -->
       <div class="accordion-item residential-only">
@@ -1579,6 +1845,119 @@
       </div>
 
       <!-- Vehicle Annex 3: Installments Schedule / POA / Guarantor -->
+      
+      <!-- Employment Annex 1: Job Description -->
+      <div class="accordion-item employment-only hidden" id="employment-annex1-accordion">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">📋</span>
+            <span>დანართი №1: სამუშაოს აღწერილობა და მოვალეობები</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-label">დანართი №1-ის ჩართვა დოკუმენტში</span>
+              <span class="toggle-hint">განსაზღვრავს თანამშრომლის დეტალურ ფუნქცია-მოვალეობებს</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-path="annexes.include_annex_1" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="form-group full-width mt-3">
+            <label class="required">დეტალური ფუნქცია-მოვალეობები და პასუხისმგებლობის სფეროები</label>
+            <textarea data-path="employment.job_duties" rows="5" placeholder="1. კომპანიის ძირითადი პროგრამული პროდუქტების არქიტექტურის შექმნა და კოდის წერა;
+2. კოდის რევიუ და ტესტირების პროცესის უზრუნველყოფა;
+3. უმცროსი დეველოპერების მენტორობა და ტექნიკური მხარდაჭერა;
+4. ტექნიკურ დირექტორთან რეგულარული რეპორტინგი."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employment Annex 2: Equipment Handover -->
+      <div class="accordion-item employment-only hidden" id="employment-annex2-accordion">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">💻</span>
+            <span>დანართი №2: მატერიალური ფასეულობებისა და ინვენტარის მიღება-ჩაბარება</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-label">დანართი №2-ის ჩართვა დოკუმენტში</span>
+              <span class="toggle-hint">დამსაქმებლის მიერ თანამშრომლისთვის გადაცემული ტექნიკის აღრიცხვა (ლეპტოპი, ტელეფონი, საშვი)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-path="annexes.include_annex_2" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="table-responsive-wrapper mt-3">
+            <table class="inventory-admin-table" id="employment-equipment-table">
+              <thead>
+                <tr>
+                  <th>ინვენტარის / ტექნიკის დასახელება</th>
+                  <th>სერიული / საიდენტიფიკაციო №</th>
+                  <th>მდგომარეობა</th>
+                  <th>შენიშვნა</th>
+                  <th>მოქმედება</th>
+                </tr>
+              </thead>
+              <tbody id="employment-equipment-tbody">
+                <!-- Dynamically filled by form.js -->
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="btn-add-employment-equipment" class="btn-secondary-add mt-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            + ახალი ტექნიკის / ინვენტარის დამატება
+          </button>
+        </div>
+      </div>
+
+      <!-- Employment Annex 3: NDA & Confidentiality -->
+      <div class="accordion-item employment-only hidden" id="employment-annex3-accordion">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">🔒</span>
+            <span>დანართი №3: კონფიდენციალურობისა და მონაცემთა დაცვის შეთანხმება (NDA)</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-label">დანართი №3-ის ჩართვა დოკუმენტში (NDA)</span>
+              <span class="toggle-hint">კომერციული საიდუმლოების, კლიენტთა ბაზებისა და პერსონალურ მონაცემთა დაცვა</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-path="annexes.include_annex_3" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="info-banner mt-3" style="font-size: 0.85rem; padding: 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); color: #065f46;">
+            🔒 <strong>დაცული ინფორმაციის სფერო:</strong> კომპანიის კოდის ბაზა, სერვერების პაროლები, მომხმარებელთა პერსონალური მონაცემები, ფინანსური მაჩვენებლები, ბიზნეს-სტრატეგია და კლიენტთა სიები.
+          </div>
+        </div>
+      </div>
+
       <div class="accordion-item vehicle-only hidden" id="vehicle-annex3-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">

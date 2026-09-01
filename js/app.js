@@ -13,6 +13,7 @@ import {
   DEFAULT_FORM_DATA, 
   DEFAULT_RESIDENTIAL_DATA,
   DEFAULT_COMMERCIAL_DATA,
+  DEFAULT_EMPLOYMENT_DATA,
   DEFAULT_VEHICLE_DATA,
   EMPTY_FORM_DATA, 
   getEmptyFormData, 
@@ -401,6 +402,7 @@ class App {
   switchDocType(newType) {
     const isCommercial = newType === 'commercial_lease';
     const isVehicle = newType === 'vehicle_sale';
+    const isEmployment = newType === 'employment_contract';
     const allDrafts = DraftsManager.listDrafts();
     
     // Look for the most recently updated draft of the requested type
@@ -410,16 +412,16 @@ class App {
     
     if (targetDraft) {
       DraftsManager.setActiveDraftId(targetDraft.id);
-      const baseData = isVehicle
-        ? DEFAULT_VEHICLE_DATA
-        : (isCommercial ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA);
+      const baseData = isEmployment
+        ? DEFAULT_EMPLOYMENT_DATA
+        : (isVehicle ? DEFAULT_VEHICLE_DATA : (isCommercial ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA));
       this.state = deepMerge(baseData, targetDraft.data);
       this.state.meta.docType = newType;
     } else {
       // If user doesn't have ANY draft of this type, create one
-      const newName = isVehicle
-        ? 'Toyota RAV4 (ავტონასყიდობა)'
-        : (isCommercial ? 'ვაკის კომერციული ფართი' : 'ვაკის ბინა (საცხოვრებელი)');
+      const newName = isEmployment
+        ? 'უფროსი დეველოპერი (შრომითი)'
+        : (isVehicle ? 'Toyota RAV4 (ავტონასყიდობა)' : (isCommercial ? 'ვაკის კომერციული ფართი' : 'ვაკის ბინა (საცხოვრებელი)'));
       targetDraft = DraftsManager.createNewDraft(newName, newType);
       this.state = targetDraft.data;
       this.state.meta.docType = newType;
@@ -436,26 +438,31 @@ class App {
     this.renderPhotoThumbnails();
     this.initDraftsDropdown();
 
-    const msg = isVehicle
-      ? '🚗 ჩაიტვირთა ავტომობილის ნასყიდობის ხელშეკრულება'
-      : (isCommercial
-          ? '🏢 ჩაიტვირთა კომერციული ფართის იჯარის ხელშეკრულება და ველები'
-          : '🏠 ჩაიტვირთა საცხოვრებელი ბინის ქირავნობის ხელშეკრულება');
+    const msg = isEmployment
+      ? '💼 ჩაიტვირთა შრომითი ხელშეკრულება და დანართები'
+      : (isVehicle
+          ? '🚗 ჩაიტვირთა ავტომობილის ნასყიდობის ხელშეკრულება'
+          : (isCommercial
+              ? '🏢 ჩაიტვირთა კომერციული ფართის იჯარის ხელშეკრულება და ველები'
+              : '🏠 ჩაიტვირთა საცხოვრებელი ბინის ქირავნობის ხელშეკრულება'));
     this.showToast(msg);
   }
 
   updateDocTypeUI(docType) {
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
+    const isEmployment = docType === 'employment_contract';
 
     // Update Header Subtitle
     const subtitleEl = document.querySelector('[data-i18n="app.subtitle"]');
     if (subtitleEl) {
-      subtitleEl.textContent = isVehicle
-        ? 'ავტომობილის ნასყიდობის ხელშეკრულება და დანართები'
-        : (isCommercial
-            ? 'კომერციული ფართის იჯარის ხელშეკრულება და დანართები'
-            : 'საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები');
+      subtitleEl.textContent = isEmployment
+        ? 'შრომითი ხელშეკრულება (საქართველოს შრომის კოდექსი) და დანართები'
+        : (isVehicle
+            ? 'ავტომობილის ნასყიდობის ხელშეკრულება და დანართები'
+            : (isCommercial
+                ? 'კომერციული ფართის იჯარის ხელშეკრულება და დანართები'
+                : 'საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები'));
     }
 
     // Update Doctype Dropdown value
@@ -518,7 +525,14 @@ class App {
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
 
-    if (isVehicle) {
+    if (docType === 'employment_contract') {
+      banner.innerHTML = `
+        <span class="preset-label">სწრაფი შაბლონები:</span>
+        <button type="button" class="btn-preset" data-preset="employment_tech">💻 IT დეველოპერი / ინჟინერი (Hybrid)</button>
+        <button type="button" class="btn-preset" data-preset="employment_sales">📈 გაყიდვების მენეჯერი (Net + KPI)</button>
+        <button type="button" class="btn-preset" data-preset="employment_fixed">📅 1-წლიანი განსაზღვრული ვადა</button>
+      `;
+    } else if (isVehicle) {
       banner.innerHTML = `
         <span class="preset-label">სწრაფი შაბლონები:</span>
         <button type="button" class="btn-preset" data-preset="vehicle_standard">🚗 სტანდარტული (სრული გადახდა)</button>
@@ -584,9 +598,10 @@ class App {
     drafts.forEach(d => {
       const opt = document.createElement('option');
       opt.value = d.id;
+      const isEmp = d.docType === 'employment_contract' || (d.data && d.data.meta && d.data.meta.docType === 'employment_contract');
       const isVeh = d.docType === 'vehicle_sale' || (d.data && d.data.meta && d.data.meta.docType === 'vehicle_sale');
       const isComm = d.docType === 'commercial_lease' || (d.data && d.data.meta && d.data.meta.docType === 'commercial_lease');
-      const icon = isVeh ? '🚗' : (isComm ? '🏢' : '🏠');
+      const icon = isEmp ? '💼' : (isVeh ? '🚗' : (isComm ? '🏢' : '🏠'));
       opt.textContent = `${icon} ${d.name}`;
       if (d.id === activeId) opt.selected = true;
       draftsSelect.appendChild(opt);
@@ -598,11 +613,12 @@ class App {
       const selected = allDrafts.find(d => d.id === targetId);
       if (selected) {
         DraftsManager.setActiveDraftId(targetId);
+        const isEmp = selected.docType === 'employment_contract' || (selected.data && selected.data.meta && selected.data.meta.docType === 'employment_contract');
         const isVeh = selected.docType === 'vehicle_sale' || (selected.data && selected.data.meta && selected.data.meta.docType === 'vehicle_sale');
         const isComm = selected.docType === 'commercial_lease' || (selected.data && selected.data.meta && selected.data.meta.docType === 'commercial_lease');
-        const baseModel = isVeh ? DEFAULT_VEHICLE_DATA : (isComm ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA);
+        const baseModel = isEmp ? DEFAULT_EMPLOYMENT_DATA : (isVeh ? DEFAULT_VEHICLE_DATA : (isComm ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA));
         this.state = deepMerge(baseModel, selected.data);
-        this.state.meta.docType = isVeh ? 'vehicle_sale' : (isComm ? 'commercial_lease' : 'residential_lease');
+        this.state.meta.docType = isEmp ? 'employment_contract' : (isVeh ? 'vehicle_sale' : (isComm ? 'commercial_lease' : 'residential_lease'));
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
@@ -618,19 +634,23 @@ class App {
     if (btnNewDraft) {
       btnNewDraft.onclick = () => {
         const currentDocType = this.state.meta?.docType || 'residential_lease';
-        const defaultName = currentDocType === 'vehicle_sale'
-          ? `ავტონასყიდობა #${drafts.length + 1}`
-          : (currentDocType === 'commercial_lease' 
-              ? `კომერციული იჯარა #${drafts.length + 1}` 
-              : `საცხოვრებელი ბინა #${drafts.length + 1}`);
+        const defaultName = currentDocType === 'employment_contract'
+          ? `შრომითი ხელშეკრულება #${drafts.length + 1}`
+          : (currentDocType === 'vehicle_sale'
+              ? `ავტონასყიდობა #${drafts.length + 1}`
+              : (currentDocType === 'commercial_lease' 
+                  ? `კომერციული იჯარა #${drafts.length + 1}` 
+                  : `საცხოვრებელი ბინა #${drafts.length + 1}`));
         const name = prompt('შეიყვანეთ ახალი ხელშეკრულების სახელი:', defaultName);
         if (!name) return;
         const newD = DraftsManager.createNewDraft(name, currentDocType);
-        this.state = currentDocType === 'vehicle_sale'
-          ? JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA))
-          : (currentDocType === 'commercial_lease'
-              ? JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
-              : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA)));
+        this.state = currentDocType === 'employment_contract'
+          ? JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA))
+          : (currentDocType === 'vehicle_sale'
+              ? JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA))
+              : (currentDocType === 'commercial_lease'
+                  ? JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
+                  : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA))));
           
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
@@ -679,12 +699,39 @@ class App {
     const docType = this.state.meta && this.state.meta.docType;
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
+    const isEmployment = docType === 'employment_contract';
     const comm = this.state.commercial || {};
     const veh = this.state.vehicle || {};
     const seller = this.state.seller || {};
     const buyer = this.state.buyer || {};
+    const er = this.state.employer || {};
+    const ee = this.state.employee || {};
 
-    if (isVehicle) {
+    if (isEmployment) {
+      // Employer box
+      const erBox = document.createElement('div');
+      erBox.className = 'sig-card';
+      const erName = er.name || 'დამსაქმებელი';
+      erBox.innerHTML = `
+        <h4>დამსაქმებლის ხელმოწერა (${erName})</h4>
+        <div class="sig-status">${er.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
+        <button type="button" class="btn-secondary" id="btn-sign-employer">${dict['sig.open_pad']}</button>
+      `;
+      erBox.querySelector('#btn-sign-employer').addEventListener('click', () => this.openSignatureModal('employer'));
+      container.appendChild(erBox);
+
+      // Employee box
+      const eeBox = document.createElement('div');
+      eeBox.className = 'sig-card';
+      const eeName = ee.name || 'დასაქმებული';
+      eeBox.innerHTML = `
+        <h4>დასაქმებულის ხელმოწერა (${eeName})</h4>
+        <div class="sig-status">${ee.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
+        <button type="button" class="btn-secondary" id="btn-sign-employee">${dict['sig.open_pad']}</button>
+      `;
+      eeBox.querySelector('#btn-sign-employee').addEventListener('click', () => this.openSignatureModal('employee'));
+      container.appendChild(eeBox);
+    } else if (isVehicle) {
       // Seller box
       const sBox = document.createElement('div');
       sBox.className = 'sig-card';

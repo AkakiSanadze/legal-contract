@@ -1847,10 +1847,768 @@ export const VEHICLE_TEMPLATES = {
   }
 };
 
+
+export const EMPLOYMENT_TEMPLATES = {
+  ka: {
+    "meta": {
+      "title": "შრომითი ხელშეკრულება",
+      "language": "ka",
+      "jurisdiction": "საქართველო (შრომის კოდექსი)",
+      "annex1_title": "დანართი №1 — სამუშაოს აღწერილობა და მოვალეობები",
+      "annex2_title": "დანართი №2 — მატერიალურ ფასეულობათა და ინვენტარის მიღება-ჩაბარების აქტი",
+      "annex3_title": "დანართი №3 — კონფიდენციალურობისა და პერსონალურ მონაცემთა დაცვის შეთანხმება"
+    },
+    "sections": [
+      {
+        "id": "header",
+        "type": "employment_header"
+      },
+      {
+        "id": "parties",
+        "type": "employment_parties"
+      },
+      {
+        "id": "section_1",
+        "type": "section",
+        "title": "1. ხელშეკრულების საგანი, თანამდებობა და სამუშაო ადგილი",
+        "clauses": [
+          {
+            "id": "1.1",
+            "text": "დამსაქმებელი ასაქმებს, ხოლო დასაქმებული იღებს ვალდებულებას კეთილსინდისიერად შეასრულოს შრომითი ფუნქციები თანამდებობაზე: {{position}} (სტრუქტურული ერთეული / დეპარტამენტი: {{department}})."
+          },
+          {
+            "id": "1.2",
+            "text": "დასაქმებულის ძირითადი ფუნქცია-მოვალეობები, საკვალიფიკაციო მოთხოვნები და პასუხისმგებლობის სფერო დეტალურად განისაზღვრება ამ ხელშეკრულების დანართი №1-ით (სამუშაოს აღწერილობა), რომელიც წარმოადგენს ხელშეკრულების განუყოფელ ნაწილს."
+          },
+          {
+            "id": "1.3",
+            "text": "სამუშაო ადგილი და ფორმატი: {{workplace_desc}} (მისამართი: {{workplace_address}}). დამსაქმებელი უფლებამოსილია საწარმოო აუცილებლობის შემთხვევაში დასაქმებულს დააკისროს სამსახურებრივი მივლინება საქართველოს ფარგლებში ან მის გარეთ კანონმდებლობით დადგენილი წესით."
+          },
+          {
+            "id": "1.4",
+            "text": "დასაქმებული უშუალოდ ექვემდებარება: {{supervisor_title}} ({{supervisor_name}})."
+          }
+        ]
+      },
+      {
+        "id": "section_2",
+        "type": "section",
+        "title": "2. ხელშეკრულების ვადა და გამოსაცდელი ვადა",
+        "clauses": [
+          {
+            "id": "2.1",
+            "text": "ხელშეკრულება ძალაში შედის მხარეთა მიერ ხელმოწერის დღიდან. დასაქმებულის მიერ სამუშაოს ფაქტობრივად დაწყების თარიღია: {{employment_start_date}}."
+          },
+          {
+            "id": "2.2",
+            "text": "ხელშეკრულების ვადიანობა: {{term_type_desc}}."
+          },
+          {
+            "id": "2.3",
+            "condition": "employment.is_fixed_term",
+            "text": "ხელშეკრულების განსაზღვრული ვადით დადების საფუძველია: {{fixed_term_reason}} (საქართველოს შრომის კოდექსის მე-12 და მე-13 მუხლების შესაბამისად)."
+          },
+          {
+            "id": "2.4",
+            "text": "{{probation_clause}}"
+          }
+        ]
+      },
+      {
+        "id": "section_3",
+        "type": "section",
+        "title": "3. სამუშაო დრო, შესვენება და ზეგანაკვეთური სამუშაო",
+        "clauses": [
+          {
+            "id": "3.1",
+            "text": "სამუშაო დროის ხანგრძლივობა წარმოადგენს ნორმირებულ სამუშაო დროს და შეადგენს კვირაში {{work_hours_per_week}} საათს ({{work_days_per_week}}-დღიანი სამუშაო კვირა)."
+          },
+          {
+            "id": "3.2",
+            "text": "ყოველდღიური სამუშაო განრიგი: {{work_hours_daily}}, შესვენების დრო: {{break_duration}}. შესვენების დრო არ შედის სამუშაო დროის ხანგრძლივობაში."
+          },
+          {
+            "id": "3.3",
+            "text": "დასვენების დღეებია: {{rest_days_desc}}, აგრეთვე საქართველოს ორგანული კანონით „საქართველოს შრომის კოდექსით“ განსაზღვრული ოფიციალური უქმე დღეები."
+          },
+          {
+            "id": "3.4",
+            "text": "ზეგანაკვეთურ სამუშაოდ მიიჩნევა მხარეთა შეთანხმებით დასაქმებულის მიერ სამუშაოს შესრულება დროის იმ მონაკვეთში, რომლის ხანგრძლივობა აღემატება ნორმირებულ სამუშაო დროს. ზეგანაკვეთური სამუშაო ანაზღაურდება შრომის საათობრივი განაკვეთის გაზრდილი ოდენობით (არანაკლებ +30%-ის დანამატით) ან მხარეთა შეთანხმებით კომპენსირდება დამატებითი პროპორციული დასვენების დროით."
+          }
+        ]
+      },
+      {
+        "id": "section_4",
+        "type": "section",
+        "title": "4. შრომის ანაზღაურება, გადახდის წესი და გადასახადები",
+        "clauses": [
+          {
+            "id": "4.1",
+            "text": "დასაქმებულის შრომის ყოველთვიური ანაზღაურება (ხელფასი) შეადგენს {{salary_amount}} {{currency}} (სიტყვიერად: {{salary_amount_words}})."
+          },
+          {
+            "id": "4.2",
+            "text": "ხელფასის დაბეგვრისა და დარიცხვის რეჟიმი: {{salary_tax_desc}}."
+          },
+          {
+            "id": "4.3",
+            "condition": "employment.is_foreign_currency",
+            "text": "ანგარიშსწორება წარმოებს ეროვნულ ვალუტაში (ლარში), გადახდის დღეს საქართველოს ეროვნული ბანკის ოფიციალური გაცვლითი კურსით. ვალდებულების ოდენობა განისაზღვრება {{currency}}-ში, ხოლო ჩარიცხვა სრულდება ლარში."
+          },
+          {
+            "id": "4.4",
+            "text": "ხელფასის გაცემა წარმოებს თვეში ერთხელ, არაუგვიანეს საანგარიშო თვის მომდევნო თვის {{salary_pay_day}} რიცხვამდე, უნაღდო ანგარიშსწორებით, დასაქმებულის საბანკო ანგარიშზე (IBAN: {{employee_iban}}, ბანკი: {{employee_bank}})."
+          },
+          {
+            "id": "4.5",
+            "condition": "employment.bonus_enabled",
+            "text": "დამსაქმებელი უფლებამოსილია დასაქმებულზე გასცეს დამატებითი ბონუსი / პრემია მიღწეული შედეგებისა და KPI მაჩვენებლების შესაბამისად: {{bonus_conditions}}."
+          }
+        ]
+      },
+      {
+        "id": "section_5",
+        "type": "section",
+        "title": "5. შვებულება და დასვენების გარანტიები",
+        "clauses": [
+          {
+            "id": "5.1",
+            "text": "დასაქმებულს ეძლევა ანაზღაურებადი შვებულება წელიწადში არანაკლებ {{paid_vacation_days}} (ოცდაოთხი) სამუშაო დღის ოდენობით. შვებულების მოთხოვნის უფლება დასაქმებულს წარმოეშობა მუშაობის დაწყებიდან 11 (თერთმეტი) თვის შემდეგ, მხარეთა შეთანხმებით კი — ამ ვადამდეც."
+          },
+          {
+            "id": "5.2",
+            "text": "დასაქმებულს უფლება აქვს ისარგებლოს ანაზღაურების გარეშე შვებულებით წელიწადში არანაკლებ {{unpaid_vacation_days}} (თხუთმეტი) კალენდარული დღის ოდენობით."
+          },
+          {
+            "id": "5.3",
+            "text": "დროებითი შრომისუუნარობის (ბიულეტენის), ორსულობის, მშობიარობისა და ბავშვის მოვლის გამო შვებულების გაცემა და ანაზღაურება რეგულირდება საქართველოს მოქმედი კანონმდებლობით."
+          }
+        ]
+      },
+      {
+        "id": "section_6",
+        "type": "section",
+        "title": "6. მხარეთა უფლებები და მოვალეობები",
+        "clauses": [
+          {
+            "id": "6.1",
+            "text": "დამსაქმებელი ვალდებულია: ა) შეუქმნას დასაქმებულს შრომის უსაფრთხო და ჯანსაღი პირობები; ბ) დროულად და სრულად გასცეს შრომის ანაზღაურება; გ) უზრუნველყოს დასაქმებული სამუშაოს შესასრულებლად აუცილებელი ტექნიკითა და რესურსებით; დ) დაიცვას დასაქმებულის პერსონალური მონაცემები."
+          },
+          {
+            "id": "6.2",
+            "text": "დასაქმებული ვალდებულია: ა) პირადად და კეთილსინდისიერად შეასრულოს მასზე დაკისრებული მოვალეობები; ბ) დაიცვას შრომის დისციპლინა, შინაგანაწესი და შრომის უსაფრთხოების წესები; გ) გაუფრთხილდეს დამსაქმებლის ქონებასა და საქმიან რეპუტაციას; დ) დაუყოვნებლივ აცნობოს ხელმძღვანელს ნებისმიერი გარემოების შესახებ, რამაც შეიძლება ზიანი მიაყენოს დამსაქმებელს."
+          }
+        ]
+      },
+      {
+        "id": "section_7",
+        "type": "section",
+        "title": "7. შრომის უსაფრთხოება და ჯანმრთელობის დაცვა",
+        "clauses": [
+          {
+            "id": "7.1",
+            "text": "დამსაქმებელი პასუხისმგებელია სამუშაო ადგილზე „შრომის უსაფრთხოების შესახებ“ საქართველოს ორგანული კანონით დადგენილი ნორმების სრულ დაცვაზე."
+          },
+          {
+            "id": "7.2",
+            "text": "დასაქმებული ვალდებულია გაიაროს შრომის უსაფრთხოების შესაბამისი ინსტრუქტაჟი და მკაცრად დაიცვას დადგენილი უსაფრთხოების წესები."
+          }
+        ]
+      },
+      {
+        "id": "section_8",
+        "type": "section",
+        "title": "8. კონფიდენციალურობა და პერსონალურ მონაცემთა დაცვა",
+        "clauses": [
+          {
+            "id": "8.1",
+            "text": "დასაქმებული იღებს ვალდებულებას, როგორც ხელშეკრულების მოქმედების პერიოდში, ისე მისი შეწყვეტის შემდეგ {{confidentiality_duration}} წლის განმავლობაში არ გაამჟღავნოს და მესამე პირებს არ გადასცეს დამსაქმებლის კომერციული, ფინანსური, ტექნიკური ან სხვა კონფიდენციალური ინფორმაცია."
+          },
+          {
+            "id": "8.2",
+            "text": "კონფიდენციალურობისა და პერსონალურ მონაცემთა დაცვის დეტალური წესები და სანქციები რეგულირდება ამ ხელშეკრულების დანართი №3-ით."
+          }
+        ]
+      },
+      {
+        "id": "section_9",
+        "type": "section",
+        "title": "9. ინტელექტუალური საკუთრება (სამსახურებრივი ნაწარმოები)",
+        "clauses": [
+          {
+            "id": "9.1",
+            "text": "ნებისმიერი ინტელექტუალური საკუთრების ობიექტი (საავტორო უფლებები, პროგრამული კოდი, დიზაინი, ტექსტები, სავაჭრო ნიშნები, გამოგონებები, მონაცემთა ბაზები), რომელიც შექმნილია დასაქმებულის მიერ სამსახურებრივი მოვალეობის შესრულებისას (სამსახურებრივი ნაწარმოები), შექმნის მომენტიდან სრულად და ექსკლუზიურად გადადის დამსაქმებლის საკუთრებაში დამატებითი საზღაურის გარეშე."
+          }
+        ]
+      },
+      {
+        "id": "section_10",
+        "type": "section",
+        "title": "10. მატერიალური პასუხისმგებლობა და ინვენტარის დაბრუნება",
+        "clauses": [
+          {
+            "id": "10.1",
+            "text": "დამსაქმებლის მიერ დასაქმებულზე გადაცემული ტექნიკური აღჭურვილობა, კომპიუტერული ტექნიკა, მობილური მოწყობილობები და სხვა ინვენტარი ფიქსირდება დანართ №2-ში (მიღება-ჩაბარების აქტი)."
+          },
+          {
+            "id": "10.2",
+            "text": "დასაქმებული პასუხისმგებელია მისთვის გადაცემული ქონების შენახვაზე და შრომითი ურთიერთობის შეწყვეტისას ვალდებულია სრულად და გამართულ მდგომარეობაში დაუბრუნოს დამსაქმებელს აღნიშნული ქონება."
+          }
+        ]
+      },
+      {
+        "id": "section_11",
+        "type": "section",
+        "title": "11. ხელშეკრულების შეწყვეტა და კომპენსაცია",
+        "clauses": [
+          {
+            "id": "11.1",
+            "text": "ხელშეკრულების შეწყვეტის საფუძვლები განისაზღვრება საქართველოს ორგანული კანონის „საქართველოს შრომის კოდექსის“ 37-ე მუხლის შესაბამისად."
+          },
+          {
+            "id": "11.2",
+            "text": "დამსაქმებლის ინიციატივით ხელშეკრულების შეწყვეტისას (შრომის კოდექსის 38-ე მუხლი) დამსაქმებელი აფრთხილებს დასაქმებულს არანაკლებ 30 კალენდარული დღით ადრე და უხდის კომპენსაციას არანაკლებ 1 თვის შრომის ანაზღაურების ოდენობით, ან აფრთხილებს არანაკლებ 3 კალენდარული დღით ადრე და უხდის კომპენსაციას არანაკლებ 2 თვის შრომის ანაზღაურების ოდენობით."
+          },
+          {
+            "id": "11.3",
+            "text": "დასაქმებულის ინიციატივით ხელშეკრულების შეწყვეტისას დასაქმებული ვალდებულია წერილობით გააფრთხილოს დამსაქმებელი არანაკლებ 30 კალენდარული დღით ადრე."
+          },
+          {
+            "id": "11.4",
+            "text": "შრომითი ურთიერთობის შეწყვეტისას დამსაქმებელი ვალდებულია მოახდინოს დასაქმებულთან სრული ანგარიშსწორება (მათ შორის გამოუყენებელი შვებულების კომპენსაცია) შეწყვეტიდან არაუგვიანეს 7 კალენდარული დღისა."
+          }
+        ]
+      },
+      {
+        "id": "section_12",
+        "type": "section",
+        "title": "12. დავების გადაწყვეტა და დასკვნითი დებულებები",
+        "clauses": [
+          {
+            "id": "12.1",
+            "text": "ამ ხელშეკრულებიდან გამომდინარე ნებისმიერი დავა წყდება მხარეთა შორის მოლაპარაკებისა და შემათანხმებელი პროცედურების გზით, ხოლო შეთანხმების მიუღწევლობისას — თბილისის საქალაქო სასამართლოს მიერ საქართველოს მოქმედი კანონმდებლობის შესაბამისად."
+          },
+          {
+            "id": "12.2",
+            "text": "ხელშეკრულებაში ნებისმიერი ცვლილება და დამატება იურიდიულ ძალას იძენს მხოლოდ წერილობითი ფორმით, ორივე მხარის მიერ ხელმოწერის შემთხვევაში."
+          },
+          {
+            "id": "12.3",
+            "text": "ხელშეკრულება შედგენილია თანაბარი იურიდიული ძალის მქონე 2 (ორ) იდენტურ ეგზემპლარად ქართულ ენაზე, თითო-თითო ეგზემპლარი გადაეცემა თითოეულ მხარეს."
+          }
+        ]
+      }
+    ]
+  },
+  en: {
+    "meta": {
+      "title": "Employment Agreement",
+      "language": "en",
+      "jurisdiction": "Georgia (Labor Code)",
+      "annex1_title": "Annex No. 1 — Job Description and Responsibilities",
+      "annex2_title": "Annex No. 2 — Equipment and Material Handover-Acceptance Act",
+      "annex3_title": "Annex No. 3 — Non-Disclosure and Personal Data Protection Agreement"
+    },
+    "sections": [
+      {
+        "id": "header",
+        "type": "employment_header"
+      },
+      {
+        "id": "parties",
+        "type": "employment_parties"
+      },
+      {
+        "id": "section_1",
+        "type": "section",
+        "title": "1. Subject of Agreement, Position and Place of Work",
+        "clauses": [
+          {
+            "id": "1.1",
+            "text": "The Employer employs, and the Employee agrees to faithfully perform labor duties in the position of: {{position}} (Structural unit / Department: {{department}})."
+          },
+          {
+            "id": "1.2",
+            "text": "The primary duties, qualification requirements and scope of responsibility of the Employee are set forth in Annex No. 1 (Job Description), forming an integral part of this Agreement."
+          },
+          {
+            "id": "1.3",
+            "text": "Place of work and format: {{workplace_desc}} (Address: {{workplace_address}}). In case of operational necessity, the Employer is entitled to assign business trips in Georgia or abroad in accordance with applicable law."
+          },
+          {
+            "id": "1.4",
+            "text": "The Employee reports directly to: {{supervisor_title}} ({{supervisor_name}})."
+          }
+        ]
+      },
+      {
+        "id": "section_2",
+        "type": "section",
+        "title": "2. Term of Agreement and Probationary Period",
+        "clauses": [
+          {
+            "id": "2.1",
+            "text": "This Agreement enters into force upon signing. The Employee's actual start date is: {{employment_start_date}}."
+          },
+          {
+            "id": "2.2",
+            "text": "Term duration: {{term_type_desc}}."
+          },
+          {
+            "id": "2.3",
+            "condition": "employment.is_fixed_term",
+            "text": "Grounds for fixed-term employment: {{fixed_term_reason}} (pursuant to Articles 12 and 13 of the Labor Code of Georgia)."
+          },
+          {
+            "id": "2.4",
+            "text": "{{probation_clause}}"
+          }
+        ]
+      },
+      {
+        "id": "section_3",
+        "type": "section",
+        "title": "3. Working Hours, Breaks and Overtime",
+        "clauses": [
+          {
+            "id": "3.1",
+            "text": "Working hours constitute standard working time of {{work_hours_per_week}} hours per week ({{work_days_per_week}}-day working week)."
+          },
+          {
+            "id": "3.2",
+            "text": "Daily working schedule: {{work_hours_daily}}, break time: {{break_duration}}. Break time is not included in working hours."
+          },
+          {
+            "id": "3.3",
+            "text": "Days of rest: {{rest_days_desc}}, as well as official public holidays established by the Labor Code of Georgia."
+          },
+          {
+            "id": "3.4",
+            "text": "Overtime work is performance of work exceeding standard working hours upon mutual agreement. Overtime shall be compensated at an increased hourly rate (at least +30% increment) or compensated by proportional rest time as agreed."
+          }
+        ]
+      },
+      {
+        "id": "section_4",
+        "type": "section",
+        "title": "4. Remuneration, Payment Terms and Taxes",
+        "clauses": [
+          {
+            "id": "4.1",
+            "text": "Monthly remuneration (salary) of the Employee is {{salary_amount}} {{currency}} (in words: {{salary_amount_words}})."
+          },
+          {
+            "id": "4.2",
+            "text": "Taxation and calculation regime: {{salary_tax_desc}}."
+          },
+          {
+            "id": "4.3",
+            "condition": "employment.is_foreign_currency",
+            "text": "Payments shall be made in national currency (GEL) at the official NBG exchange rate on payment date."
+          },
+          {
+            "id": "4.4",
+            "text": "Salary is disbursed once a month, no later than the {{salary_pay_day}} day of the following month, by non-cash bank transfer to Employee's account (IBAN: {{employee_iban}}, Bank: {{employee_bank}})."
+          },
+          {
+            "id": "4.5",
+            "condition": "employment.bonus_enabled",
+            "text": "The Employer may grant performance bonuses/incentives based on KPI achievements: {{bonus_conditions}}."
+          }
+        ]
+      },
+      {
+        "id": "section_5",
+        "type": "section",
+        "title": "5. Annual Leave and Guarantees",
+        "clauses": [
+          {
+            "id": "5.1",
+            "text": "The Employee is entitled to paid annual leave of not less than {{paid_vacation_days}} (twenty-four) working days per year. Right to leave arises after 11 months of work, or earlier by mutual agreement."
+          },
+          {
+            "id": "5.2",
+            "text": "The Employee is entitled to unpaid leave of not less than {{unpaid_vacation_days}} (fifteen) calendar days per year."
+          },
+          {
+            "id": "5.3",
+            "text": "Temporary disability, maternity, and parental leaves are provided and compensated in accordance with the legislation of Georgia."
+          }
+        ]
+      },
+      {
+        "id": "section_6",
+        "type": "section",
+        "title": "6. Rights and Obligations of the Parties",
+        "clauses": [
+          {
+            "id": "6.1",
+            "text": "The Employer shall: a) maintain safe and healthy working conditions; b) disburse salary timely and in full; c) provide necessary tools and equipment; d) protect personal data of the Employee."
+          },
+          {
+            "id": "6.2",
+            "text": "The Employee shall: a) conscientiously perform duties in person; b) comply with internal regulations and safety rules; c) safeguard Employer's property and reputation; d) promptly inform management of potential harm or damages."
+          }
+        ]
+      },
+      {
+        "id": "section_7",
+        "type": "section",
+        "title": "7. Occupational Health and Safety",
+        "clauses": [
+          {
+            "id": "7.1",
+            "text": "The Employer is responsible for full compliance with the Organic Law of Georgia on Occupational Safety."
+          },
+          {
+            "id": "7.2",
+            "text": "The Employee shall undergo mandatory safety training and strictly adhere to all established safety standards."
+          }
+        ]
+      },
+      {
+        "id": "section_8",
+        "type": "section",
+        "title": "8. Confidentiality and Data Protection",
+        "clauses": [
+          {
+            "id": "8.1",
+            "text": "The Employee agrees not to disclose trade secrets, financial, technical or confidential information during employment and for {{confidentiality_duration}} years thereafter."
+          },
+          {
+            "id": "8.2",
+            "text": "Specific confidentiality and personal data protection obligations are governed by Annex No. 3."
+          }
+        ]
+      },
+      {
+        "id": "section_9",
+        "type": "section",
+        "title": "9. Intellectual Property (Work for Hire)",
+        "clauses": [
+          {
+            "id": "9.1",
+            "text": "All intellectual property objects (copyrights, software code, designs, texts, trademarks, inventions, databases) created in the course of employment belong exclusively and fully to the Employer upon creation without additional remuneration."
+          }
+        ]
+      },
+      {
+        "id": "section_10",
+        "type": "section",
+        "title": "10. Material Liability and Equipment Handover",
+        "clauses": [
+          {
+            "id": "10.1",
+            "text": "Equipment, laptops, mobile devices and inventory transferred to the Employee are documented in Annex No. 2 (Handover Act)."
+          },
+          {
+            "id": "10.2",
+            "text": "The Employee is responsible for safekeeping and must return all assets in working order upon termination."
+          }
+        ]
+      },
+      {
+        "id": "section_11",
+        "type": "section",
+        "title": "11. Termination and Severance Pay",
+        "clauses": [
+          {
+            "id": "11.1",
+            "text": "Grounds for termination are determined in accordance with Article 37 of the Labor Code of Georgia."
+          },
+          {
+            "id": "11.2",
+            "text": "Upon termination on Employer's initiative (Article 38), Employer shall provide at least 30 calendar days notice + 1 month severance pay, OR at least 3 calendar days notice + 2 months severance pay."
+          },
+          {
+            "id": "11.3",
+            "text": "Upon termination on Employee's initiative, Employee shall provide written notice at least 30 calendar days in advance."
+          },
+          {
+            "id": "11.4",
+            "text": "Full final settlement (including unused leave compensation) shall be made within 7 calendar days from termination."
+          }
+        ]
+      },
+      {
+        "id": "section_12",
+        "type": "section",
+        "title": "12. Dispute Resolution and Final Provisions",
+        "clauses": [
+          {
+            "id": "12.1",
+            "text": "Disputes shall be resolved through negotiations; unsettled disputes shall be submitted to the Tbilisi City Court under Georgian law."
+          },
+          {
+            "id": "12.2",
+            "text": "Amendments are valid only in written form signed by both Parties."
+          },
+          {
+            "id": "12.3",
+            "text": "This Agreement is executed in 2 (two) counterparts in Georgian/English having equal legal effect, one for each Party."
+          }
+        ]
+      }
+    ]
+  },
+  ru: {
+    "meta": {
+      "title": "Трудовой договор",
+      "language": "ru",
+      "jurisdiction": "Грузия (Трудовой кодекс)",
+      "annex1_title": "Приложение №1 — Должностная инструкция и обязанности",
+      "annex2_title": "Приложение №2 — Акт приёма-передачи материальных ценностей и оборудования",
+      "annex3_title": "Приложение №3 — Соглашение о конфиденциальности и защите персональных данных"
+    },
+    "sections": [
+      {
+        "id": "header",
+        "type": "employment_header"
+      },
+      {
+        "id": "parties",
+        "type": "employment_parties"
+      },
+      {
+        "id": "section_1",
+        "type": "section",
+        "title": "1. Предмет договора, должность и место работы",
+        "clauses": [
+          {
+            "id": "1.1",
+            "text": "Работодатель нанимает, а Работник обязуется добросовестно выполнять трудовые функции в должности: {{position}} (структурное подразделение / отдел: {{department}})."
+          },
+          {
+            "id": "1.2",
+            "text": "Основные обязанности, квалификационные требования и сфера ответственности Работника определены в Приложении №1 (Должностная инструкция), являющемся неотъемлемой частью договора."
+          },
+          {
+            "id": "1.3",
+            "text": "Место работы и формат: {{workplace_desc}} (адрес: {{workplace_address}}). В случае производственной необходимости Работодатель вправе направлять Работника в служебные командировки."
+          },
+          {
+            "id": "1.4",
+            "text": "Работник подчиняется непосредственно: {{supervisor_title}} ({{supervisor_name}})."
+          }
+        ]
+      },
+      {
+        "id": "section_2",
+        "type": "section",
+        "title": "2. Срок действия договора и испытательный срок",
+        "clauses": [
+          {
+            "id": "2.1",
+            "text": "Договор вступает в силу с момента подписания. Дата фактического начала работы: {{employment_start_date}}."
+          },
+          {
+            "id": "2.2",
+            "text": "Срок договора: {{term_type_desc}}."
+          },
+          {
+            "id": "2.3",
+            "condition": "employment.is_fixed_term",
+            "text": "Основание для срочного трудового договора: {{fixed_term_reason}} (согласно ст. 12 и 13 Трудового кодекса Грузии)."
+          },
+          {
+            "id": "2.4",
+            "text": "{{probation_clause}}"
+          }
+        ]
+      },
+      {
+        "id": "section_3",
+        "type": "section",
+        "title": "3. Рабочее время, перерывы и сверхурочная работа",
+        "clauses": [
+          {
+            "id": "3.1",
+            "text": "Продолжительность рабочего времени составляет нормированное время {{work_hours_per_week}} часов в неделю ({{work_days_per_week}}-дневная рабочая неделя)."
+          },
+          {
+            "id": "3.2",
+            "text": "Ежедневный график работы: {{work_hours_daily}}, время перерыва: {{break_duration}}. Перерыв не включается в рабочее время."
+          },
+          {
+            "id": "3.3",
+            "text": "Выходные дни: {{rest_days_desc}}, а также официальные праздничные дни, установленные Трудовым кодексом Грузии."
+          },
+          {
+            "id": "3.4",
+            "text": "Сверхурочной признается работа сверх нормальной продолжительности по соглашению сторон. Сверхурочная работа оплачивается в повышенном размере (не менее +30% к часовой ставке) или компенсируется дополнительным временем отдыха."
+          }
+        ]
+      },
+      {
+        "id": "section_4",
+        "type": "section",
+        "title": "4. Оплата труда, порядок выплат и налоги",
+        "clauses": [
+          {
+            "id": "4.1",
+            "text": "Ежемесячная оплата труда (заработная плата) Работника составляет {{salary_amount}} {{currency}} (прописью: {{salary_amount_words}})."
+          },
+          {
+            "id": "4.2",
+            "text": "Режим налогообложения и начисления заработной платы: {{salary_tax_desc}}."
+          },
+          {
+            "id": "4.3",
+            "condition": "employment.is_foreign_currency",
+            "text": "Расчеты производятся в национальной валюте (лари) по официальному курсу Национального банка Грузии на день выплаты."
+          },
+          {
+            "id": "4.4",
+            "text": "Выплата заработной платы производится один раз в месяц, не позднее {{salary_pay_day}} числа следующего месяца, в безналичном порядке на банковский счет Работника (IBAN: {{employee_iban}}, Банк: {{employee_bank}})."
+          },
+          {
+            "id": "4.5",
+            "condition": "employment.bonus_enabled",
+            "text": "Работодатель вправе выплачивать премии/бонусы на основании показателей эффективности (KPI): {{bonus_conditions}}."
+          }
+        ]
+      },
+      {
+        "id": "section_5",
+        "type": "section",
+        "title": "5. Отпуска и гарантии отдыха",
+        "clauses": [
+          {
+            "id": "5.1",
+            "text": "Работнику предоставляется оплачиваемый ежегодный отпуск продолжительностью не менее {{paid_vacation_days}} (двадцать четыре) рабочих дней в год. Право на отпуск возникает через 11 месяцев работы."
+          },
+          {
+            "id": "5.2",
+            "text": "Работник имеет право на отпуск без сохранения заработной платы продолжительностью не менее {{unpaid_vacation_days}} (пятнадцать) календарных дней в год."
+          },
+          {
+            "id": "5.3",
+            "text": "Отпуска по временной нетрудоспособности, беременности и родам предоставляются и оплачиваются согласно законодательству Грузии."
+          }
+        ]
+      },
+      {
+        "id": "section_6",
+        "type": "section",
+        "title": "6. Права и обязанности сторон",
+        "clauses": [
+          {
+            "id": "6.1",
+            "text": "Работодатель обязан: а) обеспечивать безопасные условия труда; б) своевременно выплачивать заработную плату; в) предоставлять необходимые ресурсы и технику; г) защищать персональные данные."
+          },
+          {
+            "id": "6.2",
+            "text": "Работник обязан: а) добросовестно и лично выполнять обязанности; б) соблюдать трудовую дисциплину и правила безопасности; в) бережно относиться к имуществу и деловой репутации Работодателя."
+          }
+        ]
+      },
+      {
+        "id": "section_7",
+        "type": "section",
+        "title": "7. Охрана труда и здоровье",
+        "clauses": [
+          {
+            "id": "7.1",
+            "text": "Работодатель несет ответственность за соблюдение норм Органического закона Грузии «Об охране труда»."
+          },
+          {
+            "id": "7.2",
+            "text": "Работник обязан пройти инструктаж по технике безопасности и строго следовать установленным правилам."
+          }
+        ]
+      },
+      {
+        "id": "section_8",
+        "type": "section",
+        "title": "8. Конфиденциальность и защита персональных данных",
+        "clauses": [
+          {
+            "id": "8.1",
+            "text": "Работник обязуется не разглашать коммерческую, финансовую и служебную тайну в течение срока договора и {{confidentiality_duration}} лет после его прекращения."
+          },
+          {
+            "id": "8.2",
+            "text": "Порядок защиты конфиденциальности и персональных данных регулируется Приложением №3."
+          }
+        ]
+      },
+      {
+        "id": "section_9",
+        "type": "section",
+        "title": "9. Интеллектуальная собственность (служебные произведения)",
+        "clauses": [
+          {
+            "id": "9.1",
+            "text": "Все объекты интеллектуальной собственности (программный код, тексты, дизайн, базы данных), созданные Работником при исполнении трудовых обязанностей, принадлежат исключительно Работодателю с момента создания без дополнительной оплаты."
+          }
+        ]
+      },
+      {
+        "id": "section_10",
+        "type": "section",
+        "title": "10. Материальная ответственность и возврат имущества",
+        "clauses": [
+          {
+            "id": "10.1",
+            "text": "Оборудование, компьютерная техника и имущество, переданные Работнику, фиксируются в Приложении №2 (Акт приёма-передачи)."
+          },
+          {
+            "id": "10.2",
+            "text": "Работник несет ответственность за сохранность и обязан вернуть все имущество в исправном состоянии при расторжении договора."
+          }
+        ]
+      },
+      {
+        "id": "section_11",
+        "type": "section",
+        "title": "11. Прекращение договора и компенсации",
+        "clauses": [
+          {
+            "id": "11.1",
+            "text": "Основания прекращения трудового договора определяются статьей 37 Трудового кодекса Грузии."
+          },
+          {
+            "id": "11.2",
+            "text": "При расторжении по инициативе Работодателя (ст. 38) предоставляется письменное уведомление не менее чем за 30 дней + 1 месяц выходного пособия, либо за 3 дня + 2 месяца пособия."
+          },
+          {
+            "id": "11.3",
+            "text": "При расторжении по инициативе Работника предоставляется письменное предупреждение не менее чем за 30 календарных дней."
+          },
+          {
+            "id": "11.4",
+            "text": "Окончательный расчет (включая компенсацию за неиспользованный отпуск) производится не позднее 7 календарных дней с момента увольнения."
+          }
+        ]
+      },
+      {
+        "id": "section_12",
+        "type": "section",
+        "title": "12. Разрешение споров и заключительные положения",
+        "clauses": [
+          {
+            "id": "12.1",
+            "text": "Споры разрешаются путем переговоров, а при недостижении согласия — Тбилисским городским судом согласно законодательству Грузии."
+          },
+          {
+            "id": "12.2",
+            "text": "Любые изменения имеют силу только в письменной форме за подписью обеих сторон."
+          },
+          {
+            "id": "12.3",
+            "text": "Договор составлен в 2 (двух) экземплярах одинаковой юридической силы, по одному для каждой из Сторон."
+          }
+        ]
+      }
+    ]
+  }
+};
+
 export const DOCUMENT_TEMPLATES = {
   residential_lease: TEMPLATES,
   commercial_lease: COMMERCIAL_TEMPLATES,
-  vehicle_sale: VEHICLE_TEMPLATES
+  vehicle_sale: VEHICLE_TEMPLATES,
+  employment_contract: EMPLOYMENT_TEMPLATES
 };
 
 export function getActiveTemplate(docType = 'residential_lease', lang = 'ka') {

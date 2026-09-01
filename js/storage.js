@@ -296,6 +296,102 @@ export const DEFAULT_COMMERCIAL_DATA = {
   ]
 };
 
+
+export const DEFAULT_EMPLOYMENT_DATA = {
+  meta: {
+    docType: 'employment_contract',
+    contract_number: '№ EMP-01/2026',
+    uiLanguage: 'ka',
+    previewLanguage: 'ka',
+    theme: 'system',
+    city: 'თბილისი',
+    agreement_date: new Date().toISOString().split('T')[0]
+  },
+  employer: {
+    name: 'შპს „ინოვაციური ტექნოლოგიები“',
+    legal_form: 'შეზღუდული პასუხისმგებლობის საზოგადოება',
+    id: '405123456',
+    address: 'ქ. თბილისი, ვაკე, ი. ჭავჭავაძის გამზ. №37მ, მე-4 სართული',
+    phone: '+995 32 2 10 20 30',
+    email: 'hr@innovativetech.ge',
+    rep_name: 'გიორგი მაისურაძე',
+    rep_title: 'დირექტორი',
+    signature: ''
+  },
+  employee: {
+    name: 'ნიკოლოზ ბერიძე',
+    id: '01024098765',
+    address: 'ქ. თბილისი, საბურთალო, ვაჟა-ფშაველას გამზ. №20, ბინა 45',
+    phone: '+995 599 12 34 56',
+    email: 'nikoloz.beridze@gmail.com',
+    bank_name: 'საქართველოს ბანკი (Bank of Georgia)',
+    iban: 'GE89BG0000000987654321',
+    signature: ''
+  },
+  employment: {
+    position: 'უფროსი პროგრამული ინჟინერი (Senior Software Engineer)',
+    department: 'პროგრამული უზრუნველყოფის განვითარების დეპარტამენტი',
+    supervisor_title: 'ტექნიკური დირექტორი (CTO)',
+    supervisor_name: 'დავით კვარაცხელია',
+    
+    workplace_format: 'hybrid', // office, remote, hybrid
+    workplace_address: 'ქ. თბილისი, ი. ჭავჭავაძის გამზ. №37მ და დისტანციურად შეთანხმებული გრაფიკით',
+    
+    start_date: new Date().toISOString().split('T')[0],
+    term_type: 'indefinite', // indefinite, fixed_term
+    is_fixed_term: false,
+    end_date: '',
+    fixed_term_reason: 'კონკრეტული პროექტის ხანგრძლივობა (შრომის კოდექსის მე-12 მუხლი)',
+    
+    probation_enabled: true,
+    probation_months: '3',
+    
+    work_hours_per_week: '40',
+    work_days_per_week: '5',
+    work_hours_daily: '10:00 — 19:00',
+    break_duration: '1 საათი',
+    rest_days: 'შაბათი და კვირა',
+    
+    salary: '4500',
+    currency: 'GEL',
+    salary_type: 'gross', // gross, net
+    salary_pay_day: '5',
+    
+    bonus_enabled: true,
+    bonus_conditions: 'კვარტალური ბონუსი კომპანიის მიზნებისა და ინდივიდუალური KPI მაჩვენებლების შესრულების მიხედვით',
+    
+    paid_vacation_days: '24',
+    unpaid_vacation_days: '15',
+    confidentiality_duration: '3',
+    
+    job_duties: 'პროგრამული სისტემების არქიტექტურის შექმნა, კოდის წერა, ტესტირება და დეველოპერთა გუნდის მენტორობა'
+  },
+  equipment_list: [
+    { name: 'ლეპტოპი Apple MacBook Pro 16" M3 Pro', serial_no: 'C02G45XYZ890', condition: 'ახალი / იდეალური', note: 'დამტენითა და ჩანთით' },
+    { name: 'მონიტორი Dell UltraSharp 27" 4K', serial_no: 'CN-0K987-12345', condition: 'ახალი / იდეალური', note: 'კაბელებით' },
+    { name: 'ელექტრონული საშვი / საოფისე წვდომის ბარათი', serial_no: 'CARD-77889', condition: 'იდეალური', note: 'მთავარი ოფისი' }
+  ],
+  annexes: {
+    include_annex_1: true,
+    include_annex_2: true,
+    include_annex_3: true
+  },
+  landlord: {},
+  tenants: [],
+  occupants: [],
+  property: {},
+  rent: {},
+  term: {},
+  rules: {},
+  utilities: {},
+  inventory: [],
+  handover: {},
+  seller: {},
+  buyer: {},
+  vehicle: {},
+  commercial: {}
+};
+
 export const DEFAULT_VEHICLE_DATA = {
   meta: {
     docType: 'vehicle_sale',
@@ -466,6 +562,57 @@ export const DEFAULT_VEHICLE_DATA = {
 export const DEFAULT_FORM_DATA = DEFAULT_RESIDENTIAL_DATA;
 
 export const EMPTY_FORM_DATA = {
+  employer: {
+    name: '',
+    legal_form: 'შეზღუდული პასუხისმგებლობის საზოგადოება',
+    id: '',
+    address: '',
+    phone: '',
+    email: '',
+    rep_name: '',
+    rep_title: 'დირექტორი',
+    signature: ''
+  },
+  employee: {
+    name: '',
+    id: '',
+    address: '',
+    phone: '',
+    email: '',
+    bank_name: '',
+    iban: '',
+    signature: ''
+  },
+  employment: {
+    position: '',
+    department: '',
+    supervisor_title: 'დირექტორი',
+    supervisor_name: '',
+    workplace_format: 'office',
+    workplace_address: '',
+    start_date: new Date().toISOString().split('T')[0],
+    term_type: 'indefinite',
+    is_fixed_term: false,
+    end_date: '',
+    fixed_term_reason: '',
+    probation_enabled: true,
+    probation_months: '3',
+    work_hours_per_week: '40',
+    work_days_per_week: '5',
+    work_hours_daily: '09:00 — 18:00',
+    break_duration: '1 საათი',
+    rest_days: 'შაბათი და კვირა',
+    salary: '',
+    currency: 'GEL',
+    salary_type: 'gross',
+    salary_pay_day: '5',
+    bonus_enabled: false,
+    bonus_conditions: '',
+    paid_vacation_days: '24',
+    unpaid_vacation_days: '15',
+    confidentiality_duration: '3',
+    job_duties: ''
+  },
   meta: {
     docType: 'residential_lease',
     contract_number: '',
@@ -889,7 +1036,7 @@ export class StorageManager {
     if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
       sanitized.meta = JSON.parse(JSON.stringify(EMPTY_FORM_DATA.meta));
     }
-    sanitized.meta.docType = ['residential_lease', 'commercial_lease', 'vehicle_sale'].includes(sanitized.meta.docType) ? sanitized.meta.docType : 'residential_lease';
+    sanitized.meta.docType = ['residential_lease', 'commercial_lease', 'vehicle_sale', 'employment_contract'].includes(sanitized.meta.docType) ? sanitized.meta.docType : 'residential_lease';
     sanitized.meta.contract_number = typeof sanitized.meta.contract_number === 'string' ? sanitized.meta.contract_number : '№ 01/2026';
     sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
     sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
@@ -982,6 +1129,13 @@ export class DraftsManager {
             docType: 'vehicle_sale',
             updatedAt: new Date().toISOString(),
             data: JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA))
+          },
+          {
+            id: 'draft_employment_default',
+            name: 'უფროსი დეველოპერი (შრომითი)',
+            docType: 'employment_contract',
+            updatedAt: new Date().toISOString(),
+            data: JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA))
           }
         ];
         localStorage.setItem(DRAFTS_KEY, JSON.stringify(initList));
@@ -1009,7 +1163,9 @@ export class DraftsManager {
     const drafts = this.listDrafts();
     const newId = 'draft_' + Date.now();
     let starterData;
-    if (docType === 'vehicle_sale') {
+    if (docType === 'employment_contract') {
+      starterData = JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA));
+    } else if (docType === 'vehicle_sale') {
       starterData = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
     } else if (docType === 'commercial_lease') {
       starterData = JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA));
@@ -1082,7 +1238,36 @@ export class DraftsManager {
 
 export class PresetsManager {
   static getPreset(type) {
-    if (type === 'commercial_office' || type === 'commercial') {
+    if (type === 'employment_tech' || type === 'employment') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA));
+      base.meta.docType = 'employment_contract';
+      base.employment.position = 'უფროსი პროგრამული ინჟინერი (Senior Software Engineer)';
+      base.employment.department = 'პროგრამული უზრუნველყოფის დეპარტამენტი';
+      base.employment.workplace_format = 'hybrid';
+      base.employment.salary = '5500';
+      base.employment.salary_type = 'gross';
+      base.employment.bonus_enabled = true;
+      return base;
+    } else if (type === 'employment_sales') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA));
+      base.meta.docType = 'employment_contract';
+      base.employment.position = 'გაყიდვების და ბიზნესის განვითარების მენეჯერი';
+      base.employment.department = 'კომერციული დეპარტამენტი';
+      base.employment.workplace_format = 'office';
+      base.employment.salary = '2500';
+      base.employment.salary_type = 'net';
+      base.employment.bonus_enabled = true;
+      base.employment.bonus_conditions = 'ყოველთვიური საკომისიო გაყიდვების მოცულობის 5%-ის ოდენობით';
+      return base;
+    } else if (type === 'employment_fixed') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA));
+      base.meta.docType = 'employment_contract';
+      base.employment.term_type = 'fixed_term';
+      base.employment.is_fixed_term = true;
+      base.employment.end_date = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      base.employment.fixed_term_reason = 'კონკრეტული პროექტის განხორციელების ხანგრძლივობა (შრომის კოდექსის მე-12 მუხლი)';
+      return base;
+    } else     if (type === 'commercial_office' || type === 'commercial') {
       const base = JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA));
       base.meta.docType = 'commercial_lease';
       base.rent.currency = 'USD';

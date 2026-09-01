@@ -563,6 +563,73 @@ export class DocumentPreview {
       vCurrencyLabel = lang === 'en' ? 'USD ($)' : (lang === 'ru' ? 'долლ. США ($)' : 'აშშ დოლარი ($)');
     }
 
+        const isEmploymentDoc = data.meta?.docType === 'employment_contract';
+    const emp = data.employment || {};
+    const employer = data.employer || {};
+    const employee = data.employee || {};
+    const empCurr = emp.currency || 'GEL';
+    
+    let empCurrencyLabel = 'ლარი (₾)';
+    if (empCurr === 'USD') {
+      empCurrencyLabel = lang === 'en' ? 'USD ($)' : (lang === 'ru' ? 'долл. США ($)' : 'აშშ დოლარი ($)');
+    } else if (empCurr === 'EUR') {
+      empCurrencyLabel = lang === 'en' ? 'EUR (€)' : (lang === 'ru' ? 'евро (€)' : 'ევრო (€)');
+    } else {
+      empCurrencyLabel = lang === 'en' ? 'GEL (₾)' : (lang === 'ru' ? 'лари (₾)' : 'ლარი (₾)');
+    }
+
+    // Workplace description
+    let workplaceDesc = 'საოფისე სამუშაო რეჟიმი';
+    if (emp.workplace_format === 'remote') {
+      workplaceDesc = lang === 'en' ? 'Remote work format' : (lang === 'ru' ? 'Дистанционный формат работы (удаленно)' : 'სრულად დისტანციური სამუშაო რეჟიმი (Remote)');
+    } else if (emp.workplace_format === 'hybrid') {
+      workplaceDesc = lang === 'en' ? 'Hybrid work format (office and remote)' : (lang === 'ru' ? 'Гибридный формат работы (офис и удаленно)' : 'ჰიბრიდული სამუშაო რეჟიმი (ოფისი და დისტანციურად შეთანხმებული გრაფიკით)');
+    } else {
+      workplaceDesc = lang === 'en' ? 'Office-based work format' : (lang === 'ru' ? 'Офисный формат работы' : 'საოფისე სამუშაო რეჟიმი');
+    }
+
+    // Term type description
+    let termTypeDesc = 'განუსაზღვრელი ვადით (უვადო)';
+    if (emp.term_type === 'fixed_term') {
+      const eDate = emp.end_date ? formatDate(emp.end_date, lang) : (lang === 'en' ? 'specified date' : (lang === 'ru' ? 'указанной даты' : 'განსაზღვრულ თარიღამდე'));
+      termTypeDesc = lang === 'en' ? `Fixed-term (until ${eDate})` : (lang === 'ru' ? `Срочный трудовой договор (до ${eDate})` : `განსაზღვრული ვადით (${eDate}-მდე)`);
+    } else {
+      termTypeDesc = lang === 'en' ? 'Indefinite term (permanent)' : (lang === 'ru' ? 'На неопределенный срок (бессрочный)' : 'განუსაზღვრელი ვადით (უვადო — საქართველოს შრომის კოდექსის ძირითადი წესი)');
+    }
+
+    // Probation clause
+    let probationClauseText = 'დასაქმებულისათვის გამოსაცდელი ვადა არ წესდება.';
+    if (emp.probation_enabled) {
+      const pMonths = emp.probation_months || '3';
+      probationClauseText = lang === 'en'
+        ? `The Employee is subject to a paid probationary period of ${pMonths} months. During the probationary period, either Party may terminate the Agreement with 3 calendar days prior written notice pursuant to Article 17 of the Labor Code of Georgia.`
+        : (lang === 'ru'
+            ? `Работнику устанавливается оплачиваемый испытательный срок продолжительностью ${pMonths} месяца(ев). В период испытательного срока договор может быть расторгнут любой из Сторон с письменным уведомлением за 3 календарных дня (ст. 17 ТК Грузии).`
+            : `დასაქმებულისათვის დადგენილია გამოსაცდელი ვადა ${pMonths} თვის ოდენობით. გამოსაცდელი ვადა არის ანაზღაურებადი. გამოსაცდელი ვადის განმავლობაში შრომითი ხელშეკრულება შეიძლება შეწყდეს ნებისმიერ დროს, მეორე მხარისათვის 3 (სამი) კალენდარული დღით ადრე წერილობითი შეტყობინების გაგზავნის გზით (საქართველოს შრომის კოდექსის მე-17 მუხლი).`);
+    } else {
+      probationClauseText = lang === 'en' ? 'No probationary period is established for the Employee.' : (lang === 'ru' ? 'Испытательный срок Работнику не устанавливается.' : 'დასაქმებულისათვის გამოსაცდელი ვადა არ წესდება.');
+    }
+
+    // Salary tax description
+    let salaryTaxDesc = '';
+    if (emp.salary_type === 'net') {
+      salaryTaxDesc = lang === 'en'
+        ? 'Net salary (amount to be received in hand). Applicable taxes and pension contributions shall be remitted by the Employer additionally at its own expense.'
+        : (lang === 'ru'
+            ? 'Сумма к выдаче на руки (Net). Применимые налоги и обязательные пенсионные взносы уплачиваются Работодателем дополнительно за свой счет.'
+            : 'ხელზე ასაღები თანხა (Net). კანონმდებლობით დადგენილ ყველა გადასახადსა და საპენსიო შენატანს დამსაქმებელი იხდის დამატებით საკუთარი ხარჯით.');
+    } else {
+      salaryTaxDesc = lang === 'en'
+        ? 'Gross remuneration, from which the Employer, as a tax agent, shall withhold and remit income tax (20%) and mandatory pension contributions in accordance with Georgian law.'
+        : (lang === 'ru'
+            ? 'Начисленная заработная плата (Gross), из которой Работодатель в качестве налогового агента удерживает и перечисляет подоходный налог (20%) и пенсионные взносы в соответствии с законодательством Грузии.'
+            : 'დარიცხული თანხა (Gross), საიდანაც დამსაქმებელი, როგორც საგადასახადო აგენტი, კანონმდებლობით დადგენილი წესით აკავებს და ბიუჯეტში გადარიცხავს საშემოსავლო გადასახადსა (20%) და საპენსიო შენატანს.');
+    }
+
+    let payDayDesc = emp.salary_pay_day === 'last_day'
+      ? (lang === 'en' ? 'last working day' : (lang === 'ru' ? 'последний рабочий день' : 'თვის ბოლო სამუშაო დღეს'))
+      : (emp.salary_pay_day || '5');
+
     const isVehicleDoc = data.meta?.docType === 'vehicle_sale';
     const activeCurrencyLabel = isVehicleDoc ? vCurrencyLabel : currencyLabel;
 
@@ -627,6 +694,53 @@ export class DocumentPreview {
     const platesRuleDesc = veh.plates_rule || (lang === 'en' ? 'remain with the vehicle (transferred to Buyer)' : (lang === 'ru' ? 'остаются на автомобиле (переходят Покупателю)' : 'რჩება ავტომობილზე (გადადის მყიდველზე)'));
 
     return {
+      // Employment Contract Placeholders
+      '{{employer.name}}': this.createPlaceholder(employer.name, 'employer.name', 'დამსაქმებლის დასახელება', lang),
+      '{{employer.legal_form}}': this.createPlaceholder(employer.legal_form || 'შპს', 'employer.legal_form', 'სამართლებრივი ფორმა', lang),
+      '{{employer.id}}': this.createPlaceholder(employer.id, 'employer.id', 'საიდენტიფიკაციო კოდი', lang),
+      '{{employer.address}}': this.createPlaceholder(employer.address, 'employer.address', 'მისამართი', lang),
+      '{{employer.rep_title}}': this.createPlaceholder(employer.rep_title || 'დირექტორი', 'employer.rep_title', 'თანამდებობა', lang),
+      '{{employer.rep_name}}': this.createPlaceholder(employer.rep_name, 'employer.rep_name', 'წარმომადგენელი', lang),
+      '{{employer.phone}}': this.createPlaceholder(employer.phone, 'employer.phone', 'ტელეფონი', lang),
+      '{{employer.email}}': this.createPlaceholder(employer.email, 'employer.email', 'ელფოსტა', lang),
+
+      '{{employee.name}}': this.createPlaceholder(employee.name, 'employee.name', 'დასაქმებულის სახელი და გვარი', lang),
+      '{{employee.id}}': this.createPlaceholder(employee.id, 'employee.id', 'პირადი ნომერი (11 ციფრი)', lang),
+      '{{employee.address}}': this.createPlaceholder(employee.address, 'employee.address', 'მისამართი', lang),
+      '{{employee.phone}}': this.createPlaceholder(employee.phone, 'employee.phone', 'ტელეფონი', lang),
+      '{{employee.email}}': this.createPlaceholder(employee.email, 'employee.email', 'ელფოსტა', lang),
+      '{{employee_bank}}': this.createPlaceholder(employee.bank_name || 'საქართველოს ბანკი', 'employee.bank_name', 'ბანკი', lang),
+      '{{employee_iban}}': this.createPlaceholder(employee.iban, 'employee.iban', 'IBAN ანგარიში', lang),
+
+      '{{position}}': this.createPlaceholder(emp.position, 'employment.position', 'თანამდებობა', lang),
+      '{{department}}': this.createPlaceholder(emp.department || 'მთავარი დეპარტამენტი', 'employment.department', 'დეპარტამენტი', lang),
+      '{{supervisor_title}}': this.createPlaceholder(emp.supervisor_title || 'დირექტორი', 'employment.supervisor_title', 'ხელმძღვანელი', lang),
+      '{{supervisor_name}}': this.createPlaceholder(emp.supervisor_name, 'employment.supervisor_name', 'ხელმძღვანელის სახელი', lang),
+      '{{workplace_desc}}': workplaceDesc,
+      '{{workplace_address}}': this.createPlaceholder(emp.workplace_address || employer.address, 'employment.workplace_address', 'სამუშაო მისამართი', lang),
+
+      '{{employment_start_date}}': this.createPlaceholder(emp.start_date ? formatDate(emp.start_date, lang) : '', 'employment.start_date', 'დაწყების თარიღი', lang),
+      '{{term_type_desc}}': termTypeDesc,
+      '{{fixed_term_reason}}': this.createPlaceholder(emp.fixed_term_reason || 'კონკრეტული პროექტის ხანგრძლივობა', 'employment.fixed_term_reason', 'საფუძველი', lang),
+      '{{probation_clause}}': probationClauseText,
+
+      '{{work_hours_per_week}}': this.createPlaceholder(emp.work_hours_per_week || '40', 'employment.work_hours_per_week', '40', lang),
+      '{{work_days_per_week}}': this.createPlaceholder(emp.work_days_per_week || '5', 'employment.work_days_per_week', '5', lang),
+      '{{work_hours_daily}}': this.createPlaceholder(emp.work_hours_daily || '10:00 — 19:00', 'employment.work_hours_daily', 'განრიგი', lang),
+      '{{break_duration}}': this.createPlaceholder(emp.break_duration || '1 საათი', 'employment.break_duration', '1 საათი', lang),
+      '{{rest_days_desc}}': this.createPlaceholder(emp.rest_days || 'შაბათი და კვირა', 'employment.rest_days', 'დასვენების დღეები', lang),
+
+      '{{salary_amount}}': this.createPlaceholder(emp.salary, 'employment.salary', 'ხელფასი', lang),
+      '{{salary_amount_words}}': this.createPlaceholder(emp.salary ? numberToWords(emp.salary, lang, empCurr) : '', 'employment.salary', '', lang),
+      '{{salary_tax_desc}}': salaryTaxDesc,
+      '{{salary_pay_day}}': payDayDesc,
+      '{{bonus_clause_text}}': this.createPlaceholder(emp.bonus_conditions || 'კომპანიის მიზნებისა და KPI-ს მიხედვით', 'employment.bonus_conditions', 'ბონუსის პირობები', lang),
+      '{{bonus_conditions}}': this.createPlaceholder(emp.bonus_conditions || 'კომპანიის მიზნებისა და KPI-ს მიხედვით', 'employment.bonus_conditions', 'ბონუსის პირობები', lang),
+
+      '{{paid_vacation_days}}': this.createPlaceholder(emp.paid_vacation_days || '24', 'employment.paid_vacation_days', '24', lang),
+      '{{unpaid_vacation_days}}': this.createPlaceholder(emp.unpaid_vacation_days || '15', 'employment.unpaid_vacation_days', '15', lang),
+      '{{confidentiality_duration}}': this.createPlaceholder(emp.confidentiality_duration || '3', 'employment.confidentiality_duration', '3', lang),
+
       '{{city}}': this.createPlaceholder(data.meta?.city, 'meta.city', cityLabel, lang),
       '{{agreement_date}}': this.createPlaceholder(data.meta?.agreement_date ? formatDate(data.meta.agreement_date, lang) : '', 'meta.agreement_date', dateLabel, lang),
       '{{contract_number}}': this.createPlaceholder(data.meta?.contract_number || '№ 01/2026', 'meta.contract_number', '№', lang),
@@ -995,6 +1109,185 @@ export class DocumentPreview {
     }
   }
 
+  
+  renderEmploymentPartiesPreamble(data, lang, vars) {
+    const employer = data.employer || {};
+    const employee = data.employee || {};
+
+    const erName = this.createPlaceholder(employer.name, 'employer.name', 'დამსაქმებლის დასახელება', lang);
+    const erId = this.createPlaceholder(employer.id, 'employer.id', 'ს/კ ან პ/ნ', lang);
+    const erAddr = this.createPlaceholder(employer.address, 'employer.address', 'იურიდიული მისამართი', lang);
+    const erPhone = this.createPlaceholder(employer.phone, 'employer.phone', 'ტელეფონი', lang);
+    const erEmail = this.createPlaceholder(employer.email, 'employer.email', 'ელფოსტა', lang);
+    const erRep = (employer.rep_name && employer.rep_name.trim() !== '')
+      ? `, წარმოდგენილი მისი ${this.createPlaceholder(employer.rep_title || 'დირექტორის', 'employer.rep_title', 'თანამდებობა', lang)} ${this.createPlaceholder(employer.rep_name, 'employer.rep_name', 'წარმომადგენელი', lang)} მიერ`
+      : '';
+
+    const eeName = this.createPlaceholder(employee.name, 'employee.name', 'დასაქმებულის სახელი და გვარი', lang);
+    const eeId = this.createPlaceholder(employee.id, 'employee.id', 'პირადი ნომერი (11 ციფრი)', lang);
+    const eeAddr = this.createPlaceholder(employee.address, 'employee.address', 'მისამართი', lang);
+    const eePhone = this.createPlaceholder(employee.phone, 'employee.phone', 'ტელეფონი', lang);
+    const eeEmail = this.createPlaceholder(employee.email, 'employee.email', 'ელფოსტა', lang);
+
+    if (lang === 'en') {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">In accordance with the Organic Law of Georgia "Labor Code of Georgia", on the one part,</p>
+          <p class="clause-p"><strong>${erName}</strong> (Tax ID / PIN: ${erId}, Address: ${erAddr}, Phone: ${erPhone}, Email: ${erEmail})${erRep}, hereinafter referred to as the <strong>"Employer"</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">and on the other part,</p>
+          <p class="clause-p"><strong>${eeName}</strong> (Personal No: ${eeId}, Address: ${eeAddr}, Phone: ${eePhone}, Email: ${eeEmail}), hereinafter referred to as the <strong>"Employee"</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">jointly referred to as the <strong>"Parties"</strong>, hereby enter into this Employment Agreement on the following terms:</p>
+        </div>
+      `;
+    } else if (lang === 'ru') {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">В соответствии с Органическим законом Грузии «Трудовой кодекс Грузии», с одной стороны,</p>
+          <p class="clause-p"><strong>${erName}</strong> (Идент./Личный №: ${erId}, Адрес: ${erAddr}, Тел: ${erPhone}, Email: ${erEmail})${erRep}, именуемый в дальнейшем <strong>«Работодатель»</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">и с другой стороны,</p>
+          <p class="clause-p"><strong>${eeName}</strong> (Личный №: ${eeId}, Адрес: ${eeAddr}, Тел: ${eePhone}, Email: ${eeEmail}), именуемый в дальнейшем <strong>«Работник»</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">совместно именуемые <strong>«Стороны»</strong>, заключили настоящий Трудовой договор о нижеследующем:</p>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">საქართველოს ორგანული კანონის „საქართველოს შრომის კოდექსის“ შესაბამისად, ერთის მხრივ,</p>
+          <p class="clause-p"><strong>${erName}</strong> (ს/კ ან პ/ნ: ${erId}, იურიდიული მისამართი: ${erAddr}, ტელ: ${erPhone}, ელფოსტა: ${erEmail})${erRep}, შემდგომში <strong>„დამსაქმებელი“</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">და მეორეს მხრივ,</p>
+          <p class="clause-p"><strong>${eeName}</strong> (პირადი №: ${eeId}, რეგისტრაციის/ფაქტობრივი მისამართი: ${eeAddr}, ტელ: ${eePhone}, ელფოსტა: ${eeEmail}), შემდგომში <strong>„დასაქმებული“</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">ხოლო ორივე ერთად — <strong>„მხარეები“</strong>, ვდებთ წინამდებარე შრომით ხელშეკრულებას შემდეგ პირობებზე:</p>
+        </div>
+      `;
+    }
+  }
+
+  buildEmploymentSignaturesBlockHTML(data, lang) {
+    const er = data.employer || {};
+    const ee = data.employee || {};
+
+    const erSig = er.signature
+      ? `<img src="${er.signature}" class="sig-img" alt="Employer Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const eeSig = ee.signature
+      ? `<img src="${ee.signature}" class="sig-img" alt="Employee Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    return `
+      <div class="doc-signatures-container" style="margin-top: 25px;">
+        <div class="sig-box">
+          <div class="sig-title">${lang === 'en' ? 'Employer' : (lang === 'ru' ? 'Работодатель' : 'დამსაქმებელი')}</div>
+          <div class="sig-name"><strong>${er.name || '...'}</strong></div>
+          <div class="sig-sub" style="font-size: 0.8rem; color: var(--text-muted);">${er.rep_title || 'დირექტორი'}: ${er.rep_name || '...'}</div>
+          <div class="sig-space">${erSig}</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-title">${lang === 'en' ? 'Employee' : (lang === 'ru' ? 'Работник' : 'დასაქმებული')}</div>
+          <div class="sig-name"><strong>${ee.name || '...'}</strong></div>
+          <div class="sig-sub" style="font-size: 0.8rem; color: var(--text-muted);">პ/ნ: ${ee.id || '...'}</div>
+          <div class="sig-space">${eeSig}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  buildBilingualEmploymentSignaturesBlock(data, l1, l2) {
+    return `
+      <div class="bilingual-clause-row">
+        <div class="bi-col">${this.buildEmploymentSignaturesBlockHTML(data, l1)}</div>
+        <div class="bi-col">${this.buildEmploymentSignaturesBlockHTML(data, l2)}</div>
+      </div>
+    `;
+  }
+
+  // Employment Annex 1: Job Description
+  buildEmploymentAnnex1HTML(data, lang, isBilingual = false, l2 = null) {
+    const emp = data.employment || {};
+    const er = data.employer || {};
+    const ee = data.employee || {};
+    const duties = emp.job_duties || 'პროგრამული სისტემების არქიტექტურის შექმნა, კოდის წერა და ტესტირება.';
+
+    return `
+      <div class="doc-header-block">
+        <h2 class="annex-title">${lang === 'en' ? 'Annex No. 1 — Job Description & Responsibilities' : (lang === 'ru' ? 'Приложение №1 — Должностная инструкция и обязанности' : 'დანართი №1 — სამუშაოს აღწერილობა და მოვალეობები')}</h2>
+        <div class="doc-meta-row">
+          <div>${lang === 'en' ? 'Position' : (lang === 'ru' ? 'Должность' : 'თანამდებობა')}: <strong>${emp.position || '...'}</strong></div>
+          <div>${lang === 'en' ? 'Department' : (lang === 'ru' ? 'Отдел' : 'დეპარტამენტი')}: <strong>${emp.department || '...'}</strong></div>
+        </div>
+      </div>
+      <div class="doc-section" style="margin-top: 15px;">
+        <h3 class="section-title">${lang === 'en' ? '1. Scope of Duties and Tasks' : (lang === 'ru' ? '1. Трудовые функции и обязанности' : '1. ფუნქცია-მოვალეობები და სამუშაო დავალებები')}</h3>
+        <p class="clause-p" style="white-space: pre-line;">${duties}</p>
+      </div>
+      <div class="doc-section">
+        <h3 class="section-title">${lang === 'en' ? '2. Direct Reporting & Collaboration' : (lang === 'ru' ? '2. Подчинение и взаимодействие' : '2. დაქვემდებარება და ანგარიშგება')}</h3>
+        <p class="clause-p">${lang === 'en' ? `The Employee reports directly to: ${emp.supervisor_title || 'CTO'} (${emp.supervisor_name || '...'})` : (lang === 'ru' ? `Работник подчиняется непосредственно: ${emp.supervisor_title || 'Руководитель'} (${emp.supervisor_name || '...'})` : `დასაქმებული უშუალოდ ექვემდებარება: ${emp.supervisor_title || 'დირექტორი'} (${emp.supervisor_name || '...'})`)}.</p>
+      </div>
+      ${this.buildEmploymentSignaturesBlockHTML(data, lang)}
+    `;
+  }
+
+  // Employment Annex 2: Equipment Handover
+  buildEmploymentAnnex2HTML(data, lang, isBilingual = false, l2 = null) {
+    const list = data.equipment_list || [];
+    const rows = list.map((eq, i) => `
+      <tr>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${i + 1}</td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;"><strong>${eq.name || '...'}</strong></td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0; font-family: monospace;">${eq.serial_no || '-'}</td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${eq.condition || 'ახალი / იდეალური'}</td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${eq.note || '-'}</td>
+      </tr>
+    `).join('');
+
+    return `
+      <div class="doc-header-block">
+        <h2 class="annex-title">${lang === 'en' ? 'Annex No. 2 — Equipment and Material Handover-Acceptance Act' : (lang === 'ru' ? 'Приложение №2 — Акт приёма-передачи материальных ценностей и оборудования' : 'დანართი №2 — მატერიალურ ფასეულობათა და ინვენტარის მიღება-ჩაბარების აქტი')}</h2>
+      </div>
+      <div class="doc-section" style="margin-top: 15px;">
+        <p class="clause-p">${lang === 'en' ? 'The Employer transfers and the Employee accepts into responsible use the following equipment:' : (lang === 'ru' ? 'Работодатель передает, а Работник принимает в ответственное пользование следующее оборудование:' : 'დამსაქმებელი გადასცემს, ხოლო დასაქმებული იბარებს პასუხისმგებელ სარგებლობაში შემდეგ ტექნიკურ აღჭურვილობასა და ინვენტარს:')}</p>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem;">
+          <thead>
+            <tr style="background: #f8fafc;">
+              <th style="padding: 6px 10px; border: 1px solid #cbd5e1;">№</th>
+              <th style="padding: 6px 10px; border: 1px solid #cbd5e1;">${lang === 'en' ? 'Item Name' : (lang === 'ru' ? 'Наименование' : 'დასახელება / მოდელი')}</th>
+              <th style="padding: 6px 10px; border: 1px solid #cbd5e1;">${lang === 'en' ? 'Serial No' : (lang === 'ru' ? 'Серийный №' : 'სერიული №')}</th>
+              <th style="padding: 6px 10px; border: 1px solid #cbd5e1;">${lang === 'en' ? 'Condition' : (lang === 'ru' ? 'Состояние' : 'მდგომარეობა')}</th>
+              <th style="padding: 6px 10px; border: 1px solid #cbd5e1;">${lang === 'en' ? 'Notes' : (lang === 'ru' ? 'Примечания' : 'შენიშვნა')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || '<tr><td colspan="5" style="text-align: center; padding: 10px;">ინვენტარი არ არის მითითებული</td></tr>'}
+          </tbody>
+        </table>
+        <p class="clause-p" style="margin-top: 10px;">${lang === 'en' ? 'The Employee undertakes to safeguard the transferred equipment and return it in working condition upon termination of employment.' : (lang === 'ru' ? 'Работник обязуется бережно использовать имущество и вернуть его в исправном состоянии при увольнении.' : 'დასაქმებული იღებს ვალდებულებას გაუფრთხილდეს გადაცემულ ქონებას და შრომითი ურთიერთობის შეწყვეტისთანავე დაუბრუნოს იგი დამსაქმებელს გამართულ მდგომარეობაში.')}</p>
+      </div>
+      ${this.buildEmploymentSignaturesBlockHTML(data, lang)}
+    `;
+  }
+
+  // Employment Annex 3: NDA & Confidentiality
+  buildEmploymentAnnex3HTML(data, lang, isBilingual = false, l2 = null) {
+    const emp = data.employment || {};
+    const dur = emp.confidentiality_duration || '3';
+
+    return `
+      <div class="doc-header-block">
+        <h2 class="annex-title">${lang === 'en' ? 'Annex No. 3 — Non-Disclosure & Personal Data Protection Agreement' : (lang === 'ru' ? 'Приложение №3 — Соглашение о конфиденциальности и защите данных' : 'დანართი №3 — კონფიდენციალურობისა და პერსონალურ მონაცემთა დაცვის შეთანხმება')}</h2>
+      </div>
+      <div class="doc-section" style="margin-top: 15px;">
+        <h3 class="section-title">1. ${lang === 'en' ? 'Scope of Confidential Information' : (lang === 'ru' ? 'Объем конфиденциальной информации' : 'კონფიდენციალური ინფორმაციის სფერო')}</h3>
+        <p class="clause-p">${lang === 'en' ? 'Confidential information includes, without limitation, source code, system architectures, credentials, client lists, business strategies, pricing policies and personal data of customers and employees.' : (lang === 'ru' ? 'К конфиденциальной информации относятся исходный код, пароли доступа, клиентские базы, коммерческие тайны, финансовые показатели и персональные данные.' : 'კონფიდენციალურ ინფორმაციას განეკუთვნება პროგრამული კოდი, სისტემური პაროლები და წვდომები, კლიენტთა და პარტნიორთა ბაზები, ფინანსური მაჩვენებლები, ბიზნეს-სტრატეგია და პერსონალური მონაცემები.')}</p>
+      </div>
+      <div class="doc-section">
+        <h3 class="section-title">2. ${lang === 'en' ? 'Non-Disclosure Obligations' : (lang === 'ru' ? 'Обязательства по неразглашению' : 'გაუმჟღავნებლობის ვალდებულება')}</h3>
+        <p class="clause-p">${lang === 'en' ? `The Employee shall not disclose confidential data to third parties during employment and for ${dur} years thereafter.` : (lang === 'ru' ? `Работник обязуется не разглашать конфиденциальные данные в период работы и в течение ${dur} лет после расторжения договора.` : `დასაქმებული იღებს ვალდებულებას არ გაამჟღავნოს და მესამე პირებს არ გადასცეს კონფიდენციალური ინფორმაცია ხელშეკრულების მოქმედებისას და მისი შეწყვეტიდან ${dur} (სამი) წლის განმავლობაში.`)}</p>
+      </div>
+      ${this.buildEmploymentSignaturesBlockHTML(data, lang)}
+    `;
+  }
+
   buildCommercialSignaturesBlockHTML(data, lang) {
     const comm = data.commercial || {};
     const lessorSig = data.landlord.signature
@@ -1132,12 +1425,16 @@ export class DocumentPreview {
         html += this.renderCommercialPartiesPreamble(this.state, lang, vars);
       } else if (section.type === 'vehicle_parties') {
         html += this.renderVehiclePartiesPreamble(this.state, lang, vars);
+      } else if (section.type === 'employment_parties') {
+        html += this.renderEmploymentPartiesPreamble(this.state, lang, vars);
       } else if (section.type === 'signatures') {
         html += this.buildSignaturesBlockHTML(this.state, lang);
       } else if (section.type === 'commercial_signatures') {
         html += this.buildCommercialSignaturesBlockHTML(this.state, lang);
       } else if (section.type === 'vehicle_signatures') {
         html += this.buildVehicleSignaturesBlockHTML(this.state, lang);
+      } else if (section.type === 'employment_signatures') {
+        html += this.buildEmploymentSignaturesBlockHTML(this.state, lang);
       } else if (section.type === 'section') {
         secCounter++;
         // Extract section number from id (e.g. section_1 -> 1)
@@ -1223,10 +1520,19 @@ export class DocumentPreview {
             <div class="bi-col">${this.renderVehiclePartiesPreamble(this.state, l2, vars2)}</div>
           </div>
         `;
+      } else if (sec1.type === 'employment_parties') {
+        html += `
+          <div class="bilingual-clause-row">
+            <div class="bi-col">${this.renderEmploymentPartiesPreamble(this.state, l1, vars1)}</div>
+            <div class="bi-col">${this.renderEmploymentPartiesPreamble(this.state, l2, vars2)}</div>
+          </div>
+        `;
       } else if (sec1.type === 'signatures' || sec1.type === 'commercial_signatures') {
         html += this.buildBilingualSignaturesBlock(this.state, l1, l2);
       } else if (sec1.type === 'vehicle_signatures') {
         html += this.buildBilingualVehicleSignaturesBlock(this.state, l1, l2);
+      } else if (sec1.type === 'employment_signatures') {
+        html += this.buildBilingualEmploymentSignaturesBlock(this.state, l1, l2);
       } else if (sec1.type === 'section') {
         secCounter++;
         const sNum = sec1.id.replace('section_', '') || secCounter;
@@ -1275,6 +1581,32 @@ export class DocumentPreview {
 
   renderAnnexes(container, lang, isBilingual = false, l2 = null) {
     const docType = this.state?.meta?.docType || 'residential_lease';
+
+    if (docType === 'employment_contract') {
+      const incA1 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_1 !== false) : true;
+      const incA2 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_2 !== false) : true;
+      const incA3 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_3 !== false) : true;
+
+      if (incA1) {
+        const a1 = document.createElement('div');
+        a1.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+        a1.innerHTML = this.buildEmploymentAnnex1HTML(this.state, lang, isBilingual, l2);
+        container.appendChild(a1);
+      }
+      if (incA2) {
+        const a2 = document.createElement('div');
+        a2.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+        a2.innerHTML = this.buildEmploymentAnnex2HTML(this.state, lang, isBilingual, l2);
+        container.appendChild(a2);
+      }
+      if (incA3) {
+        const a3 = document.createElement('div');
+        a3.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+        a3.innerHTML = this.buildEmploymentAnnex3HTML(this.state, lang, isBilingual, l2);
+        container.appendChild(a3);
+      }
+      return;
+    }
 
     if (docType === 'vehicle_sale') {
       const incA1 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_1 !== false) : true;

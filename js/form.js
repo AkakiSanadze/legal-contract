@@ -29,7 +29,31 @@ export class FormController {
     const docType = this.state.meta ? this.state.meta.docType : 'residential_lease';
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
-    const isResidential = !isCommercial && !isVehicle;
+    const isEmployment = docType === 'employment_contract';
+    const isResidential = docType === 'residential_lease';
+
+    const empParties = document.getElementById('employment-parties-block');
+    if (empParties) empParties.classList.toggle('hidden', !isEmployment);
+
+    document.querySelectorAll('.employment-only').forEach(el => {
+      el.classList.toggle('hidden', !isEmployment);
+    });
+
+    if (isEmployment) {
+      const termType = this.state.employment?.term_type || 'indefinite';
+      const fixedBlock = document.getElementById('employment-fixed-term-block');
+      if (fixedBlock) fixedBlock.classList.toggle('hidden', termType !== 'fixed_term');
+
+      const isProbation = Boolean(this.state.employment?.probation_enabled !== false);
+      const probBlock = document.getElementById('employment-probation-months-block');
+      if (probBlock) probBlock.style.display = isProbation ? 'block' : 'none';
+
+      const isBonus = Boolean(this.state.employment?.bonus_enabled);
+      const bonusBlock = document.getElementById('employment-bonus-block');
+      if (bonusBlock) bonusBlock.style.display = isBonus ? 'block' : 'none';
+
+      this.renderEmploymentEquipment();
+    }
 
     const resParties = document.getElementById('residential-parties-block');
     const comParties = document.getElementById('commercial-parties-block');
@@ -243,6 +267,41 @@ export class FormController {
     }
 
     // Add Equipment item button (Vehicle Annex 2)
+    
+    const addEmpEquipBtn = document.getElementById('btn-add-employment-equipment');
+    if (addEmpEquipBtn) {
+      addEmpEquipBtn.addEventListener('click', () => {
+        if (!this.state.equipment_list) this.state.equipment_list = [];
+        this.state.equipment_list.push({ name: '', serial_no: '', condition: 'ახალი / იდეალური', note: '' });
+        this.renderEmploymentEquipment();
+        this.triggerChange();
+      });
+    }
+
+    const empTermTypeSelect = document.getElementById('employment-term-type-select');
+    if (empTermTypeSelect) {
+      empTermTypeSelect.addEventListener('change', (e) => {
+        const fixedBlock = document.getElementById('employment-fixed-term-block');
+        if (fixedBlock) fixedBlock.classList.toggle('hidden', e.target.value !== 'fixed_term');
+      });
+    }
+
+    const empProbToggle = document.getElementById('employment-probation-toggle');
+    if (empProbToggle) {
+      empProbToggle.addEventListener('change', (e) => {
+        const probBlock = document.getElementById('employment-probation-months-block');
+        if (probBlock) probBlock.style.display = e.target.checked ? 'block' : 'none';
+      });
+    }
+
+    const empBonusToggle = document.getElementById('employment-bonus-toggle');
+    if (empBonusToggle) {
+      empBonusToggle.addEventListener('change', (e) => {
+        const bonusBlock = document.getElementById('employment-bonus-block');
+        if (bonusBlock) bonusBlock.style.display = e.target.checked ? 'block' : 'none';
+      });
+    }
+
     const addEquipBtn = document.getElementById('add-equipment-btn');
     if (addEquipBtn) {
       addEquipBtn.addEventListener('click', () => {
@@ -506,6 +565,41 @@ export class FormController {
       });
 
       container.appendChild(row);
+    });
+  }
+
+  
+  renderEmploymentEquipment() {
+    const tbody = document.getElementById('employment-equipment-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    const list = this.state.equipment_list || [];
+    list.forEach((eq, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td data-label="დასახელება"><input type="text" value="${eq.name || ''}" data-emp-eq="name" placeholder="მაგ. MacBook Pro, iPhone, მონიტორი" /></td>
+        <td data-label="სერიული №"><input type="text" value="${eq.serial_no || ''}" data-emp-eq="serial_no" placeholder="სერიული ნომერი" /></td>
+        <td data-label="მდგომარეობა"><input type="text" value="${eq.condition || 'ახალი / იდეალური'}" data-emp-eq="condition" placeholder="მდგომარეობა" /></td>
+        <td data-label="შენიშვნა"><input type="text" value="${eq.note || ''}" data-emp-eq="note" placeholder="დამტენი, ჩანთა და ა.შ." /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" aria-label="წაშლა">✕</button></td>
+      `;
+
+      tr.querySelectorAll('[data-emp-eq]').forEach(ctrl => {
+        ctrl.addEventListener('input', () => {
+          const f = ctrl.getAttribute('data-emp-eq');
+          this.state.equipment_list[idx][f] = ctrl.value;
+          this.triggerChange();
+        });
+      });
+
+      tr.querySelector('.btn-remove').addEventListener('click', () => {
+        this.state.equipment_list.splice(idx, 1);
+        this.renderEmploymentEquipment();
+        this.triggerChange();
+      });
+
+      tbody.appendChild(tr);
     });
   }
 
@@ -849,19 +943,68 @@ export class FormController {
       const val = (this.state.buyer?.email || '').trim();
       setFieldError(buyerEmail, val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), dict['validation.email_invalid']);
     }
+
+    // 12. Employment Contract Validations
+    if (this.state.meta?.docType === 'employment_contract') {
+      const empId = document.querySelector('[data-path="employee.id"]');
+      if (empId) {
+        const val = (this.state.employee?.id || '').trim();
+        setFieldError(empId, val && !isIdValid(val), dict['validation.id_invalid'] || dict['validation.id_11_digits']);
+      }
+      const employerId = document.querySelector('[data-path="employer.id"]');
+      if (employerId) {
+        const val = (this.state.employer?.id || '').trim();
+        setFieldError(employerId, val && !isIdValid(val), dict['validation.id_invalid'] || dict['validation.id_11_digits']);
+      }
+      const empPhone = document.querySelector('[data-path="employee.phone"]');
+      if (empPhone) {
+        const val = (this.state.employee?.phone || '').trim();
+        setFieldError(empPhone, val && !/^\+?[0-9\s\-()]{7,20}$/.test(val), dict['validation.phone_invalid']);
+      }
+      const empEmail = document.querySelector('[data-path="employee.email"]');
+      if (empEmail) {
+        const val = (this.state.employee?.email || '').trim();
+        setFieldError(empEmail, val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), dict['validation.email_invalid']);
+      }
+      const empIban = document.querySelector('[data-path="employee.iban"]');
+      if (empIban) {
+        const val = (this.state.employee?.iban || '').trim();
+        const isValidIban = !val || /^GE\d{2}[A-Z]{2}\d{16}$/i.test(val.replace(/\s+/g, ''));
+        setFieldError(empIban, !isValidIban, dict['validation.iban_invalid'] || 'IBAN უნდა იწყებოდეს GE-ით (22 სიმბოლო)');
+      }
+    }
   }
 
   updateFormProgress() {
     const docType = this.state.meta ? this.state.meta.docType : 'residential_lease';
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
+    const isEmployment = docType === 'employment_contract';
     const comm = this.state.commercial || {};
     const veh = this.state.vehicle || {};
     const seller = this.state.seller || {};
     const buyer = this.state.buyer || {};
+    const emp = this.state.employment || {};
+    const employer = this.state.employer || {};
+    const employee = this.state.employee || {};
 
     let requiredChecks = [];
-    if (isVehicle) {
+    if (isEmployment) {
+      requiredChecks = [
+        Boolean((this.state.meta.city || '').trim()),
+        Boolean((this.state.meta.agreement_date || '').trim()),
+        Boolean((employer.name || '').trim()),
+        Boolean((employer.id || '').trim()),
+        Boolean((employer.address || '').trim()),
+        Boolean((employee.name || '').trim()),
+        Boolean((employee.id || '').trim()),
+        Boolean((employee.address || '').trim()),
+        Boolean((emp.position || '').trim()),
+        Boolean((emp.salary || '').trim()),
+        Boolean((emp.start_date || '').trim()),
+        Boolean((employee.iban || '').trim())
+      ];
+    } else if (isVehicle) {
       requiredChecks = [
         Boolean((this.state.meta.city || '').trim()),
         Boolean((this.state.meta.agreement_date || '').trim()),
