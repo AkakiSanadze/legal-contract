@@ -347,6 +347,18 @@ body {
     box-sizing: border-box;
   }
 
+  /* Prevent iOS Safari input auto-zoom across all mobile devices */
+  input[type="text"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="date"],
+  .form-grid select,
+  .accordion-body select,
+  textarea {
+    font-size: 16px !important;
+  }
+
   .workspace-wrapper {
     grid-template-columns: 100%;
     gap: 1rem;
@@ -459,19 +471,28 @@ body {
   }
 
   .drafts-manager-bar {
-    flex: 1 1 auto;
-    min-width: 130px;
-    max-width: 220px;
-    padding: 0.2rem 0.45rem;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 130px;
+    padding: 0.2rem 0.35rem;
     margin: 0;
     box-sizing: border-box;
   }
 
-  .draft-select {
+  .drafts-manager-bar.doctype-bar {
+    flex: 1.1 1 0;
+    min-width: 0;
+    max-width: 140px;
+  }
+
+  .draft-select,
+  .doctype-select {
     width: 100%;
     min-width: 0;
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
     text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
     font-weight: 700 !important;
   }
 
