@@ -321,7 +321,10 @@ export class DocumentPreview {
 
   // Adaptive Clause Text Customizer
   getCustomClauseText(clauseId, rawText, data, lang) {
-    const gType = data.rent.guarantee_type || 'first_last';
+    if (data.meta?.docType !== 'residential_lease') {
+      return rawText;
+    }
+    const gType = data.rent?.guarantee_type || 'first_last';
 
     // 2.2 Payment Method (Bank vs Cash)
     if (clauseId === '2.2') {
@@ -555,10 +558,13 @@ export class DocumentPreview {
     if (vCurr === 'GEL') {
       vCurrencyLabel = lang === 'en' ? 'GEL (₾)' : (lang === 'ru' ? 'лари (₾)' : 'ლარი (₾)');
     } else if (vCurr === 'EUR') {
-      vCurrencyLabel = lang === 'en' ? 'EUR (€)' : (lang === 'ru' ? 'евро (€)' : 'ევრო (€)');
+      vCurrencyLabel = lang === 'en' ? 'EUR (€)' : (lang === 'ru' ? 'ევრო (€)' : 'ევრო (€)');
     } else {
-      vCurrencyLabel = lang === 'en' ? 'USD ($)' : (lang === 'ru' ? 'долл. США ($)' : 'აშშ დოლარი ($)');
+      vCurrencyLabel = lang === 'en' ? 'USD ($)' : (lang === 'ru' ? 'долლ. США ($)' : 'აშშ დოლარი ($)');
     }
+
+    const isVehicleDoc = data.meta?.docType === 'vehicle_sale';
+    const activeCurrencyLabel = isVehicleDoc ? vCurrencyLabel : currencyLabel;
 
     const vNbgClause = vCurr !== 'GEL'
       ? (lang === 'en'
@@ -568,6 +574,57 @@ export class DocumentPreview {
               : `ანგარიშსწორება წარმოებს ეროვნულ ვალუტაში (ლარში), გადახდის დღეს საქართველოს ეროვნული ბანკის ოფიციალური გაცვლითი კურსით. ვალდებულების ოდენობა განისაზღვრება ${vCurr}-ში, ხოლო ჩარიცხვა სრულდება ლარში.`))
       : (lang === 'en' ? 'Payments shall be made in national currency (GEL).' : (lang === 'ru' ? 'Расчеты производятся в национальной валюте (лари).' : 'ანგარიშსწორება წარმოებს ეროვნულ ვალუტაში (ლარში).'));
 
+    // Vehicle Dynamic Descriptions
+    let conditionTypeText = 'მეორადი';
+    if (veh.condition_type === 'new') {
+      conditionTypeText = lang === 'en' ? 'new' : (lang === 'ru' ? 'новый' : 'ახალი');
+    } else if (veh.condition_type === 'certified_used') {
+      conditionTypeText = lang === 'en' ? 'certified pre-owned' : (lang === 'ru' ? 'сертифицированный с пробегом' : 'სერტიფიცირებული მეორადი');
+    } else {
+      conditionTypeText = lang === 'en' ? 'used (pre-owned)' : (lang === 'ru' ? 'бывший в употреблении (б/у)' : 'მეორადი');
+    }
+
+    let testDriveDesc = 'ჩატარდა, მყიდველი კმაყოფილია';
+    if (veh.test_drive === 'waived') {
+      testDriveDesc = lang === 'en' ? 'waived by the Buyer' : (lang === 'ru' ? 'Покупатель отказался от тест-драйва' : 'მყიდველმა უარი განაცხადა საცდელ გზაზე');
+    } else if (veh.test_drive === 'not_conducted') {
+      testDriveDesc = lang === 'en' ? 'not conducted' : (lang === 'ru' ? 'не проводился' : 'არ ჩატარებულა');
+    } else {
+      testDriveDesc = lang === 'en' ? 'conducted, Buyer is satisfied' : (lang === 'ru' ? 'проведен, Покупатель удовлетворен' : (veh.test_drive || 'ჩატარდა, მყიდველი კმაყოფილია'));
+    }
+
+    const inspectionDesc = veh.independent_inspection || (lang === 'en' ? 'Buyer was provided full opportunity' : (lang === 'ru' ? 'Покупателю была предоставлена возможность' : 'მყიდველს მიეცა სრული შესაძლებლობა'));
+
+    let paymentMethodDesc = '';
+    if (veh.payment_method === 'cash') {
+      paymentMethodDesc = lang === 'en' ? 'cash payment against written receipt' : (lang === 'ru' ? 'наличными денежными средствами с выдачей расписки' : 'ნაღდი ანგარიშსწორებით (გამყიდველის მიერ ხელწერილის გაცემით)');
+    } else {
+      paymentMethodDesc = lang === 'en'
+        ? `bank transfer to Seller's account: ${veh.iban || 'IBAN'} (${veh.bank_name || 'Bank'})`
+        : (lang === 'ru'
+            ? `безналичным переводом на банковский счет Продавца: ${veh.iban || 'IBAN'} (${veh.bank_name || 'Банк'})`
+            : `უნაღდო ანგარიშსწორებით გამყიდველის საბანკო ანგარიშზე: ${veh.iban || 'IBAN'} (${veh.bank_name || 'ბანკი'})`);
+    }
+
+    let titleTransferDesc = 'მომსახურების სააგენტოში რეგისტრაციის';
+    if (veh.title_transfer === 'handover') {
+      titleTransferDesc = lang === 'en' ? 'factual handover of the vehicle' : (lang === 'ru' ? 'фактической передачи автомобиля' : 'ფაქტობრივი გადაცემის');
+    } else if (veh.title_transfer === 'payment') {
+      titleTransferDesc = lang === 'en' ? 'full payment of purchase price' : (lang === 'ru' ? 'полной оплаты покупной цены' : 'სრული საფასურის გადახდის');
+    } else {
+      titleTransferDesc = lang === 'en' ? 'registration at the Service Agency' : (lang === 'ru' ? 'регистрации в Агентстве обслуживания' : 'მომსახურების სააგენტოში რეგისტრაციის');
+    }
+
+    let regFeePayerDesc = 'მყიდველი';
+    if (veh.registration_fee_payer === 'seller') {
+      regFeePayerDesc = lang === 'en' ? 'the Seller' : (lang === 'ru' ? 'Продавец' : 'გამყიდველი');
+    } else if (veh.registration_fee_payer === 'both') {
+      regFeePayerDesc = lang === 'en' ? 'the Parties equally (50/50)' : (lang === 'ru' ? 'Стороны поровну (50/50)' : 'მხარეები თანაბრად (50/50)');
+    } else {
+      regFeePayerDesc = lang === 'en' ? 'the Buyer' : (lang === 'ru' ? 'Покупатель' : 'მყიდველი');
+    }
+
+    const platesRuleDesc = veh.plates_rule || (lang === 'en' ? 'remain with the vehicle (transferred to Buyer)' : (lang === 'ru' ? 'остаются на автомобиле (переходят Покупателю)' : 'რჩება ავტომობილზე (გადადის მყიდველზე)'));
 
     return {
       '{{city}}': this.createPlaceholder(data.meta?.city, 'meta.city', cityLabel, lang),
@@ -583,7 +640,7 @@ export class DocumentPreview {
 
       '{{occupants_summary}}': (data.occupants || []).map(o => resolveTextForLang(o.name, lang)).filter(Boolean).join(', ') || '-',
 
-      '{{currency}}': currencyLabel,
+      '{{currency}}': activeCurrencyLabel,
       '{{nbg_clause}}': nbgClause,
 
       '{{rent_amount}}': this.createPlaceholder(data.rent?.amount, 'rent.amount', rentLabel, lang),
@@ -653,7 +710,7 @@ export class DocumentPreview {
       '{{commercial.vacate_days}}': this.createPlaceholder(comm.vacate_days || '10', 'commercial.vacate_days', '10', lang),
       '{{commercial_included_annex_3_mention}}': comm.guarantor_enabled ? ', დანართი №3 (თავდებობა)' : '',
 
-      // Vehicle Sale placeholders
+      // Vehicle Sale Parties
       '{{seller.name}}': this.createPlaceholder(seller.name, 'seller.name', 'გამყიდველი', lang),
       '{{seller.id}}': this.createPlaceholder(seller.id, 'seller.id', 'ს/კ ან პ/ნ', lang),
       '{{seller.address}}': this.createPlaceholder(seller.address, 'seller.address', 'მისამართი', lang),
@@ -665,6 +722,67 @@ export class DocumentPreview {
       '{{buyer.phone}}': this.createPlaceholder(buyer.phone, 'buyer.phone', 'ტელეფონი', lang),
       '{{buyer.email}}': this.createPlaceholder(buyer.email, 'buyer.email', 'ელფოსტა', lang),
 
+      // Unprefixed Vehicle Placeholders (used in templates)
+      '{{make}}': this.createPlaceholder(veh.make, 'vehicle.make', 'Toyota', lang),
+      '{{model}}': this.createPlaceholder(veh.model, 'vehicle.model', 'RAV4', lang),
+      '{{year}}': this.createPlaceholder(veh.year, 'vehicle.year', 'წელი', lang),
+      '{{vin}}': this.createPlaceholder(veh.vin, 'vehicle.vin', 'VIN კოდი', lang),
+      '{{engine_no}}': this.createPlaceholder(veh.engine_no || 'არ არის მითითებული', 'vehicle.engine_no', 'ძრავის №', lang),
+      '{{body_type}}': this.createPlaceholder(veh.body_type, 'vehicle.body_type', 'ძარის ტიპი', lang),
+      '{{color}}': this.createPlaceholder(veh.color, 'vehicle.color', 'ფერი', lang),
+      '{{fuel}}': this.createPlaceholder(veh.fuel, 'vehicle.fuel', 'საწვავი', lang),
+      '{{engine_volume}}': this.createPlaceholder(veh.engine_volume, 'vehicle.engine_volume', 'მოცულობა', lang),
+      '{{power}}': this.createPlaceholder(veh.power, 'vehicle.power', 'სიმძლავრე', lang),
+      '{{category}}': this.createPlaceholder(veh.category || 'M1', 'vehicle.category', 'კატეგორია', lang),
+      '{{seats}}': this.createPlaceholder(veh.seats || '5', 'vehicle.seats', 'ადგილები', lang),
+      '{{mileage}}': this.createPlaceholder(veh.mileage, 'vehicle.mileage', 'გარბენი', lang),
+      '{{plate_number}}': this.createPlaceholder(veh.plate_number, 'vehicle.plate_number', 'სახ. ნომერი', lang),
+      '{{reg_cert}}': this.createPlaceholder(veh.reg_cert, 'vehicle.reg_cert', 'რეგ. მოწმობის №', lang),
+      '{{origin}}': this.createPlaceholder(veh.origin || 'აშშ', 'vehicle.origin', 'წარმოშობა', lang),
+      '{{customs_status}}': this.createPlaceholder(veh.customs_status || 'განბაჟებული', 'vehicle.customs_status', 'სტატუსი', lang),
+      '{{price}}': this.createPlaceholder(veh.price, 'vehicle.price', 'ფასი', lang),
+      '{{price_words}}': this.createPlaceholder(veh.price ? numberToWords(veh.price, lang, vCurr) : '', 'vehicle.price', '', lang),
+      '{{tax_condition}}': this.createPlaceholder(veh.tax_condition || 'შეიცავს კანონით დადგენილ გადასახადებს', 'vehicle.tax_condition', 'საგადასახადო სტატუსი', lang),
+      '{{payment_method_desc}}': paymentMethodDesc,
+      '{{advance_amount}}': this.createPlaceholder(veh.advance_amount, 'vehicle.advance_amount', 'ავანსი', lang),
+      '{{advance_amount_words}}': this.createPlaceholder(veh.advance_amount ? numberToWords(veh.advance_amount, lang, vCurr) : '', 'vehicle.advance_amount', '', lang),
+      '{{remainder_amount}}': this.createPlaceholder(veh.remainder_amount, 'vehicle.remainder_amount', 'დარჩენილი თანხა', lang),
+      '{{remainder_amount_words}}': this.createPlaceholder(veh.remainder_amount ? numberToWords(veh.remainder_amount, lang, vCurr) : '', 'vehicle.remainder_amount', '', lang),
+      '{{remainder_date}}': this.createPlaceholder(veh.remainder_date ? formatDate(veh.remainder_date, lang) : '', 'vehicle.remainder_date', 'თარიღი', lang),
+      '{{refund_days}}': this.createPlaceholder(veh.refund_days || '3', 'vehicle.refund_days', '3', lang),
+      '{{installment_grace_days}}': this.createPlaceholder(veh.installment_grace_days || '5', 'vehicle.installment_grace_days', '5', lang),
+      '{{condition_type_text}}': conditionTypeText,
+      '{{warranty_model}}': this.createPlaceholder(veh.warranty_model || 'არსებული მდგომარეობით (As-Is)', 'vehicle.warranty_model', 'გარანტია', lang),
+      '{{warranty_days}}': this.createPlaceholder(veh.warranty_days || '30', 'vehicle.warranty_days', '30', lang),
+      '{{warranty_km}}': this.createPlaceholder(veh.warranty_km || '1000', 'vehicle.warranty_km', '1000', lang),
+      '{{warranty_units}}': this.createPlaceholder(veh.warranty_units || 'ძრავი და გადაცემათა კოლოფი', 'vehicle.warranty_units', 'აგრეგატები', lang),
+      '{{factory_warranty}}': this.createPlaceholder(veh.factory_warranty || 'არა', 'vehicle.factory_warranty', 'ქარხნული გარანტია', lang),
+      '{{test_drive_desc}}': testDriveDesc,
+      '{{inspection_desc}}': inspectionDesc,
+      '{{accident_disclosure}}': this.createPlaceholder(veh.accident_disclosure || 'არ ყოფილა მძიმე ავარიაში', 'vehicle.accident_disclosure', 'ავარიის ისტორია', lang),
+      '{{body_repair}}': this.createPlaceholder(veh.body_repair || 'არ აღენიშნება', 'vehicle.body_repair', 'შეღებვა/შეკეთება', lang),
+      '{{modifications}}': this.createPlaceholder(veh.modifications || 'არ არის', 'vehicle.modifications', 'გადაკეთება/აირი', lang),
+      '{{commercial_use}}': this.createPlaceholder(veh.commercial_use || 'პირადი მოხმარებისთვის', 'vehicle.commercial_use', 'ტაქსი/ქირაობა', lang),
+      '{{warning_lights}}': this.createPlaceholder(veh.warning_lights || 'Check Engine და Airbag გამართულია, არ ანათებს', 'vehicle.warning_lights', 'მაჩვენებლები', lang),
+      '{{tech_until}}': this.createPlaceholder(veh.tech_until ? formatDate(veh.tech_until, lang) : 'გავლილია მოქმედი წესით', 'vehicle.tech_until', 'ტექინსპექტირება', lang),
+      '{{insurance_info}}': this.createPlaceholder(veh.insurance_info || 'სტანდარტული', 'vehicle.insurance_info', 'დაზღვევა', lang),
+      '{{encumbrances}}': this.createPlaceholder(veh.encumbrances || 'ყადაღისა და გირავნობის გარეშე', 'vehicle.encumbrances', 'უფლებრივი ნაკლი', lang),
+      '{{handover_place}}': this.createPlaceholder(veh.handover_place || 'თბილისი', 'vehicle.handover_place', 'ადგილი', lang),
+      '{{handover_datetime}}': this.createPlaceholder(veh.handover_datetime || 'ხელმოწერისთანავე', 'vehicle.handover_datetime', 'დრო', lang),
+      '{{title_transfer_desc}}': titleTransferDesc,
+      '{{tracker_disclosure}}': this.createPlaceholder(veh.tracker_disclosure || 'არ აყენია / მოხსნილია', 'vehicle.tracker_disclosure', 'GPS თრექერი', lang),
+      '{{registration_days}}': this.createPlaceholder(veh.registration_days || '3', 'vehicle.registration_days', '3', lang),
+      '{{registration_fee_payer_desc}}': regFeePayerDesc,
+      '{{plates_rule_desc}}': platesRuleDesc,
+      '{{attorney_name}}': this.createPlaceholder(veh.attorney_name || 'მინდობილი პირი', 'vehicle.attorney_name', 'რწმუნებული', lang),
+      '{{attorney_id}}': this.createPlaceholder(veh.attorney_id, 'vehicle.attorney_id', 'პ/ნ', lang),
+      '{{poa_until}}': this.createPlaceholder(veh.poa_until ? formatDate(veh.poa_until, lang) : '1 თვე', 'vehicle.poa_until', 'ვადა', lang),
+      '{{guarantor_name}}': this.createPlaceholder(veh.guarantor_name, 'vehicle.guarantor_name', 'თავდები', lang),
+      '{{guarantor_id}}': this.createPlaceholder(veh.guarantor_id, 'vehicle.guarantor_id', 'პ/ნ', lang),
+      '{{guarantor_address}}': this.createPlaceholder(veh.guarantor_address, 'vehicle.guarantor_address', 'მისამართი', lang),
+      '{{guarantor_phone}}': this.createPlaceholder(veh.guarantor_phone, 'vehicle.guarantor_phone', 'ტელეფონი', lang),
+
+      // Prefixed Vehicle Placeholders (for backward/cross compatibility)
       '{{vehicle.make}}': this.createPlaceholder(veh.make, 'vehicle.make', 'მარკა', lang),
       '{{vehicle.model}}': this.createPlaceholder(veh.model, 'vehicle.model', 'მოდელი', lang),
       '{{vehicle.year}}': this.createPlaceholder(veh.year, 'vehicle.year', 'წელი', lang),
@@ -682,7 +800,6 @@ export class DocumentPreview {
       '{{vehicle.reg_cert}}': this.createPlaceholder(veh.reg_cert, 'vehicle.reg_cert', 'რეგ. მოწმობის №', lang),
       '{{vehicle.origin}}': this.createPlaceholder(veh.origin || 'აშშ', 'vehicle.origin', 'წარმოშობა', lang),
       '{{vehicle.customs_status}}': this.createPlaceholder(veh.customs_status || 'განბაჟებული', 'vehicle.customs_status', 'სტატუსი', lang),
-
       '{{vehicle.price}}': this.createPlaceholder(veh.price, 'vehicle.price', 'ფასი', lang),
       '{{vehicle.price_words}}': this.createPlaceholder(veh.price ? numberToWords(veh.price, lang, vCurr) : '', 'vehicle.price', '', lang),
       '{{vehicle.currency}}': vCurrencyLabel,
@@ -691,7 +808,6 @@ export class DocumentPreview {
       '{{vehicle.iban}}': this.createPlaceholder(veh.iban, 'vehicle.iban', 'IBAN', lang),
       '{{vehicle.account_holder}}': this.createPlaceholder(veh.account_holder || seller.name, 'vehicle.account_holder', 'მიმღები', lang),
       '{{vehicle_nbg_clause}}': vNbgClause,
-
       '{{vehicle.advance_amount}}': this.createPlaceholder(veh.advance_amount, 'vehicle.advance_amount', 'ავანსი', lang),
       '{{vehicle.advance_amount_words}}': this.createPlaceholder(veh.advance_amount ? numberToWords(veh.advance_amount, lang, vCurr) : '', 'vehicle.advance_amount', '', lang),
       '{{vehicle.remainder_amount}}': this.createPlaceholder(veh.remainder_amount, 'vehicle.remainder_amount', 'დარჩენილი თანხა', lang),
@@ -699,7 +815,6 @@ export class DocumentPreview {
       '{{vehicle.remainder_date}}': this.createPlaceholder(veh.remainder_date ? formatDate(veh.remainder_date, lang) : '', 'vehicle.remainder_date', 'თარიღი', lang),
       '{{vehicle.refund_days}}': this.createPlaceholder(veh.refund_days || '3', 'vehicle.refund_days', '3', lang),
       '{{vehicle.installment_grace_days}}': this.createPlaceholder(veh.installment_grace_days || '5', 'vehicle.installment_grace_days', '5', lang),
-
       '{{vehicle.condition_type}}': this.createPlaceholder(veh.condition_type || 'მეორადი', 'vehicle.condition_type', 'მდგომარეობა', lang),
       '{{vehicle.warranty_model}}': this.createPlaceholder(veh.warranty_model || 'არსებული მდგომარეობით (As-Is)', 'vehicle.warranty_model', 'გარანტია', lang),
       '{{vehicle.warranty_days}}': this.createPlaceholder(veh.warranty_days || '30', 'vehicle.warranty_days', '30', lang),
@@ -720,7 +835,6 @@ export class DocumentPreview {
       '{{vehicle.handover_datetime}}': this.createPlaceholder(veh.handover_datetime || 'ხელმოწერისთანავე', 'vehicle.handover_datetime', 'დრო', lang),
       '{{vehicle.title_transfer}}': this.createPlaceholder(veh.title_transfer || 'სააგენტოში რეგისტრაციისთანავე', 'vehicle.title_transfer', 'მომენტი', lang),
       '{{vehicle.tracker_disclosure}}': this.createPlaceholder(veh.tracker_disclosure || 'არ აყენია / მოხსნილია', 'vehicle.tracker_disclosure', 'GPS თრექერი', lang),
-
       '{{vehicle.registration_days}}': this.createPlaceholder(veh.registration_days || '3', 'vehicle.registration_days', '3', lang),
       '{{vehicle.registration_fee_payer}}': this.createPlaceholder(veh.registration_fee_payer || 'მყიდველი', 'vehicle.registration_fee_payer', 'მყიდველი', lang),
       '{{vehicle.plates_rule}}': this.createPlaceholder(veh.plates_rule || 'რჩება მყიდველს', 'vehicle.plates_rule', 'ნომრები', lang),
@@ -728,7 +842,6 @@ export class DocumentPreview {
       '{{vehicle.attorney_name}}': this.createPlaceholder(veh.attorney_name || 'მინდობილი პირი', 'vehicle.attorney_name', 'რწმუნებული', lang),
       '{{vehicle.attorney_id}}': this.createPlaceholder(veh.attorney_id, 'vehicle.attorney_id', 'პ/ნ', lang),
       '{{vehicle.poa_until}}': this.createPlaceholder(veh.poa_until ? formatDate(veh.poa_until, lang) : '1 თვე', 'vehicle.poa_until', 'ვადა', lang),
-
       '{{vehicle.guarantor_enabled}}': veh.guarantor_enabled ? 'კი' : 'არა',
       '{{vehicle.guarantor_name}}': this.createPlaceholder(veh.guarantor_name, 'vehicle.guarantor_name', 'თავდები', lang),
       '{{vehicle.guarantor_id}}': this.createPlaceholder(veh.guarantor_id, 'vehicle.guarantor_id', 'პ/ნ', lang),
@@ -738,7 +851,7 @@ export class DocumentPreview {
     };
   }
 
-  processTextWithVars(text, vars) {
+    processTextWithVars(text, vars) {
     if (!text) return '';
     let output = text;
     for (const [key, value] of Object.entries(vars)) {

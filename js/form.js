@@ -788,12 +788,32 @@ export class FormController {
       }
     }
 
-    // 9. Vehicle VIN Validation (17 alphanumeric chars, no I, O, Q)
+    // 9. Vehicle Validations
     const vinInput = document.querySelector('[data-path="vehicle.vin"]');
     if (vinInput) {
       const val = (this.state.vehicle?.vin || '').trim();
       const isVinValid = !val || (val.length === 17 && /^[A-HJ-NPR-Z0-9]{17}$/i.test(val));
       setFieldError(vinInput, !isVinValid, 'VIN კოდი უნდა შედგებოდეს ზუსტად 17 სიმბოლოსგან (I, O, Q გარეშე)');
+    }
+
+    const yearInput = document.querySelector('[data-path="vehicle.year"]');
+    if (yearInput) {
+      const val = parseInt((this.state.vehicle?.year || '').trim(), 10);
+      const currentYear = new Date().getFullYear() + 1;
+      const isYearValid = !this.state.vehicle?.year || (!isNaN(val) && val >= 1900 && val <= currentYear);
+      setFieldError(yearInput, !isYearValid, `გამოშვების წელი უნდა იყოს 1900-დან ${currentYear}-მდე`);
+    }
+
+    const mileageInput = document.querySelector('[data-path="vehicle.mileage"]');
+    if (mileageInput) {
+      const val = parseInt((this.state.vehicle?.mileage || '').trim(), 10);
+      const isMileageValid = !this.state.vehicle?.mileage || (!isNaN(val) && val >= 0 && val <= 999999);
+      setFieldError(mileageInput, !isMileageValid, 'გარბენი უნდა იყოს 0-დან 999,999 კმ-მდე');
+    }
+
+    const customsWarn = document.getElementById('customs-status-warning');
+    if (customsWarn) {
+      customsWarn.style.display = this.state.vehicle?.customs_status === 'განუბაჟებელი' ? 'block' : 'none';
     }
 
     // 10. Vehicle Seller Validation
