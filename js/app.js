@@ -472,27 +472,48 @@ class App {
     }
 
     // Update Section Accordion Titles
-    const s1Title = document.querySelector('.accordion-item:nth-of-type(1) [data-i18n="section.parties"]');
-    if (s1Title) s1Title.textContent = isVehicle ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isCommercial ? '1. ხელშეკრულების მხარეები (მეიჯარე / მოიჯარე)' : '1. ხელშეკრულების მხარეები');
+    const s1Title = document.querySelector('[data-i18n="section.parties"]');
+    if (s1Title) s1Title.textContent = isEmployment ? '1. მხარეები (დამსაქმებელი / დასაქმებული)' : (isVehicle ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isCommercial ? '1. ხელშეკრულების მხარეები (მეიჯარე / მოიჯარე)' : '1. ხელშეკრულების მხარეები'));
 
-    const s2Title = document.querySelector('.accordion-item:nth-of-type(2) [data-i18n="section.property"]');
-    if (s2Title) s2Title.textContent = isVehicle ? '2. ავტომობილის მონაცემები & იდენტიფიკაცია' : (isCommercial ? '2. კომერციული ფართის მონაცემები & საქმიანობის მიზანი' : '2. ბინის მონაცემები');
+    const s2Title = document.getElementById('section-2-title') || document.querySelector('[data-i18n="section.property"]');
+    if (s2Title) s2Title.textContent = isEmployment ? '2. თანამდებობა, ფუნქციები და სამუშაო ადგილი' : (isVehicle ? '2. ავტომობილის მონაცემები & იდენტიფიკაცია' : (isCommercial ? '2. კომერციული ფართის მონაცემები & საქმიანობის მიზანი' : '2. ბინის მონაცემები'));
 
-    const s3Title = document.querySelector('.accordion-item:nth-of-type(3) [data-i18n="section.rent"]');
-    if (s3Title) s3Title.textContent = isVehicle ? '3. ავტომობილის ფასი, გადახდის მოდელი და ანგარიშსწორება' : (isCommercial ? '3. საიჯარო ქირა, დღგ, ინდექსაცია & CAM ხარჯები' : '3. ქირა, წინასწარი გადახდა და გარანტია');
+    const s2Icon = document.getElementById('section-2-icon');
+    if (s2Icon) s2Icon.textContent = isEmployment ? '👔' : (isVehicle ? '🚗' : '🏢');
 
-    const s4Title = document.querySelector('.accordion-item:nth-of-type(4) [data-i18n="section.term"]');
-    if (s4Title) s4Title.textContent = isVehicle ? '4. ტექნიკური მდგომარეობა, შემოწმება & საგარანტიო პირობები' : (isCommercial ? '4. ვადა, დაზღვევა, თავდებობა და შეწყვეტის პირობები' : '4. ხელშეკრულების ვადა');
+    const s3Title = document.getElementById('section-3-title') || document.querySelector('[data-i18n="section.rent"]');
+    if (s3Title) s3Title.textContent = isEmployment ? '3. შრომის ანაზღაურება, გადასახადები & ბონუსი' : (isVehicle ? '3. ავტომობილის ფასი, გადახდის მოდელი და ანგარიშსწორება' : (isCommercial ? '3. საიჯარო ქირა, დღგ, ინდექსაცია & CAM ხარჯები' : '3. ქირა, წინასწარი გადახდა და გარანტია'));
+
+    const s3Icon = document.getElementById('section-3-icon');
+    if (s3Icon) s3Icon.textContent = isEmployment ? '💼' : (isVehicle ? '💰' : (isCommercial ? '🏢' : '💳'));
+
+    const s4Title = document.getElementById('section-4-title') || document.querySelector('[data-i18n="section.term"]');
+    if (s4Title) s4Title.textContent = isEmployment ? '4. ხელშეკრულების ვადა, გამოსაცდელი პერიოდი და შვებულება' : (isVehicle ? '4. ტექნიკური მდგომარეობა, შემოწმება & საგარანტიო პირობები' : (isCommercial ? '4. ვადა, დაზღვევა, თავდებობა და შეწყვეტის პირობები' : '4. ხელშეკრულების ვადა'));
+
+    const s4Icon = document.getElementById('section-4-icon');
+    if (s4Icon) s4Icon.textContent = isEmployment ? '📅' : (isVehicle ? '🔧' : '📅');
+
+    const s6Title = document.getElementById('section-6-title') || document.querySelector('[data-i18n="section.rules"]');
+    if (s6Title) s6Title.textContent = isEmployment ? '6. სამუშაო განრიგი, შესვენება და ზეგანაკვეთური' : (isVehicle ? '6. დამატებითი პირობები & შეთანხმება' : '6. წესები, პირობები და აკრძალვები');
+
+    const s6Icon = document.getElementById('section-6-icon');
+    if (s6Icon) s6Icon.textContent = isEmployment ? '⏰' : (isVehicle ? '📝' : '📜');
 
     // Update Annex Toggles (Section 8)
     const tAnn1 = document.getElementById('label-toggle-annex1');
-    if (tAnn1) tAnn1.textContent = isVehicle ? 'ჩაირთოს დანართი №1 (ავტომობილის მიღება-ჩაბარების აქტი)' : (isCommercial ? 'ჩაირთოს დანართი №1 (ფართის მიღება-ჩაბარების აქტი)' : 'ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)');
+    if (tAnn1) tAnn1.textContent = isEmployment
+      ? 'ჩაირთოს დანართი №1 (სამუშაოს აღწერილობა და მოვალეობები)'
+      : (isVehicle ? 'ჩაირთოს დანართი №1 (ავტომობილის მიღება-ჩაბარების აქტი)' : (isCommercial ? 'ჩაირთოს დანართი №1 (ფართის მიღება-ჩაბარების აქტი)' : 'ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)'));
     
     const tAnn2 = document.getElementById('label-toggle-annex2');
-    if (tAnn2) tAnn2.textContent = isVehicle ? 'ჩაირთოს დანართი №2 (დოკუმენტაციისა და კომპლექტაციის ნუსხა)' : (isCommercial ? 'ჩაირთოს დანართი №2 (ინვენტარისა და აღჭურვილობის ნუსხა)' : 'ჩაირთოს დანართი №2 (ავეჯის ნუსხა)');
+    if (tAnn2) tAnn2.textContent = isEmployment
+      ? 'ჩაირთოს დანართი №2 (ტექნიკისა და ინვენტარის გადაცემის აქტი)'
+      : (isVehicle ? 'ჩაირთოს დანართი №2 (დოკუმენტაციისა და კომპლექტაციის ნუსხა)' : (isCommercial ? 'ჩაირთოს დანართი №2 (ინვენტარისა და აღჭურვილობის ნუსხა)' : 'ჩაირთოს დანართი №2 (ავეჯის ნუსხა)'));
 
     const tAnn3 = document.getElementById('label-toggle-annex3');
-    if (tAnn3) tAnn3.textContent = isVehicle ? 'ჩაირთოს დანართი №3 (განვადება / მინდობილობა / თავდებობა)' : (isCommercial ? 'ჩაირთოს დანართი №3 (სოლიდარული თავდებობის ხელშეკრულება)' : 'ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)');
+    if (tAnn3) tAnn3.textContent = isEmployment
+      ? 'ჩაირთოს დანართი №3 (კონფიდენციალურობისა და მონაცემთა დაცვა — NDA)'
+      : (isVehicle ? 'ჩაირთოს დანართი №3 (განვადება / მინდობილობა / თავდებობა)' : (isCommercial ? 'ჩაირთოს დანართი №3 (სოლიდარული თავდებობის ხელშეკრულება)' : 'ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)'));
 
     // Update Annex Accordion Titles
     const titleAnn1 = document.getElementById('title-annex1');

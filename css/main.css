@@ -610,11 +610,12 @@ body {
 }
 
 label {
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--text-muted);
+  letter-spacing: normal;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+  display: inline-block;
 }
 
 label.required::after {
@@ -660,12 +661,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 .sub-heading {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
 }
 
 .section-hint {

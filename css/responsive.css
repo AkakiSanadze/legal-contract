@@ -690,7 +690,7 @@ body {
     font-weight: 700;
     color: var(--text-muted);
     min-width: 80px;
-    text-transform: uppercase;
+    text-transform: none;
   }
 
   .inventory-admin-table input,

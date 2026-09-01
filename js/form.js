@@ -31,13 +31,71 @@ export class FormController {
     const isVehicle = docType === 'vehicle_sale';
     const isEmployment = docType === 'employment_contract';
     const isResidential = docType === 'residential_lease';
+    const isLease = isResidential || isCommercial;
 
+    // Parties Blocks (Section 1)
+    const resParties = document.getElementById('residential-parties-block');
+    const comParties = document.getElementById('commercial-parties-block');
+    const vehParties = document.getElementById('vehicle-parties-block');
     const empParties = document.getElementById('employment-parties-block');
+    if (resParties) resParties.classList.toggle('hidden', !isResidential);
+    if (comParties) comParties.classList.toggle('hidden', !isCommercial);
+    if (vehParties) vehParties.classList.toggle('hidden', !isVehicle);
     if (empParties) empParties.classList.toggle('hidden', !isEmployment);
 
-    document.querySelectorAll('.employment-only').forEach(el => {
-      el.classList.toggle('hidden', !isEmployment);
-    });
+    // Section 2 Blocks (Property / Vehicle Specs / Employment Position)
+    const propBlock = document.getElementById('property-specs-block');
+    const vehSpecsBlock = document.getElementById('vehicle-specs-block');
+    const empPosBlock = document.getElementById('employment-position-block');
+    if (propBlock) propBlock.classList.toggle('hidden', !isLease);
+    if (vehSpecsBlock) vehSpecsBlock.classList.toggle('hidden', !isVehicle);
+    if (empPosBlock) empPosBlock.classList.toggle('hidden', !isEmployment);
+
+    // Section 3 Blocks (Rent / Vehicle Price / Employment Salary)
+    const leaseRentBlock = document.getElementById('lease-rent-block');
+    const vehPricingBlock = document.getElementById('vehicle-pricing-block');
+    const empSalaryBlock = document.getElementById('employment-salary-block');
+    if (leaseRentBlock) leaseRentBlock.classList.toggle('hidden', !isLease);
+    if (vehPricingBlock) vehPricingBlock.classList.toggle('hidden', !isVehicle);
+    if (empSalaryBlock) empSalaryBlock.classList.toggle('hidden', !isEmployment);
+
+    // Section 4 Blocks (Term / Vehicle Inspection / Employment Term)
+    const leaseTermBlock = document.getElementById('lease-term-block');
+    const vehCondBlock = document.getElementById('vehicle-condition-block');
+    const empTermBlock = document.getElementById('employment-term-block');
+    if (leaseTermBlock) leaseTermBlock.classList.toggle('hidden', !isLease);
+    if (vehCondBlock) vehCondBlock.classList.toggle('hidden', !isVehicle);
+    if (empTermBlock) empTermBlock.classList.toggle('hidden', !isEmployment);
+
+    // Section 5 (Occupants - Residential Only)
+    const sec5Occupants = document.getElementById('section-5-occupants') || document.querySelector('.accordion-item.residential-only');
+    if (sec5Occupants) sec5Occupants.classList.toggle('hidden', !isResidential);
+
+    // Section 6 Blocks (Rules / Employment Schedule)
+    const leaseRulesBlock = document.getElementById('lease-rules-block');
+    const empCondBlock = document.getElementById('employment-conditions-block');
+    if (leaseRulesBlock) leaseRulesBlock.classList.toggle('hidden', !isLease);
+    if (empCondBlock) empCondBlock.classList.toggle('hidden', !isEmployment);
+
+    // Section 7 (Utilities - Lease Only)
+    const sec7Utilities = document.getElementById('section-7-utilities');
+    if (sec7Utilities) sec7Utilities.classList.toggle('hidden', !isLease);
+
+    // Annex Detail Accordions
+    const leaseAnn1 = document.getElementById('lease-annex1-accordion');
+    const leaseAnn2 = document.getElementById('lease-annex2-accordion');
+    const resAnn3 = document.getElementById('residential-annex3-accordion');
+    const comAnn3 = document.getElementById('commercial-annex3-accordion');
+    if (leaseAnn1) leaseAnn1.classList.toggle('hidden', !isLease);
+    if (leaseAnn2) leaseAnn2.classList.toggle('hidden', !isLease);
+    if (resAnn3) resAnn3.classList.toggle('hidden', !isResidential);
+    if (comAnn3) comAnn3.classList.toggle('hidden', !isCommercial);
+
+    // Generic class togglers
+    document.querySelectorAll('.commercial-only').forEach(el => el.classList.toggle('hidden', !isCommercial));
+    document.querySelectorAll('.residential-only').forEach(el => el.classList.toggle('hidden', !isResidential));
+    document.querySelectorAll('.vehicle-only').forEach(el => el.classList.toggle('hidden', !isVehicle));
+    document.querySelectorAll('.employment-only').forEach(el => el.classList.toggle('hidden', !isEmployment));
 
     if (isEmployment) {
       const termType = this.state.employment?.term_type || 'indefinite';
@@ -54,26 +112,6 @@ export class FormController {
 
       this.renderEmploymentEquipment();
     }
-
-    const resParties = document.getElementById('residential-parties-block');
-    const comParties = document.getElementById('commercial-parties-block');
-    const vehParties = document.getElementById('vehicle-parties-block');
-    if (resParties) resParties.classList.toggle('hidden', !isResidential);
-    if (comParties) comParties.classList.toggle('hidden', !isCommercial);
-    if (vehParties) vehParties.classList.toggle('hidden', !isVehicle);
-
-    document.querySelectorAll('.commercial-only').forEach(el => {
-      el.classList.toggle('hidden', !isCommercial);
-    });
-    document.querySelectorAll('.residential-only').forEach(el => {
-      el.classList.toggle('hidden', !isResidential);
-    });
-    document.querySelectorAll('.vehicle-only').forEach(el => {
-      el.classList.toggle('hidden', !isVehicle);
-    });
-    document.querySelectorAll('.not-vehicle').forEach(el => {
-      el.classList.toggle('hidden', isVehicle);
-    });
 
     if (isVehicle) {
       const pModel = this.state.vehicle?.payment_model || 'full';

@@ -560,12 +560,12 @@
         </div>
       </div>
 
-      <!-- 2. Property Section -->
-      <div class="accordion-item">
+      <!-- 2. Property / Vehicle / Position Section -->
+      <div class="accordion-item" id="section-2-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
-            <span class="acc-icon">🏢</span>
-            <span data-i18n="section.property">2. ქონების მონაცემები &amp; მიზანი</span>
+            <span class="acc-icon" id="section-2-icon">🏢</span>
+            <span data-i18n="section.property" id="section-2-title">2. ქონების მონაცემები &amp; მიზანი</span>
           </div>
           <div class="acc-title-right">
             <span class="acc-arrow">
@@ -574,63 +574,66 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="form-grid">
-            <div class="form-group full-width">
-              <label class="required" data-i18n="field.address">ფართის / ბინის ზუსტი მისამართი</label>
-              <input type="text" data-path="property.address" autocomplete="street-address" placeholder="თბილისი, ვაკე, ი. აბაშიძის ქ. 42" aria-label="ზუსტი მისამართი" />
-            </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.cadastral_code">საკადასტრო კოდი</label>
-              <input type="text" data-path="property.cadastral_code" inputmode="numeric" placeholder="01.14.03.012.045.01.010" aria-label="საკადასტრო კოდი" />
-            </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.area">საერთო ფართობი (კვ.მ)</label>
-              <input type="number" data-path="property.area" inputmode="decimal" placeholder="85" aria-label="ფართობი (კვ.მ)" />
-            </div>
-            <div class="form-group residential-only">
-              <label class="required" data-i18n="field.rooms">ოთახების რაოდენობა</label>
-              <input type="number" data-path="property.rooms" inputmode="numeric" placeholder="3" aria-label="ოთახების რაოდენობა" />
-            </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.floor">სართული / სართულიანობა</label>
-              <input type="text" data-path="property.floor" placeholder="4 / 8" aria-label="სართული / სართულიანობა" />
-            </div>
-
-            <!-- Commercial Purpose & Operating Fields -->
-            <div class="form-group commercial-only hidden">
-              <label class="required">საკადასტრო დანიშნულება</label>
-              <input type="text" data-path="commercial.cadastral_purpose" placeholder="არასაცხოვრებელი / კომერციული" />
-            </div>
-            <div class="form-group full-width commercial-only hidden">
-              <label class="required">საქმიანობის კონკრეტული მიზანი</label>
-              <input type="text" data-path="commercial.business_purpose" placeholder="საოფისე და საკონსულტაციო საქმიანობა / სავაჭრო ობიექტი" />
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>სამუშაო / სარგებლობის საათები</label>
-              <input type="text" data-path="commercial.operating_hours" placeholder="08:00 — 22:00" />
-            </div>
-            <div class="form-group full-width commercial-only hidden">
-              <label>საერთო სარგებლობის სივრცეები (შესასვლელი, ლიფტი და ა.შ.)</label>
-              <input type="text" data-path="commercial.common_areas" placeholder="შესასვლელი ჰოლი, ლიფტები, სადარბაზო და მიმდებარე ტერიტორია" />
-            </div>
-            <div class="form-group full-width commercial-only hidden">
-              <label>დამატებითი ფართი (პარკინგი, საწყობი)</label>
-              <input type="text" data-path="commercial.additional_area" placeholder="საპარკინგე ადგილი №5 და საწყობი 15 კვ.მ" />
-            </div>
-
-            <div class="toggle-group full-width residential-only">
-              <div class="toggle-info">
-                <span class="toggle-label">მოყვება დამატებითი ფართი (ავტოფარეხი / საპარკინგე / სათავსო)</span>
-                <span class="toggle-hint">თუ გამორთავთ, პუნქტი 1.3 სრულად ამოიშლება ხელშეკრულებიდან</span>
+          <!-- Property Specs Block (Residential & Commercial) -->
+          <div id="property-specs-block" class="not-vehicle not-employment">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="required" data-i18n="field.address">ფართის / ბინის ზუსტი მისამართი</label>
+                <input type="text" data-path="property.address" autocomplete="street-address" placeholder="თბილისი, ვაკე, ი. აბაშიძის ქ. 42" aria-label="ზუსტი მისამართი" />
               </div>
-              <label class="switch">
-                <input type="checkbox" data-path="property.has_additional_space" aria-label="მოყვება დამატებითი ფართი" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-            <div class="form-group full-width residential-only">
-              <label data-i18n="field.additional_space">დამატებითი სარგებლობის აღწერა</label>
-              <input type="text" data-path="property.additional_space" placeholder="საპარკინგე ადგილი №10" aria-label="დამატებითი სარგებლობის აღწერა" />
+              <div class="form-group">
+                <label class="required" data-i18n="field.cadastral_code">საკადასტრო კოდი</label>
+                <input type="text" data-path="property.cadastral_code" inputmode="numeric" placeholder="01.14.03.012.045.01.010" aria-label="საკადასტრო კოდი" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.area">საერთო ფართობი (კვ.მ)</label>
+                <input type="number" data-path="property.area" inputmode="decimal" placeholder="85" aria-label="ფართობი (კვ.მ)" />
+              </div>
+              <div class="form-group residential-only">
+                <label class="required" data-i18n="field.rooms">ოთახების რაოდენობა</label>
+                <input type="number" data-path="property.rooms" inputmode="numeric" placeholder="3" aria-label="ოთახების რაოდენობა" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.floor">სართული / სართულიანობა</label>
+                <input type="text" data-path="property.floor" placeholder="4 / 8" aria-label="სართული / სართულიანობა" />
+              </div>
+
+              <!-- Commercial Purpose & Operating Fields -->
+              <div class="form-group commercial-only hidden">
+                <label class="required">საკადასტრო დანიშნულება</label>
+                <input type="text" data-path="commercial.cadastral_purpose" placeholder="არასაცხოვრებელი / კომერციული" />
+              </div>
+              <div class="form-group full-width commercial-only hidden">
+                <label class="required">საქმიანობის კონკრეტული მიზანი</label>
+                <input type="text" data-path="commercial.business_purpose" placeholder="საოფისე და საკონსულტაციო საქმიანობა / სავაჭრო ობიექტი" />
+              </div>
+              <div class="form-group commercial-only hidden">
+                <label>სამუშაო / სარგებლობის საათები</label>
+                <input type="text" data-path="commercial.operating_hours" placeholder="08:00 — 22:00" />
+              </div>
+              <div class="form-group full-width commercial-only hidden">
+                <label>საერთო სარგებლობის სივრცეები (შესასვლელი, ლიფტი და ა.შ.)</label>
+                <input type="text" data-path="commercial.common_areas" placeholder="შესასვლელი ჰოლი, ლიფტები, სადარბაზო და მიმდებარე ტერიტორია" />
+              </div>
+              <div class="form-group full-width commercial-only hidden">
+                <label>დამატებითი ფართი (პარკინგი, საწყობი)</label>
+                <input type="text" data-path="commercial.additional_area" placeholder="საპარკინგე ადგილი №5 და საწყობი 15 კვ.მ" />
+              </div>
+
+              <div class="toggle-group full-width residential-only">
+                <div class="toggle-info">
+                  <span class="toggle-label">მოყვება დამატებითი ფართი (ავტოფარეხი / საპარკინგე / სათავსო)</span>
+                  <span class="toggle-hint">თუ გამორთავთ, პუნქტი 1.3 სრულად ამოიშლება ხელშეკრულებიდან</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="property.has_additional_space" aria-label="მოყვება დამატებითი ფართი" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group full-width residential-only">
+                <label data-i18n="field.additional_space">დამატებითი სარგებლობის აღწერა</label>
+                <input type="text" data-path="property.additional_space" placeholder="საპარკინგე ადგილი №10" aria-label="დამატებითი სარგებლობის აღწერა" />
+              </div>
             </div>
           </div>
 
@@ -715,15 +718,12 @@
                   <option value="დროებითი შემოყვანა">🛂 დროებითი შემოყვანის რეჟიმი</option>
                 </select>
                 <div id="customs-status-warning" class="info-banner warning-banner" style="display: none; margin-top: 8px; font-size: 0.85rem; padding: 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #b45309;">
-                  ⚠️ <strong>ყურადღება:</strong> ავტომობილი განუბაჟებელია. დარწმუნდით, რომ ხელშეკრულებით მკაფიოდ არის განსაზღვრული განბაჟების საფასურის გადამხდელი მხარე და კანონით დადგენილი ვადები (ტრანზიტის/განბაჟების 45/60/90 დღიანი ვადა საგადასახადო კოდექსის მიხედვით).
+                  ⚠️ <strong>ყურადღება:</strong> ავტომობილი განუბაჟებელია. დარწმუნდით, რომ ხელშეკრულებით მკაფიოდ არის განსაზღვრული განბაჟების საფასურის გადამხდელი მხარე და კანონით დადგენილი ვადები.
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      
           <!-- Employment Position & Scope Block -->
           <div id="employment-position-block" class="employment-only hidden">
             <div class="form-grid">
@@ -762,13 +762,15 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
       <!-- 3. Rent, Payment & Guarantee Section -->
-      <div class="accordion-item">
+      <div class="accordion-item" id="section-3-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
-            <span class="acc-icon">💳</span>
-            <span data-i18n="section.rent">3. ქირა, წინასწარი გადახდა და გარანტია</span>
+            <span class="acc-icon" id="section-3-icon">💳</span>
+            <span data-i18n="section.rent" id="section-3-title">3. ქირა, წინასწარი გადახდა და გარანტია</span>
           </div>
           <div class="acc-title-right">
             <span class="acc-arrow">
@@ -777,139 +779,142 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="form-grid">
-            <div class="form-group full-width">
-              <label data-i18n="currency.label">ქირის ვალუტა &amp; ეროვნული ბანკის კურსი</label>
-              <select data-path="rent.currency" class="currency-highlight-select" aria-label="ქირის ვალუტა &amp; ეროვნული ბანკის კურსი">
-                <option value="GEL">₾ ლარი (GEL)</option>
-                <option value="USD">$ აშშ დოლარი (USD) — გადახდა სებ-ის კურსით</option>
-                <option value="EUR">€ ევრო (EUR) — გადახდა სებ-ის კურსით</option>
-              </select>
-            </div>
-
-            <!-- Commercial Tax Condition -->
-            <div class="form-group full-width commercial-only hidden">
-              <label class="required">საგადასახადო რეჟიმი / დღგ</label>
-              <select data-path="commercial.tax_condition" aria-label="დღგ სტატუსი">
-                <option value="შეიცავს კანონით დადგენილ დღგ-ს">✅ შეიცავს კანონით დადგენილ დღგ-ს (Includes VAT)</option>
-                <option value="არ შეიცავს დღგ-ს და მას ემატება დღგ კანონის შესაბამისად">➕ ემატება დღგ (Plus VAT)</option>
-                <option value="გათავისუფლებულია დღგ-სგან / მეიჯარე არ არის დღგ-ის გადამხდელი">🚫 გათავისუფლებულია დღგ-სგან (VAT Free)</option>
-                <option value="შეიცავს საშემოსავლო გადასახადს">👤 შეიცავს საშემოსავლო გადასახადს (ფიზ. პირის შემთხვევაში)</option>
-              </select>
-            </div>
-
-            <div class="form-group full-width residential-only">
-              <label>წინასწარი გადახდის &amp; გარანტიის მოდელი</label>
-              <select data-path="rent.guarantee_type" id="guarantee-type-select" aria-label="წინასწარი გადახდის &amp; გარანტიის მოდელი">
-                <option value="first_last">⭐ პირველი და ბოლო თვის ქირა წინასწარ (ქართული პრაქტიკა)</option>
-                <option value="deposit">🛡️ პირველი თვის ქირა + საგარანტიო დეპოზიტი</option>
-                <option value="first_last_deposit">💎 პირველი + ბოლო თვე + საგარანტიო დეპოზიტი</option>
-                <option value="first_only">📄 მხოლოდ პირველი თვის ქირა (გარანტიის გარეშე)</option>
-              </select>
-            </div>
-            <div class="form-group full-width">
-              <label>ანგარიშსწორების ფორმა</label>
-              <select data-path="rent.payment_method" aria-label="ანგარიშსწორების ფორმა">
-                <option value="bank">💳 უნაღდო გადარიცხვა (საბანკო ანგარიშზე)</option>
-                <option value="cash">💵 ნაღდი ანგარიშსწორება (ხელწერილით)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.rent_amount">თვიური ქირის ოდენობა</label>
-              <input type="number" data-path="rent.amount" inputmode="numeric" placeholder="1800" aria-label="თვიური ქირის ოდენობა" />
-            </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.payment_day">გადახდის რიცხვი (ყოველთვიურად)</label>
-              <input type="number" min="1" max="31" data-path="rent.payment_day" inputmode="numeric" placeholder="1" aria-label="გადახდის დღე" />
-            </div>
-            <div class="form-group" id="first-month-field">
-              <label class="required" data-i18n="field.first_month_rent">პირველი თვის საიჯარო ქირა</label>
-              <input type="number" data-path="rent.first_month_rent" inputmode="numeric" placeholder="1800" aria-label="პირველი თვის ქირა" />
-            </div>
-            <div class="form-group residential-only" id="last-month-field">
-              <label class="required">ბოლო თვის წინასწარი ქირა</label>
-              <input type="number" data-path="rent.last_month_rent" inputmode="numeric" placeholder="1800" aria-label="ბოლო თვის წინასწარი ქირა" />
-            </div>
-            <div class="form-group" id="deposit-field">
-              <label class="required" data-i18n="field.deposit_amount">საგარანტიო დეპოზიტის ოდენობა</label>
-              <input type="number" data-path="rent.deposit_amount" inputmode="numeric" placeholder="1800" aria-label="საგარანტიო დეპოზიტის ოდენობა" />
-            </div>
-
-            <!-- Commercial Fit-out (Rent Holiday) -->
-            <div class="toggle-group full-width commercial-only hidden">
-              <div class="toggle-info">
-                <span class="toggle-label">საიჯარო არდადეგები / ფიტ-აუტი (მოწყობის პერიოდი)</span>
-                <span class="toggle-hint">მუხლი 3.7: ფართის მოწყობის პერიოდში ქირისგან გათავისუფლება</span>
+          <!-- Lease Rent & Payment (Residential & Commercial) -->
+          <div id="lease-rent-block" class="not-vehicle not-employment">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label data-i18n="currency.label">ქირის ვალუტა &amp; ეროვნული ბანკის კურსი</label>
+                <select data-path="rent.currency" class="currency-highlight-select" aria-label="ქირის ვალუტა &amp; ეროვნული ბანკის კურსი">
+                  <option value="GEL">₾ ლარი (GEL)</option>
+                  <option value="USD">$ აშშ დოლარი (USD) — გადახდა სებ-ის კურსით</option>
+                  <option value="EUR">€ ევრო (EUR) — გადახდა სებ-ის კურსით</option>
+                </select>
               </div>
-              <label class="switch">
-                <input type="checkbox" data-path="commercial.fitout_enabled" aria-label="ფიტ-აუტი ჩართულია" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>ფიტ-აუტის ხანგრძლივობა (დღე)</label>
-              <input type="number" data-path="commercial.fitout_days" placeholder="14" />
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>ფიტ-აუტის ქირის პირობა</label>
-              <input type="text" data-path="commercial.fitout_rent_condition" placeholder="არ ირიცხება / იხდის 50%-ს" />
-            </div>
 
-            <!-- Commercial Indexation -->
-            <div class="toggle-group full-width commercial-only hidden">
-              <div class="toggle-info">
-                <span class="toggle-label">ქირის წლიური ინდექსაცია (ინფლაცია / ფიქსირებული %)</span>
-                <span class="toggle-hint">მუხლი 3.8: ქირის პერიოდული ზრდა</span>
+              <!-- Commercial Tax Condition -->
+              <div class="form-group full-width commercial-only hidden">
+                <label class="required">საგადასახადო რეჟიმი / დღგ</label>
+                <select data-path="commercial.tax_condition" aria-label="დღგ სტატუსი">
+                  <option value="შეიცავს კანონით დადგენილ დღგ-ს">✅ შეიცავს კანონით დადგენილ დღგ-ს (Includes VAT)</option>
+                  <option value="არ შეიცავს დღგ-ს და მას ემატება დღგ კანონის შესაბამისად">➕ ემატება დღგ (Plus VAT)</option>
+                  <option value="გათავისუფლებულია დღგ-სგან / მეიჯარე არ არის დღგ-ის გადამხდელი">🚫 გათავისუფლებულია დღგ-სგან (VAT Free)</option>
+                  <option value="შეიცავს საშემოსავლო გადასახადს">👤 შეიცავს საშემოსავლო გადასახადს (ფიზ. პირის შემთხვევაში)</option>
+                </select>
               </div>
-              <label class="switch">
-                <input type="checkbox" data-path="commercial.indexation_enabled" aria-label="ინდექსაცია ჩართულია" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>ინდექსაციის პერიოდი (თვე)</label>
-              <input type="number" data-path="commercial.indexation_period" placeholder="12" />
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>ინდექსაციის წესი / მეთოდი</label>
-              <input type="text" data-path="commercial.indexation_method" placeholder="ყოველ 12 თვეში 5%-ით გაზრდა" />
-            </div>
 
-            <!-- Commercial CAM Expenses -->
-            <div class="toggle-group full-width commercial-only hidden">
-              <div class="toggle-info">
-                <span class="toggle-label">შენობის საერთო ხარჯები (CAM: დაცვა, დასუფთავება, მართვა)</span>
-                <span class="toggle-hint">მუხლი 5.2: საერთო სარგებლობის ხარჯების განაწილება</span>
+              <div class="form-group full-width residential-only">
+                <label>წინასწარი გადახდის &amp; გარანტიის მოდელი</label>
+                <select data-path="rent.guarantee_type" id="guarantee-type-select" aria-label="წინასწარი გადახდის &amp; გარანტიის მოდელი">
+                  <option value="first_last">⭐ პირველი და ბოლო თვის ქირა წინასწარ (ქართული პრაქტიკა)</option>
+                  <option value="deposit">🛡️ პირველი თვის ქირა + საგარანტიო დეპოზიტი</option>
+                  <option value="first_last_deposit">💎 პირველი + ბოლო თვე + საგარანტიო დეპოზიტი</option>
+                  <option value="first_only">📄 მხოლოდ პირველი თვის ქირა (გარანტიის გარეშე)</option>
+                </select>
               </div>
-              <label class="switch">
-                <input type="checkbox" data-path="commercial.cam_enabled" aria-label="CAM ხარჯები ჩართულია" checked />
-                <span class="slider"></span>
-              </label>
-            </div>
-            <div class="form-group full-width commercial-only hidden">
-              <label>CAM ხარჯების განაწილების წესი</label>
-              <input type="text" data-path="commercial.cam_rule" placeholder="ფართის საერთო ფართობის პროპორციულად (1 კვ.მ = 3 GEL)" />
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>CAM ხარჯების გადამხდელი</label>
-              <input type="text" data-path="commercial.cam_payer" placeholder="მოიჯარე" />
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>ხარჯის ანაზღაურების ვადა (დღე)</label>
-              <input type="number" data-path="commercial.reimburse_days" placeholder="5" />
-            </div>
+              <div class="form-group full-width">
+                <label>ანგარიშსწორების ფორმა</label>
+                <select data-path="rent.payment_method" aria-label="ანგარიშსწორების ფორმა">
+                  <option value="bank">💳 უნაღდო გადარიცხვა (საბანკო ანგარიშზე)</option>
+                  <option value="cash">💵 ნაღდი ანგარიშსწორება (ხელწერილით)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.rent_amount">თვიური ქირის ოდენობა</label>
+                <input type="number" data-path="rent.amount" inputmode="numeric" placeholder="1800" aria-label="თვიური ქირის ოდენობა" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.payment_day">გადახდის რიცხვი (ყოველთვიურად)</label>
+                <input type="number" min="1" max="31" data-path="rent.payment_day" inputmode="numeric" placeholder="1" aria-label="გადახდის დღე" />
+              </div>
+              <div class="form-group" id="first-month-field">
+                <label class="required" data-i18n="field.first_month_rent">პირველი თვის საიჯარო ქირა</label>
+                <input type="number" data-path="rent.first_month_rent" inputmode="numeric" placeholder="1800" aria-label="პირველი თვის ქირა" />
+              </div>
+              <div class="form-group residential-only" id="last-month-field">
+                <label class="required">ბოლო თვის წინასწარი ქირა</label>
+                <input type="number" data-path="rent.last_month_rent" inputmode="numeric" placeholder="1800" aria-label="ბოლო თვის წინასწარი ქირა" />
+              </div>
+              <div class="form-group" id="deposit-field">
+                <label class="required" data-i18n="field.deposit_amount">საგარანტიო დეპოზიტის ოდენობა</label>
+                <input type="number" data-path="rent.deposit_amount" inputmode="numeric" placeholder="1800" aria-label="საგარანტიო დეპოზიტის ოდენობა" />
+              </div>
 
-            <div class="form-group full-width">
-              <label class="required" data-i18n="field.bank_name">ბანკის დასახელება</label>
-              <input type="text" data-path="rent.bank_name" placeholder="საქართველოს ბანკი (Bank of Georgia)" aria-label="ბანკის დასახელება" />
-            </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.iban">ანგარიში / IBAN</label>
-              <input type="text" data-path="rent.iban" placeholder="GE00BG0000000123456789" aria-label="ანგარიში / IBAN" />
-            </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.beneficiary">მიმღების დასახელება / სახელი</label>
-              <input type="text" data-path="rent.beneficiary" placeholder="გიორგი მაისურაძე / შპს პრაიმ პროფერთი" aria-label="მიმღების სახელი და გვარი" />
+              <!-- Commercial Fit-out (Rent Holiday) -->
+              <div class="toggle-group full-width commercial-only hidden">
+                <div class="toggle-info">
+                  <span class="toggle-label">საიჯარო არდადეგები / ფიტ-აუტი (მოწყობის პერიოდი)</span>
+                  <span class="toggle-hint">მუხლი 3.7: ფართის მოწყობის პერიოდში ქირისგან გათავისუფლება</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="commercial.fitout_enabled" aria-label="ფიტ-აუტი ჩართულია" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group commercial-only hidden">
+                <label>ფიტ-აუტის ხანგრძლივობა (დღე)</label>
+                <input type="number" data-path="commercial.fitout_days" placeholder="14" />
+              </div>
+              <div class="form-group commercial-only hidden">
+                <label>ფიტ-აუტის ქირის პირობა</label>
+                <input type="text" data-path="commercial.fitout_rent_condition" placeholder="არ ირიცხება / იხდის 50%-ს" />
+              </div>
+
+              <!-- Commercial Indexation -->
+              <div class="toggle-group full-width commercial-only hidden">
+                <div class="toggle-info">
+                  <span class="toggle-label">ქირის წლიური ინდექსაცია (ინფლაცია / ფიქსირებული %)</span>
+                  <span class="toggle-hint">მუხლი 3.8: ქირის პერიოდული ზრდა</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="commercial.indexation_enabled" aria-label="ინდექსაცია ჩართულია" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group commercial-only hidden">
+                <label>ინდექსაციის პერიოდი (თვე)</label>
+                <input type="number" data-path="commercial.indexation_period" placeholder="12" />
+              </div>
+              <div class="form-group commercial-only hidden">
+                <label>ინდექსაციის წესი / მეთოდი</label>
+                <input type="text" data-path="commercial.indexation_method" placeholder="ყოველ 12 თვეში 5%-ით გაზრდა" />
+              </div>
+
+              <!-- Commercial CAM Expenses -->
+              <div class="toggle-group full-width commercial-only hidden">
+                <div class="toggle-info">
+                  <span class="toggle-label">შენობის საერთო ხარჯები (CAM: დაცვა, დასუფთავება, მართვა)</span>
+                  <span class="toggle-hint">მუხლი 5.2: საერთო სარგებლობის ხარჯების განაწილება</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="commercial.cam_enabled" aria-label="CAM ხარჯები ჩართულია" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group full-width commercial-only hidden">
+                <label>CAM ხარჯების განაწილების წესი</label>
+                <input type="text" data-path="commercial.cam_rule" placeholder="ფართის საერთო ფართობის პროპორციულად (1 კვ.მ = 3 GEL)" />
+              </div>
+              <div class="form-group commercial-only hidden">
+                <label>CAM ხარჯების გადამხდელი</label>
+                <input type="text" data-path="commercial.cam_payer" placeholder="მოიჯარე" />
+              </div>
+              <div class="form-group commercial-only hidden">
+                <label>ხარჯის ანაზღაურების ვადა (დღე)</label>
+                <input type="number" data-path="commercial.reimburse_days" placeholder="5" />
+              </div>
+
+              <div class="form-group full-width">
+                <label class="required" data-i18n="field.bank_name">ბანკის დასახელება</label>
+                <input type="text" data-path="rent.bank_name" placeholder="საქართველოს ბანკი (Bank of Georgia)" aria-label="ბანკის დასახელება" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.iban">ანგარიში / IBAN</label>
+                <input type="text" data-path="rent.iban" placeholder="GE00BG0000000123456789" aria-label="ანგარიში / IBAN" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.beneficiary">მიმღების დასახელება / სახელი</label>
+                <input type="text" data-path="rent.beneficiary" placeholder="გიორგი მაისურაძე / შპს პრაიმ პროფერთი" aria-label="მიმღების სახელი და გვარი" />
+              </div>
             </div>
           </div>
 
@@ -991,10 +996,7 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      
           <!-- Employment Salary & Taxes Block -->
           <div id="employment-salary-block" class="employment-only hidden">
             <div class="form-grid">
@@ -1052,13 +1054,15 @@
               <input type="text" data-path="employment.bonus_conditions" placeholder="კვარტალური ბონუსი კომპანიის მიზნებისა და ინდივიდუალური KPI მაჩვენებლების შესრულების მიხედვით" />
             </div>
           </div>
+        </div>
+      </div>
 
-      <!-- 4. Term Section -->
-      <div class="accordion-item">
+      <!-- 4. Term / Vehicle Condition / Employment Term Section -->
+      <div class="accordion-item" id="section-4-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
-            <span class="acc-icon">📅</span>
-            <span data-i18n="section.term">4. ხელშეკრულების ვადა</span>
+            <span class="acc-icon" id="section-4-icon">📅</span>
+            <span data-i18n="section.term" id="section-4-title">4. ხელშეკრულების ვადა</span>
           </div>
           <div class="acc-title-right">
             <span class="acc-arrow">
@@ -1067,45 +1071,48 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="form-grid">
-            <div class="form-group">
-              <label class="required" data-i18n="field.start_date">დაწყების თარიღი</label>
-              <input type="date" data-path="term.start_date" aria-label="დაწყების თარიღი" />
+          <!-- Lease Term Block (Residential & Commercial) -->
+          <div id="lease-term-block" class="not-vehicle not-employment">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required" data-i18n="field.start_date">დაწყების თარიღი</label>
+                <input type="date" data-path="term.start_date" aria-label="დაწყების თარიღი" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.duration_months">ვადის ხანგრძლივობა (თვე)</label>
+                <input type="number" min="1" data-path="term.duration_months" inputmode="numeric" placeholder="12" aria-label="ხანგრძლივობა (თვე)" />
+              </div>
+              <div class="form-group">
+                <label class="required" data-i18n="field.notice_period_days">გაფრთხილების ვადა (დღე)</label>
+                <input type="number" min="1" data-path="term.notice_period_days" inputmode="numeric" placeholder="30" aria-label="გაფრთხილების ვადა (დღე)" />
+              </div>
             </div>
-            <div class="form-group">
-              <label class="required" data-i18n="field.end_date">დასრულების თარიღი</label>
-              <input type="date" data-path="term.end_date" aria-label="დასრულების თარიღი" />
-            </div>
-            <div class="form-group">
-              <label data-i18n="field.duration_months">ვადის ხანგრძლივობა (თვე)</label>
-              <input type="number" data-path="term.duration_months" placeholder="12" readonly class="readonly-input" aria-label="ვადის ხანგრძლივობა (თვე)" />
-            </div>
-            <div class="toggle-group full-width">
+
+            <!-- Commercial Insurance Requirements -->
+            <div class="toggle-group full-width commercial-only hidden toggle-group-mt">
               <div class="toggle-info">
-                <span class="toggle-label" data-i18n="field.auto_renewal">ვადის ავტომატური გაგრძელება (30-დღიანი შეტყობინებით)</span>
-                <span class="toggle-hint">თუ არცერთი მხარე არ შეატყობინებს შეწყვეტას 30 დღით ადრე</span>
+                <span class="toggle-label">ფართის დაზღვევის ვალდებულება (ქონება &amp; პასუხისმგებლობა)</span>
+                <span class="toggle-hint">მუხლი 10.1: მოიჯარის ვალდებულება დააზღვიოს ფართი და მესამე პირის წინაშე პასუხისმგებლობა</span>
               </div>
               <label class="switch">
-                <input type="checkbox" data-path="term.auto_renewal" aria-label="ვადის ავტომატური გაგრძელება" checked />
+                <input type="checkbox" data-path="commercial.insurance_required" aria-label="დაზღვევა სავალდებულოა" checked />
                 <span class="slider"></span>
               </label>
             </div>
-
-            <!-- Commercial Insurance -->
             <div class="form-group commercial-only hidden">
-              <label class="required">პასუხისმგებლობის სადაზღვეო ლიმიტი (GEL/USD)</label>
-              <input type="text" data-path="commercial.liability_insurance_amount" placeholder="50 000" />
+              <label>დაზღვევის პოლისის წარმოდგენის ვადა (დღე)</label>
+              <input type="number" data-path="commercial.insurance_days" placeholder="15" />
             </div>
-            <div class="form-group commercial-only hidden">
-              <label>პოლისის წარდგენის ვადა (დღე)</label>
-              <input type="number" data-path="commercial.insurance_proof_days" placeholder="10" />
+            <div class="form-group full-width commercial-only hidden">
+              <label>მესამე პირის წინაშე პასუხისმგებლობის ლიმიტი</label>
+              <input type="text" data-path="commercial.insurance_liability_limit" placeholder="არანაკლებ 50,000 აშშ დოლარის ექვივალენტი" />
             </div>
 
-            <!-- Commercial Guarantor Toggle & Fields -->
-            <div class="toggle-group full-width commercial-only hidden">
+            <!-- Commercial Guarantor Toggle -->
+            <div class="toggle-group full-width commercial-only hidden toggle-group-mt">
               <div class="toggle-info">
-                <span class="toggle-label">სოლიდარული თავდებობა (დანართი №3)</span>
-                <span class="toggle-hint">მუხლი 6.3: მოიჯარის ვალდებულებების გარანტი მესამე პირის მიერ</span>
+                <span class="toggle-label">სოლიდარული თავდებობა (Guarantor / Corporate Guarantee)</span>
+                <span class="toggle-hint">დანართი №3: დამფუძნებლის ან პარტნიორი კომპანიის სოლიდარული გარანტია</span>
               </div>
               <label class="switch">
                 <input type="checkbox" data-path="commercial.guarantor_enabled" aria-label="თავდებობა ჩართულია" />
@@ -1113,85 +1120,67 @@
               </label>
             </div>
             <div class="form-group commercial-only hidden">
-              <label>თავდების სახელი და გვარი / დასახელება</label>
-              <input type="text" data-path="commercial.guarantor_name" placeholder="სანდრო კვარაცხელია" />
+              <label>თავდების სახელი / კომპანია</label>
+              <input type="text" data-path="commercial.guarantor_name" placeholder="გიორგი მაისურაძე / შპს ჰოლდინგ გრუპი" />
             </div>
             <div class="form-group commercial-only hidden">
-              <label>თავდების პირადი ნომერი / ს/კ</label>
-              <input type="text" data-path="commercial.guarantor_id" placeholder="01015055443" />
+              <label>თავდების პ/ნ ან ს/კ</label>
+              <input type="text" data-path="commercial.guarantor_id" placeholder="01024056789 ან 405123456" />
             </div>
 
-            <!-- Commercial Termination Terms -->
-            <div class="form-group commercial-only hidden">
-              <label>დარღვევის გამოსწორების ვადა (Cure Days)</label>
-              <input type="number" data-path="commercial.cure_days" placeholder="7" />
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>გადაუხდელობის კრიტიკული ვადა (დღე)</label>
-              <input type="number" data-path="commercial.nonpayment_days" placeholder="10" />
-            </div>
-            <div class="form-group commercial-only hidden">
-              <label>შეწყვეტისას ფართის გათავისუფლების ვადა (დღე)</label>
-              <input type="number" data-path="commercial.vacate_days" placeholder="10" />
-            </div>
-
-            <div class="toggle-group full-width">
+            <div class="toggle-group full-width residential-only toggle-group-mt">
               <div class="toggle-info">
-                <span class="toggle-label">საჯარო რეესტრში რეგისტრაციის პუნქტი</span>
-                <span class="toggle-hint" id="hint-registration-clause">თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან</span>
+                <span class="toggle-label" data-i18n="field.auto_renewal">ხელშეკრულების ავტომატური გაგრძელება</span>
+                <span class="toggle-hint" data-i18n="field.auto_renewal_hint">თუ არცერთი მხარე არ გააფრთხილებს მეორეს</span>
               </div>
               <label class="switch">
-                <input type="checkbox" data-path="term.include_registration_clause" aria-label="საჯარო რეესტრში რეგისტრაციის პუნქტი" checked />
+                <input type="checkbox" data-path="term.auto_renewal" aria-label="ავტომატური გაგრძელება" checked />
                 <span class="slider"></span>
               </label>
             </div>
-            <div class="form-group full-width">
-              <label data-i18n="field.registration_cost_bearer">რეესტრის ხარჯის გადამხდელი</label>
-              <select data-path="term.registration_cost_bearer" aria-label="რეესტრის ხარჯის გადამხდელი">
-                <option value="both" data-i18n="field.bearer_both">მხარეები თანაბრად (50/50)</option>
-                <option value="landlord" data-i18n="field.bearer_landlord">გამქირავებელი / მეიჯარე</option>
-                <option value="tenant" data-i18n="field.bearer_tenant">დამქირავებელი / მოიჯარე</option>
-              </select>
+
+            <div class="toggle-group full-width toggle-group-mt">
+              <div class="toggle-info">
+                <span class="toggle-label" data-i18n="field.include_reg_clause">საჯარო რეესტრში რეგისტრაციის პუნქტი</span>
+                <span class="toggle-hint" id="hint-registration-clause">თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="term.include_registration_clause" aria-label="საჯარო რეესტრის რეგისტრაციის პუნქტი" checked />
+                <span class="slider"></span>
+              </label>
             </div>
           </div>
 
-          <div id="long-term-notice" class="info-alert warning hidden">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            <span data-i18n="msg.long_term_warning">ყურადღება: ხელშეკრულების ვადა 1 წელზე მეტია. რეკომენდებულია საჯარო რეესტრში რეგისტრაცია.</span>
-          </div>
-
-          <!-- Vehicle Condition & Warranty Block -->
+          <!-- Vehicle Technical Condition & Warranty Block -->
           <div id="vehicle-condition-block" class="vehicle-only hidden">
             <div class="form-grid">
-              <div class="form-group">
-                <label class="required">ავტომობილის მდგომარეობა</label>
+              <div class="form-group full-width">
+                <label class="required">მდგომარეობის ტიპი (Condition)</label>
                 <select data-path="vehicle.condition_type">
-                  <option value="used">🚗 მეორადი / ნახმარი (Used)</option>
-                  <option value="new">✨ ახალი (Brand New / 0 კმ)</option>
+                  <option value="used" selected>🔧 მეორადი (საქართველოში ექსპლუატირებული)</option>
+                  <option value="new">✨ ახალი (0 კმ გარბენი)</option>
+                  <option value="certified_used">🛡️ სერტიფიცირებული მეორადი (დილერისგან)</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label class="required">გარანტიის მოდელი</label>
+              <div class="form-group full-width">
+                <label class="required">საგარანტიო პირობა (Warranty Model)</label>
                 <select data-path="vehicle.warranty_model" id="vehicle-warranty-model-select">
-                  <option value="as_is">🛡️ არსებული მდგომარეობით („როგორც არის“ / As-Is)</option>
-                  <option value="limited">🔧 შეზღუდული გარანტია (გამყიდველის პასუხისმგებლობა)</option>
+                  <option value="as_is">📄 „როგორც არის“ (As-Is — ყოველგვარი გარანტიის გარეშე)</option>
+                  <option value="limited">🛡️ შეზღუდული გარანტია (დილერის/გამყიდველის გარანტია)</option>
                 </select>
               </div>
-
-              <!-- Limited Warranty Fields -->
               <div class="form-group" id="vehicle-warranty-days-group">
-                <label>გარანტიის ვადა (დღე)</label>
+                <label>საგარანტიო ვადა (დღე)</label>
                 <input type="number" data-path="vehicle.warranty_days" placeholder="30" />
               </div>
               <div class="form-group" id="vehicle-warranty-km-group">
-                <label>საგარანტიო გარბენი (კმ)</label>
-                <input type="number" data-path="vehicle.warranty_km" placeholder="2000" />
+                <label>საგარანტიო გარბენის ლიმიტი (კმ)</label>
+                <input type="number" data-path="vehicle.warranty_km" placeholder="3000" />
               </div>
               <div class="form-group full-width" id="vehicle-warranty-units-group">
                 <label>საგარანტიო აგრეგატები</label>
                 <input type="text" data-path="vehicle.warranty_units" placeholder="ძრავი, გადაცემათა კოლოფი და ჰიბრიდული სისტემა" />
               </div>
-
               <div class="form-group">
                 <label class="required">საცდელი გზა (Test Drive)</label>
                 <select data-path="vehicle.test_drive">
@@ -1233,10 +1222,7 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      
           <!-- Employment Term, Probation & Vacation Block -->
           <div id="employment-term-block" class="employment-only hidden">
             <div class="form-grid">
@@ -1319,6 +1305,8 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
       <!-- 5. Permitted Occupants (Residential only) -->
       <div class="accordion-item residential-only">
@@ -1345,12 +1333,12 @@
         </div>
       </div>
 
-      <!-- 6. Rules & Policies -->
-      <div class="accordion-item">
+      <!-- 6. Rules & Policies / Work Schedule Section -->
+      <div class="accordion-item" id="section-6-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
-            <span class="acc-icon">📜</span>
-            <span data-i18n="section.rules">6. წესები, პირობები და აკრძალვები</span>
+            <span class="acc-icon" id="section-6-icon">📜</span>
+            <span data-i18n="section.rules" id="section-6-title">6. წესები, პირობები და აკრძალვები</span>
           </div>
           <div class="acc-title-right">
             <span class="acc-arrow">
@@ -1359,159 +1347,89 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="toggle-group">
-            <div class="toggle-info">
-              <div class="toggle-label" data-i18n="field.pets_allowed">ცხოველების ყოლა</div>
-              <small class="toggle-hint" data-i18n="field.pets_allowed_yes">დაშვებულია (წერილობითი თანხმობით)</small>
+          <!-- Lease Rules Block (Residential & Commercial) -->
+          <div id="lease-rules-block" class="not-vehicle not-employment">
+            <div class="toggle-group">
+              <div class="toggle-info">
+                <div class="toggle-label" data-i18n="field.pets_allowed">ცხოველების ყოლა</div>
+                <small class="toggle-hint" data-i18n="field.pets_allowed_yes">დაშვებულია (წერილობითი თანხმობით)</small>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="rules.pets_allowed" aria-label="ცხოველების ყოლა" />
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="switch">
-              <input type="checkbox" data-path="rules.pets_allowed" aria-label="ცხოველების ყოლა" />
-              <span class="slider"></span>
-            </label>
-          </div>
 
-          <div class="toggle-group">
-            <div class="toggle-info">
-              <div class="toggle-label" data-i18n="field.smoking_allowed">მოწევა</div>
-              <small class="toggle-hint" data-i18n="field.smoking_allowed_yes">დაშვებულია მხოლოდ აივანზე/ტერასაზე</small>
+            <div class="toggle-group">
+              <div class="toggle-info">
+                <div class="toggle-label" data-i18n="field.smoking_allowed">მოწევა</div>
+                <small class="toggle-hint" data-i18n="field.smoking_allowed_yes">დაშვებულია (აივანზე / სპეციალურ ზონაში)</small>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="rules.smoking_allowed" aria-label="მოწევა" />
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="switch">
-              <input type="checkbox" data-path="rules.smoking_allowed" aria-label="მოწევა" />
-              <span class="slider"></span>
-            </label>
-          </div>
 
-          <div class="toggle-group">
-            <div class="toggle-info">
-              <div class="toggle-label" data-i18n="field.sublease_allowed">ქვეიჯარა / Airbnb</div>
-              <small class="toggle-hint" data-i18n="field.sublease_allowed_yes">დაშვებულია წერილობითი თანხმობით</small>
+            <div class="toggle-group">
+              <div class="toggle-info">
+                <div class="toggle-label" data-i18n="field.sublease_allowed">ქვეიჯარა / ქვექირავნობა</div>
+                <small class="toggle-hint" data-i18n="field.sublease_allowed_yes">დაშვებულია (წინასწარი წერილობითი თანხმობით)</small>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="rules.sublease_allowed" aria-label="ქვეიჯარა" />
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="switch">
-              <input type="checkbox" data-path="rules.sublease_allowed" aria-label="ქვეიჯარა / Airbnb" />
-              <span class="slider"></span>
-            </label>
-          </div>
 
-          <div class="form-grid form-grid-mt-sm residential-only">
-            <div class="form-group">
-              <label data-i18n="field.keys_apartment">ბინის გასაღებები (ცალი)</label>
-              <input type="number" data-path="rules.keys_apartment" inputmode="numeric" placeholder="2" aria-label="ბინის გასაღებები (ცალი)" />
-            </div>
-            <div class="form-group">
-              <label data-i18n="field.keys_building">სადარბაზოს ჩიპები (ცალი)</label>
-              <input type="number" data-path="rules.keys_building" inputmode="numeric" placeholder="2" aria-label="სადარბაზოს ჩიპები (ცალი)" />
-            </div>
-            <div class="form-group full-width">
-              <label data-i18n="field.quiet_hours">ხმაურის შეზღუდვის საათები</label>
-              <input type="text" data-path="rules.quiet_hours" placeholder="23:00 — 08:00" aria-label="ხმაურის შეზღუდვის საათები" />
+            <div class="form-group form-grid-mt">
+              <label data-i18n="field.quiet_hours">ღამის საათები (სიჩუმის რეჟიმი)</label>
+              <input type="text" data-path="rules.quiet_hours" placeholder="23:00 — 08:00" aria-label="სიჩუმის რეჟიმი" />
             </div>
           </div>
 
-          <!-- Vehicle Handover & Registration Block -->
-          <div id="vehicle-handover-block" class="vehicle-only hidden">
+          <!-- Employment Work Schedule & Overtime Block -->
+          <div id="employment-conditions-block" class="employment-only hidden">
             <div class="form-grid">
-              <div class="form-group full-width">
-                <label class="required">გადაცემის ზუსტი ადგილი</label>
-                <input type="text" data-path="vehicle.handover_place" placeholder="ქ. თბილისი, აღმაშენებლის ხეივანი მე-12 კმ (მომსახურების სააგენტოსთან)" />
-              </div>
               <div class="form-group">
-                <label class="required">გადაცემის თარიღი და დრო</label>
-                <input type="text" data-path="vehicle.handover_datetime" placeholder="2026-09-01 12:00" />
-              </div>
-              <div class="form-group">
-                <label class="required">საკუთრების გადასვლის მომენტი</label>
-                <select data-path="vehicle.title_transfer">
-                  <option value="registration">🏛️ მომსახურების სააგენტოში რეგისტრაციისას</option>
-                  <option value="handover_payment">🤝 მიღება-ჩაბარებისა და სრული გადახდისას</option>
-                  <option value="installment">📑 განვადების სრულად დაფარვისას (საკუთრების დათქმა)</option>
+                <label class="required">სამუშაო დრო (საათი კვირაში)</label>
+                <select data-path="employment.work_hours_per_week">
+                  <option value="40" selected>40 საათი (სტანდარტული ნორმირებული)</option>
+                  <option value="48">48 საათი (სპეციფიკური სამუშაო რეჟიმი)</option>
+                  <option value="20">20 საათი (ნახევარ განაკვეთზე / Part-time)</option>
+                  <option value="30">30 საათი (არასრული სამუშაო დრო)</option>
                 </select>
               </div>
-              <div class="form-group full-width">
-                <label class="required">სამართლებრივი ტვირთები (ყადაღა, გირავნობა, ძებნა)</label>
-                <input type="text" data-path="vehicle.encumbrances" placeholder="არ არსებობს (ყადაღის, გირავნობისა და ძებნის გარეშე)" />
-              </div>
-              <div class="form-group full-width">
-                <label>თვალთვალის მოწყობილობა (GPS Tracker)</label>
-                <input type="text" data-path="vehicle.tracker_disclosure" placeholder="თვალთვალის მოწყობილობა არ აყენია / გამორთულია" />
-              </div>
               <div class="form-group">
-                <label class="required">სააგენტოში რეგისტრაციის ვადა (დღე)</label>
-                <input type="number" data-path="vehicle.registration_days" placeholder="5" />
-              </div>
-              <div class="form-group">
-                <label class="required">რეგისტრაციის ხარჯის გადამხდელი</label>
-                <select data-path="vehicle.registration_fee_payer">
-                  <option value="buyer">👤 მყიდველი</option>
-                  <option value="seller">👤 გამყიდველი</option>
-                  <option value="both">🤝 მხარეები თანაბრად (50/50)</option>
+                <label class="required">სამუშაო კვირის ხანგრძლივობა</label>
+                <select data-path="employment.work_days_per_week">
+                  <option value="5" selected>5-დღიანი სამუშაო კვირა</option>
+                  <option value="6">6-დღიანი სამუშაო კვირა</option>
                 </select>
               </div>
+              <div class="form-group">
+                <label class="required">ყოველდღიური სამუშაო საათები</label>
+                <input type="text" data-path="employment.work_hours_daily" placeholder="10:00 — 19:00" />
+              </div>
+              <div class="form-group">
+                <label class="required">შესვენების ხანგრძლივობა</label>
+                <input type="text" data-path="employment.break_duration" placeholder="1 საათი (არ შედის სამუშაო დროში)" />
+              </div>
               <div class="form-group full-width">
-                <label class="required">სახელმწიფო სარეგისტრაციო ნომერი</label>
-                <select data-path="vehicle.plates_rule">
-                  <option value="რჩება ავტომობილზე">🚗 რჩება ავტომობილზე (მყიდველის სახელზე)</option>
-                  <option value="ახალი სახელმწიფო ნომრით (შეცვლა)">🔄 იცვლება ახალი ნომრით (მყიდველის ხარჯით)</option>
-                </select>
+                <label class="required">დასვენების დღეები</label>
+                <input type="text" data-path="employment.rest_days" placeholder="შაბათი და კვირა" />
               </div>
-
-              <!-- Power of Attorney Toggle & Fields -->
-              <div class="toggle-group full-width">
-                <div class="toggle-info">
-                  <span class="toggle-label">რეგისტრაციის მინდობილობის გაცემა (მუხლი 6.4)</span>
-                  <span class="toggle-hint">თუ გამყიდველი პირადად ვერ ცხადდება სააგენტოში</span>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" data-path="vehicle.poa_enabled" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div class="form-group" id="vehicle-poa-name-group">
-                <label>რწმუნებულის სახელი და გვარი</label>
-                <input type="text" data-path="vehicle.attorney_name" placeholder="გიორგი დათუაშვილი" />
-              </div>
-              <div class="form-group" id="vehicle-poa-id-group">
-                <label>რწმუნებულის პირადი ნომერი</label>
-                <input type="text" data-path="vehicle.attorney_id" placeholder="01024099887" />
-              </div>
-              <div class="form-group full-width" id="vehicle-poa-date-group">
-                <label>მინდობილობის მოქმედების ვადა</label>
-                <input type="date" data-path="vehicle.poa_until" />
-              </div>
-
-              <!-- Guarantor Toggle & Fields -->
-              <div class="toggle-group full-width">
-                <div class="toggle-info">
-                  <span class="toggle-label">სოლიდარული თავდებობა (დანართი №3)</span>
-                  <span class="toggle-hint">მესამე პირის სოლიდარული გარანტია მყიდველის გადახდებზე</span>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" data-path="vehicle.guarantor_enabled" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div class="form-group full-width" id="vehicle-guarantor-name-group">
-                <label>თავდების სახელი და გვარი / დასახელება</label>
-                <input type="text" data-path="vehicle.guarantor_name" placeholder="დავით კვარაცხელია" />
-              </div>
-              <div class="form-group" id="vehicle-guarantor-id-group">
-                <label>თავდების პ/ნ ან ს/კ</label>
-                <input type="text" data-path="vehicle.guarantor_id" placeholder="01019088771" />
-              </div>
-              <div class="form-group" id="vehicle-guarantor-phone-group">
-                <label>თავდების ტელეფონი</label>
-                <input type="tel" data-path="vehicle.guarantor_phone" placeholder="+995 599 11 00 22" />
-              </div>
-              <div class="form-group full-width" id="vehicle-guarantor-addr-group">
-                <label>თავდების მისამართი</label>
-                <input type="text" data-path="vehicle.guarantor_address" placeholder="ქ. თბილისი, ალ. ყაზბეგის გამზ. №14" />
-              </div>
+            </div>
+            <div class="info-alert info toggle-group-mt-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span>საქართველოს შრომის კოდექსით, ზეგანაკვეთური სამუშაო ანაზღაურდება გაზრდილი საათობრივი ტარიფით (არანაკლებ +30%-ის დანამატით) ან კომპენსირდება დამატებითი დასვენების დროით.</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 7. Utilities -->
-      <div class="accordion-item not-vehicle">
+      <div class="accordion-item" id="section-7-utilities">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon">⚡</span>
@@ -1580,7 +1498,7 @@
       </div>
 
       <!-- Annex 1 Data Details with Photo Upload -->
-      <div class="accordion-item not-vehicle">
+      <div class="accordion-item" id="lease-annex1-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon" id="icon-annex1">📋</span>
@@ -1664,7 +1582,7 @@
       </div>
 
       <!-- Annex 2 Inventory Details -->
-      <div class="accordion-item not-vehicle">
+      <div class="accordion-item" id="lease-annex2-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon" id="icon-annex2">🛋️</span>
