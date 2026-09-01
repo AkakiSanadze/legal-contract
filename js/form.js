@@ -16,6 +16,8 @@ export class FormController {
     this.renderDynamicOccupants();
     this.renderDynamicInventory();
     this.renderDynamicDefects();
+    this.renderDynamicEquipment();
+    this.renderDynamicInstallments();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
     this.updateDocTypeVisibility();
@@ -24,18 +26,75 @@ export class FormController {
   }
 
   updateDocTypeVisibility() {
-    const isCommercial = this.state.meta && this.state.meta.docType === 'commercial_lease';
+    const docType = this.state.meta ? this.state.meta.docType : 'residential_lease';
+    const isCommercial = docType === 'commercial_lease';
+    const isVehicle = docType === 'vehicle_sale';
+    const isResidential = !isCommercial && !isVehicle;
+
     const resParties = document.getElementById('residential-parties-block');
     const comParties = document.getElementById('commercial-parties-block');
-    if (resParties) resParties.classList.toggle('hidden', isCommercial);
+    const vehParties = document.getElementById('vehicle-parties-block');
+    if (resParties) resParties.classList.toggle('hidden', !isResidential);
     if (comParties) comParties.classList.toggle('hidden', !isCommercial);
+    if (vehParties) vehParties.classList.toggle('hidden', !isVehicle);
 
     document.querySelectorAll('.commercial-only').forEach(el => {
       el.classList.toggle('hidden', !isCommercial);
     });
     document.querySelectorAll('.residential-only').forEach(el => {
-      el.classList.toggle('hidden', isCommercial);
+      el.classList.toggle('hidden', !isResidential);
     });
+    document.querySelectorAll('.vehicle-only').forEach(el => {
+      el.classList.toggle('hidden', !isVehicle);
+    });
+    document.querySelectorAll('.not-vehicle').forEach(el => {
+      el.classList.toggle('hidden', isVehicle);
+    });
+
+    if (isVehicle) {
+      const pModel = this.state.vehicle?.payment_model || 'full';
+      const isAdv = pModel === 'advance_remainder';
+      const isInst = pModel === 'installment';
+
+      const advGrp = document.getElementById('vehicle-advance-group');
+      const remGrp = document.getElementById('vehicle-remainder-group');
+      const remDateGrp = document.getElementById('vehicle-remainder-date-group');
+      const refDaysGrp = document.getElementById('vehicle-refund-days-group');
+      const graceGrp = document.getElementById('vehicle-grace-group');
+
+      if (advGrp) advGrp.style.display = isAdv ? 'block' : 'none';
+      if (remGrp) remGrp.style.display = isAdv ? 'block' : 'none';
+      if (remDateGrp) remDateGrp.style.display = isAdv ? 'block' : 'none';
+      if (refDaysGrp) refDaysGrp.style.display = isAdv ? 'block' : 'none';
+      if (graceGrp) graceGrp.style.display = isInst ? 'block' : 'none';
+
+      const wModel = this.state.vehicle?.warranty_model || 'as_is';
+      const isLimited = wModel === 'limited';
+      const wDays = document.getElementById('vehicle-warranty-days-group');
+      const wKm = document.getElementById('vehicle-warranty-km-group');
+      const wUnits = document.getElementById('vehicle-warranty-units-group');
+      if (wDays) wDays.style.display = isLimited ? 'block' : 'none';
+      if (wKm) wKm.style.display = isLimited ? 'block' : 'none';
+      if (wUnits) wUnits.style.display = isLimited ? 'block' : 'none';
+
+      const isPoa = Boolean(this.state.vehicle?.poa_enabled);
+      const poaName = document.getElementById('vehicle-poa-name-group');
+      const poaId = document.getElementById('vehicle-poa-id-group');
+      const poaDate = document.getElementById('vehicle-poa-date-group');
+      if (poaName) poaName.style.display = isPoa ? 'block' : 'none';
+      if (poaId) poaId.style.display = isPoa ? 'block' : 'none';
+      if (poaDate) poaDate.style.display = isPoa ? 'block' : 'none';
+
+      const isGuar = Boolean(this.state.vehicle?.guarantor_enabled);
+      const gName = document.getElementById('vehicle-guarantor-name-group');
+      const gId = document.getElementById('vehicle-guarantor-id-group');
+      const gPhone = document.getElementById('vehicle-guarantor-phone-group');
+      const gAddr = document.getElementById('vehicle-guarantor-addr-group');
+      if (gName) gName.style.display = isGuar ? 'block' : 'none';
+      if (gId) gId.style.display = isGuar ? 'block' : 'none';
+      if (gPhone) gPhone.style.display = isGuar ? 'block' : 'none';
+      if (gAddr) gAddr.style.display = isGuar ? 'block' : 'none';
+    }
 
     const docTypeSelect = document.getElementById('doctype-select');
     if (docTypeSelect && docTypeSelect.value !== this.state.meta.docType) {
@@ -182,6 +241,29 @@ export class FormController {
         this.triggerChange();
       });
     }
+
+    // Add Equipment item button (Vehicle Annex 2)
+    const addEquipBtn = document.getElementById('add-equipment-btn');
+    if (addEquipBtn) {
+      addEquipBtn.addEventListener('click', () => {
+        if (!this.state.equipment_list) this.state.equipment_list = [];
+        this.state.equipment_list.push({ item: '', quantity: '1', status: 'ადგილზეა / გამართული', note: '' });
+        this.renderDynamicEquipment();
+        this.triggerChange();
+      });
+    }
+
+    // Add Installment payment button (Vehicle Annex 3)
+    const addInstBtn = document.getElementById('add-installment-btn');
+    if (addInstBtn) {
+      addInstBtn.addEventListener('click', () => {
+        if (!this.state.installments) this.state.installments = [];
+        const nextNum = this.state.installments.length + 1;
+        this.state.installments.push({ num: String(nextNum), date: '', total: '', principal: '', interest: '0', remaining: '' });
+        this.renderDynamicInstallments();
+        this.triggerChange();
+      });
+    }
   }
 
   syncRentAmounts(rentAmount) {
@@ -199,8 +281,8 @@ export class FormController {
   }
 
   calculateDatesAndDuration() {
-    const startStr = this.state.term.start_date;
-    const endStr = this.state.term.end_date;
+    const startStr = this.state.term?.start_date;
+    const endStr = this.state.term?.end_date;
     const noticeEl = document.getElementById('long-term-notice');
 
     if (startStr && endStr) {
@@ -213,6 +295,7 @@ export class FormController {
           months -= 1;
         }
         if (months <= 0) months = 1;
+        if (!this.state.term) this.state.term = {};
         this.state.term.duration_months = String(months);
         const durationInput = document.querySelector('[data-path="term.duration_months"]');
         if (durationInput) durationInput.value = months;
@@ -235,8 +318,9 @@ export class FormController {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const tenants = this.state.tenants || [];
 
-    this.state.tenants.forEach((tenant, idx) => {
+    tenants.forEach((tenant, idx) => {
       const tenantCard = document.createElement('div');
       tenantCard.className = 'dynamic-card';
       tenantCard.innerHTML = `
@@ -272,7 +356,9 @@ export class FormController {
       tenantCard.querySelectorAll('[data-t-field]').forEach(inp => {
         inp.addEventListener('input', (e) => {
           const field = inp.getAttribute('data-t-field');
-          this.state.tenants[idx][field] = inp.value;
+          if (this.state.tenants && this.state.tenants[idx]) {
+            this.state.tenants[idx][field] = inp.value;
+          }
           this.triggerChange();
         });
       });
@@ -281,9 +367,11 @@ export class FormController {
       const removeBtn = tenantCard.querySelector('.btn-remove');
       if (removeBtn) {
         removeBtn.addEventListener('click', () => {
-          this.state.tenants.splice(idx, 1);
-          this.renderDynamicTenants();
-          this.triggerChange();
+          if (this.state.tenants) {
+            this.state.tenants.splice(idx, 1);
+            this.renderDynamicTenants();
+            this.triggerChange();
+          }
         });
       }
 
@@ -292,7 +380,7 @@ export class FormController {
 
     const solidaryNotice = document.getElementById('solidary-notice');
     if (solidaryNotice) {
-      solidaryNotice.style.display = this.state.tenants.length > 1 ? 'flex' : 'none';
+      solidaryNotice.style.display = (this.state.tenants && this.state.tenants.length > 1) ? 'flex' : 'none';
     }
   }
 
@@ -303,8 +391,9 @@ export class FormController {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const occupants = this.state.occupants || [];
 
-    this.state.occupants.forEach((occ, idx) => {
+    occupants.forEach((occ, idx) => {
       const row = document.createElement('div')
       row.className = 'dynamic-row';
       row.innerHTML = `
@@ -317,15 +406,19 @@ export class FormController {
       row.querySelectorAll('[data-occ-field]').forEach(inp => {
         inp.addEventListener('input', () => {
           const f = inp.getAttribute('data-occ-field');
-          this.state.occupants[idx][f] = inp.value;
+          if (this.state.occupants && this.state.occupants[idx]) {
+            this.state.occupants[idx][f] = inp.value;
+          }
           this.triggerChange();
         });
       });
 
       row.querySelector('.btn-remove').addEventListener('click', () => {
-        this.state.occupants.splice(idx, 1);
-        this.renderDynamicOccupants();
-        this.triggerChange();
+        if (this.state.occupants) {
+          this.state.occupants.splice(idx, 1);
+          this.renderDynamicOccupants();
+          this.triggerChange();
+        }
       });
 
       container.appendChild(row);
@@ -339,8 +432,9 @@ export class FormController {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const inventory = this.state.inventory || [];
 
-    this.state.inventory.forEach((item, idx) => {
+    inventory.forEach((item, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td data-label="${dict['annex2.col_item'] || 'ნივთი'}"><input type="text" value="${item.description || ''}" data-inv-field="description" placeholder="ნივთის სახელი" /></td>
@@ -360,15 +454,19 @@ export class FormController {
       tr.querySelectorAll('[data-inv-field]').forEach(ctrl => {
         ctrl.addEventListener('input', () => {
           const f = ctrl.getAttribute('data-inv-field');
-          this.state.inventory[idx][f] = ctrl.value;
+          if (this.state.inventory && this.state.inventory[idx]) {
+            this.state.inventory[idx][f] = ctrl.value;
+          }
           this.triggerChange();
         });
       });
 
       tr.querySelector('.btn-remove').addEventListener('click', () => {
-        this.state.inventory.splice(idx, 1);
-        this.renderDynamicInventory();
-        this.triggerChange();
+        if (this.state.inventory) {
+          this.state.inventory.splice(idx, 1);
+          this.renderDynamicInventory();
+          this.triggerChange();
+        }
       });
 
       tbody.appendChild(tr);
@@ -382,8 +480,9 @@ export class FormController {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const defects = this.state.handover?.defects || [];
 
-    this.state.handover.defects.forEach((defect, idx) => {
+    defects.forEach((defect, idx) => {
       const row = document.createElement('div');
       row.className = 'dynamic-row';
       row.innerHTML = `
@@ -392,22 +491,96 @@ export class FormController {
       `;
 
       row.querySelector('input').addEventListener('input', (e) => {
-        this.state.handover.defects[idx].description = e.target.value;
+        if (this.state.handover && this.state.handover.defects && this.state.handover.defects[idx]) {
+          this.state.handover.defects[idx].description = e.target.value;
+        }
         this.triggerChange();
       });
 
       row.querySelector('.btn-remove').addEventListener('click', () => {
-        this.state.handover.defects.splice(idx, 1);
-        this.renderDynamicDefects();
-        this.triggerChange();
+        if (this.state.handover && this.state.handover.defects) {
+          this.state.handover.defects.splice(idx, 1);
+          this.renderDynamicDefects();
+          this.triggerChange();
+        }
       });
 
       container.appendChild(row);
     });
   }
 
+  renderDynamicEquipment() {
+    const tbody = document.getElementById('equipment-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    const list = this.state.equipment_list || [];
+    list.forEach((eq, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td data-label="დასახელება"><input type="text" value="${eq.item || ''}" data-eq-field="item" placeholder="დოკუმენტი / ნივთი" /></td>
+        <td data-label="რაოდ."><input type="text" value="${eq.quantity || '1'}" style="width: 50px; text-align: center;" data-eq-field="quantity" /></td>
+        <td data-label="სტატუსი"><input type="text" value="${eq.status || ''}" data-eq-field="status" placeholder="მდგომარეობა" /></td>
+        <td data-label="შენიშვნა"><input type="text" value="${eq.note || ''}" data-eq-field="note" placeholder="შენიშვნა" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove">✕</button></td>
+      `;
+
+      tr.querySelectorAll('[data-eq-field]').forEach(ctrl => {
+        ctrl.addEventListener('input', () => {
+          const f = ctrl.getAttribute('data-eq-field');
+          this.state.equipment_list[idx][f] = ctrl.value;
+          this.triggerChange();
+        });
+      });
+
+      tr.querySelector('.btn-remove').addEventListener('click', () => {
+        this.state.equipment_list.splice(idx, 1);
+        this.renderDynamicEquipment();
+        this.triggerChange();
+      });
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  renderDynamicInstallments() {
+    const tbody = document.getElementById('installments-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    const list = this.state.installments || [];
+    list.forEach((inst, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td data-label="№" style="text-align:center; font-weight:700;">${idx + 1}</td>
+        <td data-label="თარიღი"><input type="date" value="${inst.date || ''}" data-inst-field="date" /></td>
+        <td data-label="შენატანი"><input type="number" value="${inst.total || ''}" data-inst-field="total" placeholder="1000" /></td>
+        <td data-label="ძირი"><input type="number" value="${inst.principal || ''}" data-inst-field="principal" placeholder="900" /></td>
+        <td data-label="პროცენტი"><input type="number" value="${inst.interest || '0'}" data-inst-field="interest" placeholder="100" /></td>
+        <td data-label="ნაშთი"><input type="number" value="${inst.remaining || ''}" data-inst-field="remaining" placeholder="5000" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove">✕</button></td>
+      `;
+
+      tr.querySelectorAll('[data-inst-field]').forEach(ctrl => {
+        ctrl.addEventListener('input', () => {
+          const f = ctrl.getAttribute('data-inst-field');
+          this.state.installments[idx][f] = ctrl.value;
+          this.triggerChange();
+        });
+      });
+
+      tr.querySelector('.btn-remove').addEventListener('click', () => {
+        this.state.installments.splice(idx, 1);
+        this.renderDynamicInstallments();
+        this.triggerChange();
+      });
+
+      tbody.appendChild(tr);
+    });
+  }
+
   updateGuaranteeVisibility() {
-    const type = this.state.rent.guarantee_type || 'first_last';
+    const type = this.state.rent?.guarantee_type || 'first_last';
     const firstFld = document.getElementById('first-month-field');
     const lastFld = document.getElementById('last-month-field');
     const depFld = document.getElementById('deposit-field');
@@ -448,6 +621,8 @@ export class FormController {
     this.renderDynamicOccupants();
     this.renderDynamicInventory();
     this.renderDynamicDefects();
+    this.renderDynamicEquipment();
+    this.renderDynamicInstallments();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
     this.updateDocTypeVisibility();
@@ -612,14 +787,79 @@ export class FormController {
         setFieldError(gPhone, val && !/^\+?[0-9\s\-()]{7,20}$/.test(val), dict['validation.phone_invalid']);
       }
     }
+
+    // 9. Vehicle VIN Validation (17 alphanumeric chars, no I, O, Q)
+    const vinInput = document.querySelector('[data-path="vehicle.vin"]');
+    if (vinInput) {
+      const val = (this.state.vehicle?.vin || '').trim();
+      const isVinValid = !val || (val.length === 17 && /^[A-HJ-NPR-Z0-9]{17}$/i.test(val));
+      setFieldError(vinInput, !isVinValid, 'VIN კოდი უნდა შედგებოდეს ზუსტად 17 სიმბოლოსგან (I, O, Q გარეშე)');
+    }
+
+    // 10. Vehicle Seller Validation
+    const sellerId = document.querySelector('[data-path="seller.id"]');
+    if (sellerId) {
+      const val = (this.state.seller?.id || '').trim();
+      setFieldError(sellerId, val && !isIdValid(val), dict['validation.id_invalid'] || dict['validation.id_11_digits']);
+    }
+    const sellerPhone = document.querySelector('[data-path="seller.phone"]');
+    if (sellerPhone) {
+      const val = (this.state.seller?.phone || '').trim();
+      setFieldError(sellerPhone, val && !/^\+?[0-9\s\-()]{7,20}$/.test(val), dict['validation.phone_invalid']);
+    }
+    const sellerEmail = document.querySelector('[data-path="seller.email"]');
+    if (sellerEmail) {
+      const val = (this.state.seller?.email || '').trim();
+      setFieldError(sellerEmail, val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), dict['validation.email_invalid']);
+    }
+
+    // 11. Vehicle Buyer Validation
+    const buyerId = document.querySelector('[data-path="buyer.id"]');
+    if (buyerId) {
+      const val = (this.state.buyer?.id || '').trim();
+      setFieldError(buyerId, val && !isIdValid(val), dict['validation.id_invalid'] || dict['validation.id_11_digits']);
+    }
+    const buyerPhone = document.querySelector('[data-path="buyer.phone"]');
+    if (buyerPhone) {
+      const val = (this.state.buyer?.phone || '').trim();
+      setFieldError(buyerPhone, val && !/^\+?[0-9\s\-()]{7,20}$/.test(val), dict['validation.phone_invalid']);
+    }
+    const buyerEmail = document.querySelector('[data-path="buyer.email"]');
+    if (buyerEmail) {
+      const val = (this.state.buyer?.email || '').trim();
+      setFieldError(buyerEmail, val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), dict['validation.email_invalid']);
+    }
   }
 
   updateFormProgress() {
-    const isCommercial = this.state.meta && this.state.meta.docType === 'commercial_lease';
+    const docType = this.state.meta ? this.state.meta.docType : 'residential_lease';
+    const isCommercial = docType === 'commercial_lease';
+    const isVehicle = docType === 'vehicle_sale';
     const comm = this.state.commercial || {};
+    const veh = this.state.vehicle || {};
+    const seller = this.state.seller || {};
+    const buyer = this.state.buyer || {};
 
     let requiredChecks = [];
-    if (isCommercial) {
+    if (isVehicle) {
+      requiredChecks = [
+        Boolean((this.state.meta.city || '').trim()),
+        Boolean((this.state.meta.agreement_date || '').trim()),
+        Boolean((seller.name || '').trim()),
+        Boolean((seller.id || '').trim()),
+        Boolean((seller.address || '').trim()),
+        Boolean((buyer.name || '').trim()),
+        Boolean((buyer.id || '').trim()),
+        Boolean((buyer.address || '').trim()),
+        Boolean((veh.make || '').trim()),
+        Boolean((veh.model || '').trim()),
+        Boolean((veh.year || '').trim()),
+        Boolean((veh.vin || '').trim()),
+        Boolean((veh.plate_number || '').trim()),
+        Boolean((veh.price || '').trim()),
+        Boolean((veh.handover_place || '').trim())
+      ];
+    } else if (isCommercial) {
       requiredChecks = [
         Boolean((this.state.meta.city || '').trim()),
         Boolean((this.state.meta.agreement_date || '').trim()),

@@ -263,6 +263,18 @@ export class DocumentPreview {
       if (cond === 'commercial.guarantor_enabled') return Boolean(data.commercial && data.commercial.guarantor_enabled);
       if (cond === 'commercial.early_exit_enabled') return Boolean(data.commercial && data.commercial.early_exit_enabled);
       if (cond === 'multiple_tenants') return Boolean(data.tenants && data.tenants.length > 1);
+
+      // Vehicle sale conditions
+      if (cond === 'vehicle.has_co_sellers') return Boolean(data.vehicle && data.vehicle.has_co_sellers);
+      if (cond === 'vehicle.is_foreign_currency') return Boolean(data.vehicle && data.vehicle.currency && data.vehicle.currency !== 'GEL');
+      if (cond === 'vehicle.payment_full') return (!data.vehicle || !data.vehicle.payment_model || data.vehicle.payment_model === 'full');
+      if (cond === 'vehicle.payment_advance') return (data.vehicle && data.vehicle.payment_model === 'advance_remainder');
+      if (cond === 'vehicle.payment_installment') return (data.vehicle && data.vehicle.payment_model === 'installment');
+      if (cond === 'vehicle.warranty_as_is') return (!data.vehicle || !data.vehicle.warranty_model || data.vehicle.warranty_model === 'as_is');
+      if (cond === 'vehicle.warranty_limited') return (data.vehicle && data.vehicle.warranty_model === 'limited');
+      if (cond === 'vehicle.poa_enabled') return Boolean(data.vehicle && data.vehicle.poa_enabled);
+      if (cond === 'vehicle.multiple_buyers') return Boolean(data.vehicle && data.vehicle.multiple_buyers);
+      if (cond === 'vehicle.guarantor_enabled') return Boolean(data.vehicle && data.vehicle.guarantor_enabled);
     }
 
     // 1.3 Additional space
@@ -381,7 +393,7 @@ export class DocumentPreview {
 
     // 7.3 Auto-renewal disabled
     if (clauseId === '7.3') {
-      if (data.term.auto_renewal === false) {
+      if (data.term?.auto_renewal === false) {
         if (lang === 'en') {
           return 'The Agreement shall terminate upon expiration of the term and is not subject to automatic renewal without mutual written agreement.';
         } else if (lang === 'ru') {
@@ -411,7 +423,7 @@ export class DocumentPreview {
   // Builds a dictionary of all template variables mapped to HTML spans for a specific language
   buildResolvedVariables(data, lang) {
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
-    const curr = data.rent.currency || 'GEL';
+    const curr = data.rent?.currency || data.vehicle?.currency || 'GEL';
 
     const getSymbol = (c) => c === 'USD' ? '$' : (c === 'EUR' ? '€' : '₾');
 
@@ -442,7 +454,9 @@ export class DocumentPreview {
     };
     const currentUtMap = lang === 'en' ? utilitiesMapEn : (lang === 'ru' ? utilitiesMapRu : utilitiesMapKa);
     const noneText = lang === 'en' ? 'None' : (lang === 'ru' ? 'Нет' : 'არცერთი');
-    const activeUtilities = Object.keys(data.utilities).filter(k => data.utilities[k]).map(k => currentUtMap[k]).join(', ') || noneText;
+    const activeUtilities = (data.utilities && typeof data.utilities === 'object')
+      ? (Object.keys(data.utilities).filter(k => data.utilities[k]).map(k => currentUtMap[k]).join(', ') || noneText)
+      : noneText;
 
     // Rules Booleans
     const allowedText = lang === 'en' ? 'permitted' : (lang === 'ru' ? 'разрешено' : 'დაშვებულია');
@@ -451,9 +465,9 @@ export class DocumentPreview {
 
     // Registration cost bearer
     let regCostText = '';
-    if (data.term.registration_cost_bearer === 'both') {
+    if (data.term?.registration_cost_bearer === 'both') {
       regCostText = lang === 'en' ? 'the Parties equally (50/50)' : (lang === 'ru' ? 'Стороны поровну (50/50)' : 'მხარეები თანაბრად (50/50)');
-    } else if (data.term.registration_cost_bearer === 'tenant') {
+    } else if (data.term?.registration_cost_bearer === 'tenant') {
       regCostText = lang === 'en' ? 'the Tenant' : (lang === 'ru' ? 'Арендатор' : 'დამქირავებელი');
     } else {
       regCostText = lang === 'en' ? 'the Landlord' : (lang === 'ru' ? 'Арендодатель' : 'გამქირავებელი');
@@ -533,55 +547,77 @@ export class DocumentPreview {
               : `ფართთან ერთად მოიჯარეს სარგებლობაში გადაეცემა: ${this.createPlaceholder(comm.additional_area, 'commercial.additional_area', addSpaceLabel, lang)}.`))
       : '';
 
-    return {
-      '{{city}}': this.createPlaceholder(data.meta.city, 'meta.city', cityLabel, lang),
-      '{{agreement_date}}': this.createPlaceholder(data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '', 'meta.agreement_date', dateLabel, lang),
-      '{{contract_number}}': this.createPlaceholder(data.meta.contract_number || '№ 01/2026', 'meta.contract_number', '№', lang),
-      
-      '{{address}}': this.createPlaceholder(data.property.address, 'property.address', addrLabel, lang),
-      '{{cadastral_code}}': this.createPlaceholder(data.property.cadastral_code, 'property.cadastral_code', cadLabel, lang),
-      '{{area}}': this.createPlaceholder(data.property.area, 'property.area', areaLabel, lang),
-      '{{rooms}}': this.createPlaceholder(data.property.rooms, 'property.rooms', roomsLabel, lang),
-      '{{floor}}': this.createPlaceholder(data.property.floor, 'property.floor', floorLabel, lang),
-      '{{additional_space}}': this.createPlaceholder(data.property.additional_space, 'property.additional_space', addSpaceLabel, lang),
+    const veh = data.vehicle || {};
+    const seller = data.seller || {};
+    const buyer = data.buyer || {};
+    const vCurr = veh.currency || 'USD';
+    let vCurrencyLabel = 'აშშ დოლარი ($)';
+    if (vCurr === 'GEL') {
+      vCurrencyLabel = lang === 'en' ? 'GEL (₾)' : (lang === 'ru' ? 'лари (₾)' : 'ლარი (₾)');
+    } else if (vCurr === 'EUR') {
+      vCurrencyLabel = lang === 'en' ? 'EUR (€)' : (lang === 'ru' ? 'евро (€)' : 'ევრო (€)');
+    } else {
+      vCurrencyLabel = lang === 'en' ? 'USD ($)' : (lang === 'ru' ? 'долл. США ($)' : 'აშშ დოლარი ($)');
+    }
 
-      '{{occupants_summary}}': data.occupants.map(o => resolveTextForLang(o.name, lang)).filter(Boolean).join(', ') || '-',
+    const vNbgClause = vCurr !== 'GEL'
+      ? (lang === 'en'
+          ? `Payments shall be executed in the national currency (GEL) at the official exchange rate determined by the National Bank of Georgia on the date of payment. The obligation is denominated in ${vCurr}, and settled in GEL.`
+          : (lang === 'ru'
+              ? `Расчеты производятся в национальной валюте (лари) по официальному курсу Национального банка Грузии на день оплаты. Обязательство выражено в ${vCurr}, а перечисление осуществляется в лари.`
+              : `ანგარიშსწორება წარმოებს ეროვნულ ვალუტაში (ლარში), გადახდის დღეს საქართველოს ეროვნული ბანკის ოფიციალური გაცვლითი კურსით. ვალდებულების ოდენობა განისაზღვრება ${vCurr}-ში, ხოლო ჩარიცხვა სრულდება ლარში.`))
+      : (lang === 'en' ? 'Payments shall be made in national currency (GEL).' : (lang === 'ru' ? 'Расчеты производятся в национальной валюте (лари).' : 'ანგარიშსწორება წარმოებს ეროვნულ ვალუტაში (ლარში).'));
+
+
+    return {
+      '{{city}}': this.createPlaceholder(data.meta?.city, 'meta.city', cityLabel, lang),
+      '{{agreement_date}}': this.createPlaceholder(data.meta?.agreement_date ? formatDate(data.meta.agreement_date, lang) : '', 'meta.agreement_date', dateLabel, lang),
+      '{{contract_number}}': this.createPlaceholder(data.meta?.contract_number || '№ 01/2026', 'meta.contract_number', '№', lang),
+      
+      '{{address}}': this.createPlaceholder(data.property?.address, 'property.address', addrLabel, lang),
+      '{{cadastral_code}}': this.createPlaceholder(data.property?.cadastral_code, 'property.cadastral_code', cadLabel, lang),
+      '{{area}}': this.createPlaceholder(data.property?.area, 'property.area', areaLabel, lang),
+      '{{rooms}}': this.createPlaceholder(data.property?.rooms, 'property.rooms', roomsLabel, lang),
+      '{{floor}}': this.createPlaceholder(data.property?.floor, 'property.floor', floorLabel, lang),
+      '{{additional_space}}': this.createPlaceholder(data.property?.additional_space, 'property.additional_space', addSpaceLabel, lang),
+
+      '{{occupants_summary}}': (data.occupants || []).map(o => resolveTextForLang(o.name, lang)).filter(Boolean).join(', ') || '-',
 
       '{{currency}}': currencyLabel,
       '{{nbg_clause}}': nbgClause,
 
-      '{{rent_amount}}': this.createPlaceholder(data.rent.amount, 'rent.amount', rentLabel, lang),
-      '{{rent_amount_words}}': this.createPlaceholder(data.rent.amount ? numberToWords(data.rent.amount, lang, curr) : '', 'rent.amount', '', lang),
-      '{{payment_day}}': this.createPlaceholder(data.rent.payment_day, 'rent.payment_day', payDayLabel, lang),
+      '{{rent_amount}}': this.createPlaceholder(data.rent?.amount, 'rent.amount', rentLabel, lang),
+      '{{rent_amount_words}}': this.createPlaceholder(data.rent?.amount ? numberToWords(data.rent.amount, lang, curr) : '', 'rent.amount', '', lang),
+      '{{payment_day}}': this.createPlaceholder(data.rent?.payment_day, 'rent.payment_day', payDayLabel, lang),
       
-      '{{first_month_rent}}': this.createPlaceholder(data.rent.first_month_rent || comm.first_month_rent || data.rent.amount, 'rent.first_month_rent', rentLabel, lang),
-      '{{first_month_rent_words}}': this.createPlaceholder((data.rent.first_month_rent || comm.first_month_rent || data.rent.amount) ? numberToWords(data.rent.first_month_rent || comm.first_month_rent || data.rent.amount, lang, curr) : '', 'rent.first_month_rent', '', lang),
-      '{{last_month_rent}}': this.createPlaceholder(data.rent.last_month_rent || data.rent.amount, 'rent.last_month_rent', rentLabel, lang),
-      '{{last_month_rent_words}}': this.createPlaceholder((data.rent.last_month_rent || data.rent.amount) ? numberToWords(data.rent.last_month_rent || data.rent.amount, lang, curr) : '', 'rent.last_month_rent', '', lang),
+      '{{first_month_rent}}': this.createPlaceholder(data.rent?.first_month_rent || comm.first_month_rent || data.rent?.amount, 'rent.first_month_rent', rentLabel, lang),
+      '{{first_month_rent_words}}': this.createPlaceholder((data.rent?.first_month_rent || comm.first_month_rent || data.rent?.amount) ? numberToWords(data.rent?.first_month_rent || comm.first_month_rent || data.rent?.amount, lang, curr) : '', 'rent.first_month_rent', '', lang),
+      '{{last_month_rent}}': this.createPlaceholder(data.rent?.last_month_rent || data.rent?.amount, 'rent.last_month_rent', rentLabel, lang),
+      '{{last_month_rent_words}}': this.createPlaceholder((data.rent?.last_month_rent || data.rent?.amount) ? numberToWords(data.rent?.last_month_rent || data.rent?.amount, lang, curr) : '', 'rent.last_month_rent', '', lang),
       
-      '{{deposit_amount}}': this.createPlaceholder(data.rent.deposit_amount, 'rent.deposit_amount', depLabel, lang),
-      '{{deposit_amount_words}}': this.createPlaceholder(data.rent.deposit_amount ? numberToWords(data.rent.deposit_amount, lang, curr) : '', 'rent.deposit_amount', '', lang),
+      '{{deposit_amount}}': this.createPlaceholder(data.rent?.deposit_amount, 'rent.deposit_amount', depLabel, lang),
+      '{{deposit_amount_words}}': this.createPlaceholder(data.rent?.deposit_amount ? numberToWords(data.rent.deposit_amount, lang, curr) : '', 'rent.deposit_amount', '', lang),
 
-      '{{bank_name}}': this.createPlaceholder(data.rent.bank_name, 'rent.bank_name', bankLabel, lang),
-      '{{iban}}': this.createPlaceholder(data.rent.iban, 'rent.iban', ibanLabel, lang),
-      '{{beneficiary}}': this.createPlaceholder(data.rent.beneficiary || comm.lessor_rep_name || comm.lessor_legal_form, 'rent.beneficiary', benLabel, lang),
-      '{{account_holder}}': this.createPlaceholder(data.rent.beneficiary || comm.lessor_rep_name || comm.lessor_legal_form, 'rent.beneficiary', benLabel, lang),
+      '{{bank_name}}': this.createPlaceholder(data.rent?.bank_name, 'rent.bank_name', bankLabel, lang),
+      '{{iban}}': this.createPlaceholder(data.rent?.iban, 'rent.iban', ibanLabel, lang),
+      '{{beneficiary}}': this.createPlaceholder(data.rent?.beneficiary || comm.lessor_rep_name || comm.lessor_legal_form, 'rent.beneficiary', benLabel, lang),
+      '{{account_holder}}': this.createPlaceholder(data.rent?.beneficiary || comm.lessor_rep_name || comm.lessor_legal_form, 'rent.beneficiary', benLabel, lang),
 
-      '{{start_date}}': this.createPlaceholder(data.term.start_date ? formatDate(data.term.start_date, lang) : '', 'term.start_date', sDateLabel, lang),
-      '{{end_date}}': this.createPlaceholder(data.term.end_date ? formatDate(data.term.end_date, lang) : '', 'term.end_date', eDateLabel, lang),
-      '{{duration_months}}': this.createPlaceholder(data.term.duration_months, 'term.duration_months', durLabel, lang),
-      '{{duration_months_words}}': this.createPlaceholder(data.term.duration_months ? numberToWords(data.term.duration_months, lang) : '', 'term.duration_months', '', lang),
+      '{{start_date}}': this.createPlaceholder(data.term?.start_date ? formatDate(data.term.start_date, lang) : '', 'term.start_date', sDateLabel, lang),
+      '{{end_date}}': this.createPlaceholder(data.term?.end_date ? formatDate(data.term.end_date, lang) : '', 'term.end_date', eDateLabel, lang),
+      '{{duration_months}}': this.createPlaceholder(data.term?.duration_months, 'term.duration_months', durLabel, lang),
+      '{{duration_months_words}}': this.createPlaceholder(data.term?.duration_months ? numberToWords(data.term.duration_months, lang) : '', 'term.duration_months', '', lang),
 
       '{{utilities_list}}': activeUtilities,
-      '{{keys_apartment}}': this.createPlaceholder(data.rules.keys_apartment, 'rules.keys_apartment', '2', lang),
-      '{{keys_building}}': this.createPlaceholder(data.rules.keys_building, 'rules.keys_building', '2', lang),
-      '{{quiet_hours}}': this.createPlaceholder(data.rules.quiet_hours, 'rules.quiet_hours', '23:00 — 08:00', lang),
+      '{{keys_apartment}}': this.createPlaceholder(data.rules?.keys_apartment, 'rules.keys_apartment', '2', lang),
+      '{{keys_building}}': this.createPlaceholder(data.rules?.keys_building, 'rules.keys_building', '2', lang),
+      '{{quiet_hours}}': this.createPlaceholder(data.rules?.quiet_hours, 'rules.quiet_hours', '23:00 — 08:00', lang),
 
       '{{included_annexes_summary}}': includedAnnexes,
 
-      '{{clause_5_1_text}}': data.rules.pets_allowed ? allowedText : prohibitedText,
-      '{{clause_5_2_text}}': data.rules.smoking_allowed ? smokingAllowedText : prohibitedText,
-      '{{clause_5_3_text}}': data.rules.sublease_allowed ? allowedText : prohibitedText,
+      '{{clause_5_1_text}}': data.rules?.pets_allowed ? allowedText : prohibitedText,
+      '{{clause_5_2_text}}': data.rules?.smoking_allowed ? smokingAllowedText : prohibitedText,
+      '{{clause_5_3_text}}': data.rules?.sublease_allowed ? allowedText : prohibitedText,
       '{{clause_7_3_text}}': regCostText,
       '{{clause_12_6_cost_bearer}}': regCostText,
       '{{clause_12_6_text}}': regCostText,
@@ -615,7 +651,90 @@ export class DocumentPreview {
       '{{commercial.nonpayment_days}}': this.createPlaceholder(comm.nonpayment_days || '10', 'commercial.nonpayment_days', '10', lang),
       '{{commercial.cure_days}}': this.createPlaceholder(comm.cure_days || '7', 'commercial.cure_days', '7', lang),
       '{{commercial.vacate_days}}': this.createPlaceholder(comm.vacate_days || '10', 'commercial.vacate_days', '10', lang),
-      '{{commercial_included_annex_3_mention}}': comm.guarantor_enabled ? ', დანართი №3 (თავდებობა)' : ''
+      '{{commercial_included_annex_3_mention}}': comm.guarantor_enabled ? ', დანართი №3 (თავდებობა)' : '',
+
+      // Vehicle Sale placeholders
+      '{{seller.name}}': this.createPlaceholder(seller.name, 'seller.name', 'გამყიდველი', lang),
+      '{{seller.id}}': this.createPlaceholder(seller.id, 'seller.id', 'ს/კ ან პ/ნ', lang),
+      '{{seller.address}}': this.createPlaceholder(seller.address, 'seller.address', 'მისამართი', lang),
+      '{{seller.phone}}': this.createPlaceholder(seller.phone, 'seller.phone', 'ტელეფონი', lang),
+      '{{seller.email}}': this.createPlaceholder(seller.email, 'seller.email', 'ელფოსტა', lang),
+      '{{buyer.name}}': this.createPlaceholder(buyer.name, 'buyer.name', 'მყიდველი', lang),
+      '{{buyer.id}}': this.createPlaceholder(buyer.id, 'buyer.id', 'ს/კ ან პ/ნ', lang),
+      '{{buyer.address}}': this.createPlaceholder(buyer.address, 'buyer.address', 'მისამართი', lang),
+      '{{buyer.phone}}': this.createPlaceholder(buyer.phone, 'buyer.phone', 'ტელეფონი', lang),
+      '{{buyer.email}}': this.createPlaceholder(buyer.email, 'buyer.email', 'ელფოსტა', lang),
+
+      '{{vehicle.make}}': this.createPlaceholder(veh.make, 'vehicle.make', 'მარკა', lang),
+      '{{vehicle.model}}': this.createPlaceholder(veh.model, 'vehicle.model', 'მოდელი', lang),
+      '{{vehicle.year}}': this.createPlaceholder(veh.year, 'vehicle.year', 'წელი', lang),
+      '{{vehicle.vin}}': this.createPlaceholder(veh.vin, 'vehicle.vin', 'VIN კოდი', lang),
+      '{{vehicle.engine_no}}': this.createPlaceholder(veh.engine_no || 'არ არის მითითებული', 'vehicle.engine_no', 'ძრავის №', lang),
+      '{{vehicle.body_type}}': this.createPlaceholder(veh.body_type, 'vehicle.body_type', 'ძარის ტიპი', lang),
+      '{{vehicle.color}}': this.createPlaceholder(veh.color, 'vehicle.color', 'ფერი', lang),
+      '{{vehicle.fuel}}': this.createPlaceholder(veh.fuel, 'vehicle.fuel', 'საწვავი', lang),
+      '{{vehicle.engine_volume}}': this.createPlaceholder(veh.engine_volume, 'vehicle.engine_volume', 'მოცულობა', lang),
+      '{{vehicle.power}}': this.createPlaceholder(veh.power, 'vehicle.power', 'სიმძლავრე', lang),
+      '{{vehicle.category}}': this.createPlaceholder(veh.category || 'M1', 'vehicle.category', 'კატეგორია', lang),
+      '{{vehicle.seats}}': this.createPlaceholder(veh.seats || '5', 'vehicle.seats', 'ადგილები', lang),
+      '{{vehicle.mileage}}': this.createPlaceholder(veh.mileage, 'vehicle.mileage', 'გარბენი', lang),
+      '{{vehicle.plate_number}}': this.createPlaceholder(veh.plate_number, 'vehicle.plate_number', 'სახ. ნომერი', lang),
+      '{{vehicle.reg_cert}}': this.createPlaceholder(veh.reg_cert, 'vehicle.reg_cert', 'რეგ. მოწმობის №', lang),
+      '{{vehicle.origin}}': this.createPlaceholder(veh.origin || 'აშშ', 'vehicle.origin', 'წარმოშობა', lang),
+      '{{vehicle.customs_status}}': this.createPlaceholder(veh.customs_status || 'განბაჟებული', 'vehicle.customs_status', 'სტატუსი', lang),
+
+      '{{vehicle.price}}': this.createPlaceholder(veh.price, 'vehicle.price', 'ფასი', lang),
+      '{{vehicle.price_words}}': this.createPlaceholder(veh.price ? numberToWords(veh.price, lang, vCurr) : '', 'vehicle.price', '', lang),
+      '{{vehicle.currency}}': vCurrencyLabel,
+      '{{vehicle.tax_condition}}': this.createPlaceholder(veh.tax_condition || 'შეიცავს კანონით დადგენილ გადასახადებს', 'vehicle.tax_condition', 'საგადასახადო სტატუსი', lang),
+      '{{vehicle.bank_name}}': this.createPlaceholder(veh.bank_name, 'vehicle.bank_name', 'ბანკი', lang),
+      '{{vehicle.iban}}': this.createPlaceholder(veh.iban, 'vehicle.iban', 'IBAN', lang),
+      '{{vehicle.account_holder}}': this.createPlaceholder(veh.account_holder || seller.name, 'vehicle.account_holder', 'მიმღები', lang),
+      '{{vehicle_nbg_clause}}': vNbgClause,
+
+      '{{vehicle.advance_amount}}': this.createPlaceholder(veh.advance_amount, 'vehicle.advance_amount', 'ავანსი', lang),
+      '{{vehicle.advance_amount_words}}': this.createPlaceholder(veh.advance_amount ? numberToWords(veh.advance_amount, lang, vCurr) : '', 'vehicle.advance_amount', '', lang),
+      '{{vehicle.remainder_amount}}': this.createPlaceholder(veh.remainder_amount, 'vehicle.remainder_amount', 'დარჩენილი თანხა', lang),
+      '{{vehicle.remainder_amount_words}}': this.createPlaceholder(veh.remainder_amount ? numberToWords(veh.remainder_amount, lang, vCurr) : '', 'vehicle.remainder_amount', '', lang),
+      '{{vehicle.remainder_date}}': this.createPlaceholder(veh.remainder_date ? formatDate(veh.remainder_date, lang) : '', 'vehicle.remainder_date', 'თარიღი', lang),
+      '{{vehicle.refund_days}}': this.createPlaceholder(veh.refund_days || '3', 'vehicle.refund_days', '3', lang),
+      '{{vehicle.installment_grace_days}}': this.createPlaceholder(veh.installment_grace_days || '5', 'vehicle.installment_grace_days', '5', lang),
+
+      '{{vehicle.condition_type}}': this.createPlaceholder(veh.condition_type || 'მეორადი', 'vehicle.condition_type', 'მდგომარეობა', lang),
+      '{{vehicle.warranty_model}}': this.createPlaceholder(veh.warranty_model || 'არსებული მდგომარეობით (As-Is)', 'vehicle.warranty_model', 'გარანტია', lang),
+      '{{vehicle.warranty_days}}': this.createPlaceholder(veh.warranty_days || '30', 'vehicle.warranty_days', '30', lang),
+      '{{vehicle.warranty_km}}': this.createPlaceholder(veh.warranty_km || '1000', 'vehicle.warranty_km', '1000', lang),
+      '{{vehicle.warranty_units}}': this.createPlaceholder(veh.warranty_units || 'ძრავი და გადაცემათა კოლოფი', 'vehicle.warranty_units', 'აგრეგატები', lang),
+      '{{vehicle.factory_warranty}}': this.createPlaceholder(veh.factory_warranty || 'არა', 'vehicle.factory_warranty', 'ქარხნული გარანტია', lang),
+      '{{vehicle.test_drive}}': this.createPlaceholder(veh.test_drive || 'ჩატარდა, მყიდველი კმაყოფილია', 'vehicle.test_drive', 'ტესტ-დრაივი', lang),
+      '{{vehicle.independent_inspection}}': this.createPlaceholder(veh.independent_inspection || 'მყიდველს მიეცა შესაძლებლობა', 'vehicle.independent_inspection', 'ინსპექტირება', lang),
+      '{{vehicle.accident_disclosure}}': this.createPlaceholder(veh.accident_disclosure || 'არ ყოფილა მძიმე ავარიაში', 'vehicle.accident_disclosure', 'ავარიის ისტორია', lang),
+      '{{vehicle.body_repair}}': this.createPlaceholder(veh.body_repair || 'არ აღენიშნება', 'vehicle.body_repair', 'შეღებვა/შეკეთება', lang),
+      '{{vehicle.modifications}}': this.createPlaceholder(veh.modifications || 'არ არის', 'vehicle.modifications', 'გადაკეთება/აირი', lang),
+      '{{vehicle.commercial_use}}': this.createPlaceholder(veh.commercial_use || 'პირადი მოხმარებისთვის', 'vehicle.commercial_use', 'ტაქსი/ქირაობა', lang),
+      '{{vehicle.warning_lights}}': this.createPlaceholder(veh.warning_lights || 'Check Engine და Airbag გამართულია, არ ანათებს', 'vehicle.warning_lights', 'მაჩვენებლები', lang),
+      '{{vehicle.tech_until}}': this.createPlaceholder(veh.tech_until ? formatDate(veh.tech_until, lang) : 'გავლილია მოქმედი წესით', 'vehicle.tech_until', 'ტექინსპექტირება', lang),
+      '{{vehicle.insurance_info}}': this.createPlaceholder(veh.insurance_info || 'სტანდარტული', 'vehicle.insurance_info', 'დაზღვევა', lang),
+      '{{vehicle.encumbrances}}': this.createPlaceholder(veh.encumbrances || 'ყადაღისა და გირავნობის გარეშე', 'vehicle.encumbrances', 'უფლებრივი ნაკლი', lang),
+      '{{vehicle.handover_place}}': this.createPlaceholder(veh.handover_place || 'თბილისი', 'vehicle.handover_place', 'ადგილი', lang),
+      '{{vehicle.handover_datetime}}': this.createPlaceholder(veh.handover_datetime || 'ხელმოწერისთანავე', 'vehicle.handover_datetime', 'დრო', lang),
+      '{{vehicle.title_transfer}}': this.createPlaceholder(veh.title_transfer || 'სააგენტოში რეგისტრაციისთანავე', 'vehicle.title_transfer', 'მომენტი', lang),
+      '{{vehicle.tracker_disclosure}}': this.createPlaceholder(veh.tracker_disclosure || 'არ აყენია / მოხსნილია', 'vehicle.tracker_disclosure', 'GPS თრექერი', lang),
+
+      '{{vehicle.registration_days}}': this.createPlaceholder(veh.registration_days || '3', 'vehicle.registration_days', '3', lang),
+      '{{vehicle.registration_fee_payer}}': this.createPlaceholder(veh.registration_fee_payer || 'მყიდველი', 'vehicle.registration_fee_payer', 'მყიდველი', lang),
+      '{{vehicle.plates_rule}}': this.createPlaceholder(veh.plates_rule || 'რჩება მყიდველს', 'vehicle.plates_rule', 'ნომრები', lang),
+      '{{vehicle.poa_enabled}}': veh.poa_enabled ? 'კი' : 'არა',
+      '{{vehicle.attorney_name}}': this.createPlaceholder(veh.attorney_name || 'მინდობილი პირი', 'vehicle.attorney_name', 'რწმუნებული', lang),
+      '{{vehicle.attorney_id}}': this.createPlaceholder(veh.attorney_id, 'vehicle.attorney_id', 'პ/ნ', lang),
+      '{{vehicle.poa_until}}': this.createPlaceholder(veh.poa_until ? formatDate(veh.poa_until, lang) : '1 თვე', 'vehicle.poa_until', 'ვადა', lang),
+
+      '{{vehicle.guarantor_enabled}}': veh.guarantor_enabled ? 'კი' : 'არა',
+      '{{vehicle.guarantor_name}}': this.createPlaceholder(veh.guarantor_name, 'vehicle.guarantor_name', 'თავდები', lang),
+      '{{vehicle.guarantor_id}}': this.createPlaceholder(veh.guarantor_id, 'vehicle.guarantor_id', 'პ/ნ', lang),
+      '{{vehicle.guarantor_address}}': this.createPlaceholder(veh.guarantor_address, 'vehicle.guarantor_address', 'მისამართი', lang),
+      '{{vehicle.guarantor_phone}}': this.createPlaceholder(veh.guarantor_phone, 'vehicle.guarantor_phone', 'ტელეფონი', lang),
+      '{{vehicle_included_annex_3_mention}}': (veh.payment_model === 'installment' || veh.poa_enabled || veh.guarantor_enabled) ? ', დანართი №3 (დამატებითი შეთანხმება)' : ''
     };
   }
 
@@ -709,6 +828,60 @@ export class DocumentPreview {
     `;
   }
 
+  renderVehiclePartiesPreamble(data, lang, vars) {
+    const s = data.seller || {};
+    const b = data.buyer || {};
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+
+    const sName = this.createPlaceholder(s.name, 'seller.name', 'გამყიდველის სახელი/დასახელება', lang);
+    const sId = this.createPlaceholder(s.id, 'seller.id', 'ს/კ ან პ/ნ', lang);
+    const sAddr = this.createPlaceholder(s.address, 'seller.address', 'მისამართი', lang);
+    const sPhone = this.createPlaceholder(s.phone, 'seller.phone', 'ტელეფონი', lang);
+    const sEmail = this.createPlaceholder(s.email, 'seller.email', 'ელფოსტა', lang);
+    const sVat = (s.has_vat && s.vat_id) ? `, დღგ №: ${this.createPlaceholder(s.vat_id, 'seller.vat_id', 'დღგ №', lang)}` : '';
+    const sRep = (s.rep_name && s.rep_name.trim() !== '') ? `, წარმოდგენილი მისი ${this.createPlaceholder(s.rep_title || 'დირექტორის', 'seller.rep_title', 'თანამდებობა', lang)} ${this.createPlaceholder(s.rep_name, 'seller.rep_name', 'წარმომადგენელი', lang)} მიერ` : '';
+
+    const bName = this.createPlaceholder(b.name, 'buyer.name', 'მყიდველის სახელი/დასახელება', lang);
+    const bId = this.createPlaceholder(b.id, 'buyer.id', 'ს/კ ან პ/ნ', lang);
+    const bAddr = this.createPlaceholder(b.address, 'buyer.address', 'მისამართი', lang);
+    const bPhone = this.createPlaceholder(b.phone, 'buyer.phone', 'ტელეფონი', lang);
+    const bEmail = this.createPlaceholder(b.email, 'buyer.email', 'ელფოსტა', lang);
+    const bVat = (b.has_vat && b.vat_id) ? `, დღგ №: ${this.createPlaceholder(b.vat_id, 'buyer.vat_id', 'დღგ №', lang)}` : '';
+    const bRep = (b.rep_name && b.rep_name.trim() !== '') ? `, წარმოდგენილი მისი ${this.createPlaceholder(b.rep_title || 'დირექტორის', 'buyer.rep_title', 'თანამდებობა', lang)} ${this.createPlaceholder(b.rep_name, 'buyer.rep_name', 'წარმომადგენელი', lang)} მიერ` : '';
+
+    if (lang === 'en') {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">Pursuant to the Civil Code of Georgia, on the one part,</p>
+          <p class="clause-p"><strong>${sName}</strong> (Personal/ID: ${sId}, Address: ${sAddr}, Phone: ${sPhone}, Email: ${sEmail}${sVat})${sRep}, hereinafter referred to as the <strong>"Seller"</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">and on the other part,</p>
+          <p class="clause-p"><strong>${bName}</strong> (Personal/ID: ${bId}, Address: ${bAddr}, Phone: ${bPhone}, Email: ${bEmail}${bVat})${bRep}, hereinafter referred to as the <strong>"Buyer"</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">jointly referred to as the <strong>"Parties"</strong>, hereby enter into this Vehicle Purchase and Sale Agreement on the following terms:</p>
+        </div>
+      `;
+    } else if (lang === 'ru') {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">В соответствии с Гражданским кодексом Грузии, с одной стороны,</p>
+          <p class="clause-p"><strong>${sName}</strong> (Личный/Идент. №: ${sId}, Адрес: ${sAddr}, Тел: ${sPhone}, Email: ${sEmail}${sVat})${sRep}, именуемый в дальнейшем <strong>«Продавец»</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">и с другой стороны,</p>
+          <p class="clause-p"><strong>${bName}</strong> (Личный/Идент. №: ${bId}, Адрес: ${bAddr}, Тел: ${bPhone}, Email: ${bEmail}${bVat})${bRep}, именуемый в дальнейшем <strong>«Покупатель»</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">совместно именуемые <strong>«Стороны»</strong>, заключили настоящий Договор купли-продажи транспортного средства о нижеследующем:</p>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="doc-parties-block">
+          <p class="clause-p">საქართველოს სამოქალაქო კოდექსის შესაბამისად, ერთის მხრივ,</p>
+          <p class="clause-p"><strong>${sName}</strong> (პ/ნ ან ს/კ: ${sId}, იურიდიული/რეგისტრაციის მისამართი: ${sAddr}, ტელ: ${sPhone}, ელფოსტა: ${sEmail}${sVat})${sRep}, შემდგომში <strong>„გამყიდველი“</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">და მეორეს მხრივ,</p>
+          <p class="clause-p"><strong>${bName}</strong> (პ/ნ ან ს/კ: ${bId}, იურიდიული/რეგისტრაციის მისამართი: ${bAddr}, ტელ: ${bPhone}, ელფოსტა: ${bEmail}${bVat})${bRep}, შემდგომში <strong>„მყიდველი“</strong>,</p>
+          <p class="clause-p" style="margin-top: 6px;">ხოლო ორივე ერთად — <strong>„მხარეები“</strong>, ვდებთ წინამდებარე ავტონასყიდობის ხელშეკრულებას შემდეგ პირობებზე:</p>
+        </div>
+      `;
+    }
+  }
+
   buildCommercialSignaturesBlockHTML(data, lang) {
     const comm = data.commercial || {};
     const lessorSig = data.landlord.signature
@@ -744,6 +917,77 @@ export class DocumentPreview {
     `;
   }
 
+  buildVehicleSignaturesBlockHTML(data, lang) {
+    const s = data.seller || {};
+    const b = data.buyer || {};
+    const v = data.vehicle || {};
+
+    const sellerSig = s.signature
+      ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const buyerSig = b.signature
+      ? `<img src="${b.signature}" class="sig-img" alt="Buyer Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const guarantorBlock = (v.guarantor_enabled && v.guarantor_name) ? `
+      <div class="sig-box">
+        <div class="sig-title">სოლიდარული თავდები</div>
+        <div class="sig-name"><strong>${v.guarantor_name}</strong> (ID: ${v.guarantor_id || '...'})</div>
+        <div class="sig-space">${v.guarantor_signature ? `<img src="${v.guarantor_signature}" class="sig-img" alt="Guarantor Signature" />` : `<div class="sig-line"></div>`}</div>
+      </div>
+    ` : '';
+
+    return `
+      <div class="doc-signatures-container" style="margin-top: 25px;">
+        <div class="sig-box">
+          <div class="sig-title">გამყიდველი</div>
+          <div class="sig-name"><strong>${s.name || '...'}</strong> (ID: ${s.id || '...'})</div>
+          <div class="sig-space">${sellerSig}</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-title">მყიდველი</div>
+          <div class="sig-name"><strong>${b.name || '...'}</strong> (ID: ${b.id || '...'})</div>
+          <div class="sig-space">${buyerSig}</div>
+        </div>
+        ${guarantorBlock}
+      </div>
+    `;
+  }
+
+  buildBilingualVehicleSignaturesBlock(data, l1, l2) {
+    const s = data.seller || {};
+    const b = data.buyer || {};
+
+    const sellerSig = s.signature
+      ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const buyerSig = b.signature
+      ? `<img src="${b.signature}" class="sig-img" alt="Buyer Signature" />`
+      : `<div class="sig-line"></div>`;
+
+    const sTitle1 = l1 === 'en' ? 'Seller' : (l1 === 'ru' ? 'Продавец' : 'გამყიდველი');
+    const sTitle2 = l2 === 'en' ? 'Seller' : (l2 === 'ru' ? 'Продавец' : 'გამყიდველი');
+    const bTitle1 = l1 === 'en' ? 'Buyer' : (l1 === 'ru' ? 'Покупатель' : 'მყიდველი');
+    const bTitle2 = l2 === 'en' ? 'Buyer' : (l2 === 'ru' ? 'Покупатель' : 'მყიდველი');
+
+    return `
+      <div class="doc-signatures-container" style="margin-top: 25px;">
+        <div class="sig-box">
+          <div class="sig-title">${sTitle1} / ${sTitle2}</div>
+          <div class="sig-name"><strong>${s.name || '...'}</strong> (ID: ${s.id || '...'})</div>
+          <div class="sig-space">${sellerSig}</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-title">${bTitle1} / ${bTitle2}</div>
+          <div class="sig-name"><strong>${b.name || '...'}</strong> (ID: ${b.id || '...'})</div>
+          <div class="sig-space">${buyerSig}</div>
+        </div>
+      </div>
+    `;
+  }
+
   renderSingleAgreement(container, lang) {
     const bundle = this.getActiveTemplateBundle();
     const tmpl = bundle[lang] || bundle.ka;
@@ -757,7 +1001,7 @@ export class DocumentPreview {
     let secCounter = 0;
 
     tmpl.sections.forEach(section => {
-      if (section.type === 'header' || section.type === 'commercial_header') {
+      if (section.type === 'header' || section.type === 'commercial_header' || section.type === 'vehicle_header') {
         const contractNo = this.state.meta.contract_number ? `<div style="font-size:12px; font-weight:700; margin-top:2px;">ხელშეკრულების №: ${vars['{{contract_number}}']}</div>` : '';
         html += `
           <div class="doc-header-block">
@@ -773,10 +1017,14 @@ export class DocumentPreview {
         html += this.renderPartiesPreamble(this.state, lang, vars);
       } else if (section.type === 'commercial_parties') {
         html += this.renderCommercialPartiesPreamble(this.state, lang, vars);
+      } else if (section.type === 'vehicle_parties') {
+        html += this.renderVehiclePartiesPreamble(this.state, lang, vars);
       } else if (section.type === 'signatures') {
         html += this.buildSignaturesBlockHTML(this.state, lang);
       } else if (section.type === 'commercial_signatures') {
         html += this.buildCommercialSignaturesBlockHTML(this.state, lang);
+      } else if (section.type === 'vehicle_signatures') {
+        html += this.buildVehicleSignaturesBlockHTML(this.state, lang);
       } else if (section.type === 'section') {
         secCounter++;
         // Extract section number from id (e.g. section_1 -> 1)
@@ -829,7 +1077,7 @@ export class DocumentPreview {
     t1.sections.forEach((sec1, idx) => {
       const sec2 = (t2.sections && t2.sections[idx]) ? t2.sections[idx] : sec1;
       
-      if (sec1.type === 'header' || sec1.type === 'commercial_header') {
+      if (sec1.type === 'header' || sec1.type === 'commercial_header' || sec1.type === 'vehicle_header') {
         const cNum1 = vars1['{{contract_number}}'] || vars1['{{meta.contract_number}}'] || '';
         const cNum2 = vars2['{{contract_number}}'] || vars2['{{meta.contract_number}}'] || '';
         const cNumHtml1 = cNum1 ? `<div class="doc-contract-number">${dict1['field.contract_num'] || 'ხელშეკრულების №'}: <strong>${cNum1}</strong></div>` : '';
@@ -855,8 +1103,17 @@ export class DocumentPreview {
             <div class="bi-col">${this.renderPartiesPreamble(this.state, l2, vars2)}</div>
           </div>
         `;
+      } else if (sec1.type === 'vehicle_parties') {
+        html += `
+          <div class="bilingual-clause-row">
+            <div class="bi-col">${this.renderVehiclePartiesPreamble(this.state, l1, vars1)}</div>
+            <div class="bi-col">${this.renderVehiclePartiesPreamble(this.state, l2, vars2)}</div>
+          </div>
+        `;
       } else if (sec1.type === 'signatures' || sec1.type === 'commercial_signatures') {
         html += this.buildBilingualSignaturesBlock(this.state, l1, l2);
+      } else if (sec1.type === 'vehicle_signatures') {
+        html += this.buildBilingualVehicleSignaturesBlock(this.state, l1, l2);
       } else if (sec1.type === 'section') {
         secCounter++;
         const sNum = sec1.id.replace('section_', '') || secCounter;
@@ -904,6 +1161,34 @@ export class DocumentPreview {
   }
 
   renderAnnexes(container, lang, isBilingual = false, l2 = null) {
+    const docType = this.state?.meta?.docType || 'residential_lease';
+
+    if (docType === 'vehicle_sale') {
+      const incA1 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_1 !== false) : true;
+      const incA2 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_2 !== false) : true;
+      const incA3 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_3 !== false) : true;
+
+      if (incA1) {
+        const a1 = document.createElement('div');
+        a1.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+        a1.innerHTML = this.buildVehicleAnnex1HTML(this.state, lang, isBilingual, l2);
+        container.appendChild(a1);
+      }
+      if (incA2) {
+        const a2 = document.createElement('div');
+        a2.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+        a2.innerHTML = this.buildVehicleAnnex2HTML(this.state, lang, isBilingual, l2);
+        container.appendChild(a2);
+      }
+      if (incA3) {
+        const a3 = document.createElement('div');
+        a3.className = isBilingual ? 'a4-page a4-bilingual-page' : 'a4-page';
+        a3.innerHTML = this.buildVehicleAnnex3HTML(this.state, lang, isBilingual, l2);
+        container.appendChild(a3);
+      }
+      return;
+    }
+
     const incA1 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_1 !== false) : true;
     const incA2 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_2 !== false) : true;
     const incA3 = (this.state && this.state.annexes) ? (this.state.annexes.include_annex_3 !== false) : true;
@@ -926,6 +1211,254 @@ export class DocumentPreview {
       a3.innerHTML = this.buildAnnex3HTML(this.state, lang, isBilingual, l2);
       container.appendChild(a3);
     }
+  }
+
+  // Vehicle Annex 1: Handover Act
+  buildVehicleAnnex1HTML(data, lang, isBilingual = false, l2 = null) {
+    const dict1 = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const v = data.vehicle || {};
+    const s = data.seller || {};
+    const b = data.buyer || {};
+    const dateFormatted1 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
+
+    const defects1 = (data.handover.defects && data.handover.defects.length > 0)
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', lang)}</li>`).join('')
+      : `<li>ნაკლი არ გამოვლენილა.</li>`;
+
+    let photosMarkup = '';
+    if (data.handover.photos && data.handover.photos.length > 0) {
+      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${p}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
+    }
+
+    const odo = this.createPlaceholder(v.mileage, 'vehicle.mileage', 'ოდომეტრი', lang);
+    const fuel = this.createPlaceholder(v.fuel_level || '1/2', 'vehicle.fuel_level', 'საწვავის დონე', lang);
+    const keys = this.createPlaceholder(v.keys_count || '2', 'vehicle.keys_count', '2', lang);
+    const alarm = this.createPlaceholder(v.alarm_access || 'გამართულია, გადაცემულია 1 პულტი', 'vehicle.alarm_access', 'სიგნალიზაცია', lang);
+
+    const chkStatus = (val) => val ? '✔️ გამართულია' : '❌ საჭიროებს შემოწმებას';
+
+    return `
+      <div class="doc-header-block annex-header">
+        <div class="annex-label">დანართი №1</div>
+        <h2 class="doc-title">ავტომობილის მიღება-ჩაბარების აქტი</h2>
+        <div class="doc-meta-row" style="margin-bottom: 8px;">
+          <div>ადგილი: <strong>${resolveTextForLang(v.handover_place || 'თბილისი', lang)}</strong></div>
+          <div>${dateFormatted1}</div>
+        </div>
+        <div class="doc-meta-row">
+          <div>ავტომობილი: <strong>${v.make || ''} ${v.model || ''} (${v.year || ''})</strong>, VIN: <strong>${v.vin || '...'}</strong>, სახ. №: <strong>${v.plate_number || '...'}</strong></div>
+        </div>
+      </div>
+      <p class="clause-p">წინამდებარე აქტით გამყიდველმა (<strong>${s.name || '...'}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${b.name || '...'}</strong>) ჩაიბარა ზემოაღნიშნული სატრანსპორტო საშუალება შემდეგი ფაქტობრივი მდგომარეობით:</p>
+
+      <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">1. ტექნიკური მონაცემები და წვდომა გადაცემისას</h4>
+      <table class="doc-table">
+        <thead>
+          <tr><th>პარამეტრი</th><th>მაჩვენებელი</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>გარბენი გადაცემის მომენტში (ოდომეტრი)</td><td><strong>${odo} კმ / მილი</strong></td></tr>
+          <tr><td>საწვავის დონე ავზში</td><td><strong>${fuel}</strong></td></tr>
+          <tr><td>გასაღებების რაოდენობა</td><td><strong>${keys} ცალი</strong></td></tr>
+          <tr><td>დაცვის სისტემა / სიგნალიზაციის პულტი</td><td><strong>${alarm}</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">2. ძირითადი კვანძებისა და აღჭურვილობის შემოწმება</h4>
+      <table class="doc-table">
+        <thead>
+          <tr><th>კვანძი / სისტემა</th><th>შემოწმების შედეგი</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>გარე და შიდა განათება (ფარები, ციმციმები)</td><td>${chkStatus(v.chk_lights !== false)}</td></tr>
+          <tr><td>სამუხრუჭე სისტემა და სადგომი მუხრუჭი</td><td>${chkStatus(v.chk_brakes !== false)}</td></tr>
+          <tr><td>საჭის მართვა და სავალი ნაწილი</td><td>${chkStatus(v.chk_steering !== false)}</td></tr>
+          <tr><td>კონდიციონერი, კლიმატ-კონტროლი და გათბობა</td><td>${chkStatus(v.chk_ac !== false)}</td></tr>
+          <tr><td>მინების ელ. ამწეები და სარკეები</td><td>${chkStatus(v.chk_windows !== false)}</td></tr>
+          <tr><td>აუდიო სისტემა, მულტიმედია და ეკრანი</td><td>${chkStatus(v.chk_audio !== false)}</td></tr>
+          <tr><td>სათადარიგო საბურავი, დომკრატი და ქანჩი</td><td>${chkStatus(v.chk_spare !== false)}</td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">3. გამოვლენილი ნაკლი და ვიზუალური დეფექტები</h4>
+      <ul class="doc-list" style="margin-bottom:0">${defects1}</ul>
+
+      <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">4. ფოტოფიქსაცია</h4>
+      <p class="clause-p">${(data.handover.photos && data.handover.photos.length > 0) ? `აქტს ერთვის ფოტოები (${data.handover.photos.length} ცალი): VIN დაფა, ოდომეტრი, ექსტერიერის 4 მხარე, სალონი, ძრავის განყოფილება.` : 'ფოტოფიქსაცია არ განხორციელებულა.'}</p>
+      ${photosMarkup}
+
+      <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">5. დასკვნა და დადასტურება</h4>
+      <p class="clause-p">მყიდველი ადასტურებს, რომ ავტომობილი პირადად დაათვალიერა, შეამოწმა მისი ტექნიკური და ვიზუალური მდგომარეობა და ჩაიბარა იგი წინამდებარე აქტში აღწერილი სახით.</p>
+
+      ${this.buildVehicleSignaturesBlockHTML(data, lang)}
+    `;
+  }
+
+  // Vehicle Annex 2: Documents & Equipment List
+  buildVehicleAnnex2HTML(data, lang, isBilingual = false, l2 = null) {
+    const dict1 = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const v = data.vehicle || {};
+    const items = (data.equipment_list || []);
+
+    let rows = items.map((item, i) => `
+      <tr>
+        <td style="text-align:center;">${i + 1}</td>
+        <td><strong>${resolveTextForLang(item.item || item.description || '', lang)}</strong></td>
+        <td style="text-align:center;">${item.quantity || '1'}</td>
+        <td>${resolveTextForLang(item.status || item.condition || 'ადგილზეა / გამართული', lang)}</td>
+        <td>${resolveTextForLang(item.note || '—', lang)}</td>
+      </tr>
+    `).join('');
+
+    if (rows === '') {
+      rows = `<tr><td colspan="5" style="text-align:center;">ნუსხა ცარიელია</td></tr>`;
+    }
+
+    return `
+      <div class="doc-header-block annex-header">
+        <div class="annex-label">დანართი №2</div>
+        <h2 class="doc-title">ავტომობილის დოკუმენტაციისა და კომპლექტაციის ნუსხა</h2>
+        <div class="doc-meta-row">
+          <div>ავტომობილი: <strong>${v.make || ''} ${v.model || ''}</strong> (VIN: <strong>${v.vin || '...'}</strong>)</div>
+        </div>
+      </div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 25px;">№</th>
+            <th>დოკუმენტი / ნივთი</th>
+            <th style="width: 50px;">რაოდ.</th>
+            <th>სტატუსი / მდგომარეობა</th>
+            <th>შენიშვნა</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">შენიშვნები და ვალდებულებები</h4>
+      <p class="clause-p">1. ნუსხაში მითითებული რეგისტრაციის მოწმობა, გასაღებები და აღჭურვილობა სრულად გადაეცა მყიდველს.<br>2. მყიდველი პასუხისმგებელია გადაცემული დოკუმენტაციისა და აქსესუარების სათანადო შენახვაზე.</p>
+      ${this.buildVehicleSignaturesBlockHTML(data, lang)}
+    `;
+  }
+
+  // Vehicle Annex 3: Installments Schedule / POA / Guarantor
+  buildVehicleAnnex3HTML(data, lang, isBilingual = false, l2 = null) {
+    const dict1 = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const v = data.vehicle || {};
+    const s = data.seller || {};
+    const b = data.buyer || {};
+    const isInst = v.payment_model === 'installment';
+    const isPoa = Boolean(v.poa_enabled);
+    const isGuar = Boolean(v.guarantor_enabled);
+
+    if (isInst) {
+      const items = data.installments || [];
+      let rows = items.map((inst, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td>${inst.date ? formatDate(inst.date, lang) : '—'}</td>
+          <td style="text-align:right;"><strong>${inst.total || '—'}</strong></td>
+          <td style="text-align:right;">${inst.principal || '—'}</td>
+          <td style="text-align:right;">${inst.interest || '0'}</td>
+          <td style="text-align:right;">${inst.remaining || '—'}</td>
+        </tr>
+      `).join('');
+
+      if (rows === '') {
+        rows = `<tr><td colspan="6" style="text-align:center;">განვადების გრაფიკი ცარიელია</td></tr>`;
+      }
+
+      return `
+        <div class="doc-header-block annex-header">
+          <div class="annex-label">დანართი №3</div>
+          <h2 class="doc-title">განვადებით გადახდის გრაფიკი და საკუთრების დათქმა</h2>
+          <div class="doc-meta-row">
+            <div>ავტომობილი: <strong>${v.make || ''} ${v.model || ''}</strong> (VIN: <strong>${v.vin || '...'}</strong>)</div>
+            <div>ფასი: <strong>${v.price || ''} ${v.currency || 'USD'}</strong></div>
+          </div>
+        </div>
+        <p class="clause-p">მხარეები შეთანხმდნენ ავტომობილის საფასურის გადახდის შემდეგ განრიგზე:</p>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 25px;">№</th>
+              <th>გადახდის თარიღი</th>
+              <th style="text-align:right;">შენატანი (${v.currency || 'USD'})</th>
+              <th style="text-align:right;">ძირი</th>
+              <th style="text-align:right;">პროცენტი</th>
+              <th style="text-align:right;">ნაშთი</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="doc-section" style="margin-top:14px;">
+          <h3 class="section-title">განვადების სპეციალური პირობები</h3>
+          <p class="clause-p"><span class="clause-num">1.</span> <strong>საკუთრების უფლების დათქმა (სსკ 509-ე მუხლი):</strong> ავტომობილზე საკუთრების უფლება მყიდველს გადაეცემა მხოლოდ წინამდებარე გრაფიკით გათვალისწინებული მთლიანი თანხის სრულად დაფარვის მომენტიდან. თანხის სრულ დაფარვამდე მყიდველი ითვლება პირდაპირ მფლობელად და არ აქვს უფლება გაასხვისოს ან დააგირაოს ავტომობილი გამყიდველის წერილობითი თანხმობის გარეშე.</p>
+          <p class="clause-p"><span class="clause-num">2.</span> <strong>საშეღავათო პერიოდი:</strong> ყოველი შენატანის გადაცილებისას მოქმედებს ${v.installment_grace_days || 5} კალენდარული დღის საშეღავათო ვადა. ვადის უშედეგოდ გასვლის შემთხვევაში ერიცხება პირგასამტეხლო 0.1% ყოველ ვადაგადაცილებულ დღეზე.</p>
+          <p class="clause-p"><span class="clause-num">3.</span> <strong>ვადაზე ადრე დაფარვა:</strong> მყიდველი უფლებამოსილია ნებისმიერ დროს ვადაზე ადრე სრულად დაფაროს დარჩენილი ძირითადი თანხა ყოველგვარი ჯარიმისა და დამატებითი საკომისიოს გარეშე.</p>
+        </div>
+        ${this.buildVehicleSignaturesBlockHTML(data, lang)}
+      `;
+    }
+
+    if (isPoa) {
+      const attName = this.createPlaceholder(v.attorney_name || b.name, 'vehicle.attorney_name', 'რწმუნებული', lang);
+      const attId = this.createPlaceholder(v.attorney_id || b.id, 'vehicle.attorney_id', 'პ/ნ', lang);
+      const poaUntil = v.poa_until ? formatDate(v.poa_until, lang) : '1 თვე';
+
+      return `
+        <div class="doc-header-block annex-header">
+          <div class="annex-label">დანართი №3</div>
+          <h2 class="doc-title">რწმუნებულება (მინდობილობა სააგენტოში)</h2>
+          <div class="doc-meta-row">
+            <div>ადგილი: <strong>${resolveTextForLang(v.handover_place || 'თბილისი', lang)}</strong></div>
+            <div>${data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : ''}</div>
+          </div>
+        </div>
+        <div class="doc-parties-block">
+          <p class="clause-p">წინამდებარე რწმუნებულებით, გამყიდველი <strong>${s.name || '...'}</strong> (პ/ნ ან ს/კ: ${s.id || '...'}) ანიჭებს სრულ უფლებამოსილებას რწმუნებულს — <strong>${attName}</strong> (პირადი №: ${attId}), რათა მან წარმოადგინოს გამყიდველი საქართველოს შსს მომსახურების სააგენტოში ავტომობილის (მარკა: <strong>${v.make || ''} ${v.model || ''}</strong>, VIN: <strong>${v.vin || '...'}</strong>, სახ. №: <strong>${v.plate_number || '...'}</strong>) მყიდველის სახელზე გადაფორმებისა და რეგისტრაციის ყველა პროცედურის შესასრულებლად.</p>
+        </div>
+        <div class="doc-section">
+          <h3 class="section-title">რწმუნებულების მოქმედების ვადა და უფლებამოსილება</h3>
+          <p class="clause-p"><span class="clause-num">1.</span> რწმუნებული უფლებამოსილია გამყიდველის სახელით ხელი მოაწეროს სარეგისტრაციო დოკუმენტაციას, გადაიხადოს მოსაკრებლები და მიიღოს ახალი რეგისტრაციის მოწმობა.</p>
+          <p class="clause-p"><span class="clause-num">2.</span> რწმუნებულება ძალაშია ${poaUntil} ვადით და გაცემულია გადადომის უფლების გარეშე.</p>
+        </div>
+        ${this.buildVehicleSignaturesBlockHTML(data, lang)}
+      `;
+    }
+
+    if (isGuar) {
+      const gName = this.createPlaceholder(v.guarantor_name, 'vehicle.guarantor_name', 'თავდები', lang);
+      const gId = this.createPlaceholder(v.guarantor_id, 'vehicle.guarantor_id', 'პ/ნ', lang);
+
+      return `
+        <div class="doc-header-block annex-header">
+          <div class="annex-label">დანართი №3</div>
+          <h2 class="doc-title">სოლიდარული თავდებობის ხელშეკრულება</h2>
+          <div class="doc-meta-row">
+            <div>ადგილი: <strong>${resolveTextForLang(v.handover_place || 'თბილისი', lang)}</strong></div>
+            <div>${data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : ''}</div>
+          </div>
+        </div>
+        <div class="doc-parties-block">
+          <p class="clause-p">წინამდებარე დანართით, <strong>${gName}</strong> (პ/ნ: ${gId}, მისამართი: ${v.guarantor_address || '...'}, ტელ: ${v.guarantor_phone || '...'}), შემდგომში <strong>„თავდები“</strong>, უპირობოდ და სოლიდარულად იღებს ვალდებულებას გამყიდველის (<strong>${s.name || '...'}</strong>) წინაშე, რომ სრულად აგებს პასუხს მყიდველის (<strong>${b.name || '...'}</strong>) მიერ ავტონასყიდობის ხელშეკრულებით ნაკისრი ყველა ფულადი ვალდებულების ჯეროვან და დროულ შესრულებაზე.</p>
+        </div>
+        <div class="doc-section">
+          <h3 class="section-title">თავდებობის პირობები</h3>
+          <p class="clause-p"><span class="clause-num">1.</span> თავდებობა წარმოადგენს სოლიდარულ პასუხისმგებლობას. მყიდველის მიერ საფასურის ან პირგასამტეხლოს გადაუხდელობისას, გამყიდველი უფლებამოსილია თანხის გადახდა პირდაპირ მოსთხოვოს თავდებს.</p>
+          <p class="clause-p"><span class="clause-num">2.</span> თავდებობა ძალაშია ძირითადი ხელშეკრულებით გათვალისწინებული ყველა ვალდებულების სრულ დაფარვამდე.</p>
+        </div>
+        ${this.buildVehicleSignaturesBlockHTML(data, lang)}
+      `;
+    }
+
+    return `
+      <div class="doc-header-block annex-header">
+        <div class="annex-label">დანართი №3</div>
+        <h2 class="doc-title">დამატებითი შეთანხმება</h2>
+      </div>
+      <p class="clause-p">დამატებითი პირობები შეთანხმებულია მხარეთა მიერ.</p>
+      ${this.buildVehicleSignaturesBlockHTML(data, lang)}
+    `;
   }
 
   // Annex 1: Handover Act

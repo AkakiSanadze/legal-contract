@@ -49,6 +49,7 @@
         <select id="doctype-select" class="header-select doctype-select" aria-label="ხელშეკრულების ტიპი">
           <option value="residential_lease">🏠 საცხოვრებელი ბინა</option>
           <option value="commercial_lease">🏢 კომერციული ფართი</option>
+          <option value="vehicle_sale">🚗 ავტომობილის ნასყიდობა</option>
         </select>
       </div>
 
@@ -343,6 +344,135 @@
               </div>
             </div>
           </div>
+
+          <!-- Vehicle Sale Parties Block -->
+          <div id="vehicle-parties-block" class="vehicle-only hidden">
+            <!-- Seller -->
+            <div class="dynamic-card mb-4">
+              <div class="dynamic-card-header">
+                <div class="card-tag landlord-tag">გამყიდველი (მესაკუთრე)</div>
+                <h4>გამყიდველის რეკვიზიტები</h4>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="required">გამყიდველის სახელი / კომპანიის დასახელება</label>
+                  <input type="text" data-path="seller.name" placeholder="ლევან კვარაცხელია ან შპს „ავტო თბილისი“" />
+                </div>
+                <div class="form-group">
+                  <label class="required">სამართლებრივი სტატუსი</label>
+                  <select data-path="seller.legal_form">
+                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
+                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="required">პირადი ნომერი / საიდენტიფიკაციო კოდი</label>
+                  <input type="text" data-path="seller.id" placeholder="01019054321 ან 405991188" />
+                </div>
+                <div class="form-group">
+                  <label>დღგ-ის გადამხდელის № (თუ აქვს)</label>
+                  <input type="text" data-path="seller.vat_id" placeholder="405991188" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="required">იურიდიული / რეგისტრაციის მისამართი</label>
+                  <input type="text" data-path="seller.address" placeholder="ქ. თბილისი, ვაჟა-ფშაველას გამზ. №45, ბინა 12" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის თანამდებობა (თუ კომპანიაა)</label>
+                  <input type="text" data-path="seller.rep_title" placeholder="დირექტორის / მინდობილი პირის" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის სახელი და გვარი</label>
+                  <input type="text" data-path="seller.rep_name" placeholder="სახელი გვარი" />
+                </div>
+                <div class="form-group">
+                  <label>ტელეფონი</label>
+                  <input type="tel" data-path="seller.phone" placeholder="+995 599 88 77 66" />
+                </div>
+                <div class="form-group">
+                  <label>ელფოსტა (შეტყობინებებისთვის)</label>
+                  <input type="email" data-path="seller.email" placeholder="levan.kvara@gmail.com" />
+                </div>
+
+                <!-- Co-sellers Toggle -->
+                <div class="toggle-group full-width">
+                  <div class="toggle-info">
+                    <span class="toggle-label">ავტომობილს ჰყავს თანამესაკუთრე(ები)</span>
+                    <span class="toggle-hint">თუ ჩართავთ, დაემატება სოლიდარული პასუხისმგებლობის პუნქტი 1.4</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" data-path="vehicle.has_co_sellers" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Buyer -->
+            <div class="dynamic-card">
+              <div class="dynamic-card-header">
+                <div class="card-tag tenant-tag">მყიდველი</div>
+                <h4>მყიდველის რეკვიზიტები</h4>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="required">მყიდველის სახელი / კომპანიის დასახელება</label>
+                  <input type="text" data-path="buyer.name" placeholder="გიორგი დათუაშვილი ან შპს „ლოგისტიკ ჯგუფი“" />
+                </div>
+                <div class="form-group">
+                  <label class="required">სამართლებრივი სტატუსი</label>
+                  <select data-path="buyer.legal_form">
+                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
+                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="required">პირადი ნომერი / საიდენტიფიკაციო კოდი</label>
+                  <input type="text" data-path="buyer.id" placeholder="01024099887 ან 406223344" />
+                </div>
+                <div class="form-group">
+                  <label>დღგ-ის გადამხდელის № (თუ აქვს)</label>
+                  <input type="text" data-path="buyer.vat_id" placeholder="406223344" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="required">იურიდიული / რეგისტრაციის მისამართი</label>
+                  <input type="text" data-path="buyer.address" placeholder="ქ. თბილისი, ი. ჭავჭავაძის გამზ. №60, ბინა 33" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის თანამდებობა (თუ კომპანიაა)</label>
+                  <input type="text" data-path="buyer.rep_title" placeholder="დირექტორის" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის სახელი და გვარი</label>
+                  <input type="text" data-path="buyer.rep_name" placeholder="სახელი გვარი" />
+                </div>
+                <div class="form-group">
+                  <label>ტელეფონი</label>
+                  <input type="tel" data-path="buyer.phone" placeholder="+995 595 11 33 55" />
+                </div>
+                <div class="form-group">
+                  <label>ელფოსტა (შეტყობინებებისთვის)</label>
+                  <input type="email" data-path="buyer.email" placeholder="giorgi.datuashvili@gmail.com" />
+                </div>
+
+                <!-- Multiple Buyers Toggle -->
+                <div class="toggle-group full-width">
+                  <div class="toggle-info">
+                    <span class="toggle-label">მყიდველი ერთზე მეტი პირია (თანამყიდველები)</span>
+                    <span class="toggle-hint">თუ ჩართავთ, ჩაირთვება სოლიდარული პასუხისმგებლობის პუნქტი 7.3</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" data-path="vehicle.multiple_buyers" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -417,6 +547,90 @@
             <div class="form-group full-width residential-only">
               <label data-i18n="field.additional_space">დამატებითი სარგებლობის აღწერა</label>
               <input type="text" data-path="property.additional_space" placeholder="საპარკინგე ადგილი №10" aria-label="დამატებითი სარგებლობის აღწერა" />
+            </div>
+          </div>
+
+          <!-- Vehicle Specs Block -->
+          <div id="vehicle-specs-block" class="vehicle-only hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">ავტომობილის მარკა (Make)</label>
+                <input type="text" data-path="vehicle.make" placeholder="Toyota, BMW, Mercedes-Benz..." />
+              </div>
+              <div class="form-group">
+                <label class="required">მოდელი (Model)</label>
+                <input type="text" data-path="vehicle.model" placeholder="RAV4, 328i, E350..." />
+              </div>
+              <div class="form-group">
+                <label class="required">გამოშვების წელი (Year)</label>
+                <input type="number" data-path="vehicle.year" placeholder="2021" min="1950" max="2030" />
+              </div>
+              <div class="form-group">
+                <label class="required">VIN კოდი (საიდენტიფიკაციო ნომერი — 17 სიმბოლო)</label>
+                <input type="text" data-path="vehicle.vin" placeholder="JTMBFREV3MD123456" maxlength="17" style="text-transform: uppercase; font-family: monospace; font-weight: 700; letter-spacing: 1px;" />
+              </div>
+              <div class="form-group">
+                <label class="required">ძრავის ნომერი (Engine No)</label>
+                <input type="text" data-path="vehicle.engine_no" placeholder="M20A-FKS-984210 ან არ აღენიშნება" />
+              </div>
+              <div class="form-group">
+                <label class="required">ძარის ტიპი (Body Type)</label>
+                <input type="text" data-path="vehicle.body_type" placeholder="ქროსოვერი (SUV), სედანი, ჰეჩბექი..." />
+              </div>
+              <div class="form-group">
+                <label class="required">ფერი (Color)</label>
+                <input type="text" data-path="vehicle.color" placeholder="თეთრი მეტალიკი (White Pearl)" />
+              </div>
+              <div class="form-group">
+                <label class="required">საწვავის ტიპი (Fuel)</label>
+                <select data-path="vehicle.fuel">
+                  <option value="ბენზინი (ჰიბრიდი)">🔋 ბენზინი (ჰიბრიდი)</option>
+                  <option value="ბენზინი">⛽ ბენზინი</option>
+                  <option value="დიზელი">🛢️ დიზელი</option>
+                  <option value="ელექტრო (EV)">⚡ ელექტრო (EV)</option>
+                  <option value="Plug-in ჰიბრიდი">🔌 Plug-in ჰიბრიდი</option>
+                  <option value="გაზი / ბენზინი">🔥 გაზი / ბენზინი</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required">ძრავის მოცულობა</label>
+                <input type="text" data-path="vehicle.engine_volume" placeholder="2.5 ლ" />
+              </div>
+              <div class="form-group">
+                <label>სიმძლავრე (ცხ.ძ. / კვტ)</label>
+                <input type="text" data-path="vehicle.power" placeholder="219 ცხ.ძ." />
+              </div>
+              <div class="form-group">
+                <label class="required">კატეგორია &amp; ადგილები</label>
+                <div class="input-pair">
+                  <input type="text" data-path="vehicle.category" placeholder="კატეგორია M1" />
+                  <input type="number" data-path="vehicle.seats" placeholder="ადგილები 5" min="1" max="60" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="required">ფაქტობრივი გარბენი (კმ)</label>
+                <input type="number" data-path="vehicle.mileage" placeholder="48500" />
+              </div>
+              <div class="form-group">
+                <label class="required">სახელმწიფო სარეგისტრაციო №</label>
+                <input type="text" data-path="vehicle.plate_number" placeholder="GA-777-AG" style="text-transform: uppercase; font-weight: 700;" />
+              </div>
+              <div class="form-group">
+                <label class="required">რეგისტრაციის მოწმობა (ტექპასპორტი №)</label>
+                <input type="text" data-path="vehicle.reg_cert" placeholder="AB-1234567" style="text-transform: uppercase;" />
+              </div>
+              <div class="form-group">
+                <label>წარმოშობის ქვეყანა / იმპორტი</label>
+                <input type="text" data-path="vehicle.origin" placeholder="აშშ / საქართველო / გერმანია" />
+              </div>
+              <div class="form-group">
+                <label class="required">განბაჟების სტატუსი</label>
+                <select data-path="vehicle.customs_status">
+                  <option value="განბაჟებული">✅ სრულად განბაჟებული საქართველოში</option>
+                  <option value="განუბაჟებელი">⏳ განუბაჟებელი (ტრანზიტი / Terminal)</option>
+                  <option value="დროებითი შემოყვანა">🛂 დროებითი შემოყვანის რეჟიმი</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
@@ -571,6 +785,85 @@
               <input type="text" data-path="rent.beneficiary" placeholder="გიორგი მაისურაძე / შპს პრაიმ პროფერთი" aria-label="მიმღების სახელი და გვარი" />
             </div>
           </div>
+
+          <!-- Vehicle Pricing & Payment Block -->
+          <div id="vehicle-pricing-block" class="vehicle-only hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">ნასყიდობის სრული ფასი</label>
+                <input type="number" data-path="vehicle.price" placeholder="68000" />
+              </div>
+              <div class="form-group">
+                <label class="required">ვალუტა</label>
+                <select data-path="vehicle.currency" class="currency-highlight-select">
+                  <option value="GEL">₾ ლარი (GEL)</option>
+                  <option value="USD">$ აშშ დოლარი (USD) — სებ-ის კურსით</option>
+                  <option value="EUR">€ ევრო (EUR) — სებ-ის კურსით</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">საგადასახადო რეჟიმი / დღგ</label>
+                <select data-path="vehicle.tax_condition">
+                  <option value="თავისუფლდება დღგ-ისგან">🚫 თავისუფლდება დღგ-ისგან (ფიზ. პირებს შორის)</option>
+                  <option value="შეიცავს კანონით დადგენილ დღგ-ს (18%)">✅ შეიცავს დღგ-ს (18%)</option>
+                  <option value="არ შეიცავს დღგ-ს და მას ემატება დღგ (18%)">➕ ემატება დღგ (18%)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">გადახდის მოდელი</label>
+                <select data-path="vehicle.payment_model" id="vehicle-payment-model-select">
+                  <option value="full">💵 სრული გადახდა ხელმოწერისას / გადაცემამდე (მოდელი ა)</option>
+                  <option value="advance_remainder">⏳ ავანსი ახლა + ნაშთი სააგენტოში (მოდელი ბ)</option>
+                  <option value="installment">📑 განვადება საკუთრების დათქმით (მოდელი გ)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">ანგარიშსწორების ფორმა</label>
+                <select data-path="vehicle.payment_method">
+                  <option value="bank">💳 უნაღდო გადარიცხვა (საბანკო ანგარიშზე)</option>
+                  <option value="cash">💵 ნაღდი ანგარიშსწორება (ხელწერილით)</option>
+                </select>
+              </div>
+
+              <!-- Bank Details -->
+              <div class="form-group full-width">
+                <label class="required">გამყიდველის ბანკი</label>
+                <input type="text" data-path="vehicle.bank_name" placeholder="თიბისი ბანკი (TBC Bank)" />
+              </div>
+              <div class="form-group">
+                <label class="required">ანგარიშის № (IBAN)</label>
+                <input type="text" data-path="vehicle.iban" placeholder="GE78TB7000000123456789" />
+              </div>
+              <div class="form-group">
+                <label class="required">ანგარიშის მფლობელი</label>
+                <input type="text" data-path="vehicle.account_holder" placeholder="ლევან კვარაცხელია" />
+              </div>
+
+              <!-- Advance + Remainder Fields -->
+              <div class="form-group" id="vehicle-advance-group">
+                <label class="required">ავანსის ოდენობა</label>
+                <input type="number" data-path="vehicle.advance_amount" placeholder="10000" />
+              </div>
+              <div class="form-group" id="vehicle-remainder-group">
+                <label class="required">ნაშთი თანხა</label>
+                <input type="number" data-path="vehicle.remainder_amount" placeholder="58000" />
+              </div>
+              <div class="form-group" id="vehicle-remainder-date-group">
+                <label class="required">ნაშთის გადახდის ბოლო ვადა</label>
+                <input type="date" data-path="vehicle.remainder_date" />
+              </div>
+              <div class="form-group" id="vehicle-refund-days-group">
+                <label>გამყიდველის ბრალით ჩაშლისას დაბრუნების ვადა (დღე)</label>
+                <input type="number" data-path="vehicle.refund_days" placeholder="3" />
+              </div>
+
+              <!-- Installment grace days -->
+              <div class="form-group full-width" id="vehicle-grace-group">
+                <label>განვადების შეფერხების საშეღავათო ვადა (Cure Days)</label>
+                <input type="number" data-path="vehicle.installment_grace_days" placeholder="10" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -680,6 +973,80 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
             <span data-i18n="msg.long_term_warning">ყურადღება: ხელშეკრულების ვადა 1 წელზე მეტია. რეკომენდებულია საჯარო რეესტრში რეგისტრაცია.</span>
           </div>
+
+          <!-- Vehicle Condition & Warranty Block -->
+          <div id="vehicle-condition-block" class="vehicle-only hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">ავტომობილის მდგომარეობა</label>
+                <select data-path="vehicle.condition_type">
+                  <option value="used">🚗 მეორადი / ნახმარი (Used)</option>
+                  <option value="new">✨ ახალი (Brand New / 0 კმ)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required">გარანტიის მოდელი</label>
+                <select data-path="vehicle.warranty_model" id="vehicle-warranty-model-select">
+                  <option value="as_is">🛡️ არსებული მდგომარეობით („როგორც არის“ / As-Is)</option>
+                  <option value="limited">🔧 შეზღუდული გარანტია (გამყიდველის პასუხისმგებლობა)</option>
+                </select>
+              </div>
+
+              <!-- Limited Warranty Fields -->
+              <div class="form-group" id="vehicle-warranty-days-group">
+                <label>გარანტიის ვადა (დღე)</label>
+                <input type="number" data-path="vehicle.warranty_days" placeholder="30" />
+              </div>
+              <div class="form-group" id="vehicle-warranty-km-group">
+                <label>საგარანტიო გარბენი (კმ)</label>
+                <input type="number" data-path="vehicle.warranty_km" placeholder="2000" />
+              </div>
+              <div class="form-group full-width" id="vehicle-warranty-units-group">
+                <label>საგარანტიო აგრეგატები</label>
+                <input type="text" data-path="vehicle.warranty_units" placeholder="ძრავი, გადაცემათა კოლოფი და ჰიბრიდული სისტემა" />
+              </div>
+
+              <div class="form-group">
+                <label class="required">საცდელი გზა (Test Drive)</label>
+                <select data-path="vehicle.test_drive">
+                  <option value="passed">✅ გაიარა წარმატებით</option>
+                  <option value="refused">❌ უარი თქვა საკუთარი ნებით</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>დამოუკიდებელი ტექშემოწმება</label>
+                <input type="text" data-path="vehicle.independent_inspection" placeholder="ჩატარდა მყიდველის მიერ ავტოსერვისში" />
+              </div>
+              <div class="form-group full-width">
+                <label class="required">ცნობილი ავარია / დაზიანების დეკლარაცია</label>
+                <input type="text" data-path="vehicle.accident_disclosure" placeholder="საქართველოში ავარია არ დაფიქსირებულა / მცირე დაზიანება" />
+              </div>
+              <div class="form-group full-width">
+                <label>ძარის / საღებავის შეკეთება (ღებვა)</label>
+                <input type="text" data-path="vehicle.body_repair" placeholder="ქარხნული საღებავი / კოსმეტიკური ღებვა ბამპერზე" />
+              </div>
+              <div class="form-group">
+                <label>გაზის აპარატურა ან მოდიფიკაცია</label>
+                <input type="text" data-path="vehicle.modifications" placeholder="ქარხნული, გაზის აპარატურა არ აყენია" />
+              </div>
+              <div class="form-group">
+                <label>კომერციული / ტაქსად გამოყენება</label>
+                <input type="text" data-path="vehicle.commercial_use" placeholder="ტაქსად ან გაქირავებაში არ გამოყენებულა" />
+              </div>
+              <div class="form-group full-width">
+                <label>მაჩვენებელთა დაფაზე ანთებული ნათურები (Check Engine და ა.შ.)</label>
+                <input type="text" data-path="vehicle.warning_lights" placeholder="გამაფრთხილებელი ნათურები არ ანთია" />
+              </div>
+              <div class="form-group">
+                <label>ტექინსპექტირების (ტეხასმოტრის) ვადა</label>
+                <input type="date" data-path="vehicle.tech_until" />
+              </div>
+              <div class="form-group">
+                <label>მოქმედი დაზღვევა</label>
+                <input type="text" data-path="vehicle.insurance_info" placeholder="მოქმედი სამოქალაქო პასუხისმგებლობის დაზღვევა / არ აქვს" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -755,7 +1122,7 @@
             </label>
           </div>
 
-          <div class="form-grid form-grid-mt-sm">
+          <div class="form-grid form-grid-mt-sm residential-only">
             <div class="form-group">
               <label data-i18n="field.keys_apartment">ბინის გასაღებები (ცალი)</label>
               <input type="number" data-path="rules.keys_apartment" inputmode="numeric" placeholder="2" aria-label="ბინის გასაღებები (ცალი)" />
@@ -769,11 +1136,112 @@
               <input type="text" data-path="rules.quiet_hours" placeholder="23:00 — 08:00" aria-label="ხმაურის შეზღუდვის საათები" />
             </div>
           </div>
+
+          <!-- Vehicle Handover & Registration Block -->
+          <div id="vehicle-handover-block" class="vehicle-only hidden">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="required">გადაცემის ზუსტი ადგილი</label>
+                <input type="text" data-path="vehicle.handover_place" placeholder="ქ. თბილისი, აღმაშენებლის ხეივანი მე-12 კმ (მომსახურების სააგენტოსთან)" />
+              </div>
+              <div class="form-group">
+                <label class="required">გადაცემის თარიღი და დრო</label>
+                <input type="text" data-path="vehicle.handover_datetime" placeholder="2026-09-01 12:00" />
+              </div>
+              <div class="form-group">
+                <label class="required">საკუთრების გადასვლის მომენტი</label>
+                <select data-path="vehicle.title_transfer">
+                  <option value="registration">🏛️ მომსახურების სააგენტოში რეგისტრაციისას</option>
+                  <option value="handover_payment">🤝 მიღება-ჩაბარებისა და სრული გადახდისას</option>
+                  <option value="installment">📑 განვადების სრულად დაფარვისას (საკუთრების დათქმა)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">სამართლებრივი ტვირთები (ყადაღა, გირავნობა, ძებნა)</label>
+                <input type="text" data-path="vehicle.encumbrances" placeholder="არ არსებობს (ყადაღის, გირავნობისა და ძებნის გარეშე)" />
+              </div>
+              <div class="form-group full-width">
+                <label>თვალთვალის მოწყობილობა (GPS Tracker)</label>
+                <input type="text" data-path="vehicle.tracker_disclosure" placeholder="თვალთვალის მოწყობილობა არ აყენია / გამორთულია" />
+              </div>
+              <div class="form-group">
+                <label class="required">სააგენტოში რეგისტრაციის ვადა (დღე)</label>
+                <input type="number" data-path="vehicle.registration_days" placeholder="5" />
+              </div>
+              <div class="form-group">
+                <label class="required">რეგისტრაციის ხარჯის გადამხდელი</label>
+                <select data-path="vehicle.registration_fee_payer">
+                  <option value="buyer">👤 მყიდველი</option>
+                  <option value="seller">👤 გამყიდველი</option>
+                  <option value="both">🤝 მხარეები თანაბრად (50/50)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">სახელმწიფო სარეგისტრაციო ნომერი</label>
+                <select data-path="vehicle.plates_rule">
+                  <option value="რჩება ავტომობილზე">🚗 რჩება ავტომობილზე (მყიდველის სახელზე)</option>
+                  <option value="ახალი სახელმწიფო ნომრით (შეცვლა)">🔄 იცვლება ახალი ნომრით (მყიდველის ხარჯით)</option>
+                </select>
+              </div>
+
+              <!-- Power of Attorney Toggle & Fields -->
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">რეგისტრაციის მინდობილობის გაცემა (მუხლი 6.4)</span>
+                  <span class="toggle-hint">თუ გამყიდველი პირადად ვერ ცხადდება სააგენტოში</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="vehicle.poa_enabled" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group" id="vehicle-poa-name-group">
+                <label>რწმუნებულის სახელი და გვარი</label>
+                <input type="text" data-path="vehicle.attorney_name" placeholder="გიორგი დათუაშვილი" />
+              </div>
+              <div class="form-group" id="vehicle-poa-id-group">
+                <label>რწმუნებულის პირადი ნომერი</label>
+                <input type="text" data-path="vehicle.attorney_id" placeholder="01024099887" />
+              </div>
+              <div class="form-group full-width" id="vehicle-poa-date-group">
+                <label>მინდობილობის მოქმედების ვადა</label>
+                <input type="date" data-path="vehicle.poa_until" />
+              </div>
+
+              <!-- Guarantor Toggle & Fields -->
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">სოლიდარული თავდებობა (დანართი №3)</span>
+                  <span class="toggle-hint">მესამე პირის სოლიდარული გარანტია მყიდველის გადახდებზე</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="vehicle.guarantor_enabled" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group full-width" id="vehicle-guarantor-name-group">
+                <label>თავდების სახელი და გვარი / დასახელება</label>
+                <input type="text" data-path="vehicle.guarantor_name" placeholder="დავით კვარაცხელია" />
+              </div>
+              <div class="form-group" id="vehicle-guarantor-id-group">
+                <label>თავდების პ/ნ ან ს/კ</label>
+                <input type="text" data-path="vehicle.guarantor_id" placeholder="01019088771" />
+              </div>
+              <div class="form-group" id="vehicle-guarantor-phone-group">
+                <label>თავდების ტელეფონი</label>
+                <input type="tel" data-path="vehicle.guarantor_phone" placeholder="+995 599 11 00 22" />
+              </div>
+              <div class="form-group full-width" id="vehicle-guarantor-addr-group">
+                <label>თავდების მისამართი</label>
+                <input type="text" data-path="vehicle.guarantor_address" placeholder="ქ. თბილისი, ალ. ყაზბეგის გამზ. №14" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- 7. Utilities -->
-      <div class="accordion-item">
+      <div class="accordion-item not-vehicle">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon">⚡</span>
@@ -842,7 +1310,7 @@
       </div>
 
       <!-- Annex 1 Data Details with Photo Upload -->
-      <div class="accordion-item">
+      <div class="accordion-item not-vehicle">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon" id="icon-annex1">📋</span>
@@ -926,7 +1394,7 @@
       </div>
 
       <!-- Annex 2 Inventory Details -->
-      <div class="accordion-item">
+      <div class="accordion-item not-vehicle">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon" id="icon-annex2">🛋️</span>
@@ -958,6 +1426,192 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             ნივთის დამატება
           </button>
+        </div>
+      </div>
+
+      <!-- Vehicle Annex 1: Handover Act -->
+      <div class="accordion-item vehicle-only hidden" id="vehicle-annex1-accordion">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">🚗</span>
+            <span>დანართი №1: ავტომობილის მიღება-ჩაბარების აქტი</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="form-grid form-grid-mb-sm">
+            <div class="form-group">
+              <label>საწვავის დონე ავზში</label>
+              <select data-path="vehicle.fuel_level">
+                <option value="სრული (Full)">⛽ სრული ავზი (Full)</option>
+                <option value="3/4 ავზი">⛽ 3/4 ავზი</option>
+                <option value="1/2 ავზი">⛽ 1/2 ავზი</option>
+                <option value="1/4 ავზი">⛽ 1/4 ავზი</option>
+                <option value="რეზერვი">⚠️ რეზერვი</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ძირითადი გასაღებები (ცალი)</label>
+              <input type="number" data-path="vehicle.keys_count" placeholder="2" />
+            </div>
+            <div class="form-group">
+              <label>სათადარიგო გასაღებები</label>
+              <input type="text" data-path="vehicle.spare_keys" placeholder="1 ცალი" />
+            </div>
+            <div class="form-group">
+              <label>სიგნალიზაცია / პულტი</label>
+              <input type="text" data-path="vehicle.alarm_access" placeholder="ქარხნული პულტი 2 ცალი" />
+            </div>
+          </div>
+
+          <h4 class="sub-heading">🔧 კვანძებისა და აგრეგატების შემოწმების ჩექლისტი</h4>
+          <div class="form-grid form-grid-mb-sm">
+            <div class="form-group">
+              <label>გარე და შიდა განათება</label>
+              <select data-path="vehicle.chk_lights">
+                <option value="მუშაობს">✅ გამართულია / მუშაობს</option>
+                <option value="დეფექტი">⚠️ აღენიშნება ხარვეზი</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>სამუხრუჭე სისტემა &amp; ხელის მუხრუჭი</label>
+              <select data-path="vehicle.chk_brakes">
+                <option value="მუშაობს">✅ გამართულია / მუშაობს</option>
+                <option value="დეფექტი">⚠️ აღენიშნება ხარვეზი</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>საჭის მართვის მექანიზმი</label>
+              <select data-path="vehicle.chk_steering">
+                <option value="მუშაობს">✅ გამართულია / მუშაობს</option>
+                <option value="დეფექტი">⚠️ აღენიშნება ხარვეზი</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>კონდიციონერი &amp; გათბობა</label>
+              <select data-path="vehicle.chk_ac">
+                <option value="მუშაობს">✅ გამართულია / მუშაობს</option>
+                <option value="დეფექტი">⚠️ აღენიშნება ხარვეზი</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ელექტრო შუშები &amp; სარკეები</label>
+              <select data-path="vehicle.chk_windows">
+                <option value="მუშაობს">✅ გამართულია / მუშაობს</option>
+                <option value="დეფექტი">⚠️ აღენიშნება ხარვეზი</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>აუდიო &amp; მულტიმედია სისტემა</label>
+              <select data-path="vehicle.chk_audio">
+                <option value="მუშაობს">✅ გამართულია / მუშაობს</option>
+                <option value="დეფექტი">⚠️ აღენიშნება ხარვეზი</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>სათადარიგო ბორბალი &amp; ინსტრუმენტები</label>
+              <select data-path="vehicle.chk_spare">
+                <option value="ადგილზეა">✅ ადგილზეა და გამართულია</option>
+                <option value="არ მოყვება">❌ არ მოყვება</option>
+              </select>
+            </div>
+          </div>
+
+          <h4 class="sub-heading">⚠️ დაფიქსირებული ვიზუალური ან ტექნიკური ნაკლი</h4>
+          <div class="form-group full-width">
+            <input type="text" data-path="vehicle.defects_list" placeholder="მცირე ნაკაწრი უკანა მარჯვენა კარზე; სალონში გამოყენების კვალი" />
+          </div>
+
+          <div class="photo-heading-row">
+            <h4 class="sub-heading sub-heading-mt">📷 ფოტოფიქსაცია (VIN ფირფიტა, ოდომეტრი, 4 მხარე, სალონი, ძრავი)</h4>
+            <span class="photo-counter-badge" id="vehicle-photos-counter-badge">0/8</span>
+          </div>
+          <div id="vehicle-photos-thumbnails-container" class="photos-grid-preview"></div>
+          <button type="button" id="btn-vehicle-upload-photo" class="btn-secondary-add btn-upload-photo-mt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            + ფოტოს ატვირთვა
+          </button>
+          <input type="file" id="vehicle-photo-file-input" accept="image/*" multiple class="visually-hidden" aria-label="ფოტომასალის ატვირთვა" />
+        </div>
+      </div>
+
+      <!-- Vehicle Annex 2: Equipment & Documents -->
+      <div class="accordion-item vehicle-only hidden" id="vehicle-annex2-accordion">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">🧰</span>
+            <span>დანართი №2: დოკუმენტებისა და კომპლექტაციის ნუსხა</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <div class="table-responsive-wrapper">
+            <table class="inventory-admin-table">
+              <thead>
+                <tr>
+                  <th>დასახელება / დოკუმენტი</th>
+                  <th class="table-col-qty">რაოდ.</th>
+                  <th>მდგომარეობა / სტატუსი</th>
+                  <th>შენიშვნა</th>
+                  <th class="table-col-action"></th>
+                </tr>
+              </thead>
+              <tbody id="equipment-tbody"></tbody>
+            </table>
+          </div>
+          <button type="button" id="add-equipment-btn" class="btn-secondary-add">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            ნივთის / დოკუმენტის დამატება
+          </button>
+        </div>
+      </div>
+
+      <!-- Vehicle Annex 3: Installments Schedule / POA / Guarantor -->
+      <div class="accordion-item vehicle-only hidden" id="vehicle-annex3-accordion">
+        <div class="accordion-header">
+          <div class="acc-title-left">
+            <span class="acc-icon">📑</span>
+            <span id="vehicle-annex3-title">დანართი №3: დამატებითი შეთანხმება</span>
+          </div>
+          <div class="acc-title-right">
+            <span class="acc-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="accordion-body">
+          <!-- Installments Table Sub-block -->
+          <div id="vehicle-installments-block">
+            <h4 class="sub-heading">📅 განვადებით გადახდის კალენდარული გრაფიკი</h4>
+            <div class="table-responsive-wrapper">
+              <table class="inventory-admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">№</th>
+                    <th>გადახდის თარიღი</th>
+                    <th>შენატანი თანხა</th>
+                    <th>ძირითადი თანხა</th>
+                    <th>პროცენტი / კომისია</th>
+                    <th>დარჩენილი ძირი</th>
+                    <th class="table-col-action"></th>
+                  </tr>
+                </thead>
+                <tbody id="installments-tbody"></tbody>
+              </table>
+            </div>
+            <button type="button" id="add-installment-btn" class="btn-secondary-add" style="margin-top: 10px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              გადახდის შენატანის დამატება
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1651,14 +2305,14 @@
               <div class="faq-accordion-header">
                 <div class="faq-header-title">
                   <span>🔄</span>
-                  <span data-i18n="faq.q17_title">როგორ ხდება საცხოვრებელ და კომერციულ ხელშეკრულებებს შორის გადართვა?</span>
+                  <span data-i18n="faq.q17_title">როგორ ხდება საცხოვრებელ, კომერციულ და ავტონასყიდობის ხელშეკრულებებს შორის გადართვა?</span>
                 </div>
                 <span class="faq-arrow">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </span>
               </div>
               <div class="faq-accordion-body" data-i18n="faq.q17_ans">
-                ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი ბინა“ / „🏢 კომერციული ფართი“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, შესაბამის სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.
+                ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი ბინა“, „🏢 კომერციული ფართი“, „🚗 ავტომობილის ნასყიდობა“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, შესაბამის სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.
               </div>
             </div>
 
@@ -1677,6 +2331,22 @@
                 საცხოვრებლის 5%-იანი შეღავათისგან განსხვავებით, კომერციული ფართის იჯარისას: 1) ფიზიკური პირის მიერ გაქირავებისას საშემოსავლო გადასახადი შეადგენს 20%-ს (რომელსაც ხშირად იურიდიული პირი იკავებს გადახდის წყაროსთან); 2) დღგ-ის გადამხდელი მეიჯარის შემთხვევაში ემატება 18% დღგ. ხელშეკრულების მე-3 მუხლი საშუალებას გაძლევთ მკაფიოდ დააფიქსიროთ დღგ-ის სტატუსი.
               </div>
             </div>
+
+            <!-- Q19 -->
+            <div class="faq-accordion-item" data-faq-category="legal">
+              <div class="faq-accordion-header">
+                <div class="faq-header-title">
+                  <span>🚗</span>
+                  <span data-i18n="faq.q19_title">როგორ იცავს ავტონასყიდობის ხელშეკრულება მყიდველსა და გამყიდველს?</span>
+                </div>
+                <span class="faq-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+              <div class="faq-accordion-body" data-i18n="faq.q19_ans">
+                ხელშეკრულება მოიცავს სრულ სამართლებრივ მექანიზმებს: 1) VIN კოდისა და ოდომეტრის სიზუსტის გარანტიას; 2) დაფარული ჯარიმებისა და ვალდებულებების გამყიდველზე დაკისრებას გადაცემის თარიღამდე; 3) საკუთრების უფლების დათქმას (სსკ 509-ე მუხლი) განვადებისას; 4) მომსახურების სააგენტოში რეგისტრაციის ვადებსა და ხარჯების განაწილებას; 5) 3 ოფიციალურ დანართს: მიღება-ჩაბარების აქტი, კომპლექტაციის ნუსხა და განვადების/მინდობილობის აქტი.
+              </div>
+            </div>
           </div>
 
           <div id="faq-empty-state" class="faq-empty-state" data-i18n="faq.empty_state">
@@ -1687,6 +2357,6 @@
     </div>
   </div>
 
-  <script src="js/bundle.js?v=17.0"></script>
+  <script src="js/bundle.js?v=18.0"></script>
 </body>
 </html>

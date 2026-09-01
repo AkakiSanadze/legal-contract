@@ -6,11 +6,15 @@ export class PDFExporter {
   static prepareDocumentTitle(state) {
     const originalTitle = document.title;
     try {
-      const landlord = (state && state.landlord && state.landlord.name) ? state.landlord.name.trim().replace(/\s+/g, '_') : 'ხელშეკრულება';
+      const isVehicle = state?.meta?.docType === 'vehicle_sale';
+      const party = isVehicle
+        ? (state.seller?.name || state.buyer?.name || 'ავტონასყიდობა')
+        : ((state && state.landlord && state.landlord.name) ? state.landlord.name : 'ხელშეკრულება');
+      const partySafe = party.trim().replace(/\s+/g, '_');
       const city = (state && state.meta && state.meta.city) ? state.meta.city.trim().replace(/\s+/g, '_') : '';
       const date = (state && state.meta && state.meta.agreement_date) ? state.meta.agreement_date : new Date().toISOString().split('T')[0];
       
-      const newTitle = `ხელშეკრულება_${landlord}${city ? '_' + city : ''}_${date}`;
+      const newTitle = `ხელშეკრულება_${partySafe}${city ? '_' + city : ''}_${date}`;
       document.title = newTitle;
 
       const restoreTitle = () => {
@@ -40,13 +44,17 @@ export class PDFExporter {
     if (!container) return;
 
     const date = (state && state.meta && state.meta.agreement_date) ? state.meta.agreement_date : new Date().toISOString().split('T')[0];
-    const landlord = (state && state.landlord && state.landlord.name) ? state.landlord.name.trim().replace(/\s+/g, '_') : 'ხელშეკრულება';
+    const isVehicle = state?.meta?.docType === 'vehicle_sale';
+    const party = isVehicle
+      ? (state.seller?.name || state.buyer?.name || 'ავტონასყიდობა')
+      : ((state && state.landlord && state.landlord.name) ? state.landlord.name : 'ხელშეკრულება');
+    const partySafe = party.trim().replace(/\s+/g, '_');
 
     const htmlContent = `
       <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
       <head>
         <meta charset="utf-8">
-        <title>ხელშეკრულება_${landlord}_${date}</title>
+        <title>ხელშეკრულება_${partySafe}_${date}</title>
         <!--[if gte mso 9]>
         <xml>
           <w:WordDocument>

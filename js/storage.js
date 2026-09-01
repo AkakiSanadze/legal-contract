@@ -296,6 +296,173 @@ export const DEFAULT_COMMERCIAL_DATA = {
   ]
 };
 
+export const DEFAULT_VEHICLE_DATA = {
+  meta: {
+    docType: 'vehicle_sale',
+    contract_number: '№ AUTO-01/2026',
+    uiLanguage: 'ka',
+    previewLanguage: 'ka',
+    theme: 'system',
+    city: 'თბილისი',
+    agreement_date: new Date().toISOString().split('T')[0]
+  },
+  seller: {
+    name: 'ლევან კვარაცხელია',
+    legal_form: 'ფიზიკური პირი',
+    id: '01019054321',
+    address: 'ქ. თბილისი, ვაჟა-ფშაველას გამზ. №45, ბინა 12',
+    phone: '+995 599 88 77 66',
+    email: 'levan.kvara@gmail.com',
+    vat_id: '',
+    has_vat: false,
+    rep_title: '',
+    rep_name: '',
+    signature: ''
+  },
+  buyer: {
+    name: 'გიორგი დათუაშვილი',
+    legal_form: 'ფიზიკური პირი',
+    id: '01024099887',
+    address: 'ქ. თბილისი, ი. ჭავჭავაძის გამზ. №60, ბინა 33',
+    phone: '+995 595 11 33 55',
+    email: 'giorgi.datuashvili@gmail.com',
+    vat_id: '',
+    has_vat: false,
+    rep_title: '',
+    rep_name: '',
+    signature: ''
+  },
+  vehicle: {
+    make: 'Toyota',
+    model: 'RAV4 Hybrid AWD',
+    year: '2021',
+    vin: 'JTMBFREV3MD123456',
+    engine_no: 'M20A-FKS-984210',
+    body_type: 'ქროსოვერი (SUV)',
+    color: 'თეთრი მეტალიკი (White Pearl)',
+    fuel: 'ბენზინი (ჰიბრიდი)',
+    engine_volume: '2.5 ლ',
+    power: '219 ცხ.ძ.',
+    category: 'M1',
+    seats: '5',
+    mileage: '48500',
+    plate_number: 'GA-777-AG',
+    reg_cert: 'AB-1234567',
+    origin: 'აშშ / საქართველო',
+    customs_status: 'განბაჟებული',
+
+    has_co_sellers: false,
+    co_sellers: [],
+    multiple_buyers: false,
+    co_buyers: [],
+
+    price: '68000',
+    currency: 'GEL',
+    tax_condition_type: 'exempt',
+    tax_condition: 'თავისუფლდება დღგ-ისგან',
+    payment_model: 'full',
+    payment_method: 'bank',
+    bank_name: 'თიბისი ბანკი (TBC Bank)',
+    iban: 'GE78TB7000000123456789',
+    account_holder: 'ლევან კვარაცხელია',
+
+    advance_amount: '10000',
+    remainder_amount: '58000',
+    remainder_date: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    refund_days: '3',
+
+    installment_grace_days: '10',
+
+    condition_type: 'used',
+    warranty_model: 'as_is',
+    warranty_days: '30',
+    warranty_km: '2000',
+    warranty_units: 'ძრავი და გადაცემათა კოლოფი',
+    factory_warranty: 'არ ვრცელდება',
+
+    test_drive: 'passed',
+    independent_inspection: 'ჩატარდა მყიდველის მიერ უფლებამოსილ ავტოსერვისში',
+    accident_disclosure: 'საქართველოში ავარია არ დაფიქსირებულა',
+    body_repair: 'მცირე კოსმეტიკური ღებვა წინა ბამპერზე',
+    modifications: 'ქარხნული, გაზის აპარატურა არ აყენია',
+    commercial_use: 'ტაქსად ან გაქირავებაში არ გამოყენებულა',
+    warning_lights: 'მაჩვენებელთა დაფაზე გამაფრთხილებელი ნათურები არ ანთია',
+    tech_until: '2027-05-15',
+    insurance_info: 'მოქმედი სამოქალაქო პასუხისმგებლობის დაზღვევა',
+
+    encumbrances: 'არ არსებობს (ყადაღის, გირავნობისა და ძებნის გარეშე)',
+    handover_place: 'ქ. თბილისი, აღმაშენებლის ხეივანი მე-12 კმ (მომსახურების სააგენტოს მიმდებარედ)',
+    handover_datetime: new Date().toISOString().split('T')[0] + ' 12:00',
+    title_transfer: 'registration',
+    tracker_disclosure: 'თვალთვალის მოწყობილობა არ აყენია',
+
+    registration_days: '5',
+    registration_fee_payer: 'buyer',
+    plates_rule: 'რჩება ავტომობილზე',
+
+    poa_enabled: false,
+    attorney_name: 'გიორგი დათუაშვილი',
+    attorney_id: '01024099887',
+    poa_until: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+
+    guarantor_enabled: false,
+    guarantor_name: 'დავით კვარაცხელია',
+    guarantor_id: '01019088771',
+    guarantor_address: 'ქ. თბილისი, ალ. ყაზბეგის გამზ. №14',
+    guarantor_phone: '+995 599 11 00 22',
+    guarantor_signature: '',
+
+    fuel_level: '1/2 ავზი',
+    keys_count: '2',
+    spare_keys: '1',
+    alarm_access: 'ქარხნული იმობილაიზერი, ცენტრალური საკეტი',
+    chk_lights: 'მუშაობს',
+    chk_brakes: 'მუშაობს',
+    chk_steering: 'მუშაობს',
+    chk_ac: 'მუშაობს',
+    chk_windows: 'მუშაობს',
+    chk_audio: 'მუშაობს',
+    chk_spare: 'ადგილზეა',
+    defects_list: 'მცირე ნაკაწრი უკანა მარჯვენა ფრთაზე (2 სმ), სხვა დაზიანება არ აღენიშნება',
+    photo_fix: 'ფოტოფიქსაცია დართულია (VIN ფირფიტა, ოდომეტრი, 4 მხარე, სალონი, ძრავის განყოფილება)'
+  },
+  landlord: {},
+  tenants: [],
+  occupants: [],
+  inventory: [],
+  property: {},
+  rent: {},
+  term: {},
+  commercial: {},
+  annexes: {
+    include_annex_1: true,
+    include_annex_2: true,
+    include_annex_3: false,
+    annex3_type: 'installment'
+  },
+  handover: {
+    act_type: 'delivery',
+    defects: [],
+    photos: []
+  },
+  equipment_list: [
+    { name: 'რეგისტრაციის მოწმობის დედანი (ტექპასპორტი)', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ორიგინალი' },
+    { name: 'სერვისის წიგნაკი / ისტორია', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ოფიციალური დილერის ბეჭდებით' },
+    { name: 'ძირითადი გასაღები / Smart Key პულტი', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ახალი ელემენტით' },
+    { name: 'სათადარიგო გასაღები / პულტი', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ქარხნული' },
+    { name: 'სათადარიგო ბორბალი (დოკატკა / სრული)', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ახალი' },
+    { name: 'ამწე (დომკრატი) და ბალონის გასაღები', quantity: '1 კომპლ.', status: 'არის', condition: 'იდეალური', note: 'ჩანთაში' },
+    { name: 'ავარიული სამკუთხედი და ამრეკლი ჟილეტი', quantity: '1 კომპლ.', status: 'არის', condition: 'იდეალური', note: 'სტანდარტული' },
+    { name: 'ცეცხლმაქრი და სამედიცინო აფთიაქი', quantity: '1 კომპლ.', status: 'არის', condition: 'იდეალური', note: 'ვადა 2027 წლამდე' },
+    { name: 'ორიგინალი იატაკის ხალიჩები', quantity: '4 ცალი', status: 'არის', condition: 'იდეალური', note: 'რეზინის (All-Weather)' }
+  ],
+  installments: [
+    { num: 1, date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], amount: '20000', remainder: '48000', note: '1-ლი შენატანი' },
+    { num: 2, date: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], amount: '20000', remainder: '28000', note: 'მე-2 შენატანი' },
+    { num: 3, date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], amount: '28000', remainder: '0', note: 'საბოლოო შენატანი (საკუთრების გადასვლა)' }
+  ]
+};
+
 export const DEFAULT_FORM_DATA = DEFAULT_RESIDENTIAL_DATA;
 
 export const EMPTY_FORM_DATA = {
@@ -468,7 +635,129 @@ export const EMPTY_FORM_DATA = {
     defects: [],
     photos: []
   },
-  inventory: []
+  inventory: [],
+  seller: {
+    name: '',
+    legal_form: 'ფიზიკური პირი',
+    id: '',
+    address: '',
+    phone: '',
+    email: '',
+    vat_id: '',
+    has_vat: false,
+    rep_title: '',
+    rep_name: '',
+    signature: ''
+  },
+  buyer: {
+    name: '',
+    legal_form: 'ფიზიკური პირი',
+    id: '',
+    address: '',
+    phone: '',
+    email: '',
+    vat_id: '',
+    has_vat: false,
+    rep_title: '',
+    rep_name: '',
+    signature: ''
+  },
+  vehicle: {
+    make: '',
+    model: '',
+    year: '',
+    vin: '',
+    engine_no: '',
+    body_type: '',
+    color: '',
+    fuel: '',
+    engine_volume: '',
+    power: '',
+    category: 'M1',
+    seats: '',
+    mileage: '',
+    plate_number: '',
+    reg_cert: '',
+    origin: '',
+    customs_status: 'განბაჟებული',
+
+    has_co_sellers: false,
+    co_sellers: [],
+    multiple_buyers: false,
+    co_buyers: [],
+
+    price: '',
+    currency: 'GEL',
+    tax_condition_type: 'exempt',
+    tax_condition: 'თავისუფლდება დღგ-ისგან',
+    payment_model: 'full',
+    payment_method: 'bank',
+    bank_name: '',
+    iban: '',
+    account_holder: '',
+
+    advance_amount: '',
+    remainder_amount: '',
+    remainder_date: '',
+    refund_days: '3',
+
+    installment_grace_days: '10',
+
+    condition_type: 'used',
+    warranty_model: 'as_is',
+    warranty_days: '30',
+    warranty_km: '2000',
+    warranty_units: 'ძრავი და გადაცემათა კოლოფი',
+    factory_warranty: '',
+
+    test_drive: 'passed',
+    independent_inspection: '',
+    accident_disclosure: '',
+    body_repair: '',
+    modifications: '',
+    commercial_use: '',
+    warning_lights: '',
+    tech_until: '',
+    insurance_info: '',
+
+    encumbrances: '',
+    handover_place: '',
+    handover_datetime: '',
+    title_transfer: 'registration',
+    tracker_disclosure: '',
+
+    registration_days: '5',
+    registration_fee_payer: 'buyer',
+    plates_rule: 'რჩება ავტომობილზე',
+
+    poa_enabled: false,
+    attorney_name: '',
+    attorney_id: '',
+    poa_until: '',
+
+    guarantor_enabled: false,
+    guarantor_name: '',
+    guarantor_id: '',
+    guarantor_address: '',
+    guarantor_phone: '',
+    guarantor_signature: '',
+
+    fuel_level: '1/2 ავზი',
+    keys_count: '2',
+    spare_keys: '1',
+    alarm_access: '',
+    chk_lights: 'მუშაობს',
+    chk_brakes: 'მუშაობს',
+    chk_steering: 'მუშაობს',
+    chk_ac: 'მუშაობს',
+    chk_windows: 'მუშაობს',
+    chk_audio: 'მუშაობს',
+    chk_spare: 'ადგილზეა',
+    defects_list: '',
+    photo_fix: ''
+  },
+  equipment_list: [],
+  installments: []
 };
 
 export function getEmptyFormData(metaOverrides = {}) {
@@ -600,7 +889,7 @@ export class StorageManager {
     if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
       sanitized.meta = JSON.parse(JSON.stringify(EMPTY_FORM_DATA.meta));
     }
-    sanitized.meta.docType = ['residential_lease', 'commercial_lease'].includes(sanitized.meta.docType) ? sanitized.meta.docType : 'residential_lease';
+    sanitized.meta.docType = ['residential_lease', 'commercial_lease', 'vehicle_sale'].includes(sanitized.meta.docType) ? sanitized.meta.docType : 'residential_lease';
     sanitized.meta.contract_number = typeof sanitized.meta.contract_number === 'string' ? sanitized.meta.contract_number : '№ 01/2026';
     sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
     sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
@@ -672,11 +961,10 @@ export class DraftsManager {
     try {
       const raw = localStorage.getItem(DRAFTS_KEY);
       if (!raw) {
-        // Initialize with default starter drafts for both document types
         const initList = [
           {
             id: 'draft_residential_default',
-            name: 'ვაკის ბინა (საცხოვრებელი)',
+            name: 'ვაკის ბინა (სტანდარტული)',
             docType: 'residential_lease',
             updatedAt: new Date().toISOString(),
             data: JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA))
@@ -687,6 +975,13 @@ export class DraftsManager {
             docType: 'commercial_lease',
             updatedAt: new Date().toISOString(),
             data: JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
+          },
+          {
+            id: 'draft_vehicle_default',
+            name: 'Toyota RAV4 (ავტონასყიდობა)',
+            docType: 'vehicle_sale',
+            updatedAt: new Date().toISOString(),
+            data: JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA))
           }
         ];
         localStorage.setItem(DRAFTS_KEY, JSON.stringify(initList));
@@ -713,9 +1008,14 @@ export class DraftsManager {
   static createNewDraft(name = 'ახალი ხელშეკრულება', docType = 'residential_lease') {
     const drafts = this.listDrafts();
     const newId = 'draft_' + Date.now();
-    const starterData = docType === 'commercial_lease' 
-      ? JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
-      : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+    let starterData;
+    if (docType === 'vehicle_sale') {
+      starterData = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
+    } else if (docType === 'commercial_lease') {
+      starterData = JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA));
+    } else {
+      starterData = JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
+    }
       
     const newDraft = {
       id: newId,
@@ -850,6 +1150,81 @@ export class PresetsManager {
       base.rent.currency = 'USD';
       base.rent.amount = '2500';
       base.rent.deposit_amount = '5000';
+      return base;
+    } else if (type === 'vehicle_standard' || type === 'vehicle') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
+      base.meta.docType = 'vehicle_sale';
+      base.vehicle.payment_model = 'full';
+      base.vehicle.warranty_model = 'as_is';
+      base.vehicle.currency = 'GEL';
+      base.vehicle.price = '68000';
+      return base;
+    } else if (type === 'vehicle_advance') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
+      base.meta.docType = 'vehicle_sale';
+      base.vehicle.payment_model = 'advance_remainder';
+      base.vehicle.currency = 'USD';
+      base.vehicle.price = '25000';
+      base.vehicle.advance_amount = '3000';
+      base.vehicle.remainder_amount = '22000';
+      base.vehicle.remainder_date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      base.vehicle.refund_days = '3';
+      return base;
+    } else if (type === 'vehicle_installment') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
+      base.meta.docType = 'vehicle_sale';
+      base.vehicle.payment_model = 'installment';
+      base.vehicle.currency = 'USD';
+      base.vehicle.price = '24000';
+      base.vehicle.installment_grace_days = '5';
+      base.vehicle.guarantor_enabled = true;
+      base.vehicle.guarantor_name = 'დავით კვარაცხელია';
+      base.vehicle.guarantor_id = '01019088771';
+      base.vehicle.guarantor_address = 'ქ. თბილისი, ალ. ყაზბეგის გამზ. №14';
+      base.vehicle.guarantor_phone = '+995 599 11 00 22';
+      base.annexes.include_annex_3 = true;
+      base.annexes.annex3_type = 'installment';
+      base.installments = [
+        { num: '1', date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '20000' },
+        { num: '2', date: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '16000' },
+        { num: '3', date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '12000' },
+        { num: '4', date: new Date(Date.now() + 120 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '8000' },
+        { num: '5', date: new Date(Date.now() + 150 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '4000' },
+        { num: '6', date: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '0' }
+      ];
+      return base;
+    } else if (type === 'vehicle_dealer') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
+      base.meta.docType = 'vehicle_sale';
+      base.seller.name = 'შპს „ავტო მოტორს ჯორჯია“';
+      base.seller.legal_form = 'იურიდიული პირი (შპს)';
+      base.seller.id = '405998877';
+      base.seller.has_vat = true;
+      base.seller.vat_id = '405998877';
+      base.seller.rep_title = 'დირექტორი';
+      base.seller.rep_name = 'კახა შენგელია';
+      base.vehicle.condition_type = 'ახალი / სერტიფიცირებული მეორადი';
+      base.vehicle.warranty_model = 'limited';
+      base.vehicle.warranty_days = '60';
+      base.vehicle.warranty_km = '3000';
+      base.vehicle.warranty_units = 'ძრავი, ავტომატური გადაცემათა კოლოფი, ჰიბრიდული ბატარეა';
+      base.vehicle.price = '32000';
+      base.vehicle.currency = 'USD';
+      base.vehicle.tax_condition = 'შეიცავს კანონით დადგენილ დღგ-ს';
+      return base;
+    } else if (type === 'vehicle_imported') {
+      const base = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
+      base.meta.docType = 'vehicle_sale';
+      base.vehicle.origin = 'აშშ (Copart / Manheim)';
+      base.vehicle.customs_status = 'განბაჟებული';
+      base.vehicle.price = '18500';
+      base.vehicle.currency = 'USD';
+      base.vehicle.poa_enabled = true;
+      base.vehicle.attorney_name = 'გიორგი დათუაშვილი';
+      base.vehicle.attorney_id = '01024099887';
+      base.vehicle.poa_until = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      base.annexes.include_annex_3 = true;
+      base.annexes.annex3_type = 'poa';
       return base;
     } else {
       // standard residential
