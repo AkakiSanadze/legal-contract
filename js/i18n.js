@@ -173,12 +173,15 @@ export const UI_TRANSLATIONS = {
 
     // Buttons
     "btn.save": "შენახვა",
-    "btn.export_pdf": "PDF ექსპორტი",
+    "btn.export_pdf": "PDF",
     "btn.print": "ბეჭდვა",
     "btn.zoom_in": "+",
     "btn.zoom_out": "−",
     "btn.zoom_reset": "100%",
-    "btn.fit_width": "⛶ მორგება",
+    "btn.fit_width": "მორგება",
+    "btn.fullscreen": "სრული ეკრანი",
+    "btn.exit_fullscreen": "ჩაკეცვა",
+    "btn.fullscreen_tip": "Esc — გამოსვლა",
     "preview.missing_field": "ცარიელი ველი: ",
     "preview.click_to_fill": "დააკლიკეთ შესავსებად",
 
@@ -467,12 +470,15 @@ export const UI_TRANSLATIONS = {
     "sig.has_signature": "Signature Recorded ✓",
 
     "btn.save": "Save",
-    "btn.export_pdf": "Export PDF",
+    "btn.export_pdf": "PDF",
     "btn.print": "Print",
     "btn.zoom_in": "+",
     "btn.zoom_out": "−",
     "btn.zoom_reset": "100%",
-    "btn.fit_width": "⛶ Fit",
+    "btn.fit_width": "Fit",
+    "btn.fullscreen": "Fullscreen",
+    "btn.exit_fullscreen": "Exit Fullscreen",
+    "btn.fullscreen_tip": "Esc — Exit",
     "preview.missing_field": "Empty: ",
     "preview.click_to_fill": "Click to fill",
 
@@ -757,12 +763,15 @@ export const UI_TRANSLATIONS = {
     "sig.has_signature": "Подпись зафиксирована ✓",
 
     "btn.save": "Сохранить",
-    "btn.export_pdf": "Экспорт PDF",
+    "btn.export_pdf": "PDF",
     "btn.print": "Печать",
     "btn.zoom_in": "+",
     "btn.zoom_out": "−",
     "btn.zoom_reset": "100%",
-    "btn.fit_width": "⛶ По ширине",
+    "btn.fit_width": "По ширине",
+    "btn.fullscreen": "Во весь экран",
+    "btn.exit_fullscreen": "Выйти",
+    "btn.fullscreen_tip": "Esc — Выход",
     "preview.missing_field": "Не заполнено: ",
     "preview.click_to_fill": "Нажмите для заполнения",
 

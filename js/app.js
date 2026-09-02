@@ -227,6 +227,13 @@ class App {
       dockPrintBtn.addEventListener('click', () => PDFExporter.printCurrentDocument(this.state));
     }
 
+    const dockFullscreenBtn = document.getElementById('mobile-dock-fullscreen');
+    if (dockFullscreenBtn) {
+      dockFullscreenBtn.addEventListener('click', () => {
+        if (this.preview) this.preview.toggleFullscreen();
+      });
+    }
+
     const dockShareBtn = document.getElementById('mobile-dock-share');
     if (dockShareBtn) {
       dockShareBtn.addEventListener('click', () => {
@@ -298,6 +305,14 @@ class App {
     });
 
     // Drawer action buttons
+    const drawerFullscreen = document.getElementById('drawer-btn-fullscreen');
+    if (drawerFullscreen) {
+      drawerFullscreen.addEventListener('click', () => {
+        closeDrawer();
+        if (this.preview) this.preview.toggleFullscreen(true);
+      });
+    }
+
     const drawerShare = document.getElementById('drawer-btn-share');
     if (drawerShare) {
       drawerShare.addEventListener('click', () => {
@@ -924,6 +939,16 @@ class App {
         el.setAttribute('placeholder', dict[key]);
       }
     });
+    if (this.preview && this.preview.isFullscreen) {
+      const fsLabel = document.querySelector('#btn-fullscreen-toggle .fullscreen-label');
+      if (fsLabel && dict['btn.exit_fullscreen']) {
+        fsLabel.textContent = dict['btn.exit_fullscreen'];
+      }
+      const fsBtn = document.getElementById('btn-fullscreen-toggle');
+      if (fsBtn) {
+        fsBtn.setAttribute('title', (dict['btn.exit_fullscreen'] || 'ჩაკეცვა') + ' (Esc)');
+      }
+    }
     if (this.state && this.state.meta) {
       this.updateDocTypeUI(this.state.meta.docType || 'residential_lease');
     }

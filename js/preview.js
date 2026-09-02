@@ -14,6 +14,7 @@ export class DocumentPreview {
     this.templates = templates;
     this.zoomLevel = 1.0;
     this.currentLang = 'ka';
+    this.isFullscreen = false;
     this.initControls();
   }
 
@@ -22,6 +23,8 @@ export class DocumentPreview {
     const zoomOutBtn = document.getElementById('zoom-out-btn');
     const zoomResetBtn = document.getElementById('zoom-reset-btn');
     const fitWidthBtn = document.getElementById('fit-width-btn');
+    const fullscreenBtn = document.getElementById('btn-fullscreen-toggle');
+    const exitFullscreenQuickBtn = document.getElementById('btn-exit-fullscreen-quick');
     const langSelect = document.getElementById('preview-lang-select');
     const viewport = document.getElementById('preview-viewport');
 
@@ -29,6 +32,24 @@ export class DocumentPreview {
     if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => this.setZoom(this.zoomLevel - 0.15));
     if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => this.setZoom(1.0));
     if (fitWidthBtn) fitWidthBtn.addEventListener('click', () => this.fitToWidth());
+    if (fullscreenBtn) fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
+    if (exitFullscreenQuickBtn) exitFullscreenQuickBtn.addEventListener('click', () => this.toggleFullscreen(false));
+
+    // Keyboard shortcut: Escape exits fullscreen mode, F toggles fullscreen
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.isFullscreen) {
+        this.toggleFullscreen(false);
+      } else if ((e.key === 'f' || e.key === 'F') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        this.toggleFullscreen();
+      }
+    });
+
+    // Native browser fullscreen sync
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && this.isFullscreen) {
+        this.toggleFullscreen(false);
+      }
+    });
 
     if (langSelect) {
       langSelect.addEventListener('change', (e) => {
@@ -108,6 +129,7 @@ export class DocumentPreview {
     const prevToolbar = document.querySelector('.preview-toolbar');
     if (formCol && viewport && typeof ResizeObserver !== 'undefined') {
       const formObserver = new ResizeObserver((entries) => {
+        if (this.isFullscreen) return;
         if (window.innerWidth > 768) {
           for (const entry of entries) {
             const formHeight = entry.contentRect.height;
@@ -124,13 +146,84 @@ export class DocumentPreview {
     window.addEventListener('resize', () => {
       this.updateScaleWrapperDimensions();
       this.fitToWidth();
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= 768 && !this.isFullscreen) {
         if (viewport) viewport.style.height = '';
         const prevCol = document.getElementById('preview-column');
         if (prevCol && prevCol.classList.contains('active-tab')) {
           this.fitToWidth();
         }
       }
+    });
+  }
+
+  toggleFullscreen(forceState) {
+    const previewCol = document.getElementById('preview-column');
+    const viewport = document.getElementById('preview-viewport');
+    if (!previewCol) return;
+
+    const shouldBeFullscreen = typeof forceState === 'boolean'
+      ? forceState
+      : !previewCol.classList.contains('fullscreen-mode');
+
+    this.isFullscreen = shouldBeFullscreen;
+
+    const fullscreenBtn = document.getElementById('btn-fullscreen-toggle');
+    const labelSpan = fullscreenBtn ? fullscreenBtn.querySelector('.fullscreen-label') : null;
+    const currentUiLang = (window.app && window.app.state && window.app.state.meta && window.app.state.meta.uiLanguage) || 'ka';
+    const t = UI_TRANSLATIONS[currentUiLang] || UI_TRANSLATIONS.ka;
+
+    if (shouldBeFullscreen) {
+      previewCol.classList.add('fullscreen-mode');
+      document.body.classList.add('preview-fullscreen-active');
+      if (viewport) viewport.style.height = '';
+      if (labelSpan) labelSpan.textContent = t['btn.exit_fullscreen'] || 'ჩაკეცვა';
+      if (fullscreenBtn) fullscreenBtn.setAttribute('title', (t['btn.exit_fullscreen'] || 'ჩაკეცვა') + ' (Esc)');
+
+      // If mobile, ensure preview tab is active
+      const formCol = document.getElementById('form-column');
+      const tabFormBtn = document.getElementById('tab-form-btn');
+      const tabPrevBtn = document.getElementById('tab-preview-btn');
+      if (tabPrevBtn) tabPrevBtn.classList.add('active');
+      if (tabFormBtn) tabFormBtn.classList.remove('active');
+      if (previewCol) previewCol.classList.add('active-tab');
+      if (formCol) formCol.classList.remove('active-tab');
+
+      // Request browser native fullscreen if available
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        // Safe fallback
+      }
+    } else {
+      previewCol.classList.remove('fullscreen-mode');
+      document.body.classList.remove('preview-fullscreen-active');
+      if (labelSpan) labelSpan.textContent = t['btn.fullscreen'] || 'სრული ეკრანი';
+      if (fullscreenBtn) fullscreenBtn.setAttribute('title', (t['btn.fullscreen'] || 'სრული ეკრანი') + ' (Esc)');
+
+      // Exit browser native fullscreen if active
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        // Safe fallback
+      }
+    }
+
+    // Adapt document scale smoothly
+    requestAnimationFrame(() => {
+      this.updateScaleWrapperDimensions();
+      this.fitToWidth();
+      setTimeout(() => {
+        this.updateScaleWrapperDimensions();
+        this.fitToWidth();
+      }, 80);
+      setTimeout(() => {
+        this.updateScaleWrapperDimensions();
+        this.fitToWidth();
+      }, 200);
     });
   }
 

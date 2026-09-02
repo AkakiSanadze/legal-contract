@@ -737,6 +737,26 @@ body {
     display: none; /* Replaced by bottom dock on mobile */
   }
 
+  #preview-column.fullscreen-mode .preview-toolbar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.45rem 0.6rem !important;
+  }
+
+  #preview-column.fullscreen-mode .preview-toolbar .toolbar-group {
+    flex: initial !important;
+  }
+
+  #preview-column.fullscreen-mode .preview-toolbar .action-group {
+    display: flex !important;
+    margin-left: auto;
+  }
+
+  #preview-column.fullscreen-mode .fullscreen-hint-badge {
+    display: none !important;
+  }
+
   /* Toast Notification */
   .toast-alert {
     left: 1rem;
