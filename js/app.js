@@ -45,6 +45,7 @@ class App {
     this.initUI();
     this.initSignatureModal();
     this.initAboutFaqModal();
+    this.initLawyerModal();
     this.initServiceWorker();
   }
 
@@ -1079,6 +1080,71 @@ class App {
         runFilter();
       });
     });
+  }
+
+  initLawyerModal() {
+    const modal = document.getElementById('lawyer-consult-modal');
+    if (!modal) return;
+
+    const openBtn = document.getElementById('btn-lawyer-consult');
+    if (openBtn) {
+      openBtn.addEventListener('click', () => {
+        modal.classList.add('open');
+      });
+    }
+
+    const drawerBtn = document.getElementById('drawer-btn-lawyer-consult');
+    if (drawerBtn) {
+      drawerBtn.addEventListener('click', () => {
+        modal.classList.add('open');
+        const drawer = document.getElementById('mobile-menu-drawer');
+        if (drawer) drawer.classList.remove('open');
+      });
+    }
+
+    const closeBtn = document.getElementById('btn-close-lawyer');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        modal.classList.remove('open');
+      }
+    });
+
+    const form = document.getElementById('lawyer-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('lawyer-name');
+        const phoneInput = document.getElementById('lawyer-phone');
+        const emailInput = document.getElementById('lawyer-email');
+        const serviceSelect = document.getElementById('lawyer-service-type');
+        const messageInput = document.getElementById('lawyer-message');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const phone = phoneInput ? phoneInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim() : '';
+        const serviceType = serviceSelect ? serviceSelect.value : '';
+        const message = messageInput ? messageInput.value.trim() : '';
+
+        const bodyText = `სახელი: ${name}\nტელეფონი: ${phone}${email ? `\nელ. ფოსტა: ${email}` : ''}\nსერვისის ტიპი: ${serviceType}\n\nაღწერა:\n${message}`;
+
+        const mailtoUrl = 'mailto:tengoexpress@gmail.com?subject=' + encodeURIComponent('იურიდიული კონსულტაცია - LegalTech') + '&body=' + encodeURIComponent(bodyText);
+
+        window.location.href = mailtoUrl;
+
+        modal.classList.remove('open');
+        form.reset();
+        this.showToast('ელფოსტის კლიენტი გაიხსნა მოთხოვნის გასაგზავნად!');
+      });
+    }
   }
 
   handleClearData() {

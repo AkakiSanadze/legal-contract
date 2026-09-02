@@ -18,6 +18,7 @@ export const UI_TRANSLATIONS = {
     "nav.export_backup": "JSON ექსპორტი",
     "nav.import_backup": "JSON იმპორტი",
     "nav.share_link": "ბმულის გაზიარება",
+    "nav.lawyer_consult": "იურისტის კონსულტაცია",
     "nav.export_word": "Word (DOCX)",
     "nav.drafts": "დრაფტები",
     "theme.system": "💻 სისტემური",
@@ -325,6 +326,7 @@ export const UI_TRANSLATIONS = {
     "nav.export_backup": "Export JSON",
     "nav.import_backup": "Import JSON",
     "nav.share_link": "Share Link",
+    "nav.lawyer_consult": "Lawyer Consultation",
     "nav.export_word": "Word (DOCX)",
     "nav.drafts": "Drafts",
     "theme.system": "💻 System",
@@ -621,6 +623,7 @@ export const UI_TRANSLATIONS = {
     "nav.export_backup": "Экспорт JSON",
     "nav.import_backup": "Импорт JSON",
     "nav.share_link": "Поделиться",
+    "nav.lawyer_consult": "Консультация юриста",
     "nav.export_word": "Word (DOCX)",
     "nav.drafts": "Договоры",
 

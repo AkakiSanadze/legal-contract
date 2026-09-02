@@ -815,6 +815,25 @@ body {
     padding-bottom: 0.3rem;
   }
 
+  /* Lawyer Modal on Mobile */
+  .lawyer-modal-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    position: fixed;
+    bottom: 0;
+    margin: 0 !important;
+  }
+
+  .lawyer-modal-body {
+    padding: 1rem 1rem calc(1.5rem + var(--safe-bottom));
+  }
+
+  .lawyer-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
   /* Footer on Mobile */
   .app-footer {
     margin-top: 1rem;
@@ -867,5 +886,16 @@ body {
     position: absolute !important;
     left: -9999px !important;
     top: -9999px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .fab-lawyer-action {
+    bottom: 20px;
+    right: 20px;
+    padding: 12px;
+  }
+  .fab-lawyer-action .fab-text {
+    display: none;
   }
 }

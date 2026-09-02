@@ -2040,5 +2040,213 @@ canvas#signature-canvas {
   display: none;
 }
 
+/* ==========================================================================
+   Lawyer Consultation Modal Styles
+   ========================================================================== */
+
+#lawyer-consult-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+#lawyer-consult-modal.open {
+  display: flex;
+}
+
+.lawyer-modal-box {
+  background: var(--bg-modal);
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  width: 94%;
+  max-width: 500px;
+  max-height: 90vh;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lawyer-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-card-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lawyer-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lawyer-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(59, 130, 246, 0.25));
+  border: 1.5px solid var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.lawyer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.lawyer-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.lawyer-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.lawyer-modal-body {
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lawyer-intro-note {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-left: 3.5px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.lawyer-intro-note p {
+  margin: 0;
+}
+
+.lawyer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lawyer-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+#lawyer-consult-modal textarea {
+  height: 90px;
+  min-height: 80px;
+  max-height: 200px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.lawyer-modal-actions {
+  display: flex;
+  margin-top: 0.35rem;
+}
+
+.btn-submit-lawyer {
+  width: 100%;
+  height: 40px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-submit-lawyer:hover {
+  background-color: var(--accent-blue-hover);
+}
+
+.btn-submit-lawyer:active {
+  transform: scale(0.99);
+}
+
+.btn-submit-lawyer:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-lawyer-action {
+  color: var(--accent-blue);
+  border-color: rgba(37, 99, 235, 0.35);
+  background-color: var(--bg-card);
+  font-weight: 700;
+}
+
+.btn-lawyer-action:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue-hover);
+}
 
 
+
+
+
+/* Lawyer Consultation FAB */
+.fab-lawyer-action {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--accent-blue);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.fab-lawyer-action:hover {
+  background: var(--accent-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+}
+
+.fab-icon {
+  font-size: 20px;
+}
