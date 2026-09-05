@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LegalTech — მარკეტინგული მასალები & პრომოუშენი</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Marketing Hub Specific Styling */
+    .marketing-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 32px 0;
+      padding: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .marketing-tab-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .marketing-tab-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+    .marketing-tab-btn.active {
+      color: #ffffff;
+      background: var(--accent-blue);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .marketing-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-header-wrap h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-header-wrap p {
+      margin: 6px 0 0 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Visual Banner Cards Grid */
+    .banners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .banner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .banner-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .banner-img-container {
+      position: relative;
+      background: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .banner-img-container.ratio-16-9 { aspect-ratio: 16 / 9; }
+    .banner-img-container.ratio-1-1 { aspect-ratio: 1 / 1; max-height: 420px; }
+    .banner-img-container.ratio-9-16 { aspect-ratio: 9 / 16; max-height: 520px; }
+    .banner-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .banner-card:hover .banner-img-container img {
+      transform: scale(1.02);
+    }
+    .banner-badge-floating {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      color: #38bdf8;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .banner-card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .banner-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 8px 0;
+    }
+    .banner-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0 0 16px 0;
+      flex-grow: 1;
+    }
+    .banner-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+    .banner-specs {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Video Section & Interactive Studio */
+    .video-showcase-container {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 992px) {
+      .video-showcase-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Video Studio Deck */
+    .studio-deck {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      position: sticky;
+      top: 90px;
+    }
+
+    /* Format Switcher */
+    .studio-format-selector {
+      display: flex;
+      background: var(--bg-body);
+      border: 1px solid var(--border-light);
+      border-radius: 30px;
+      padding: 4px;
+      width: 100%;
+      max-width: 320px;
+      gap: 4px;
+    }
+    .format-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .format-btn.active {
+      background: var(--accent-blue);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Canvas Frame / Player Display */
+    .canvas-frame {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 9 / 16;
+      background: #020617;
+      border: 6px solid #1e293b;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255,255,255,0.1);
+      transition: aspect-ratio 0.3s ease, max-width 0.3s ease;
+    }
+    .canvas-frame.format-square {
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+    }
+    #video-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Player Progress & HUD */
+    .studio-hud {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .studio-progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border-light);
+      border-radius: 3px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .studio-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      transition: width 0.08s linear;
+    }
+    .studio-hud-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .scene-badge-pill {
+      background: rgba(37, 99, 235, 0.15);
+      color: var(--accent-blue);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    /* Controls Bar */
+    .studio-controls-bar {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .studio-ctrl-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .studio-ctrl-btn:hover {
+      background: var(--border-light);
+    }
+    .studio-ctrl-btn.primary {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+    }
+    .studio-ctrl-btn.primary:hover {
+      background: #1d4ed8;
+    }
+
+    /* Export Container */
+    .studio-export-card {
+      width: 100%;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.08) 0%, rgba(56, 189, 248, 0.04) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .btn-export-video {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn-export-video:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.5);
+    }
+    .btn-export-video:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .export-progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .export-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .export-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #38bdf8;
+      transition: width 0.1s linear;
+    }
+    .export-status-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Video Scripts Accordion / Cards */
+    .scripts-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .script-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .script-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .script-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .script-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+    .script-table th, .script-table td {
+      border: 1px solid var(--border-light);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .script-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .script-table td {
+      color: var(--text-muted);
+    }
+    .time-col {
+      white-space: nowrap;
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+    .vo-text {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+    .sfx-badge {
+      display: inline-block;
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Live Animated HTML Web Banners */
+    .html-banners-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .html-banner-preview-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .banner-preview-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* Animated Banner 1: Social Card (1200x630 style) */
+    .live-social-banner {
+      width: 100%;
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 40%, #1e3a8a 100%);
+      border-radius: 12px;
+      padding: 36px 40px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+    .live-social-banner::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+      top: -100px;
+      right: 15%;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .banner-left-content {
+      max-width: 65%;
+      z-index: 2;
+    }
+    .banner-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 16px;
+    }
+    .banner-big-h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 12px 0;
+      color: #ffffff;
+    }
+    .banner-big-h1 span {
+      background: linear-gradient(90deg, #38bdf8, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .banner-features-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .feature-tag-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .banner-right-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      padding: 20px;
+      border-radius: 12px;
+      width: 220px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      transform: rotate(2deg);
+      transition: transform 0.3s ease;
+      z-index: 2;
+    }
+    .banner-right-card:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+    .mock-contract-header {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1e3a8a;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .mock-row {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+    .mock-row.short { width: 60%; }
+    .mock-signature-box {
+      margin-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 6px;
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    /* Live Leaderboard Banner (728x90) */
+    .live-leaderboard-banner {
+      width: 100%;
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .leaderboard-text {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .leaderboard-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #38bdf8;
+    }
+    .leaderboard-msg {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .btn-banner-cta {
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-banner-cta:hover {
+      background: #fbbf24;
+      transform: scale(1.05);
+    }
+
+    /* Copy & Social Media Posts */
+    .copy-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .copy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .copy-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .platform-fb { background: #e7f3ff; color: #1877f2; }
+    .platform-ig { background: #fdf0f5; color: #e1306c; }
+    .platform-li { background: #e8f3f9; color: #0a66c2; }
+    .platform-expat { background: #ecfdf5; color: #059669; }
+    
+    .copy-text-area {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      font-family: inherit;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+    .btn-copy-action {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-copy-action:hover {
+      background: var(--accent-blue-hover);
+    }
+    .btn-copy-action.copied {
+      background: #16a34a;
+    }
+
+    /* Strategy Guide List */
+    .strategy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .strategy-table th, .strategy-table td {
+      padding: 14px 18px;
+      border: 1px solid var(--border-light);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .strategy-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body class="standalone-page-body">
+
+  <div class="standalone-container">
+    <!-- Standalone Page Header -->
+    <header class="standalone-header">
+      <div class="standalone-header-left">
+        <a href="index.html" class="standalone-back-btn" title="გენერატორში დაბრუნება">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>← გენერატორი</span>
+        </a>
+        <a href="about.html" class="standalone-back-btn" title="პროექტის შესახებ">
+          <span>ℹ️ შესახებ & FAQ</span>
+        </a>
+        <div class="brand-area">
+          <div class="logo-badge standalone-logo-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <strong class="standalone-brand-title">LegalTech</strong>
+          <span class="version-tag">Marketing Pack</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="marketing-theme-select" class="header-select theme-select" aria-label="თემა">
+          <option value="system">💻 სისტემური</option>
+          <option value="light">☀️ ღია</option>
+          <option value="dark">🌙 მუქი</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Marketing Hero -->
+    <section class="about-hero">
+      <div class="about-hero-top">
+        <div class="about-hero-logo" style="background: linear-gradient(135deg, #2563eb, #38bdf8); color: #fff;">
+          🚀
+        </div>
+        <div class="about-hero-title-wrap">
+          <h1 class="about-hero-h1">LegalTech — მარკეტინგული & პრომო პაკეტი</h1>
+          <div class="about-badge-row about-badge-row-margin">
+            <span class="about-badge">🎨 3 გრაფიკული ბანერი (16:9, 1:1, 9:16)</span>
+            <span class="about-badge">🎬 3 ვიდეო სცენარი + სიმულატორი</span>
+            <span class="about-badge">📱 ცოცხალი HTML ბანერები</span>
+            <span class="about-badge">✍️ მზა ტექსტები სოც. ქსელებისთვის</span>
+          </div>
+        </div>
+      </div>
+      <p class="about-hero-subtitle">
+        სრული მარკეტინგული პაკეტი LegalTech-ის პოპულარიზაციისა და გაყიდვების ზრდისთვის: მაღალი გარჩევადობის სარეკლამო ბანერები, ვირუსული ვიდეო სცენარები (Reels/TikTok/Shorts), Facebook/Instagram-ის მზა პოსტები და Meta Ads ტარგეტინგის სტრატეგია.
+      </p>
+    </section>
+
+    <!-- Quick Navigation Tabs -->
+    <nav class="marketing-nav-tabs">
+      <a href="#banners" class="marketing-tab-btn active">🖼️ სარეკლამო ბანერები</a>
+      <a href="#video-studio" class="marketing-tab-btn">🎬 ვიდეო სტუდია & რენდერერი</a>
+      <a href="#html-banners" class="marketing-tab-btn">⚡ ცოცხალი HTML ბანერები</a>
+      <a href="#social-copy" class="marketing-tab-btn">✍️ სოციალური მედიის ტექსტები</a>
+      <a href="#strategy" class="marketing-tab-btn">🎯 ტარგეტინგი & სტრატეგია</a>
+      <a href="#fb-kit" class="marketing-tab-btn" style="background: rgba(24, 119, 242, 0.12); color: #1877f2; border: 1px solid rgba(24, 119, 242, 0.3); font-weight: 700;">📘 Facebook გვერდი & 12 პოსტი</a>
+    </nav>
+
+    <!-- =========================================================================
+         SECTION 1: VISUAL GRAPHICAL BANNERS
+         ========================================================================= -->
+    <section id="banners" class="marketing-section">
+      <div class="section-header-wrap">
+        <div>
+          <h2>🖼️ მაღალი გარჩევადობის გრაფიკული ბანერები</h2>
+          <p>პროფესიონალური სარეკლამო ვიზუალები სხვადასხვა ფორმატისთვის (Facebook, Instagram, LinkedIn, Web, Stories)</p>
+        </div>
+      </div>
+
+      <div class="banners-grid">
+        <!-- Banner 1: 16:9 Landscape Hero -->
+        <div class="banner-card">
+          <div class="banner-img-container ratio-16-9">
+            <span class="banner-badge-floating">16 : 9 Landscape</span>
+            <img src="assets/marketing/banner_hero_16_9.jpg" alt="LegalTech Hero Marketing Banner" loading="lazy">
+          </div>
+          <div class="banner-card-body">
+            <h3 class="banner-card-title">ვებ & Facebook / LinkedIn ჰერო ბანერი</h3>
+            <p class="banner-card-desc">
+              პრემიალური ვიზუალი თანამედროვე ბინის ინტერიერით, თბილისის პანორამით, ლეპტოპისა და ტაბლეტის ინტერფეისით. იდეალურია Facebook Cover-ისთვის, LinkedIn პოსტებისთვის და ვებსაიტის ჰერო სექციისთვის.
+            </p>
+            <div class="banner-card-footer">
+              <div class="banner-specs">
+                <strong>გარჩევადობა: 1920 × 1080 px</strong>
+                <span>ფორმატი: JPG (Ultra HD)</span>
+              </div>
+              <a href="assets/marketing/banner_hero_16_9.jpg" download="legaltech_banner_16_9.jpg" class="btn-action">
+                ⬇️ ჩამოტვირთვა
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner 2: 1:1 Square Feed -->
+        <div class="banner-card">
+          <div class="banner-img-container ratio-1-1">
+            <span class="banner-badge-floating">1 : 1 Square</span>
+            <img src="assets/marketing/banner_feed_1_1.jpg" alt="LegalTech Square Instagram Feed Banner" loading="lazy">
+          </div>
+          <div class="banner-card-body">
+            <h3 class="banner-card-title">Instagram & Facebook ფიდის ბანერი</h3>
+            <p class="banner-card-desc">
+              კონტრასტული, თვალშისაცემი ვიზუალი მობილური ეკრანით, ელექტრონული ხელმოწერით, ბინის გასაღებით და ოფიციალური ბეჭდით. „უსაფრთხო. სწრაფი. ქართული.“
+            </p>
+            <div class="banner-card-footer">
+              <div class="banner-specs">
+                <strong>გარჩევადობა: 1080 × 1080 px</strong>
+                <span>ფორმატი: JPG (Ultra HD)</span>
+              </div>
+              <a href="assets/marketing/banner_feed_1_1.jpg" download="legaltech_banner_1_1.jpg" class="btn-action">
+                ⬇️ ჩამოტვირთვა
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner 3: 9:16 Vertical Story -->
+        <div class="banner-card">
+          <div class="banner-img-container ratio-9-16">
+            <span class="banner-badge-floating">9 : 16 Vertical</span>
+            <img src="assets/marketing/banner_story_9_16.jpg" alt="LegalTech Vertical Story Banner" loading="lazy">
+          </div>
+          <div class="banner-card-body">
+            <h3 class="banner-card-title">Story / TikTok / Reels ვერტიკალური ბანერი</h3>
+            <p class="banner-card-desc">
+              სრულფასოვანი მობილური სთორის ფორმატი: „ქირავნობის ხელშეკრულება 3 წუთში“, კონფიდენციალურობისა და იურიდიული შესაბამისობის ბეიჯებით.
+            </p>
+            <div class="banner-card-footer">
+              <div class="banner-specs">
+                <strong>გარჩევადობა: 1080 × 1920 px</strong>
+                <span>ფორმატი: JPG (Ultra HD)</span>
+              </div>
+              <a href="assets/marketing/banner_story_9_16.jpg" download="legaltech_banner_9_16.jpg" class="btn-action">
+                ⬇️ ჩამოტვირთვა
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 2: VIDEO SCRIPTS & SIMULATOR
+         ========================================================================= -->
+    <section id="video-studio" class="marketing-section">
+      <div class="section-header-wrap">
+        <div>
+          <h2>🎬 ვიდეო სტუდია: Facebook Ads & Reels ვიდეო რეკლამის გენერატორი და ექსპორტიორი</h2>
+          <p>შექმენით, უყურეთ პირდაპირ ეთერში და 1 კლიკით გადმოწერეთ მზა სარეკლამო ვიდეო (.webm / .mp4) Facebook, Instagram Reels და Stories-ისთვის</p>
+        </div>
+      </div>
+
+      <div class="video-showcase-container">
+        <!-- Interactive Canvas Video Studio & Live Generator -->
+        <div class="studio-deck">
+          <!-- Format Switcher -->
+          <div class="studio-format-selector">
+            <button type="button" class="format-btn active" id="btn-fmt-9-16">
+              <span>📱</span> 9:16 Reels / Story
+            </button>
+            <button type="button" class="format-btn" id="btn-fmt-1-1">
+              <span>⏹️</span> 1:1 Feed Post
+            </button>
+          </div>
+
+          <!-- Canvas Player Display -->
+          <div class="canvas-frame" id="canvas-frame-wrap">
+            <canvas id="video-canvas" width="720" height="1280"></canvas>
+          </div>
+
+          <!-- HUD Progress & Timer -->
+          <div class="studio-hud">
+            <div class="studio-hud-meta">
+              <span id="studio-scene-name" class="scene-badge-pill">კადრი 1: Hook & პრობლემა</span>
+              <span id="studio-timer-txt" style="font-family: monospace;">0:00 / 0:25</span>
+            </div>
+            <div class="studio-progress-track" id="studio-progress-track" title="ვიდეოს გადახვევა">
+              <div class="studio-progress-bar" id="studio-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Controls Bar -->
+          <div class="studio-controls-bar">
+            <button type="button" class="studio-ctrl-btn primary" id="btn-studio-play">
+              <span id="play-btn-icon">▶️</span> <span id="play-btn-text">გაშვება</span>
+            </button>
+            <button type="button" class="studio-ctrl-btn" id="btn-studio-restart" title="თავიდან დაწყება">
+              <span>🔄</span> თავიდან
+            </button>
+            <button type="button" class="studio-ctrl-btn" id="btn-studio-audio" title="ფონური მუსიკა">
+              <span id="audio-btn-icon">🔊</span> მუსიკა
+            </button>
+          </div>
+
+          <!-- One-Click Video Export Card -->
+          <div class="studio-export-card">
+            <button type="button" class="btn-export-video" id="btn-export-video">
+              <span>⬇️</span> ვიდეო რეკლამის გადმოწერა (.webm / .mp4)
+            </button>
+            
+            <div class="export-progress-wrap" id="export-progress-wrap">
+              <div class="export-status-text">
+                <span id="export-status-label">მიმდინარეობს ვიდეოს ჩაწერა...</span>
+                <span id="export-percent-label">0%</span>
+              </div>
+              <div class="export-progress-track">
+                <div class="export-progress-fill" id="export-progress-fill"></div>
+              </div>
+              <span style="font-size: 0.72rem; color: #60a5fa;">💡 დასრულებისთანავე ვიდეო ფაილი ავტომატურად ჩამოიტვირთება!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Scripts List -->
+        <div class="scripts-container">
+          <!-- Script 1: TikTok / Reels / Shorts -->
+          <div class="script-box">
+            <div class="script-header">
+              <h3 class="script-title">📱 სცენარი №1: TikTok / Reels / Shorts (35 წამი, ვირუსული ფორმატი)</h3>
+              <span class="platform-badge platform-ig">9:16 ვერტიკალური ვიდეო</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 12px 0;">
+              <strong>მიზანი:</strong> მაქსიმალური ვირუსული გაშლა და ემოციური პრობლემის (დაზიანებული ბინა / დეპოზიტის დავა) ჩვენება.
+            </p>
+            <div style="overflow-x: auto;">
+              <table class="script-table">
+                <thead>
+                  <tr>
+                    <th style="width: 70px;">წამი</th>
+                    <th style="width: 25%;">ვიზუალი (კადრი)</th>
+                    <th>გახმოვანება (Voiceover - ქართულად)</th>
+                    <th style="width: 25%;">ტექსტი ეკრანზე & SFX</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="time-col">0:00-0:05</td>
+                    <td>მსახიობი გაოცებული უყურებს გაფუჭებულ კედელს/ავეჯს, ან ხელში უკავია გასაღები. კადრი სწრაფად იცვლება.</td>
+                    <td class="vo-text">„ბინა გააქირავე და მდგმურმა ყველაფერი დაგიზიანა? ან დეპოზიტის დაბრუნებაზე გედავებიან?“</td>
+                    <td><strong style="color: #ef4444;">დეპოზიტის პრობლემა? ❌</strong><br><span class="sfx-badge">⚡ Bass Drop</span></td>
+                  </tr>
+                  <tr>
+                    <td class="time-col">0:05-0:12</td>
+                    <td>კამერა გადადის სმარტფონზე. ეკრანზე ჩანს LegalTech-ის სუფთა, ელეგანტური ინტერფეისი და 1-კლიკიანი პრესეტი.</td>
+                    <td class="vo-text">„ზეპირი შეთანხმების დრო დამთავრდა! გაიცანით LegalTech — საცხოვრებელი ბინის 12-მუხლიანი ხელშეკრულება თქვენს ტელეფონში.“</td>
+                    <td><strong>LegalTech ⚖️<br>12-მუხლიანი კონტრაქტი</strong><br><span class="sfx-badge">✨ Whoosh</span></td>
+                  </tr>
+                  <tr>
+                    <td class="time-col">0:12-0:20</td>
+                    <td>ეკრანზე ივსება მრიცხველები (დენი, გაზი, წყალი) და იტვირთება ავეჯის ფოტოები.</td>
+                    <td class="vo-text">„აქ ავტომატურად იწერება მრიცხველების საწყისი ჩვენებები, ავეჯის ნუსხა და რეალური ფოტოები. ასე რომ, ვერავინ ვერაფერს უარყოფს!“</td>
+                    <td><strong>📷 ფოტოფიქსაცია & მრიცხველები</strong><br><span class="sfx-badge">📸 Camera Click</span></td>
+                  </tr>
+                  <tr>
+                    <td class="time-col">0:20-0:28</td>
+                    <td>მხარეები პირდაპირ სმარტფონის ეკრანზე თითით აწერენ ხელს (Touchscreen Pad).</td>
+                    <td class="vo-text">„მოაწერეთ ხელი პირდაპირ ეკრანზე, პრინტერისა და ნოტარიუსში რიგების გარეშე!“</td>
+                    <td><strong>✍️ ციფრული ხელმოწერა</strong><br><span class="sfx-badge">✏️ Scribble Sound</span></td>
+                  </tr>
+                  <tr>
+                    <td class="time-col">0:28-0:35</td>
+                    <td>გამოდის სრულყოფილი A4 PDF დოკუმენტი და ლოგო „LegalTech“.</td>
+                    <td class="vo-text">„საქართველოს სამოქალაქო კოდექსით 100%-ით დაცული ხელშეკრულება მზადაა! სცადეთ უფასოდ — ლინკი ბიოშია.“</td>
+                    <td><strong>დაიცავი თავი დღესვე! 🚀<br>ლინკი ბიოში</strong><br><span class="sfx-badge">🔔 Ding</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Script 2: Professional Explainer Video -->
+          <div class="script-box">
+            <div class="script-header">
+              <h3 class="script-title">💼 სცენარი №2: ექსპლეინერი მესაკუთრეებისა და მაკლერებისთვის (60 წამი)</h3>
+              <span class="platform-badge platform-fb">16:9 YouTube / Facebook / სააგენტოები</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 12px 0;">
+              <strong>მიზანი:</strong> სანდოობის მოპოვება, იურიდიული დეტალების ხაზგასმა (სებ-ის სავალუტო კურსი, 4 ფინანსური მოდელი, პრივატულობა).
+            </p>
+            <div style="overflow-x: auto;">
+              <table class="script-table">
+                <thead>
+                  <tr>
+                    <th style="width: 75px;">წამი</th>
+                    <th style="width: 30%;">კადრი (Screen Recording & UI)</th>
+                    <th>გახმოვანების ტექსტი (ქართულად)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="time-col">0:00-0:10</td>
+                    <td>უძრავი ქონების აგენტი ან ბინის მესაკუთრე კლიენტთან ერთად. ეკრანზე ტექსტი: „როგორ დავიცვათ თავი გაქირავებისას?“</td>
+                    <td class="vo-text">უძრავი ქონების გაქირავებისას ყველაზე დიდი რისკი გაურკვეველი ხელშეკრულებაა, რომელიც სასამართლოში ძალას კარგავს.</td>
+                  </tr>
+                  <tr>
+                    <td class="time-col">0:10-0:25</td>
+                    <td>LegalTech-ის პრევიუ ეკრანი: 4 ფინანსური მოდელის ჩამოსაშლელი მენიუ, სებ-ის კურსის არჩევა USD/EUR-ში.</td>
+                    <td class="vo-text">LegalTech-ში თითოეული მუხლი შედგენილია საქართველოს სამოქალაქო კოდექსის 531–575 მუხლების სრული დაცვით. სისტემა ავტომატურად ითვლის სებ-ის კურსის დათქმას, პირგასამტეხლოს და გადახდის გრაფიკს.</td>
+                  </tr>
+                  <tr>
+                    <td class="time-col">0:25-0:45</td>
+                    <td>დრაფტების მენეჯერი, 1-კლიკიანი პრესეტები, ორენოვანი რეჟიმის (ქართულ-ინგლისური) ჩართვა უცხოელი დამქირავებლისთვის.</td>
+                    <td class="vo-text">აქირავებთ უცხოელზე? ჩართეთ ორენოვანი ქართულ-ინგლისური კონტრაქტი ერთი კლიკით. დაამატეთ მიღება-ჩაბარების აქტი, მრიცხველების ჩვენებები და ინვენტარის ფოტოები.</td>
+                  </tr>
+                  <tr>
+                    <td class="time-col">0:45-0:60</td>
+                    <td>PDF-ის მომენტალური ექსპორტი და შენახვა. Privacy-first ბეიჯი: არცერთი მონაცემი არ იგზავნება სერვერზე.</td>
+                    <td class="vo-text">ყველაფერი ინახება მხოლოდ თქვენს მოწყობილობაში. გენერირება, ხელმოწერა და ექსპორტი PDF-ში სულ რაღაც 3 წუთში. შედით LegalTech-ზე და გაამარტივეთ იჯარის პროცესი!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Script 3: Expat / English Audience -->
+          <div class="script-box">
+            <div class="script-header">
+              <h3 class="script-title">🌍 Script #3: English Promo for Expats & Digital Nomads (40 sec)</h3>
+              <span class="platform-badge platform-expat">9:16 / 16:9 Bilingual</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 12px 0;">
+              <strong>Target:</strong> Expats, digital nomads, and foreigners renting apartments in Tbilisi, Batumi, and Kutaisi.
+            </p>
+            <div style="background: var(--bg-subtle); padding: 14px; border-radius: var(--radius-md); font-size: 0.88rem; line-height: 1.6;">
+              <strong>VO (English):</strong><br>
+              <em>"Renting an apartment in Georgia? Never sign a lease agreement on a napkin or an unverified Word document. With <strong>LegalTech</strong>, you get a 100% legally binding, bilingual Georgian-English lease contract directly on your phone in under 3 minutes. It includes an official Acceptance Act with utility meter readings, a complete furniture inventory with photos, and official NBG currency conversion clauses. Both landlord and tenant can sign directly on the touchscreen. Protect your security deposit and rent with confidence. Visit LegalTech today!"</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 3: INTERACTIVE ANIMATED HTML BANNERS
+         ========================================================================= -->
+    <section id="html-banners" class="marketing-section">
+      <div class="section-header-wrap">
+        <div>
+          <h2>⚡ ცოცხალი HTML & CSS სარეკლამო ბანერები</h2>
+          <p>ინტერაქტიული, ანიმირებული ვებ-ბანერები, რომელთა ჩაშენება შესაძლებელია ნებისმიერ საიტზე ან რეკლამაში</p>
+        </div>
+      </div>
+
+      <div class="html-banners-wrap">
+        <!-- Live Banner 1: Social Card -->
+        <div class="html-banner-preview-box">
+          <div class="banner-preview-meta">
+            <strong>1. Social Card / Hero Ad (1200 × 630 px Style)</strong>
+            <button type="button" class="btn-action" onclick="copyBannerCode('social-card-code')">📋 კოდის კოპირება</button>
+          </div>
+
+          <!-- The Live Rendered Component -->
+          <div class="live-social-banner" id="demo-social-card">
+            <div class="banner-left-content">
+              <div class="banner-brand-pill">
+                <span>⚖️</span>
+                <span>LegalTech Georgia • 100% Client-Side</span>
+              </div>
+              <h1 class="banner-big-h1">
+                ქირავნობის ხელშეკრულება <span>3 წუთში</span>
+              </h1>
+              <p style="font-size: 0.95rem; color: #94a3b8; margin: 0; line-height: 1.5;">
+                12-მუხლიანი კონტრაქტი, 3 დანართი, მრიცხველების ფიქსაცია და სენსორული ხელმოწერა პირდაპირ ტელეფონში.
+              </p>
+              <div class="banner-features-tags">
+                <span class="feature-tag-chip">🔒 100% Offline & Private</span>
+                <span class="feature-tag-chip">🇬🇪 სამოქალაქო კოდექსი</span>
+                <span class="feature-tag-chip">🌐 ორენოვანი (GE/EN)</span>
+                <span class="feature-tag-chip">📄 Clean PDF ექსპორტი</span>
+              </div>
+            </div>
+
+            <div class="banner-right-card">
+              <div class="mock-contract-header">ხელშეკრულება №01</div>
+              <div class="mock-row"></div>
+              <div class="mock-row short"></div>
+              <div class="mock-row"></div>
+              <div class="mock-row short"></div>
+              <div class="mock-signature-box">
+                ხელმოწერილია ეკრანზე:
+                <div style="font-family: cursive; font-size: 1.1rem; color: #2563eb; margin-top: 4px;">დ. გიორგაძე</div>
+              </div>
+            </div>
+          </div>
+
+          <textarea id="social-card-code" class="visually-hidden"><div style="background: linear-gradient(135deg, #090d16 0%, #0f172a 40%, #1e3a8a 100%); border-radius: 12px; padding: 36px 40px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
+  <div style="max-width: 65%;">
+    <span style="background: rgba(255,255,255,0.1); color: #38bdf8; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">⚖️ LegalTech Georgia</span>
+    <h1 style="font-size: 28px; margin: 12px 0;">ქირავნობის ხელშეკრულება <span style="color: #38bdf8;">3 წუთში</span></h1>
+    <p style="color: #94a3b8; font-size: 14px;">12-მუხლიანი კონტრაქტი, მიღება-ჩაბარების აქტი და სენსორული ხელმოწერა.</p>
+  </div>
+  <a href="https://your-domain.com" style="background: #2563eb; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: bold;">სცადეთ უფასოდ</a>
+</div></textarea>
+        </div>
+
+        <!-- Live Banner 2: Leaderboard (728x90) -->
+        <div class="html-banner-preview-box">
+          <div class="banner-preview-meta">
+            <strong>2. Leaderboard Banner (728 × 90 px Standard Display)</strong>
+            <button type="button" class="btn-action" onclick="copyBannerCode('leaderboard-code')">📋 კოდის კოპირება</button>
+          </div>
+
+          <div class="live-leaderboard-banner">
+            <div class="leaderboard-text">
+              <div class="leaderboard-logo">⚖️ LegalTech</div>
+              <div class="leaderboard-msg">აქირავებთ ან ქირაობთ ბინას? დაიცავით თავი 100%-ით კანონიერი ხელშეკრულებით!</div>
+            </div>
+            <a href="index.html" class="btn-banner-cta">შედგენა 3 წუთში →</a>
+          </div>
+
+          <textarea id="leaderboard-code" class="visually-hidden"><div style="width: 100%; max-width: 728px; height: 90px; background: linear-gradient(90deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%); border-radius: 8px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; color: #ffffff; font-family: sans-serif;">
+  <div>
+    <strong style="color: #38bdf8; font-size: 18px;">LegalTech</strong>
+    <span style="font-size: 14px; margin-left: 10px;">აქირავებთ ბინას? შედგენა 3 წუთში!</span>
+  </div>
+  <a href="https://your-domain.com" style="background: #f59e0b; color: #0f172a; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 13px;">დაწყება →</a>
+</div></textarea>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 4: READY-TO-POST SOCIAL MEDIA COPYWRITING
+         ========================================================================= -->
+    <section id="social-copy" class="marketing-section">
+      <div class="section-header-wrap">
+        <div>
+          <h2>✍️ მზა სარეკლამო ტექსტები სოციალური ქსელებისთვის</h2>
+          <p>დააკოპირეთ ერთი კლიკით და გამოაქვეყნეთ Facebook, Instagram, LinkedIn-სა და უძრავი ქონების ჯგუფებში</p>
+        </div>
+      </div>
+
+      <div class="copy-cards-grid">
+        <!-- Post 1: Facebook Main Post -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <span class="platform-badge platform-fb">📘 Facebook პოსტი (მესაკუთრეებისთვის)</span>
+          </div>
+          <div class="copy-text-area" id="post-fb">🏡 აქირავებთ ან ქირაობთ ბინას? იცით, რომ ზეპირი შეთანხმება ან „ინტერნეტიდან გადმოწერილი Word-ის ფაილი“ სასამართლოში ხშირად უძლურია?
+
+დეპოზიტის დაბრუნებაზე დავა, დაზიანებული ავეჯი თუ გადაუხდელი კომუნალურები — ეს ის პრობლემებია, რომელსაც ყოველდღიურად ათასობით ადამიანი აწყდება.
+
+გაიცანით LegalTech — თანამედროვე იურიდიული პლატფორმა, რომელიც 3 წუთში შეგიდგენთ საქართველოს სამოქალაქო კოდექსთან სრულად შესაბამის ხელშეკრულებას:
+
+✅ 12-მუხლიანი კონტრაქტი (ეროვნული ბანკის სავალუტო კურსის დათქმით)
+✅ დანართი №1: მიღება-ჩაბარების აქტი (დენის, გაზის, წყლის მრიცხველების საწყისი ჩვენებებით)
+✅ დანართი №2: ავეჯისა და ტექნიკის დეტალური ნუსხა ფოტოებით
+✅ დანართი №3: ბინაში მცხოვრებ პირთა სია (ქვეიჯარის გამორიცხვით)
+✅ ციფრული ხელმოწერა პირდაპირ ეკრანზე თითით
+✅ სრული კონფიდენციალურობა — მონაცემები არ იგზავნება სერვერზე
+
+📄 ჩამოტვირთეთ იდეალურად დაფორმატებული A4 PDF ან Word დოკუმენტი მომენტალურად!
+
+👉 სცადეთ უფასოდ: [თქვენი ვებსაიტის ბმული]</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('post-fb', this)">
+            📋 ტექსტის კოპირება
+          </button>
+        </div>
+
+        <!-- Post 2: Instagram Caption -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <span class="platform-badge platform-ig">📸 Instagram პოსტი + ჰეშთეგები</span>
+          </div>
+          <div class="copy-text-area" id="post-ig">არასდროს გააქირავო ბინა დანართებისა და მრიცხველების ფიქსაციის გარეშე! 🛑
+
+რატომ ხდება ყველაზე მეტი დავა?
+1. მდგმური ამბობს, რომ ავეჯი უკვე დაზიანებული იყო.
+2. მესაკუთრეს არ ახსოვს მრიცხველის ძველი ჩვენება.
+3. ბინაში ჩუმად ცხოვრობს 5 უცხო ადამიანი.
+
+LegalTech-ით ამ რისკებს 3 წუთში ანეიტრალებ:
+✍️ აწერ ხელს პირდაპირ ტელეფონის ეკრანზე
+📸 ამატებ ავეჯის ფოტოებს
+⚡ აფიქსირებ მრიცხველებს
+📑 იღებ ოფიციალურ A4 PDF-ს
+
+სცადე უფასოდ — ლინკი ბიოშია! 🔗
+
+#LegalTech #უძრავიქონება #თბილისი #ბინები #ბინებისგაქირავება #იჯარა #ქირავნობა #ხელშეკრულება #იურისტი #TbilisiRent #RealEstateGeorgia</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('post-ig', this)">
+            📋 ტექსტის კოპირება
+          </button>
+        </div>
+
+        <!-- Post 3: LinkedIn B2B -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <span class="platform-badge platform-li">💼 LinkedIn პოსტი (მაკლერებისთვის & სააგენტოებისთვის)</span>
+          </div>
+          <div class="copy-text-area" id="post-li">უძრავი ქონების სააგენტოებისა და დამოუკიდებელი აგენტების საყურადღებოდ! 🏢
+
+კლიენტებთან გარიგების დახურვისას ხშირად გჭირდებათ სწრაფი, პროფესიონალური და ორენოვანი ხელშეკრულება?
+
+LegalTech არის უძრავი ქონების იჯარის ავტომატიზაციის ინსტრუმენტი:
+• 1-კლიკიანი პრესეტები (ვაკე/პრემიუმი, ოჯახი, სტუდენტური, მოკლევადიანი)
+• პარალელური ორენოვანი სვეტები (ქართულ-ინგლისური და ქართულ-რუსული) უცხოელ დამქირავებლებთან ურთიერთობისთვის
+• სებ-ის კურსის ოფიციალური დათქმა (სამართლებრივი გარანტია უცხოური ვალუტის შემთხვევაში)
+• ციფრული ხელმოწერები პირდაპირ პლანშეტზე/სმარტფონზე შეხვედრის დროს
+• Client-side არქიტექტურა — სრული შესაბამისობა პერსონალურ მონაცემთა დაცვის კანონთან
+
+გაზარდეთ თქვენი მომსახურების სტანდარტი და დაზოგეთ საათები დოკუმენტების შედგენაზე.
+
+🔗 პლატფორმის ბმული: [თქვენი ბმული]</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('post-li', this)">
+            📋 ტექსტის კოპირება
+          </button>
+        </div>
+
+        <!-- Post 4: Expat Facebook Groups -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <span class="platform-badge platform-expat">🇬🇧 Expat Community Groups (English)</span>
+          </div>
+          <div class="copy-text-area" id="post-expat">🇬🇪 Moving or Renting an Apartment in Georgia (Tbilisi/Batumi)? Read this to protect yourself!
+
+When renting a flat in Georgia, many foreigners rely on informal agreements or generic translated templates that offer zero legal protection under Georgian Civil Law (Arts. 531–575).
+
+Common issues include:
+❌ Landlords refusing to return security deposits
+❌ Disputes over prior furniture damages
+❌ Hidden utility bills from previous tenants
+
+Meet LegalTech — a free digital platform tailored for residential leases in Georgia:
+✅ Official Bilingual Contracts (English & Georgian side-by-side)
+✅ Integrated Acceptance Act with meter readings (Electricity, Gas, Water)
+✅ Photo attachment inventory for all furniture and defects
+✅ Official National Bank of Georgia (NBG) currency exchange clause
+✅ Sign directly on your mobile touchscreen
+✅ 100% Client-Side Privacy (no personal data leaves your browser)
+
+Export your signed agreement as a clean A4 PDF instantly.
+
+Try it now: [Your Website Link]</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('post-expat', this)">
+            📋 ტექსტის კოპირება
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 5: MARKETING & ADS STRATEGY GUIDE
+         ========================================================================= -->
+    <section id="strategy" class="marketing-section">
+      <div class="section-header-wrap">
+        <div>
+          <h2>🎯 ტარგეტინგი & ზრდის სტრატეგია (Meta Ads & SEO)</h2>
+          <p>რეკომენდებული სარეკლამო პარამეტრები ფასიანი კამპანიებისა და ორგანული ზრდისთვის</p>
+        </div>
+      </div>
+
+      <table class="strategy-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">პარამეტრი</th>
+            <th>რეკომენდებული მნიშვნელობა</th>
+            <th>შენიშვნა / მიზანი</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Meta Ads მიზანი (Objective)</strong></td>
+            <td>Traffic (ვებსაიტზე გადასვლები) ან Leads</td>
+            <td>პირველ ეტაპზე ვებსაიტის ტრაფიკზე ოპტიმიზაცია მაქსიმალური დაინტერესების მოსაზიდად.</td>
+          </tr>
+          <tr>
+            <td><strong>გეოგრაფიული ლოკაცია</strong></td>
+            <td>საქართველო (თბილისი, ბათუმი, ქუთაისი)</td>
+            <td>ძირითადი ბაზარია თბილისი და ბათუმი, სადაც იჯარის ბრუნვა ყველაზე მაღალია.</td>
+          </tr>
+          <tr>
+            <td><strong>ასაკობრივი ჯგუფი</strong></td>
+            <td>22 – 58 წელი</td>
+            <td>22-35: დამქირავებლები და სტუდენტები; 30-58: ბინის მესაკუთრეები და მაკლერები.</td>
+          </tr>
+          <tr>
+            <td><strong>ინტერესები (Targeting)</strong></td>
+            <td>Real estate, Apartment, Renting, Property management, Zillow, SS.ge, Myhome.ge, Investment</td>
+            <td>მომხმარებლები, რომლებიც აქტიურად ეძებენ ან აქირავებენ უძრავ ქონებას.</td>
+          </tr>
+          <tr>
+            <td><strong>უცხოელების აუდიტორია (Expats)</strong></td>
+            <td>Location: Georgia; Language: English, Russian; Interest: Expats, Digital Nomad, Relocation</td>
+            <td>მაღალგადახდისუნარიანი სეგმენტი, რომელსაც სჭირდება ორენოვანი ხელშეკრულება.</td>
+          </tr>
+          <tr>
+            <td><strong>ორგანული არხები (უფასო)</strong></td>
+            <td>Facebook ჯგუფები: „ბინები თბილისში“, „ქირავდება ბინა“, „Expats in Tbilisi“; Telegram ჯგუფები</td>
+            <td>ყოველდღიური სასარგებლო რჩევების პოსტინგი (მაგ: „რა უნდა ჩავწეროთ მიღება-ჩაბარების აქტში?“).</td>
+          </tr>
+          <tr>
+            <td><strong>SEO საკვანძო სიტყვები</strong></td>
+            <td>„ქირავნობის ხელშეკრულება ნიმუში“, „ბინის ქირაობის ხელშეკრულება pdf“, „lease agreement georgia“</td>
+            <td>Google-ის ორგანული ძიებიდან მუდმივი, ხარისხიანი ტრაფიკის მისაღებად.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 6: FACEBOOK PAGE LAUNCH KIT & 12 COMPLETE POSTS
+         ========================================================================= -->
+    <section id="fb-kit" class="marketing-section">
+      <div class="section-header-wrap">
+        <div>
+          <h2>📘 Facebook გვერდის სრული პაკეტი & პირველი 12 პოსტი</h2>
+          <p>გვერდის გამართვის მონაცემები, Cover & Avatar ვიზუალები, Messenger-ის ავტომატიზაცია და 12 სრულფასოვანი პოსტი 1-კლიკიანი კოპირებით</p>
+        </div>
+      </div>
+
+      <!-- Part A: Page Profile & Cover Showcase -->
+      <div class="script-box" style="margin-bottom: 28px;">
+        <div class="script-header">
+          <h3 class="script-title">🖼️ Facebook გვერდის ვიზუალური აქტივები (Avatar & Cover)</h3>
+          <span class="platform-badge platform-fb">ოფიციალური ბრენდინგი</span>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start;">
+          <!-- Cover Showcase -->
+          <div style="background: var(--bg-subtle); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light);">
+            <div style="aspect-ratio: 16/9; overflow: hidden; background: #000;">
+              <img src="assets/marketing/fb_cover.jpg" alt="Facebook Cover" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 14px;">
+              <strong style="display: block; font-size: 0.95rem; margin-bottom: 4px;">Facebook Cover (გარეკანის ფოტო)</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0 0 10px 0;">ზომა: 820×360 px / 16:9 • ოპტიმიზებულია დესკტოპისა და მობილურისთვის</p>
+              <a href="assets/marketing/fb_cover.jpg" download="legaltech_fb_cover.jpg" class="btn-action" style="font-size: 0.8rem; padding: 6px 12px;">
+                ⬇️ Cover-ის ჩამოტვირთვა
+              </a>
+            </div>
+          </div>
+
+          <!-- Avatar Showcase -->
+          <div style="background: var(--bg-subtle); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light);">
+            <div style="aspect-ratio: 1/1; max-height: 240px; margin: 0 auto; overflow: hidden; background: #0f172a; display: flex; align-items: center; justify-content: center;">
+              <img src="assets/marketing/fb_avatar.jpg" alt="Facebook Avatar" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div style="padding: 14px;">
+              <strong style="display: block; font-size: 0.95rem; margin-bottom: 4px;">Facebook Avatar (პროფილის ლოგო)</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0 0 10px 0;">ზომა: 1080×1080 px • სამართლიანობის სასწორი და კიბერ-ტექნოლოგიური ელემენტები</p>
+              <a href="assets/marketing/fb_avatar.jpg" download="legaltech_fb_avatar.jpg" class="btn-action" style="font-size: 0.8rem; padding: 6px 12px;">
+                ⬇️ Avatar-ის ჩამოტვირთვა
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page Setup Information Table -->
+        <div style="margin-top: 24px;">
+          <h4 style="margin: 0 0 12px 0; font-size: 1rem; color: var(--text-main);">⚙️ გვერდის შევსების ტექსტები (Page Settings):</h4>
+          <table class="script-table">
+            <tbody>
+              <tr>
+                <td style="width: 25%; font-weight: 700; color: var(--text-main);">გვერდის სახელი (Name)</td>
+                <td><span id="fb-page-name">LegalTech • ქირავნობის ხელშეკრულებების გენერატორი</span></td>
+                <td style="width: 110px;"><button type="button" class="btn-action" style="padding: 4px 8px; font-size: 0.78rem;" onclick="copyText('fb-page-name', this)">📋 კოპირება</button></td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: var(--text-main);">Username (Handle)</td>
+                <td><span id="fb-username">@legaltech.ge</span></td>
+                <td><button type="button" class="btn-action" style="padding: 4px 8px; font-size: 0.78rem;" onclick="copyText('fb-username', this)">📋 კოპირება</button></td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: var(--text-main);">მოკლე ბიო (Bio)</td>
+                <td><span id="fb-bio">საცხოვრებელი ბინის 12-მუხლიანი ხელშეკრულებები & 3 დანართი 3 წუთში. 100% კანონიერი & Privacy-First.</span></td>
+                <td><button type="button" class="btn-action" style="padding: 4px 8px; font-size: 0.78rem;" onclick="copyText('fb-bio', this)">📋 კოპირება</button></td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: var(--text-main);">კატეგორია (Category)</td>
+                <td>Software / Internet Company • Legal Service • Real Estate Service</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: var(--text-main);">Call to Action (ღილაკი)</td>
+                <td><strong>„Use App“</strong> ან <strong>„Learn More“</strong> (მიუთითეთ თქვენი ვებსაიტის ბმული)</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part B: Messenger Automated Responses -->
+      <div class="script-box" style="margin-bottom: 28px;">
+        <div class="script-header">
+          <h3 class="script-title">🤖 Messenger ავტომატური პასუხები (FAQ Chatbot)</h3>
+          <span class="platform-badge platform-fb">ავტო-მესენჯერი</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 16px 0;">
+          ჩასვით ეს ტექსტები Facebook Page Settings ➔ Messaging ➔ Automated Responses-ში, რათა დაინტერესებულ კლიენტებს მომენტალურად უპასუხოთ.
+        </p>
+
+        <div class="copy-cards-grid">
+          <!-- Greeting Message -->
+          <div class="copy-card">
+            <div class="copy-card-header">
+              <span class="platform-badge platform-fb">👋 მისასალმებელი მესიჯი (Instant Greeting)</span>
+            </div>
+            <div class="copy-text-area" id="msg-greeting">გამარჯობა! 👋 მოხარული ვართ, რომ დაგვიკავშირდით LegalTech-ში.
+
+LegalTech გაძლევთ საშუალებას 3 წუთში შეადგინოთ 100%-ით კანონიერი საცხოვრებელი ბინის ხელშეკრულება და 3 დანართი სენსორული ხელმოწერით.
+
+გსურთ ხელშეკრულების შედგენა თუ გაქვთ რაიმე შეკითხვა? გთხოვთ, აირჩიოთ ქვემოთ მოცემული ერთ-ერთი საკითხი ან მოგვწეროთ პირდაპირ!</div>
+            <button type="button" class="btn-copy-action" onclick="copyText('msg-greeting', this)">📋 კოპირება</button>
+          </div>
+
+          <!-- FAQ 1: Free vs Paid -->
+          <div class="copy-card">
+            <div class="copy-card-header">
+              <span class="platform-badge platform-fb">❓ FAQ 1: უფასოა თუ ფასიანი?</span>
+            </div>
+            <div class="copy-text-area" id="msg-faq1">დიახ! LegalTech-ის ბაზისური ფუნქციონალი — 12-მუხლიანი ხელშეკრულების გენერირება, 3 დანართი, სენსორული ხელმოწერა და A4 PDF-ის ექსპორტი სრულიად უფასოა.
+
+შეგიძლიათ პირდაპირ დაიწყოთ შედგენა ჩვენს ვებსაიტზე ყოველგვარი რეგისტრაციის გარეშე.</div>
+            <button type="button" class="btn-copy-action" onclick="copyText('msg-faq1', this)">📋 კოპირება</button>
+          </div>
+
+          <!-- FAQ 2: Legal validity -->
+          <div class="copy-card">
+            <div class="copy-card-header">
+              <span class="platform-badge platform-fb">⚖️ FAQ 2: აქვს თუ არა იურიდიული ძალა?</span>
+            </div>
+            <div class="copy-text-area" id="msg-faq2">რა თქმა უნდა! ხელშეკრულება შედგენილია საქართველოს სამოქალაქო კოდექსის (მუხლები 531–575) სრული დაცვით.
+
+მხარეთა მიერ ხელმოწერის შემდეგ იგი წარმოადგენს სრულფასოვან, იურიდიულად სავალდებულო დოკუმენტს სასამართლოსა და სახელმწიფო ორგანოებში წარსადგენად.</div>
+            <button type="button" class="btn-copy-action" onclick="copyText('msg-faq2', this)">📋 კოპირება</button>
+          </div>
+
+          <!-- FAQ 3: Privacy & Data -->
+          <div class="copy-card">
+            <div class="copy-card-header">
+              <span class="platform-badge platform-fb">🔒 FAQ 3: სად ინახება ჩემი მონაცემები?</span>
+            </div>
+            <div class="copy-text-area" id="msg-faq3">LegalTech შექმნილია 100% Privacy-First არქიტექტურით.
+
+თქვენი არცერთი მონაცემი, პირადი ნომერი, მისამართი თუ ხელმოწერა არ იგზავნება არცერთ გარე სერვერზე. ყველაფერი მუშავდება და ინახება მხოლოდ თქვენივე მოწყობილობის ბრაუზერში (LocalStorage).</div>
+            <button type="button" class="btn-copy-action" onclick="copyText('msg-faq3', this)">📋 კოპირება</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C: First 12 Complete Posts -->
+      <div class="section-header-wrap" style="margin-top: 24px;">
+        <div>
+          <h3>📅 პირველი 12 პოსტის სრული კალენდარი (ტექსტი + ვიზუალი)</h3>
+          <p>გათვლილია პირველი 4 კვირისთვის (კვირაში 3 პოსტი). თითოეულ პოსტს თან ახლავს ზუსტი ვიზუალი და 1-კლიკიანი კოპირების ღილაკი.</p>
+        </div>
+      </div>
+
+      <div class="copy-cards-grid">
+
+        <!-- POST 1 -->
+        <div class="copy-card" style="border-top: 4px solid #f59e0b;">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #f59e0b; font-size: 0.85rem;">📌 პოსტი №1 (Pinned / ჩამაგრებული)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: ოფიციალური გაშვება & ბრენდი</div>
+            </div>
+            <span class="platform-badge platform-fb">გაშვება</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/fb_cover.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 1 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-1">🚀 ოფიციალურად გაეშვა LegalTech — უძრავი ქონების ქირავნობის რევოლუციური პლატფორმა საქართველოში! ⚖️
+
+რამდენჯერ გსმენიათ ისტორია, როდესაც ბინის გაქირავების შემდეგ მესაკუთრეს დახვდა დაზიანებული ავეჯი, გადაუხდელი კომუნალურები ან დამქირავებელმა უსაფუძვლოდ დაკარგა საგარანტიო დეპოზიტი?
+
+ზეპირი შეთანხმებებისა და მოძველებული Word-ის შაბლონების დრო წარსულს ჩაბარდა.
+
+გაიცანით LegalTech — ციფრული იურიდიული ინსტრუმენტი, რომელიც 3 წუთში შეგიდგენთ საქართველოს სამოქალაქო კოდექსთან (მუხლები 531-575) 100%-ით შესაბამის კონტრაქტს:
+
+🔹 12-მუხლიანი სრულფასოვანი ხელშეკრულება
+🔹 დანართი №1: მიღება-ჩაბარების აქტი მრიცხველების (დენი, გაზი, წყალი) საწყისი ჩვენებებით
+🔹 დანართი №2: ავეჯისა და ტექნიკის ნუსხა ფოტოფიქსაციით
+🔹 დანართი №3: ბინაში მცხოვრებ პირთა სია (ქვეიჯარის აკრძალვით)
+🔹 სენსორული ხელმოწერა პირდაპირ ტელეფონის/ტაბლეტის ეკრანზე
+🔹 სებ-ის ოფიციალური გაცვლითი კურსის დათქმა (USD/EUR იჯარისას)
+🔹 100% Privacy-First — არცერთი პერსონალური მონაცემი არ გადის თქვენი ბრაუზერიდან
+
+დაიცავით თქვენი უძრავი ქონება და ფინანსები პროფესიონალურად!
+
+👉 სცადეთ უფასოდ ახლავე: [თქვენი საიტის ბმული]
+
+#LegalTech #უძრავიქონება #ქირავნობა #ხელშეკრულება #თბილისი #ბათუმი #იურისტი #StartupGeorgia #PropTech</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-1', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 2 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #ef4444; font-size: 0.85rem;">⚠️ პოსტი №2</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: საგანმანათლებლო & რისკები</div>
+            </div>
+            <span class="platform-badge platform-fb">კანონმდებლობა</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/banner_feed_1_1.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 2 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-2">„ჩვენ ერთმანეთს ვენდობით, ხელშეკრულება რად გვინდა?“ — ყველაზე ძვირადღირებული ფრაზა უძრავ ქონებაში! 🛑
+
+საქართველოს სამოქალაქო კოდექსის 531-ე მუხლის თანახმად, ქირავნობის ხელშეკრულებით გამქირავებელი მოვალეა გადასცეს დამქირავებელს ქონება, ხოლო დამქირავებელი ვალდებულია გადაიხადოს დათქმული ქირა.
+
+მაგრამ რა ხდება, როცა შეთანხმება ზეპირია?
+❌ ვერ ამტკიცებთ, რა თანხაზე იყო შეთანხმება
+❌ ვერ ითხოვთ ზიანის ანაზღაურებას გაფუჭებულ ტექნიკაზე
+❌ ვერ აკონტროლებთ, ვინ ცხოვრობს რეალურად ბინაში
+❌ გადახდის დაგვიანებაზე ვერ იყენებთ პირგასამტეხლოს
+
+სასამართლო დავა ზეპირი შეთანხმებისას თვეობით გრძელდება და უმეტესად უშედეგოდ სრულდება.
+
+LegalTech-ით 12-მუხლიანი იურიდიული დოკუმენტის შედგენას სჭირდება იმაზე ნაკლები დრო, ვიდრე ყავის დალევას — სულ რაღაც 3 წუთი!
+
+გააფორმეთ ურთიერთობა ცივილიზებულად: [თქვენი საიტის ბმული]
+
+#სამართალი #სამოქალაქოკოდექსი #უძრავიქონება #ბინისქირაობა #LegalTech</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-2', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 3 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #2563eb; font-size: 0.85rem;">⚡ პოსტი №3 (მრიცხველები & ვალები)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: დანართი №1 მიღება-ჩაბარება</div>
+            </div>
+            <span class="platform-badge platform-fb">დანართი 1</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/post_meters.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 3 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-3">ვისი გადასახდელია 380 ლარიანი გაზის ქვითარი? 💡⚡
+
+ერთ-ერთი ყველაზე ხშირი კონფლიქტი ბინის დაცლისას სწორედ კომუნალურ გადასახადებს ეხება:
+• დამქირავებელი ამტკიცებს: „ეს ჩემს შემოსვლამდე იყო დაწერილი!“
+• მესაკუთრე პასუხობს: „მე ბინა ნულოვანი დავალიანებით ჩაგაბარე!“
+
+სად არის სიმართლე? თუ მიღება-ჩაბარების აქტში არ გაქვთ დაფიქსირებული მრიცხველის ზუსტი რიცხვები, სიმართლეს ვეღარავინ დაადგენს.
+
+LegalTech-ში ჩაშენებულია ოფიციალური დანართი №1 (მიღება-ჩაბარების აქტი):
+✔️ ელექტროენერგიის საწყისი ჩვენება (კვტ/სთ)
+✔️ ბუნებრივი აირის საწყისი ჩვენება (მ³)
+✔️ წყლის მრიცხველის საწყისი ჩვენება
+✔️ გასაღებების რაოდენობა და ბინის საწყისი სისუფთავე
+
+ორივე მხარე ხელს აწერს ამ ჩვენებებს და ყოველგვარი გაუგებრობა ნულამდე დადის.
+
+დააზღვიეთ თქვენი კომუნალურები 3 წუთში: [თქვენი საიტის ბმული]
+
+#კომუნალურები #მიღებაჩაბარება #ბინები #ქირავდება #LegalTechGeorgia</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-3', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 4 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #10b981; font-size: 0.85rem;">🛡️ პოსტი №4 (დეპოზიტის დაცვა)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: ფინანსური მოდელები</div>
+            </div>
+            <span class="platform-badge platform-fb">დეპოზიტი</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/post_deposit.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 4 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-4">დეპოზიტის დაბრუნება — მესაკუთრისა და დამქირავებლის ყველაზე მგრძნობიარე თემა 💰
+
+დამქირავებელს ეშინია, რომ დეპოზიტს უმიზეზოდ დაუკავებენ.
+მესაკუთრეს ეშინია, რომ დეპოზიტი არ ეყოფა დაზიანებული ქონების შეკეთებას.
+
+როგორ წყვეტს ამას LegalTech?
+ჩვენი პლატფორმა გთავაზობთ 4 გამჭვირვალე ფინანსურ მოდელს:
+1️⃣ პირველი და ბოლო თვის წინასწარი გადახდა
+2️⃣ საგარანტიო დეპოზიტის მოდელი (კონკრეტული 7-დღიანი დაბრუნების ვადით)
+3️⃣ კომბინირებული მოდელი (პირველი + ბოლო + დეპოზიტი)
+4️⃣ სტანდარტული ყოველთვიური მოდელი
+
+ხელშეკრულების მე-2 მუხლში ზუსტად არის გაწერილი:
+• რა შემთხვევაში აქვს მესაკუთრეს დეპოზიტის დაკავების უფლება
+• რა ვადაში უნდა დაუბრუნდეს თანხა დამქირავებელს ბინის უდეფექტო ჩაბარებისას
+• ყოველდღიური პირგასამტეხლო (0.1%) გადახდის გადაცილებაზე
+
+გახადეთ ფინანსური ურთიერთობა დაცული და პროგნოზირებადი: [თქვენი საიტის ბმული]
+
+#დეპოზიტი #ფინანსურიუსაფრთხოება #იჯარა #უძრავიქონება</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-4', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 5 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #6366f1; font-size: 0.85rem;">🛋️ პოსტი №5 (ინვენტარი & ფოტოები)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: დანართი №2 ავეჯის ნუსხა</div>
+            </div>
+            <span class="platform-badge platform-fb">დანართი 2</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/banner_feed_1_1.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 5 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-5">„ეს დივანი ასეთი გაფუჭებული დამხვდა!“ — როგორ დაამტკიცებთ საპირისპიროს? 🛋️📸
+
+როდესაც ბინაში რჩება ძვირადღირებული ტექნიკა, ავეჯი ან რემონტი, მარტივი ჩამონათვალი „სარეცხი მანქანა, მაცივარი, ტელევიზორი“ საკმარისი არ არის.
+
+LegalTech-ის დანართი №2 (ავეჯისა და ინვენტარის ნუსხა) საშუალებას გაძლევთ:
+📌 ჩამოწეროთ ნივთები ოთახების მიხედვით
+📌 მიუთითოთ მოდელი, სერიული ნომერი და საწყისი მდგომარეობა
+📌 ატვირთოთ რეალური ფოტოები პირდაპირ ტელეფონის კამერიდან!
+
+ფოტოები მაგრდება ოფიციალურ დოკუმენტს და ხდება ხელშეკრულების განუყოფელი ნაწილი. ბინის ჩაბარებისას ორივე მხარეს აქვს უტყუარი მტკიცებულება.
+
+არ დატოვოთ ადგილი ეჭვებისთვის: [თქვენი საიტის ბმული]
+
+#ინვენტარი #ავეჯი #ბინისგაქირავება #LegalTech #ხელშეკრულება</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-5', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 6 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #eab308; font-size: 0.85rem;">💵 პოსტი №6 (სებ-ის კურსი & კანონი)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: იურიდიული ექსპერტიზა</div>
+            </div>
+            <span class="platform-badge platform-fb">ვალუტა</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/post_deposit.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 6 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-6">⚠️ იცოდით, რომ საქართველოში უცხოურ ვალუტაში ფასის მითითებას სპეციალური სამართლებრივი წესი არეგულირებს?
+
+თუ თქვენ ბინას აქირავებთ დოლარში (USD) ან ევროში (EUR), ხელშეკრულებაში აუცილებლად უნდა იყოს გათვალისწინებული საქართველოს კანონმდებლობა გადახდის წესის შესახებ:
+
+საქართველოს ტერიტორიაზე ანგარიშსწორება უნდა განხორციელდეს ეროვნულ ვალუტაში (ლარი), გადახდის დღეს არსებული ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით!
+
+თუ ეს პუნქტი არასწორად არის ფორმულირებული, ხელშეკრულება დავისას შეიძლება სამართლებრივად პრობლემური გახდეს.
+
+LegalTech-ში უცხოური ვალუტის არჩევისას მუხლი 2.1-ში ავტომატურად ერთვება სებ-ის კურსის ოფიციალური იურიდიული დათქმა. თქვენ აღარ გჭირდებათ იურისტთან კონსულტაცია — სისტემა ყველაფერს თვითონ აკეთებს.
+
+შექმენით 100%-ით გამართული კონტრაქტი: [თქვენი საიტის ბმული]
+
+#სებ #ვალუტა #სამართალი #იჯარისხელშეკრულება #LegalTech</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-6', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 7 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #06b6d4; font-size: 0.85rem;">✍️ პოსტი №7 (სენსორული ხელმოწერა)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: ტექნოლოგია & UX</div>
+            </div>
+            <span class="platform-badge platform-fb">ხელმოწერა</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/post_signature.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 7 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-7">სად ვნახოთ პრინტერი საღამოს 9 საათზე? აღარც არსად! 🖨️❌
+
+წარმოიდგინეთ ტიპური სიტუაცია: ბინა მოეწონათ, გასაღები უნდა გადასცეთ, მაგრამ ხელშეკრულების დასაბეჭდად და ხელმოსაწერად ახლომახლო არც პრინტერია და არც კომპიუტერი.
+
+LegalTech-ით ეს პროცესი 21-ე საუკუნეში გადმოვიდა:
+📱 გახსენით საიტი პირდაპირ სმარტფონში ან ტაბლეტზე
+✍️ ორივე მხარე ხელს აწერს სენსორულ ეკრანზე (Touch Signature Pad) თითით ან სტილუსით
+📄 ხელმოწერა ავტომატურად ჯდება როგორც მთავარ კონტრაქტში, ისე სამივე დანართში
+⬇️ იღებთ მზა, სუფთა A4 PDF ფაილს და უგზავნით ერთმანეთს WhatsApp/Telegram-ში!
+
+არც ფურცლები, არც მელანი, არც დროის კარგვა.
+
+გამოსცადეთ ციფრული ხელმოწერა 3 წუთში: [თქვენი საიტის ბმული]
+
+#ციფრულიხელმოწერა #ტექნოლოგიები #ქირავნობა #უძრავიქონება #LegalTech</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-7', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 8 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #ec4899; font-size: 0.85rem;">🌐 პოსტი №8 (ორენოვანი კონტრაქტი)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: უცხოელი დამქირავებლები</div>
+            </div>
+            <span class="platform-badge platform-fb">ორენოვანი</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/banner_hero_16_9.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 8 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-8">ბინას უცხოელზე აქირავებთ? ფრთხილად — Google Translate-ით ნათარგმნი კონტრაქტი სასამართლოში არ დაგეხმარებათ! 🌍
+
+თბილისსა და ბათუმში უძრავი ქონების ბაზარზე უცხოელი დამქირავებლების წილი დიდია. მათთან ხელშეკრულების გაფორმებისას აუცილებელია:
+1. ტექსტი იყოს მათთვის სრულად გასაგებ ენაზე (ინგლისური ან რუსული)
+2. დოკუმენტში ცალსახად ეწეროს, რომ დავის შემთხვევაში უპირატესობა ენიჭება ქართულ ვერსიას!
+
+LegalTech-ში ერთი კლიკით ირჩევთ ორენოვან პარალელურ რეჟიმს:
+🇬🇪 / 🇬🇧 ქართულ-ინგლისური
+🇬🇪 / 🇷🇺 ქართულ-რუსული
+
+დოკუმენტი იბეჭდება ორ პარალელურ სვეტად, სადაც ყველა მუხლი იურიდიულად ზუსტადაა სინქრონიზებული. უცხოელმა დამქირავებელმა ზუსტად იცის თავისი მოვალეობები, ხოლო მესაკუთრე სრულად დაცულია.
+
+გააფორმეთ საერთაშორისო სტანდარტის კონტრაქტი: [თქვენი საიტის ბმული]
+
+#ExpatsTbilisi #ApartmentsTbilisi #RentGeorgia #BilingualContract #LegalTech</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-8', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 9 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #8b5cf6; font-size: 0.85rem;">👥 პოსტი №9 (მცხოვრებ პირთა სია & ქვეიჯარა)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: დანართი №3 ქვეიჯარის აკრძალვა</div>
+            </div>
+            <span class="platform-badge platform-fb">დანართი 3</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/banner_story_9_16.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 9 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-9">ბინა 1 ადამიანზე გააქირავეთ და აღმოჩნდა, რომ 6 ცხოვრობს? 🛑
+
+მესაკუთრეების ერთ-ერთი მთავარი კოშმარია უნებართვო ქვეიჯარა ან ბინის „ჰოსტელად“ გადაქცევა, რაც იწვევს ქონების სწრაფ ამორტიზაციას და მეზობლებთან კონფლიქტს.
+
+სწორედ ამიტომ, LegalTech მოიცავს სავალდებულო დანართ №3-ს (ბინაში მცხოვრებ პირთა ნუსხა):
+📋 დოკუმენტში ზუსტად იწერება ყველა იმ პირის სახელი, გვარი და პირადი ნომერი/პასპორტი, ვისაც ბინაში ცხოვრების უფლება აქვს.
+🚫 ხელშეკრულების მე-4 და მე-8 მუხლები კატეგორიულად კრძალავს მესაკუთრის წერილობითი თანხმობის გარეშე მესამე პირთა განთავსებას ან ქვეიჯარას.
+⚖️ დარღვევის შემთხვევაში მესაკუთრეს აქვს ხელშეკრულების ცალმხრივად, დაუყოვნებლივ შეწყვეტის უფლება.
+
+დაიცავით თქვენი ქონება გაუთვალისწინებელი სიურპრიზებისგან: [თქვენი საიტის ბმული]
+
+#ქონებისდაცვა #ქვეიჯარა #უძრავიქონებათბილისი #LegalTechGeorgia</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-9', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 10 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #14b8a6; font-size: 0.85rem;">🔒 პოსტი №10 (Privacy-First & მონაცემები)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: უსაფრთხოება და ნდობა</div>
+            </div>
+            <span class="platform-badge platform-fb">Privacy</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/fb_avatar.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 10 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-10">„ინტერნეტში ჩემს პირად ნომერს და ხელმოწერას როგორ შევიყვან?“ — სრულიად სამართლიანი კითხვა! 🔒
+
+LegalTech-ის შექმნისას ჩვენი მთავარი პრინციპი იყო: ნულოვანი წვდომა მომხმარებლის პერსონალურ მონაცემებზე.
+
+როგორ მუშაობს ჩვენი Privacy-First არქიტექტურა?
+🛡️ 100% Client-Side დამუშავება: ყველა მონაცემი (პირადი ნომრები, სახელები, მისამართები, ხელმოწერები) მუშავდება მხოლოდ თქვენს ბრაუზერში.
+🚫 არცერთი მონაცემი არ იგზავნება არცერთ გარე სერვერზე ან მონაცემთა ბაზაში.
+💾 შენახვა ხდება თქვენს ლოკალურ მოწყობილობაში (LocalStorage).
+🌐 მუშაობს ოფლაინშიც კი (PWA მხარდაჭერით) — ინტერნეტი რომც გაითიშოს, გენერატორი ჩვეულებრივად მუშაობს!
+
+LegalTech-ში თქვენი კონფიდენციალურობა გარანტირებულია.
+
+სცადეთ უსაფრთხო იურიდიული პლატფორმა: [თქვენი საიტის ბმული]
+
+#PrivacyFirst #კიბერუსაფრთხოება #მონაცემთადაცვა #LegalTech</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-10', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 11 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #f97316; font-size: 0.85rem;">⚡ პოსტი №11 (1-კლიკიანი პრესეტები)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: სისწრაფე & ფუნქციონალი</div>
+            </div>
+            <span class="platform-badge platform-fb">პრესეტები</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/fb_cover.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 11 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-11">არ გსურთ 50 ველის ხელით შევსება? გამოიყენეთ 1-კლიკიანი ჭკვიანი პრესეტები! ⚡
+
+LegalTech-ში ჩვენ წინასწარ ჩავაშენეთ უძრავი ქონების ყველაზე გავრცელებული 4 სცენარი:
+
+🏙️ ვაკე / პრემიუმი (Luxury Preset)
+• ვალუტა: $1,200 USD (სებ-ის დათქმით)
+• 2 თვის საგარანტიო დეპოზიტი
+• ცხოველების აკრძალვა, რეგისტრაცია რეესტრში, 3 თვის ვადაგაუქმების შეტყობინება
+
+👨‍👩‍👦 სტანდარტული ოჯახი (Family Preset)
+• 1,500 GEL, 12-თვიანი ვადა
+• 1 თვის დეპოზიტი, ბავშვების ნებართვა, სოლიდარული პასუხისმგებლობა
+
+🎓 სტუდენტური ბიუჯეტი (Student Preset)
+• 700 GEL, 6-თვიანი ვადა
+• პირველი და ბოლო თვის გადახდა, სოლიდარული გარანტია
+
+⚡ მოქნილი ვადა (Short-Term Preset)
+• $500 USD, 3-თვიანი ვადა, 15-დღიანი წინასწარი შეტყობინება
+
+აირჩიეთ პრესეტი, ჩაწერეთ მხოლოდ სახელები და ხელშეკრულება მზადაა!
+
+დაზოგეთ დრო: [თქვენი საიტის ბმული]
+
+#პრესეტები #იჯარა #უძრავიქონება #LegalTechGeorgia</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-11', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+        <!-- POST 12 -->
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <div>
+              <strong style="color: #3b82f6; font-size: 0.85rem;">💬 პოსტი №12 (Community Q&A)</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">სვეტი: ჩართულობა & კონსულტაცია</div>
+            </div>
+            <span class="platform-badge platform-fb">Q&A</span>
+          </div>
+          <div style="margin-bottom: 10px; border-radius: 6px; overflow: hidden; height: 110px; background: #000;">
+            <img src="assets/marketing/banner_feed_1_1.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="Post 12 Visual">
+          </div>
+          <div class="copy-text-area" id="fb-post-12">გაქვთ უძრავი ქონების ქირავნობასთან დაკავშირებული შეკითხვა? დაწერეთ კომენტარებში! 👇💬
+
+• რა ვადაში უნდა გააფრთხილოს დამქირავებელმა მესაკუთრე ბინის დაცლამდე?
+• ვინ იხდის გაფუჭებული წყლის მილის ან გათბობის ქვაბის შეკეთების ხარჯს?
+• როგორ რეგისტრირდება ხელშეკრულება საჯარო რეესტრში?
+• რა უფლებები აქვს მესაკუთრეს, თუ ქირა დროულად არ იფარება?
+
+დაუსვით თქვენთვის საინტერესო ნებისმიერი კითხვა ჩვენს გუნდს კომენტარებში და ჩვენი იურისტები დეტალურ პასუხს გაგცემენ.
+
+გაუზიარეთ პოსტი მეგობრებს, ვინც ახლა ბინას აქირავებს ან ქირაობს! 📲
+
+LegalTech — თქვენი საიმედო იურიდიული პარტნიორი: [თქვენი საიტის ბმული]
+
+#კითხვაპასუხი #იურისტი #რჩევები #უძრავიქონება #LegalTech</div>
+          <button type="button" class="btn-copy-action" onclick="copyText('fb-post-12', this)">📋 პოსტის კოპირება</button>
+        </div>
+
+      </div>
+
+      <!-- Part D: Facebook Growth Playbook -->
+      <div class="script-box" style="margin-top: 28px;">
+        <div class="script-header">
+          <h3 class="script-title">🚀 Facebook გვერდის ზრდისა და მართვის წესები (Growth Playbook)</h3>
+          <span class="platform-badge platform-fb">სტრატეგია</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; font-size: 0.88rem; line-height: 1.6;">
+          <div>
+            <h4 style="margin: 0 0 8px 0; color: var(--accent-blue);">⏰ გამოქვეყნების განრიგი (3 პოსტი კვირაში):</h4>
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-muted);">
+              <li><strong>სამშაბათი 11:00</strong> — საგანმანათლებლო / სამართლებრივი პოსტი (მკითხველის აქტიური სამუშაო დრო).</li>
+              <li><strong>ხუთშაბათი 15:00</strong> — ფუნქციონალის / ტექნოლოგიის პოსტი (მრიცხველები, ხელმოწერა).</li>
+              <li><strong>კვირა 19:00</strong> — ემოციური ქეისი, დეპოზიტის თემა ან Community Q&A (უძრავი ქონების ძიების პიკი).</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin: 0 0 8px 0; color: #16a34a;">📢 ორგანული გაზიარება ჯგუფებში (სპამის გარეშე):</h4>
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-muted);">
+              <li>პოსტის ლინკი გააზიარეთ ჯგუფებში: <em>„ბინები თბილისში“</em>, <em>„ქირავდება ბინა“</em>, <em>„Expats in Tbilisi“</em>.</li>
+              <li>სათაურში დაურთეთ 1 სასარგებლო რჩევა (მაგ: „მრიცხველების ფიქსაციის გარეშე ბინა არ ჩაიბაროთ — აი მარტივი ინსტრუმენტი“).</li>
+              <li>ყოველთვის უპასუხეთ კომენტარებს 1 საათის განმავლობაში, რომ Facebook ალგორითმმა პოსტის რიჩი გაზარდოს.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin: 0 0 8px 0; color: #f59e0b;">💰 რომელი პოსტები „დავაბუსტოთ“ (Meta Boost):</h4>
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-muted);">
+              <li><strong>პოსტი №1 (Pinned Launch):</strong> $5/დღეში 5 დღით (Brand Awareness).</li>
+              <li><strong>პოსტი №3 (მრიცხველები):</strong> $3/დღეში (მაღალი Viral/Save კოეფიციენტი).</li>
+              <li><strong>პოსტი №4 (დეპოზიტის დაცვა):</strong> $4/დღეში (მაქსიმალური დაწკაპუნებები).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Copy to clipboard helper
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const origText = btn.innerText;
+        btn.innerText = '✅ კოპირებულია!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = origText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function copyBannerCode(textareaId) {
+      const text = document.getElementById(textareaId).value;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('ბანერის HTML კოდი დაკოპირდა ბუფერში!');
+      });
+    }
+
+    // Theme selector handling
+    const themeSelect = document.getElementById('marketing-theme-select');
+    const savedTheme = localStorage.getItem('legaltech_theme') || 'system';
+    themeSelect.value = savedTheme;
+    applyTheme(savedTheme);
+
+    themeSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      localStorage.setItem('legaltech_theme', val);
+      applyTheme(val);
+    });
+
+    function applyTheme(theme) {
+      if (theme === 'system') {
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+    }
+
+    // =========================================================================
+    // CANVAS VIDEO STUDIO & EXPORTER ENGINE
+    // =========================================================================
+    const canvas = document.getElementById('video-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    const canvasFrame = document.getElementById('canvas-frame-wrap');
+    const btnFmt916 = document.getElementById('btn-fmt-9-16');
+    const btnFmt11 = document.getElementById('btn-fmt-1-1');
+
+    const btnPlay = document.getElementById('btn-studio-play');
+    const playBtnIcon = document.getElementById('play-btn-icon');
+    const playBtnText = document.getElementById('play-btn-text');
+    const btnRestart = document.getElementById('btn-studio-restart');
+    const btnAudio = document.getElementById('btn-studio-audio');
+    const audioBtnIcon = document.getElementById('audio-btn-icon');
+
+    const progressTrack = document.getElementById('studio-progress-track');
+    const progressBar = document.getElementById('studio-progress-bar');
+    const timerTxt = document.getElementById('studio-timer-txt');
+    const sceneNameBadge = document.getElementById('studio-scene-name');
+
+    const btnExport = document.getElementById('btn-export-video');
+    const exportWrap = document.getElementById('export-progress-wrap');
+    const exportFill = document.getElementById('export-progress-fill');
+    const exportStatus = document.getElementById('export-status-label');
+    const exportPercent = document.getElementById('export-percent-label');
+
+    const TOTAL_DURATION = 25; // 25 seconds total for high-conversion Facebook video ad
+    let isSquare = false;
+    let isPlaying = false;
+    let isExporting = false;
+    let currentTime = 0;
+    let lastTime = null;
+    let animFrameId = null;
+
+    // Preload Marketing Assets
+    const assets = {
+      deposit: new Image(),
+      meters: new Image(),
+      signature: new Image(),
+      story: new Image(),
+      avatar: new Image()
+    };
+    assets.deposit.src = 'assets/marketing/post_deposit.jpg';
+    assets.meters.src = 'assets/marketing/post_meters.jpg';
+    assets.signature.src = 'assets/marketing/post_signature.jpg';
+    assets.story.src = 'assets/marketing/banner_story_9_16.jpg';
+    assets.avatar.src = 'assets/marketing/fb_avatar.jpg';
+
+    // Re-render when images load
+    Object.values(assets).forEach(img => {
+      img.onload = () => { if (!isPlaying) renderVideoFrame(); };
+    });
+
+    // Format selection
+    function setFormat(square) {
+      isSquare = square;
+      if (isSquare) {
+        canvas.width = 1080;
+        canvas.height = 1080;
+        canvasFrame.classList.add('format-square');
+        btnFmt11.classList.add('active');
+        btnFmt916.classList.remove('active');
+      } else {
+        canvas.width = 720;
+        canvas.height = 1280;
+        canvasFrame.classList.remove('format-square');
+        btnFmt916.classList.add('active');
+        btnFmt11.classList.remove('active');
+      }
+      renderVideoFrame();
+    }
+    if (btnFmt916 && btnFmt11) {
+      btnFmt916.addEventListener('click', () => setFormat(false));
+      btnFmt11.addEventListener('click', () => setFormat(true));
+    }
+
+    // Audio Synthesizer (Web Audio API for background beat)
+    let audioCtx = null;
+    let audioDest = null;
+    let audioEnabled = true;
+    let lastAudioBeat = -1;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtxClass) {
+          audioCtx = new AudioCtxClass();
+          if (audioCtx.createMediaStreamDestination) {
+            audioDest = audioCtx.createMediaStreamDestination();
+          }
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function triggerBeat(beatIndex, timeVal) {
+      if (!audioCtx || !audioEnabled) return;
+      const t = audioCtx.currentTime;
+
+      // Kick drum every 4 beats
+      if (beatIndex % 4 === 0) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.setValueAtTime(140, t);
+        osc.frequency.exponentialRampToValueAtTime(38, t + 0.12);
+        gain.gain.setValueAtTime(0.35, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (audioDest) gain.connect(audioDest);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      }
+
+      // Snare on beat 4 and 12
+      if (beatIndex % 8 === 4) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240, t);
+        gain.gain.setValueAtTime(0.18, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (audioDest) gain.connect(audioDest);
+        osc.start(t);
+        osc.stop(t + 0.14);
+      }
+
+      // Synth Bass Tone
+      const bassNotes = [110, 110, 130, 146, 110, 164, 146, 130];
+      const note = bassNotes[Math.floor(beatIndex / 2) % bassNotes.length];
+      if (beatIndex % 2 === 0) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(note, t);
+        gain.gain.setValueAtTime(0.07, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (audioDest) gain.connect(audioDest);
+        osc.start(t);
+        osc.stop(t + 0.22);
+      }
+    }
+
+    if (btnAudio) {
+      btnAudio.addEventListener('click', () => {
+        initAudio();
+        audioEnabled = !audioEnabled;
+        audioBtnIcon.innerText = audioEnabled ? '🔊' : '🔇';
+      });
+    }
+
+    // Helper: Rounded Rectangle
+    function drawRoundRect(c, x, y, w, h, r, fill, stroke, lw) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+      if (fill) { c.fillStyle = fill; c.fill(); }
+      if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 2; c.stroke(); }
+    }
+
+    // Helper: Cover Image with Ken Burns
+    function drawImageCover(c, img, w, h, zoomProgress) {
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        c.fillStyle = '#0f172a';
+        c.fillRect(0, 0, w, h);
+        return;
+      }
+      const scale = (1.05 + zoomProgress * 0.08) * Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const nw = img.naturalWidth * scale;
+      const nh = img.naturalHeight * scale;
+      const nx = (w - nw) / 2;
+      const ny = (h - nh) / 2;
+      c.drawImage(img, nx, ny, nw, nh);
+    }
+
+    // Scene definitions (5 scenes x 5 seconds = 25 seconds)
+    const sceneInfo = [
+      { id: 0, title: 'კადრი 1: Hook & პრობლემა' },
+      { id: 1, title: 'კადრი 2: Kontrakti.ge გადაწყვეტა' },
+      { id: 2, title: 'კადრი 3: მრიცხველები & დანართები' },
+      { id: 3, title: 'კადრი 4: ციფრული ხელმოწერა' },
+      { id: 4, title: 'კადრი 5: მოწოდება & CTA' }
+    ];
+
+    // Master Render Frame
+    function renderVideoFrame() {
+      if (!ctx || !canvas) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const t = Math.max(0, Math.min(TOTAL_DURATION, currentTime));
+      const sceneIndex = Math.min(4, Math.floor(t / 5));
+      const sceneTime = t % 5;
+      const sceneProg = sceneTime / 5;
+
+      // Update HUD
+      if (timerTxt) {
+        const sec = Math.floor(t);
+        timerTxt.innerText = `0:${sec < 10 ? '0' : ''}${sec} / 0:${TOTAL_DURATION}`;
+      }
+      if (progressBar) {
+        progressBar.style.width = ((t / TOTAL_DURATION) * 100) + '%';
+      }
+      if (sceneNameBadge && sceneInfo[sceneIndex]) {
+        sceneNameBadge.innerText = sceneInfo[sceneIndex].title;
+      }
+
+      // Audio beat triggers (120 BPM = 2 beats per sec)
+      const currentBeat = Math.floor(t * 4);
+      if (currentBeat !== lastAudioBeat && isPlaying) {
+        triggerBeat(currentBeat, t);
+        lastAudioBeat = currentBeat;
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      // -------------------------------------------------------------
+      // SCENE 0: Hook & Dispute (0s - 5s)
+      // -------------------------------------------------------------
+      if (sceneIndex === 0) {
+        drawImageCover(ctx, assets.deposit, w, h, sceneProg);
+
+        // Dark gradient vignette
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(15, 23, 42, 0.7)');
+        grad.addColorStop(0.5, 'rgba(15, 23, 42, 0.85)');
+        grad.addColorStop(1, 'rgba(15, 23, 42, 0.95)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Top Alert Badge
+        const badgeW = isSquare ? 380 : 320;
+        drawRoundRect(ctx, (w - badgeW)/2, isSquare ? 80 : 120, badgeW, 46, 23, 'rgba(239, 68, 68, 0.25)', '#ef4444', 2);
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = 'bold 20px "BPG Nino Mtavruli", sans-serif, system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('🚨 ყურადღება: ბინის გაქირავება', w/2, isSquare ? 110 : 150);
+
+        // Main Punchy Headline
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 ' + (isSquare ? '46px' : '40px') + ' "BPG Nino Mtavruli", sans-serif, system-ui';
+        ctx.fillText('დეპოზიტის დაბრუნებაზე', w/2, isSquare ? 220 : 280);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('გედავებიან? ⚠️', w/2, isSquare ? 280 : 340);
+
+        // Subtitle Card
+        const cardW = isSquare ? 820 : 600;
+        const cardY = isSquare ? 360 : 440;
+        drawRoundRect(ctx, (w - cardW)/2, cardY, cardW, isSquare ? 240 : 280, 24, 'rgba(30, 41, 59, 0.85)', 'rgba(255,255,255,0.15)', 2);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 22px system-ui, sans-serif';
+        ctx.fillText('ან მდგმურმა ბინა დააზიანა და ვერაფერს ამტკიცებ?', w/2, cardY + 50);
+
+        // Warnings inside card
+        ctx.textAlign = 'left';
+        const itemX = (w - cardW)/2 + 40;
+        ctx.fillStyle = '#f87171';
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        ctx.fillText('❌  ზეპირი შეთანხმება = დაუცველი ქონება', itemX, cardY + 110);
+        ctx.fillText('⚠️  გუგლის ძველი შაბლონი სასამართლოში არ გიშველის', itemX, cardY + 160);
+
+        // Footer Callout
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 18px system-ui, sans-serif';
+        ctx.fillText('დაიცავი შენი უფლებები კანონით ⬇️', w/2, isSquare ? 720 : 880);
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 1: Solution & Brand Reveal (5s - 10s)
+      // -------------------------------------------------------------
+      else if (sceneIndex === 1) {
+        // Deep Navy Gradient Background
+        const grad = ctx.createRadialGradient(w/2, h/2, 50, w/2, h/2, w);
+        grad.addColorStop(0, '#1e293b');
+        grad.addColorStop(0.6, '#0f172a');
+        grad.addColorStop(1, '#020617');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Top Category Badge
+        const badgeW = isSquare ? 360 : 300;
+        drawRoundRect(ctx, (w - badgeW)/2, isSquare ? 80 : 120, badgeW, 44, 22, 'rgba(37, 99, 235, 0.25)', '#38bdf8', 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 19px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('⚖️ ოფიციალური გამოსავალი', w/2, isSquare ? 108 : 148);
+
+        // Big Glowing Brand
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 ' + (isSquare ? '56px' : '48px') + ' system-ui, sans-serif';
+        ctx.shadowColor = '#2563eb';
+        ctx.shadowBlur = 30;
+        ctx.fillText('🛡️ KONTRAKTI.GE', w/2, isSquare ? 230 : 280);
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 22px system-ui, sans-serif';
+        ctx.fillText('პირველი ქართული LegalTech პლატფორმა', w/2, isSquare ? 290 : 345);
+
+        // Main Feature Box
+        const cardW = isSquare ? 820 : 600;
+        const cardY = isSquare ? 360 : 420;
+        drawRoundRect(ctx, (w - cardW)/2, cardY, cardW, isSquare ? 340 : 400, 24, 'rgba(30, 41, 59, 0.85)', 'rgba(56, 189, 248, 0.3)', 2);
+
+        ctx.textAlign = 'left';
+        const startX = (w - cardW)/2 + 40;
+        const items = [
+          { icon: '⏱️', title: 'ხელშეკრულება მზადდება 3 წუთში' },
+          { icon: '🏛️', title: '100% საქართველოს სამოქალაქო კოდექსი' },
+          { icon: '🇬🇪', title: 'ორენოვანი: ქართული და ინგლისური' },
+          { icon: '🔒', title: 'სრული კონფიდენციალურობა (Offline-First)' }
+        ];
+
+        items.forEach((item, idx) => {
+          const itemY = cardY + 60 + idx * 75;
+          drawRoundRect(ctx, startX, itemY - 30, cardW - 80, 56, 14, 'rgba(255,255,255,0.05)', null, 0);
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 24px system-ui, sans-serif';
+          ctx.fillText(item.icon, startX + 16, itemY + 6);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 20px system-ui, sans-serif';
+          ctx.fillText(item.title, startX + 60, itemY + 6);
+        });
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 2: Meters & 3 Annexes (10s - 15s)
+      // -------------------------------------------------------------
+      else if (sceneIndex === 2) {
+        drawImageCover(ctx, assets.meters, w, h, sceneProg);
+
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(15, 23, 42, 0.7)');
+        grad.addColorStop(0.5, 'rgba(15, 23, 42, 0.88)');
+        grad.addColorStop(1, 'rgba(15, 23, 42, 0.95)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Badge
+        const badgeW = isSquare ? 380 : 320;
+        drawRoundRect(ctx, (w - badgeW)/2, isSquare ? 80 : 120, badgeW, 44, 22, 'rgba(16, 185, 129, 0.25)', '#10b981', 2);
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 19px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('📸 3 სავალდებულო დანართი', w/2, isSquare ? 108 : 148);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 ' + (isSquare ? '44px' : '38px') + ' system-ui, sans-serif';
+        ctx.fillText('აღარანაირი გაურკვეველი', w/2, isSquare ? 210 : 270);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('კომუნალურები!', w/2, isSquare ? 265 : 325);
+
+        // Checklist Card
+        const cardW = isSquare ? 820 : 600;
+        const cardY = isSquare ? 340 : 410;
+        drawRoundRect(ctx, (w - cardW)/2, cardY, cardW, isSquare ? 330 : 380, 24, 'rgba(15, 23, 42, 0.9)', 'rgba(255,255,255,0.15)', 2);
+
+        ctx.textAlign = 'left';
+        const startX = (w - cardW)/2 + 35;
+        const listItems = [
+          { tag: '✔️ დანართი 1:', desc: 'მიღება-ჩაბარების ოფიციალური აქტი' },
+          { tag: '✔️ დანართი 2:', desc: 'დენის, გაზის, წყლის მრიცხველის ფიქსაცია' },
+          { tag: '✔️ დანართი 3:', desc: 'ავეჯის ნუსხა და მცხოვრებ პირთა სია' }
+        ];
+
+        listItems.forEach((li, idx) => {
+          const ly = cardY + 60 + idx * 80;
+          ctx.fillStyle = '#10b981';
+          ctx.font = 'bold 20px system-ui, sans-serif';
+          ctx.fillText(li.tag, startX, ly);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '600 19px system-ui, sans-serif';
+          ctx.fillText(li.desc, startX, ly + 28);
+        });
+
+        // Peace of Mind
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'italic 18px system-ui, sans-serif';
+        ctx.fillText('„ზუსტი ფოტოფიქსაცია აზღვევს ორივე მხარეს!“', w/2, cardY + (isSquare ? 290 : 330));
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 3: Touch Signature (15s - 20s)
+      // -------------------------------------------------------------
+      else if (sceneIndex === 3) {
+        drawImageCover(ctx, assets.signature, w, h, sceneProg);
+
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(15, 23, 42, 0.65)');
+        grad.addColorStop(0.5, 'rgba(15, 23, 42, 0.85)');
+        grad.addColorStop(1, 'rgba(15, 23, 42, 0.95)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Badge
+        const badgeW = isSquare ? 360 : 300;
+        drawRoundRect(ctx, (w - badgeW)/2, isSquare ? 80 : 120, badgeW, 44, 22, 'rgba(56, 189, 248, 0.25)', '#38bdf8', 2);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = 'bold 19px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✍️ ციფრული ხელმოწერა', w/2, isSquare ? 108 : 148);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 ' + (isSquare ? '44px' : '38px') + ' system-ui, sans-serif';
+        ctx.fillText('მოაწერეთ ხელი ეკრანზე!', w/2, isSquare ? 210 : 270);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 20px system-ui, sans-serif';
+        ctx.fillText('არავითარი პრინტერი, სკანერი და საბუთებზე სირბილი ❌', w/2, isSquare ? 260 : 320);
+
+        // Animated Signature Pad on Canvas
+        const padW = isSquare ? 700 : 540;
+        const padH = isSquare ? 260 : 280;
+        const padY = isSquare ? 340 : 420;
+        drawRoundRect(ctx, (w - padW)/2, padY, padW, padH, 20, '#0b1329', '#38bdf8', 2);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 16px system-ui, sans-serif';
+        ctx.fillText('გამქირავებლის ხელმოწერა (სენსორული):', w/2, padY + 40);
+
+        // Animate Signature Stroke
+        const sigProgress = Math.min(1, Math.max(0, (sceneTime - 1.2) / 2.5));
+        const sigStartX = (w - padW)/2 + 80;
+        const sigEndX = (w + padW)/2 - 80;
+        const currentSigX = sigStartX + (sigEndX - sigStartX) * sigProgress;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect((w - padW)/2, padY, padW * sigProgress, padH);
+        ctx.clip();
+
+        // Signature curve
+        ctx.beginPath();
+        ctx.moveTo(sigStartX, padY + 160);
+        ctx.bezierCurveTo(sigStartX + 80, padY + 70, sigStartX + 140, padY + 220, sigStartX + 220, padY + 130);
+        ctx.bezierCurveTo(sigStartX + 280, padY + 60, sigStartX + 340, padY + 200, sigEndX, padY + 140);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+
+        // Stylus / Pen Tip Glow point
+        if (sigProgress > 0 && sigProgress < 1) {
+          ctx.beginPath();
+          ctx.arc(currentSigX, padY + 140, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#60a5fa';
+          ctx.fill();
+        }
+
+        // Stamp badge
+        if (sigProgress >= 0.95) {
+          drawRoundRect(ctx, (w - 260)/2, padY + padH - 60, 260, 38, 19, 'rgba(16, 185, 129, 0.2)', '#10b981', 2);
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 16px system-ui, sans-serif';
+          ctx.fillText('✅ იურიდიულად დამოწმებული', w/2, padY + padH - 35);
+        }
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 4: CTA & Final Call (20s - 25s)
+      // -------------------------------------------------------------
+      else if (sceneIndex === 4) {
+        // Vibrant Royal Blue Gradient
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#0b1120');
+        grad.addColorStop(0.4, '#1e3a8a');
+        grad.addColorStop(1, '#2563eb');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Top Badge
+        const badgeW = isSquare ? 420 : 340;
+        drawRoundRect(ctx, (w - badgeW)/2, isSquare ? 80 : 130, badgeW, 46, 23, 'rgba(255, 255, 255, 0.2)', '#ffffff', 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🚀 დაიცავი შენი ქონება დღესვე!', w/2, isSquare ? 110 : 160);
+
+        // Brand
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 ' + (isSquare ? '58px' : '50px') + ' system-ui, sans-serif';
+        ctx.shadowColor = '#60a5fa';
+        ctx.shadowBlur = 25;
+        ctx.fillText('🛡️ KONTRAKTI.GE', w/2, isSquare ? 230 : 290);
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = 'bold 24px system-ui, sans-serif';
+        ctx.fillText('შექმენი შენი პირველი ხელშეკრულება!', w/2, isSquare ? 300 : 370);
+
+        // Big Pulsing CTA Button
+        const pulse = 1 + Math.sin(sceneTime * 6) * 0.03;
+        const btnW = (isSquare ? 640 : 500) * pulse;
+        const btnH = 80 * pulse;
+        const btnY = isSquare ? 440 : 540;
+        drawRoundRect(ctx, (w - btnW)/2, btnY, btnW, btnH, 40, '#ffffff', '#38bdf8', 3);
+
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = '900 ' + (isSquare ? '30px' : '26px') + ' system-ui, sans-serif';
+        ctx.fillText('👉 სცადე უფასოდ ახლავე ↗', w/2, btnY + btnH/2 + 9);
+
+        // Value Pills
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 20px system-ui, sans-serif';
+        ctx.fillText('📄 ოფიციალური A4 PDF  •  ⚡ 3 წუთში  •  💳 0 ლარი', w/2, isSquare ? 620 : 720);
+      }
+    }
+
+    // Live Animation Loop
+    function animationStep(timestamp) {
+      if (!lastTime) lastTime = timestamp;
+      const dt = (timestamp - lastTime) / 1000;
+      lastTime = timestamp;
+
+      if (isPlaying) {
+        currentTime += dt;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = TOTAL_DURATION;
+          isPlaying = false;
+          if (playBtnIcon) playBtnIcon.innerText = '▶️';
+          if (playBtnText) playBtnText.innerText = 'ხელახლა';
+        }
+        renderVideoFrame();
+      }
+
+      if (isPlaying || isExporting) {
+        animFrameId = requestAnimationFrame(animationStep);
+      }
+    }
+
+    // Player Controls
+    if (btnPlay) {
+      btnPlay.addEventListener('click', () => {
+        initAudio();
+        if (isPlaying) {
+          isPlaying = false;
+          playBtnIcon.innerText = '▶️';
+          playBtnText.innerText = 'გაშვება';
+        } else {
+          if (currentTime >= TOTAL_DURATION) currentTime = 0;
+          isPlaying = true;
+          lastTime = performance.now();
+          playBtnIcon.innerText = '⏸️';
+          playBtnText.innerText = 'პაუზა';
+          animFrameId = requestAnimationFrame(animationStep);
+        }
+      });
+    }
+
+    if (btnRestart) {
+      btnRestart.addEventListener('click', () => {
+        currentTime = 0;
+        lastAudioBeat = -1;
+        renderVideoFrame();
+      });
+    }
+
+    if (progressTrack) {
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        currentTime = clickRatio * TOTAL_DURATION;
+        lastAudioBeat = Math.floor(currentTime * 4);
+        renderVideoFrame();
+      });
+    }
+
+    // =========================================================================
+    // VIDEO EXPORT (MediaRecorder WebM / MP4)
+    // =========================================================================
+    if (btnExport) {
+      btnExport.addEventListener('click', async () => {
+        if (isExporting) return;
+        initAudio();
+
+        isExporting = true;
+        isPlaying = false;
+        btnExport.disabled = true;
+        if (exportWrap) exportWrap.style.display = 'flex';
+        currentTime = 0;
+        lastAudioBeat = -1;
+
+        // Check supported codecs
+        const candidates = [
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm',
+          'video/mp4'
+        ];
+        let chosenMime = 'video/webm';
+        for (const c of candidates) {
+          if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c)) {
+            chosenMime = c;
+            break;
+          }
+        }
+
+        // Capture stream from canvas
+        const canvasStream = canvas.captureStream(30);
+        let finalStream = canvasStream;
+        if (audioDest && audioEnabled && audioDest.stream && audioDest.stream.getAudioTracks().length > 0) {
+          finalStream = new MediaStream([
+            ...canvasStream.getVideoTracks(),
+            ...audioDest.stream.getAudioTracks()
+          ]);
+        }
+
+        const chunks = [];
+        let recorder = null;
+        try {
+          recorder = new MediaRecorder(finalStream, {
+            mimeType: chosenMime,
+            videoBitsPerSecond: 4500000 // High quality 4.5 Mbps
+          });
+        } catch (err) {
+          recorder = new MediaRecorder(finalStream);
+        }
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: chosenMime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+          a.href = url;
+          a.download = `kontrakti_ge_video_ad_${isSquare ? 'feed_1x1' : 'reels_9x16'}.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          // Reset UI
+          isExporting = false;
+          btnExport.disabled = false;
+          if (exportStatus) exportStatus.innerText = '✅ ვიდეო მზადაა და ჩამოიტვირთა!';
+          if (exportPercent) exportPercent.innerText = '100%';
+          setTimeout(() => {
+            if (exportWrap) exportWrap.style.display = 'none';
+          }, 4000);
+        };
+
+        recorder.start();
+
+        // Render at exact 30 FPS for export
+        const fps = 30;
+        const frameInterval = 1 / fps;
+        const totalFrames = TOTAL_DURATION * fps;
+        let frameCount = 0;
+
+        function recordStep() {
+          if (frameCount >= totalFrames) {
+            recorder.stop();
+            return;
+          }
+          currentTime = frameCount * frameInterval;
+          renderVideoFrame();
+
+          const pct = Math.floor((frameCount / totalFrames) * 100);
+          if (exportFill) exportFill.style.width = pct + '%';
+          if (exportPercent) exportPercent.innerText = pct + '%';
+          if (exportStatus) exportStatus.innerText = `მიმდინარეობს ვიდეოს რენდერინგი და ჩაწერა... (${Math.floor(currentTime)}წმ / ${TOTAL_DURATION}წმ)`;
+
+          frameCount++;
+          // High-speed render loop
+          setTimeout(recordStep, 1000 / fps);
+        }
+
+        recordStep();
+      });
+    }
+
+    // Initial render
+    setFormat(false);
+
+    // Nav tabs smooth scroll & active state
+    const tabs = document.querySelectorAll('.marketing-tab-btn');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

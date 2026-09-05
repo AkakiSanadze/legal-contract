@@ -1,8 +1,9 @@
-const CACHE_NAME = "legal-contract-cache-v20";
+const CACHE_NAME = "legal-contract-cache-v23";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./about.html",
+  "./marketing.html",
   "./css/main.css",
   "./css/preview.css",
   "./css/responsive.css",

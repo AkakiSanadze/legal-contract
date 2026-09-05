@@ -39,3 +39,7 @@ scratch/
 .agents/
 .vercel
 .env*
+extract.mjs
+parse_contracts.*
+temp_templates.*
+contracts_ka.txt

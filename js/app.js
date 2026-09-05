@@ -217,6 +217,11 @@ class App {
     if (tabPrevBtn) tabPrevBtn.addEventListener('click', activatePreviewTab);
     if (floatingFab) floatingFab.addEventListener('click', activatePreviewTab);
 
+    // Initial Mobile View: Default to Document/Draft preview
+    if (window.innerWidth <= 768) {
+      activatePreviewTab();
+    }
+
     // Mobile Preview Bottom Dock Actions
     const dockPdfBtn = document.getElementById('mobile-dock-pdf');
     if (dockPdfBtn) {
