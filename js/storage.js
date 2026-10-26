@@ -542,21 +542,104 @@ export const DEFAULT_VEHICLE_DATA = {
     photos: []
   },
   equipment_list: [
-    { name: 'რეგისტრაციის მოწმობის დედანი (ტექპასპორტი)', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ორიგინალი' },
-    { name: 'სერვისის წიგნაკი / ისტორია', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ოფიციალური დილერის ბეჭდებით' },
-    { name: 'ძირითადი გასაღები / Smart Key პულტი', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ახალი ელემენტით' },
-    { name: 'სათადარიგო გასაღები / პულტი', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ქარხნული' },
-    { name: 'სათადარიგო ბორბალი (დოკატკა / სრული)', quantity: '1', status: 'არის', condition: 'იდეალური', note: 'ახალი' },
-    { name: 'ამწე (დომკრატი) და ბალონის გასაღები', quantity: '1 კომპლ.', status: 'არის', condition: 'იდეალური', note: 'ჩანთაში' },
-    { name: 'ავარიული სამკუთხედი და ამრეკლი ჟილეტი', quantity: '1 კომპლ.', status: 'არის', condition: 'იდეალური', note: 'სტანდარტული' },
-    { name: 'ცეცხლმაქრი და სამედიცინო აფთიაქი', quantity: '1 კომპლ.', status: 'არის', condition: 'იდეალური', note: 'ვადა 2027 წლამდე' },
-    { name: 'ორიგინალი იატაკის ხალიჩები', quantity: '4 ცალი', status: 'არის', condition: 'იდეალური', note: 'რეზინის (All-Weather)' }
+    { item: 'რეგისტრაციის მოწმობის დედანი (ტექპასპორტი)', name: 'რეგისტრაციის მოწმობის დედანი (ტექპასპორტი)', quantity: '1', status: 'არის', condition: 'good', note: 'ორიგინალი' },
+    { item: 'სერვისის წიგნაკი / ისტორია', name: 'სერვისის წიგნაკი / ისტორია', quantity: '1', status: 'არის', condition: 'good', note: 'ოფიციალური დილერის ბეჭდებით' },
+    { item: 'ძირითადი გასაღები / Smart Key პულტი', name: 'ძირითადი გასაღები / Smart Key პულტი', quantity: '1', status: 'არის', condition: 'good', note: 'ახალი ელემენტით' },
+    { item: 'სათადარიგო გასაღები / პულტი', name: 'სათადარიგო გასაღები / პულტი', quantity: '1', status: 'არის', condition: 'good', note: 'ქარხნული' },
+    { item: 'სათადარიგო ბორბალი (დოკატკა / სრული)', name: 'სათადარიგო ბორბალი (დოკატკა / სრული)', quantity: '1', status: 'არის', condition: 'good', note: 'ახალი' },
+    { item: 'ამწე (დომკრატი) და ბალონის გასაღები', name: 'ამწე (დომკრატი) და ბალონის გასაღები', quantity: '1 კომპლ.', status: 'არის', condition: 'good', note: 'ჩანთაში' },
+    { item: 'ავარიული სამკუთხედი და ამრეკლი ჟილეტი', name: 'ავარიული სამკუთხედი და ამრეკლი ჟილეტი', quantity: '1 კომპლ.', status: 'არის', condition: 'good', note: 'სტანდარტული' },
+    { item: 'ცეცხლმაქრი და სამედიცინო აფთიაქი', name: 'ცეცხლმაქრი და სამედიცინო აფთიაქი', quantity: '1 კომპლ.', status: 'არის', condition: 'good', note: 'ვადა 2027 წლამდე' },
+    { item: 'ორიგინალი იატაკის ხალიჩები', name: 'ორიგინალი იატაკის ხალიჩები', quantity: '4 ცალი', status: 'არის', condition: 'good', note: 'რეზინის (All-Weather)' }
   ],
   installments: [
-    { num: 1, date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], amount: '20000', remainder: '48000', note: '1-ლი შენატანი' },
-    { num: 2, date: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], amount: '20000', remainder: '28000', note: 'მე-2 შენატანი' },
-    { num: 3, date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], amount: '28000', remainder: '0', note: 'საბოლოო შენატანი (საკუთრების გადასვლა)' }
+    { num: '1', date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '20000', principal: '20000', interest: '0', remaining: '48000', note: '1-ლი შენატანი' },
+    { num: '2', date: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '20000', principal: '20000', interest: '0', remaining: '28000', note: 'მე-2 შენატანი' },
+    { num: '3', date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '28000', principal: '28000', interest: '0', remaining: '0', note: 'საბოლოო შენატანი (საკუთრების გადასვლა)' }
   ]
+};
+
+export const DEFAULT_REAL_ESTATE_DATA = {
+  property_type: 'საცხოვრებელი ბინა',
+  cadastral_code: '',
+  address: '',
+  city: 'თბილისი',
+  total_area: '',
+  living_area: '',
+  balcony_area: '',
+  land_area: '',
+  land_category: 'არასასოფლო-სამეურნეო',
+  building_no: '',
+  entrance: '',
+  floor: '',
+  total_floors: '',
+  unit_no: '',
+  rooms: '',
+  bedrooms: '',
+  condition_status: 'გარემონტებული (საცხოვრებლად ვარგისი)',
+  parking_included: false,
+  parking_cadastral: '',
+  parking_spot_no: '',
+  storage_included: false,
+  storage_cadastral: '',
+  storage_area: '',
+  ownership_basis: 'საჯარო რეესტრის ეროვნული სააგენტოს ამონაწერი უძრავ ნივთებზე უფლებათა რეესტრიდან',
+  extract_date: '',
+  extract_number: '',
+  has_co_sellers: false,
+  co_sellers_info: '',
+  multiple_buyers: false,
+  co_buyers_info: '',
+  buyer_share_type: 'თანაბარი წილობრივი საკუთრება (1/2 - 1/2)',
+  spousal_consent_status: 'გამყიდველი ადასტურებს, რომ ქონება არ წარმოადგენს მეუღლეთა თანასაკუთრებას ან მოპოვებულია მეუღლის წერილობითი/ნოტარიული თანხმობა',
+  price: '',
+  currency: 'USD',
+  is_foreign_currency: true,
+  price_per_sqm: '',
+  tax_condition: 'საშემოსავლო/მოგების გადასახადის ჩათვლით (ასეთის არსებობისას)',
+  payment_method: 'უნაღდო ანგარიშსწორებით გამყიდველის საბანკო ანგარიშზე ჩარიცხვით',
+  payment_plan: 'full',
+  advance_type: 'ბე (სსკ 421–423 მუხლები)',
+  advance_amount: '',
+  remainder_amount: '',
+  remainder_date: '',
+  mortgage_bank_name: 'სს „საქართველოს ბანკი“',
+  mortgage_own_funds: '',
+  mortgage_loan_amount: '',
+  mortgage_disbursement_days: '5',
+  installment_down_payment: '',
+  installment_grace_days: '10',
+  installment_security_type: 'საკუთრების უფლების დათქმა (სსკ 188-ე მუხლი) / გამყიდველის სასარგებლოდ რეგისტრირებული იპოთეკა',
+  has_existing_mortgage: false,
+  existing_mortgage_bank: '',
+  existing_mortgage_payoff_amount: '',
+  existing_mortgage_release_days: '5',
+  encumbrances_note: 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობის, იჯარის, ქირავნობის, უზუფრუქტის, აღნაგობისა და მესამე პირთა ნებისმიერი უფლებისაგან',
+  arrears_guarantee_date: '',
+  occupied_by_tenants: false,
+  tenant_vacate_terms: '',
+  possession_transfer_date: '',
+  vacate_deadline_days: '3',
+  vacate_penalty_per_day: '100',
+  keys_main_count: '2',
+  keys_entrance_count: '2',
+  keys_parking_count: '0',
+  registration_place: 'იუსტიციის სახლი / საჯარო რეესტრის ეროვნული სააგენტო (ან ავტორიზებული ბანკი)',
+  registration_days: '3',
+  registration_fee_payer: 'მყიდველი',
+  registration_service_tier: 'ჩვეულებრივი წესით (4 სამუშაო დღე)',
+  is_under_construction: false,
+  developer_company: '',
+  construction_completion_date: '',
+  commissioning_deadline: '',
+  meter_electricity_sub: '',
+  meter_electricity_reading: '',
+  meter_gas_sub: '',
+  meter_gas_reading: '',
+  meter_water_sub: '',
+  meter_water_reading: '',
+  hoa_debt_status: 'სრულად დაფარულია (დავალიანება 0 ლარი)',
+  handover_defects_note: 'უძრავი ქონება და კომუნიკაციები გამართულ მდგომარეობაშია, ხილული დაზიანებები არ აღინიშნება'
 };
 
 export const DEFAULT_FORM_DATA = DEFAULT_RESIDENTIAL_DATA;
@@ -904,7 +987,8 @@ export const EMPTY_FORM_DATA = {
     photo_fix: ''
   },
   equipment_list: [],
-  installments: []
+  installments: [],
+  real_estate: JSON.parse(JSON.stringify(DEFAULT_REAL_ESTATE_DATA))
 };
 
 export function getEmptyFormData(metaOverrides = {}) {
@@ -1036,7 +1120,7 @@ export class StorageManager {
     if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
       sanitized.meta = JSON.parse(JSON.stringify(EMPTY_FORM_DATA.meta));
     }
-    sanitized.meta.docType = ['residential_lease', 'commercial_lease', 'vehicle_sale', 'employment_contract'].includes(sanitized.meta.docType) ? sanitized.meta.docType : 'residential_lease';
+    sanitized.meta.docType = ['residential_lease', 'commercial_lease', 'vehicle_sale', 'employment_contract', 'real_estate_sale'].includes(sanitized.meta.docType) ? sanitized.meta.docType : 'residential_lease';
     sanitized.meta.contract_number = typeof sanitized.meta.contract_number === 'string' ? sanitized.meta.contract_number : '№ 01/2026';
     sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
     sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
@@ -1136,6 +1220,13 @@ export class DraftsManager {
             docType: 'employment_contract',
             updatedAt: new Date().toISOString(),
             data: JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA))
+          },
+          {
+            id: 'draft_real_estate_default',
+            name: 'ვაკის ბინა (ნასყიდობა)',
+            docType: 'real_estate_sale',
+            updatedAt: new Date().toISOString(),
+            data: PresetsManager.getPreset('real_estate_apartment')
           }
         ];
         localStorage.setItem(DRAFTS_KEY, JSON.stringify(initList));
@@ -1169,6 +1260,8 @@ export class DraftsManager {
       starterData = JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA));
     } else if (docType === 'commercial_lease') {
       starterData = JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA));
+    } else if (docType === 'real_estate_sale') {
+      starterData = PresetsManager.getPreset('real_estate_apartment');
     } else {
       starterData = JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
     }
@@ -1410,6 +1503,282 @@ export class PresetsManager {
       base.vehicle.poa_until = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
       base.annexes.include_annex_3 = true;
       base.annexes.annex3_type = 'poa';
+      return base;
+    } else if (type === 'real_estate_apartment' || type === 'real_estate' || type === 'real_estate_sale') {
+      const base = getEmptyFormData();
+      base.meta.docType = 'real_estate_sale';
+      base.meta.contract_number = '№ RE-01/2026';
+      base.meta.city = 'თბილისი';
+      base.seller = {
+        name: 'გიორგი ბერიძე',
+        legal_form: 'ფიზიკური პირი',
+        id: '01019012345',
+        address: 'ქ. თბილისი, ი. ჭავჭავაძის გამზ. №49, ბინა 12',
+        phone: '+995 599 12 34 56',
+        email: 'g.beridze@example.com',
+        vat_id: '',
+        has_vat: false,
+        rep_title: '',
+        rep_name: '',
+        signature: ''
+      };
+      base.buyer = {
+        name: 'დავით კვარაცხელია',
+        legal_form: 'ფიზიკური პირი',
+        id: '01024098765',
+        address: 'ქ. თბილისი, ალ. ყაზბეგის გამზ. №14',
+        phone: '+995 599 98 76 54',
+        email: 'd.kvara@example.com',
+        vat_id: '',
+        has_vat: false,
+        rep_title: '',
+        rep_name: '',
+        signature: ''
+      };
+      base.rent.bank_name = 'სს „თიბისი ბანკი“';
+      base.rent.iban = 'GE29TB7000000012345678';
+      base.rent.beneficiary = 'გიორგი ბერიძე';
+      base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        property_type: 'საცხოვრებელი ბინა',
+        cadastral_code: '01.14.04.015.002.01.501',
+        address: 'ქ. თბილისი, ვაკე, ი. ჭავჭავაძის გამზ. №49, კორპ. 2, სართ. 5, ბინა 18',
+        city: 'თბილისი',
+        total_area: '85.4',
+        living_area: '72.0',
+        balcony_area: '13.4',
+        building_no: '2',
+        entrance: '1',
+        floor: '5',
+        total_floors: '12',
+        unit_no: '18',
+        rooms: '3',
+        bedrooms: '2',
+        condition_status: 'ახალი გარემონტებული',
+        parking_included: true,
+        parking_cadastral: '01.14.04.015.002.01.501.P1',
+        parking_spot_no: 'P-12 (მიწისქვეშა სართული -1)',
+        storage_included: false,
+        ownership_basis: 'საჯარო რეესტრის ეროვნული სააგენტოს ამონაწერი (განცხადების რეგისტრაციის №882024123456, თარიღი: 15.01.2024)',
+        extract_date: '15.01.2024',
+        extract_number: '882024123456',
+        price: '145000',
+        currency: 'USD',
+        is_foreign_currency: true,
+        price_per_sqm: '1698',
+        payment_plan: 'advance',
+        advance_type: 'ბე (სსკ 421–423 მუხლები)',
+        advance_amount: '15000',
+        remainder_amount: '130000',
+        remainder_date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        encumbrances_note: 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობისა და მესამე პირთა უფლებებისაგან',
+        possession_transfer_date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        vacate_deadline_days: '3',
+        vacate_penalty_per_day: '100',
+        keys_main_count: '2',
+        keys_entrance_count: '2',
+        keys_parking_count: '1',
+        registration_place: 'თბილისის იუსტიციის სახლი (საჯარო რეესტრის ეროვნული სააგენტო)',
+        registration_days: '3',
+        registration_fee_payer: 'მყიდველი',
+        registration_service_tier: 'ჩვეულებრივი წესით (4 სამუშაო დღე)',
+        meter_electricity_sub: '100455891',
+        meter_electricity_reading: '14520',
+        meter_gas_sub: '20098412',
+        meter_gas_reading: '3840',
+        meter_water_sub: '3007124',
+        meter_water_reading: '492',
+        hoa_debt_status: 'სრულად დაფარულია (დავალიანება 0 ლარი)'
+      });
+      base.annexes = { include_annex_1: true, include_annex_2: true, include_annex_3: true };
+      base.inventory = [
+        { description: 'ჩაშენებული სამზარეულოს ავეჯი და ზედაპირი (MDF)', quantity: '1 კომპლ.', condition: 'good', note: 'იტალიური მექანიზმებით' },
+        { description: 'ჩაშენებული ელექტრო ღუმელი და გამწოვი (Bosch)', quantity: '2 ცალი', condition: 'good', note: 'მუშა მდგომარეობაში' },
+        { description: 'მაცივარი (Samsung No Frost)', quantity: '1', condition: 'good', note: 'გარანტიით' },
+        { description: 'ცენტრალური გათბობის ქვაბი და რადიატორები (Baxi)', quantity: '1 კომპლ.', condition: 'good', note: '24 კვტ' },
+        { description: 'კონდიციონერი (Inverter Midea 18BTU)', quantity: '2 ცალი', condition: 'good', note: 'საძინებელსა და მისაღებში' }
+      ];
+      return base;
+    } else if (type === 'real_estate_mortgage') {
+      const base = getEmptyFormData();
+      base.meta.docType = 'real_estate_sale';
+      base.meta.contract_number = '№ RE-02/2026';
+      base.meta.city = 'თბილისი';
+      base.seller = {
+        name: 'ნინო ლომიძე',
+        legal_form: 'ფიზიკური პირი',
+        id: '01008023456',
+        address: 'ქ. თბილისი, საბურთალო, მიცკევიჩის ქ. №22, ბინა 35',
+        phone: '+995 577 33 44 55',
+        email: 'nino.lomidze@example.com',
+        signature: ''
+      };
+      base.buyer = {
+        name: 'ლევან მაისურაძე',
+        legal_form: 'ფიზიკური პირი',
+        id: '01017056789',
+        address: 'ქ. თბილისი, ვარკეთილი 3, მე-2 მ/რ, კორპ. 15',
+        phone: '+995 599 77 88 99',
+        email: 'levan.m@example.com',
+        signature: ''
+      };
+      base.rent.bank_name = 'სს „საქართველოს ბანკი“';
+      base.rent.iban = 'GE00BG0000000987654321';
+      base.rent.beneficiary = 'ნინო ლომიძე';
+      base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        property_type: 'საცხოვრებელი ბინა',
+        cadastral_code: '01.10.12.008.014.01.035',
+        address: 'ქ. თბილისი, საბურთალო, მიცკევიჩის ქ. №22, სართ. 7, ბინა 35',
+        city: 'თბილისი',
+        total_area: '110.0',
+        living_area: '95.0',
+        balcony_area: '15.0',
+        floor: '7',
+        total_floors: '10',
+        unit_no: '35',
+        rooms: '4',
+        bedrooms: '3',
+        condition_status: 'გარემონტებული (საცხოვრებლად ვარგისი)',
+        price: '180000',
+        currency: 'USD',
+        is_foreign_currency: true,
+        price_per_sqm: '1636',
+        payment_plan: 'mortgage',
+        mortgage_bank_name: 'სს „საქართველოს ბანკი“',
+        mortgage_own_funds: '36000',
+        mortgage_loan_amount: '144000',
+        mortgage_disbursement_days: '5',
+        has_existing_mortgage: true,
+        existing_mortgage_bank: 'სს „თიბისი ბანკი“',
+        existing_mortgage_payoff_amount: '28000 USD',
+        existing_mortgage_release_days: '5',
+        encumbrances_note: 'უძრავი ქონება დატვირთულია იპოთეკით სს „თიბისი ბანკის“ სასარგებლოდ, რომელიც სრულად დაიფარება და მოიხსნება ნასყიდობის ფასის პირველი ნაწილით',
+        registration_place: 'იუსტიციის სახლი / სს „საქართველოს ბანკის“ ავტორიზებული ფილიალი',
+        registration_days: '3',
+        registration_fee_payer: 'მყიდველი',
+        keys_main_count: '2',
+        keys_entrance_count: '2'
+      });
+      base.annexes = { include_annex_1: true, include_annex_2: false, include_annex_3: true };
+      return base;
+    } else if (type === 'real_estate_land') {
+      const base = getEmptyFormData();
+      base.meta.docType = 'real_estate_sale';
+      base.meta.contract_number = '№ RE-03/2026';
+      base.meta.city = 'მცხეთა';
+      base.seller = {
+        name: 'ზურაბ ჩხეიძე',
+        legal_form: 'ფიზიკური პირი',
+        id: '31001011223',
+        address: 'მცხეთის მუნიციპალიტეტი, სოფ. წოდორეთი',
+        phone: '+995 599 50 60 70',
+        email: 'zurab.chkheidze@example.com',
+        signature: ''
+      };
+      base.buyer = {
+        name: 'თეონა ჯაფარიძე',
+        legal_form: 'ფიზიკური პირი',
+        id: '01027044556',
+        address: 'ქ. თბილისი, ბახტრიონის ქ. №10, ბინა 44',
+        phone: '+995 595 22 33 44',
+        email: 'teona.japaridze@example.com',
+        signature: ''
+      };
+      base.rent.bank_name = 'სს „საქართველოს ბანკი“';
+      base.rent.iban = 'GE55BG0000000334455667';
+      base.rent.beneficiary = 'ზურაბ ჩხეიძე';
+      base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        property_type: 'კერძო სახლი ეზოთი',
+        cadastral_code: '72.16.14.890',
+        address: 'მცხეთის მუნიციპალიტეტი, სოფ. წოდორეთი, მუხრანის ქ. №12',
+        city: 'მცხეთა',
+        total_area: '240.0',
+        land_area: '1200.0',
+        land_category: 'არასასოფლო-სამეურნეო',
+        rooms: '6',
+        bedrooms: '4',
+        condition_status: 'გარემონტებული (საცხოვრებლად ვარგისი)',
+        price: '260000',
+        currency: 'USD',
+        is_foreign_currency: true,
+        price_per_sqm: '1083',
+        payment_plan: 'full',
+        encumbrances_note: 'მიწის ნაკვეთი და საცხოვრებელი სახლი თავისუფალია ყოველგვარი ყადაღის, იპოთეკისა და სერვიტუტისგან; საკადასტრო საზღვრები ზუსტად არის დაცული',
+        keys_main_count: '3',
+        keys_entrance_count: '2',
+        registration_place: 'მცხეთის იუსტიციის სახლი',
+        registration_days: '2',
+        registration_fee_payer: 'მხარეები თანაბრად (50%/50%)'
+      });
+      base.annexes = { include_annex_1: true, include_annex_2: false, include_annex_3: false };
+      return base;
+    } else if (type === 'real_estate_commercial') {
+      const base = getEmptyFormData();
+      base.meta.docType = 'real_estate_sale';
+      base.meta.contract_number = '№ RE-04/2026';
+      base.meta.city = 'ბათუმი';
+      base.seller = {
+        name: 'შპს „ბათუმი დეველოპმენტ გრუპი“',
+        legal_form: 'იურიდიული პირი (შპს)',
+        id: '445566778',
+        address: 'ქ. ბათუმი, რუსთაველის ქ. №40',
+        phone: '+995 422 27 00 11',
+        email: 'sales@batumigroup.ge',
+        vat_id: '445566778',
+        has_vat: true,
+        rep_title: 'დირექტორი',
+        rep_name: 'ირაკლი გორგოძე',
+        signature: ''
+      };
+      base.buyer = {
+        name: 'შპს „პრაიმ ინვესტმენტსი“',
+        legal_form: 'იურიდიული პირი (შპს)',
+        id: '405123987',
+        address: 'ქ. თბილისი, ჭავჭავაძის გამზ. №34',
+        phone: '+995 599 00 11 22',
+        email: 'info@primeinvest.ge',
+        vat_id: '405123987',
+        has_vat: true,
+        rep_title: 'დირექტორი',
+        rep_name: 'გიორგი ქავთარაძე',
+        signature: ''
+      };
+      base.rent.bank_name = 'სს „თიბისი ბანკი“';
+      base.rent.iban = 'GE77TB7000000099887766';
+      base.rent.beneficiary = 'შპს „ბათუმი დეველოპმენტ გრუპი“';
+      base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        property_type: 'კომერციული ფართი',
+        cadastral_code: '05.24.08.112.01.502',
+        address: 'ქ. ბათუმი, ხიმშიაშვილის გამზ. №15 (ახალი ბულვარი), სართ. 1',
+        city: 'ბათუმი',
+        total_area: '150.0',
+        floor: '1',
+        total_floors: '28',
+        unit_no: 'C-01',
+        condition_status: 'თეთრი კარკასი',
+        is_under_construction: true,
+        developer_company: 'შპს „ბათუმი დეველოპმენტ გრუპი“',
+        construction_completion_date: '30.12.2026',
+        commissioning_deadline: '31.03.2027',
+        price: '225000',
+        currency: 'USD',
+        is_foreign_currency: true,
+        price_per_sqm: '1500',
+        tax_condition: 'შეიცავს კანონით დადგენილ დღგ-ს',
+        payment_plan: 'installments',
+        installment_down_payment: '75000',
+        installment_grace_days: '10',
+        installment_security_type: 'საკუთრების უფლების დათქმა (სსკ 188-ე მუხლი) და მშენებარე უძრავი ნივთის ნასყიდობის უფლების რეგისტრაცია საჯარო რეესტრში',
+        registration_place: 'ბათუმის იუსტიციის სახლი',
+        registration_days: '3',
+        registration_fee_payer: 'მყიდველი'
+      });
+      base.annexes = { include_annex_1: true, include_annex_2: false, include_annex_3: true };
+      base.installments = [
+        { num: '1', date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '37500', principal: '37500', interest: '0', remaining: '112500', note: 'მე-2 შენატანი (კონსტრუქციის დასრულება)' },
+        { num: '2', date: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '37500', principal: '37500', interest: '0', remaining: '75000', note: 'მე-3 შენატანი (ფასადის დასრულება)' },
+        { num: '3', date: new Date(Date.now() + 270 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '37500', principal: '37500', interest: '0', remaining: '37500', note: 'მე-4 შენატანი (შიდა ქსელების მოწყობა)' },
+        { num: '4', date: new Date(Date.now() + 360 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '37500', principal: '37500', interest: '0', remaining: '0', note: 'საბოლოო შენატანი (ექსპლუატაციაში მიღება)' }
+      ];
       return base;
     } else {
       // standard residential

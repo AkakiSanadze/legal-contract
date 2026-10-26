@@ -3,15 +3,28 @@
  */
 
 export class PDFExporter {
+  static getPartySafe(state) {
+    const docType = state?.meta?.docType || 'residential_lease';
+    let party = 'ხელშეკრულება';
+    if (docType === 'vehicle_sale') {
+      party = state.seller?.name || state.buyer?.name || 'ავტონასყიდობა';
+    } else if (docType === 'commercial_lease') {
+      party = state.commercial?.lessor_legal_form || state.commercial?.lessor_rep_name || state.landlord?.name || 'კომერციული_იჯარა';
+    } else if (docType === 'employment_contract') {
+      party = state.employer?.name || state.employee?.name || 'შრომითი_ხელშეკრულება';
+    } else if (docType === 'real_estate_sale') {
+      party = state.seller?.name || state.buyer?.name || 'უძრავი_ქონების_ნასყიდობა';
+    } else {
+      party = state.landlord?.name || (state.tenants && state.tenants[0]?.name) || 'საცხოვრებელი_ბინა';
+    }
+    return String(party).trim().replace(/[\s/\\?%*:|"<>]+/g, '_');
+  }
+
   static prepareDocumentTitle(state) {
     const originalTitle = document.title;
     try {
-      const isVehicle = state?.meta?.docType === 'vehicle_sale';
-      const party = isVehicle
-        ? (state.seller?.name || state.buyer?.name || 'ავტონასყიდობა')
-        : ((state && state.landlord && state.landlord.name) ? state.landlord.name : 'ხელშეკრულება');
-      const partySafe = party.trim().replace(/\s+/g, '_');
-      const city = (state && state.meta && state.meta.city) ? state.meta.city.trim().replace(/\s+/g, '_') : '';
+      const partySafe = this.getPartySafe(state);
+      const city = (state && state.meta && state.meta.city) ? state.meta.city.trim().replace(/[\s/\\?%*:|"<>]+/g, '_') : '';
       const date = (state && state.meta && state.meta.agreement_date) ? state.meta.agreement_date : new Date().toISOString().split('T')[0];
       
       const newTitle = `ხელშეკრულება_${partySafe}${city ? '_' + city : ''}_${date}`;
@@ -44,11 +57,7 @@ export class PDFExporter {
     if (!container) return;
 
     const date = (state && state.meta && state.meta.agreement_date) ? state.meta.agreement_date : new Date().toISOString().split('T')[0];
-    const isVehicle = state?.meta?.docType === 'vehicle_sale';
-    const party = isVehicle
-      ? (state.seller?.name || state.buyer?.name || 'ავტონასყიდობა')
-      : ((state && state.landlord && state.landlord.name) ? state.landlord.name : 'ხელშეკრულება');
-    const partySafe = party.trim().replace(/\s+/g, '_');
+    const partySafe = this.getPartySafe(state);
 
     const htmlContent = `
       <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
@@ -227,7 +236,7 @@ export class PDFExporter {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ხელშეკრულება_${landlord}_${date}.doc`;
+    a.download = `ხელშეკრულება_${partySafe}_${date}.doc`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

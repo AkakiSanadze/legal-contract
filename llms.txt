@@ -1,0 +1,160 @@
+# LegalTech Georgia — Machine & Agent Interface Specification (llms.txt)
+> Version: 2.0.0-agent-ready
+> Standards: llms.txt, JSON Schema Draft-07, Georgian Civil Code & Labor Code
+> Integration Target: Hermes Agent, Gemini 3.8 Flash, Autonomous Legal Agents & Web Browsers
+
+## 1. Overview
+LegalTech Georgia is a client-side, offline-first smart legal document generation platform built in accordance with the legislation of Georgia. It is architected for seamless operation by both human users and autonomous AI agents (specifically Hermes Agent).
+
+All legal documents are fully verified by Georgian legal practice, cite exact statutory articles of the Civil Code of Georgia (საქართველოს სამოქალაქო კოდექსი) and the Labor Code of Georgia (საქართველოს შრომის კოდექსი), and support 5 languages/modes:
+- `ka`: Georgian (Primary legal governing text)
+- `en`: English
+- `ru`: Russian
+- `ka_en`: Bilingual Georgian & English parallel columns
+- `ka_ru`: Bilingual Georgian & Russian parallel columns
+
+---
+
+## 2. Supported Document Types (`docType`)
+1. `real_estate_sale`: უძრავი ქონების ნასყიდობის ხელშეკრულება (Real Estate Purchase & Sale Agreement)
+   - Governed by: Civil Code of Georgia, Arts. 183 (registration requirement), 312 (presumption of registry accuracy), 421–423 (earnest money / penalty), 477–520 (sale of rights & property), NBG FX regulations.
+   - Structure: 12 Articles + Annex 1 (Handover Act with meters, keys, defects, photos) + Annex 2 (Furniture & appliances inventory) + Annex 3 (Payment schedule & mortgage/earnest money addendum).
+   - Presets: `tbilisi_apartment_bank`, `direct_cash_handover`, `commercial_property_vat`, `land_plot_cadastre`.
+
+2. `residential_lease`: საცხოვრებელი ბინის ქირავნობის ხელშეკრულება (Residential Apartment Lease)
+   - Governed by: Civil Code Arts. 531–575.
+   - Structure: 12 Articles + Annex 1 (Handover Act) + Annex 2 (Inventory) + Annex 3 (Occupants / Guarantors).
+   - Presets: `standard`, `short_term`, `pet_friendly`, `commercial`.
+
+3. `commercial_lease`: კომერციული ფართის იჯარის ხელშეკრულება (Commercial Property Lease)
+   - Governed by: Civil Code Arts. 581–606, Tax Code of Georgia (VAT / CAM / Indexation).
+   - Structure: 15 Articles.
+   - Presets: `office_standard`, `retail_mall`, `warehouse_logistics`, `restaurant_cafe`.
+
+4. `vehicle_sale`: ავტოსატრანსპორტო საშუალების ნასყიდობის ხელშეკრულება (Vehicle Purchase & Sale)
+   - Governed by: Civil Code Arts. 477–520, MIA Service Agency (მომსახურების სააგენტო) registration rules.
+   - Structure: 13 Articles.
+   - Presets: `car_standard_cash`, `car_installment`, `car_dealer_warranty`, `car_as_is`.
+
+5. `employment_contract`: ინდივიდუალური შრომითი ხელშეკრულება (Individual Employment Contract)
+   - Governed by: Labor Code of Georgia (organic law), health & safety regulations.
+   - Structure: 13 Articles.
+   - Presets: `it_developer_remote`, `office_manager_fulltime`, `sales_representative`, `trial_period_standard`.
+
+---
+
+## 3. Global JavaScript SDK (`window.LegalTechAPI`)
+Autonomous agents running in the browser can manipulate any contract synchronously via `window.LegalTechAPI`:
+
+```javascript
+// Check version and readiness
+const version = window.LegalTechAPI.getVersion(); // "2.0.0-agent-ready"
+const docTypes = window.LegalTechAPI.getDocTypes();
+
+// Switch active contract
+window.LegalTechAPI.switchDocType('real_estate_sale');
+
+// Apply pre-configured legal preset
+window.LegalTechAPI.applyPreset('tbilisi_apartment_bank');
+
+// Query and update full contract state
+const state = window.LegalTechAPI.getState();
+window.LegalTechAPI.setState({
+  seller: { fullName: "გიორგი ბერიძე", personalId: "01001011122" },
+  real_estate: { cadastral_code: "01.14.03.022.045", price_amount: 125000, price_currency: "USD" }
+});
+
+// Update specific fields
+window.LegalTechAPI.setField('real_estate.cadastral_code', '01.14.03.022.045');
+const value = window.LegalTechAPI.getField('real_estate.cadastral_code');
+
+// Language selection
+window.LegalTechAPI.setPreviewLanguage('ka_en'); // "ka" | "en" | "ru" | "ka_en" | "ka_ru"
+window.LegalTechAPI.setUILanguage('ka');          // "ka" | "en" | "ru"
+
+// Run legal validation
+const report = window.LegalTechAPI.validate();
+// => { valid: true/false, docType: "real_estate_sale", errorCount: 0, errors: [] }
+
+// Automated export
+window.LegalTechAPI.exportWord(); // Downloads Word .doc with official styling
+window.LegalTechAPI.exportPDF();  // Opens print dialog for A4 vector PDF
+const json = window.LegalTechAPI.exportJSON();
+```
+
+---
+
+## 4. URL Query & Hash Deep-Linking
+Hermes Agent and external systems can pre-fill contracts, set doc types, select language, or trigger instant exports via direct URLs:
+
+### URL Syntax
+`https://domain.tld/?docType={type}&preset={preset}&lang={lang}&uiLang={uiLang}&data={encoded_json}&export={word|pdf}`
+
+### Examples
+- Open Real Estate Purchase in Georgian-English:
+  `https://domain.tld/?docType=real_estate_sale&preset=tbilisi_apartment_bank&lang=ka_en`
+- Pre-fill full contract via Base64 JSON:
+  `https://domain.tld/?docType=real_estate_sale&data=eyJzZWxsZXIiOnsiZnVsbE5hbWUiOiL...?`
+- Pre-fill long payloads via URL hash (bypasses URL length limits):
+  `https://domain.tld/#data={"seller":{"fullName":"დავით%20მაისურაძე"}}`
+- Headless Word Export:
+  `https://domain.tld/?docType=commercial_lease&preset=office_standard&export=word`
+
+---
+
+## 5. PostMessage Bridge Protocol (Iframe / Multi-Agent)
+Hermes Agent can control LegalTech inside an iframe or sandboxed popup:
+
+### Message Format (Agent -> LegalTech)
+```json
+{
+  "action": "legaltech:setField",
+  "requestId": "req-9876",
+  "payload": {
+    "path": "real_estate.cadastral_code",
+    "value": "01.14.03.022.045"
+  }
+}
+```
+
+### Response Format (LegalTech -> Agent)
+```json
+{
+  "responseTo": "legaltech:setField",
+  "requestId": "req-9876",
+  "success": true,
+  "data": { "success": true, "path": "real_estate.cadastral_code", "value": "01.14.03.022.045" },
+  "error": null
+}
+```
+
+Supported Commands:
+- `legaltech:ping`
+- `legaltech:getDocTypes`
+- `legaltech:getCurrentDocType`
+- `legaltech:switchDocType`
+- `legaltech:getPresets`
+- `legaltech:applyPreset`
+- `legaltech:getState`
+- `legaltech:setState`
+- `legaltech:setField`
+- `legaltech:getField`
+- `legaltech:setPreviewLanguage`
+- `legaltech:validate`
+- `legaltech:exportWord`
+- `legaltech:exportPDF`
+- `legaltech:exportJSON`
+- `legaltech:importJSON`
+
+---
+
+## 6. DOM Architecture & Data Binding
+All form fields are bound via declarative `[data-path]` attributes.
+Example: `<input data-path="real_estate.cadastral_code" />`
+Input changes automatically update the reactive state, synchronize duplicate inputs across tabs, and trigger real-time A4 preview re-rendering.
+
+---
+
+## 7. Machine Schema
+The complete JSON Schema describing all five data models is published at:
+`/schema.json`

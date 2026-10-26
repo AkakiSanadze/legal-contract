@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LegalTech Georgia Contract Schema",
+  "description": "JSON Schema defining contract state models for LegalTech Georgia contracts usable by humans and autonomous agents",
+  "type": "object",
+  "properties": {
+    "docType": {
+      "type": "string",
+      "enum": [
+        "residential_lease",
+        "commercial_lease",
+        "vehicle_sale",
+        "employment_contract",
+        "real_estate_sale"
+      ],
+      "description": "Active contract document type"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "city": { "type": "string", "default": "თბილისი" },
+        "agreement_date": { "type": "string", "format": "date" },
+        "preview_language": {
+          "type": "string",
+          "enum": ["ka", "en", "ru", "ka_en", "ka_ru"],
+          "default": "ka"
+        },
+        "theme": { "type": "string", "enum": ["system", "light", "dark"], "default": "system" }
+      }
+    },
+    "seller": {
+      "type": "object",
+      "description": "Seller party details (used in real_estate_sale and vehicle_sale)",
+      "properties": {
+        "fullName": { "type": "string" },
+        "personalId": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "rep_title": { "type": "string" },
+        "rep_name": { "type": "string" },
+        "rep_basis": { "type": "string" }
+      }
+    },
+    "buyer": {
+      "type": "object",
+      "description": "Buyer party details (used in real_estate_sale and vehicle_sale)",
+      "properties": {
+        "fullName": { "type": "string" },
+        "personalId": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "rep_title": { "type": "string" },
+        "rep_name": { "type": "string" },
+        "rep_basis": { "type": "string" }
+      }
+    },
+    "landlord": {
+      "type": "object",
+      "description": "Landlord/Lessor party details (used in residential_lease and commercial_lease)",
+      "properties": {
+        "fullName": { "type": "string" },
+        "personalId": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "tenant": {
+      "type": "object",
+      "description": "Tenant/Lessee party details (used in residential_lease and commercial_lease)",
+      "properties": {
+        "fullName": { "type": "string" },
+        "personalId": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "employer": {
+      "type": "object",
+      "description": "Employer party details (used in employment_contract)",
+      "properties": {
+        "company_name": { "type": "string" },
+        "tax_id": { "type": "string" },
+        "legal_address": { "type": "string" },
+        "rep_name": { "type": "string" },
+        "rep_position": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "employee": {
+      "type": "object",
+      "description": "Employee party details (used in employment_contract)",
+      "properties": {
+        "fullName": { "type": "string" },
+        "personalId": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "real_estate": {
+      "type": "object",
+      "description": "Real Estate purchase and sale specifications",
+      "properties": {
+        "cadastral_code": { "type": "string", "description": "NAPR Cadastral Code (e.g. 01.14.03.022.045)" },
+        "address": { "type": "string" },
+        "property_type": { "type": "string", "enum": ["apartment", "commercial", "house", "land"] },
+        "area": { "type": "string" },
+        "floor": { "type": "string" },
+        "rooms": { "type": "string" },
+        "has_co_sellers": { "type": "boolean" },
+        "co_sellers_details": { "type": "string" },
+        "spousal_consent_required": { "type": "boolean" },
+        "price_amount": { "type": "string" },
+        "price_words": { "type": "string" },
+        "price_currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
+        "is_vat_inclusive": { "type": "boolean" },
+        "payment_method": { "type": "string", "enum": ["full_on_signing", "escrow_bank", "installment_registry", "cash_verified"] },
+        "bank_name": { "type": "string" },
+        "bank_iban": { "type": "string" },
+        "earnest_amount": { "type": "string" },
+        "earnest_deductible": { "type": "boolean" },
+        "has_mortgage": { "type": "boolean" },
+        "mortgage_bank": { "type": "string" },
+        "mortgage_relief_days": { "type": "string" },
+        "registration_days": { "type": "string" },
+        "registration_bearer": { "type": "string", "enum": ["buyer", "seller", "both"] },
+        "handover_days": { "type": "string" },
+        "defect_warranty_months": { "type": "string" },
+        "penalty_rate_daily": { "type": "string" },
+        "include_annex_1": { "type": "boolean" },
+        "include_annex_2": { "type": "boolean" },
+        "include_annex_3": { "type": "boolean" }
+      }
+    },
+    "property": {
+      "type": "object",
+      "description": "Leased property specifications",
+      "properties": {
+        "address": { "type": "string" },
+        "cadastral": { "type": "string" },
+        "area": { "type": "string" },
+        "rooms": { "type": "string" },
+        "floor": { "type": "string" }
+      }
+    },
+    "vehicle": {
+      "type": "object",
+      "description": "Vehicle purchase specifications",
+      "properties": {
+        "vin": { "type": "string" },
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "year": { "type": "string" },
+        "plate_number": { "type": "string" },
+        "color": { "type": "string" },
+        "price_amount": { "type": "string" },
+        "price_currency": { "type": "string" }
+      }
+    },
+    "employment": {
+      "type": "object",
+      "description": "Employment specifications",
+      "properties": {
+        "position": { "type": "string" },
+        "department": { "type": "string" },
+        "workplace": { "type": "string" },
+        "start_date": { "type": "string" },
+        "is_indefinite": { "type": "boolean" },
+        "salary_amount": { "type": "string" },
+        "salary_currency": { "type": "string" },
+        "working_hours": { "type": "string" }
+      }
+    },
+    "signatures": {
+      "type": "object",
+      "description": "Electronic signature pad base64 data URLs",
+      "properties": {
+        "landlord": { "type": "string" },
+        "tenant": { "type": "string" },
+        "seller": { "type": "string" },
+        "buyer": { "type": "string" },
+        "employer": { "type": "string" },
+        "employee": { "type": "string" }
+      }
+    }
+  }
+}

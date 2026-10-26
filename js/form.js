@@ -30,42 +30,52 @@ export class FormController {
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
     const isEmployment = docType === 'employment_contract';
+    const isRealEstate = docType === 'real_estate_sale';
     const isResidential = docType === 'residential_lease';
     const isLease = isResidential || isCommercial;
+    const isLeaseOrRE = isLease || isRealEstate;
 
     // Parties Blocks (Section 1)
     const resParties = document.getElementById('residential-parties-block');
     const comParties = document.getElementById('commercial-parties-block');
     const vehParties = document.getElementById('vehicle-parties-block');
     const empParties = document.getElementById('employment-parties-block');
+    const reParties = document.getElementById('real-estate-parties-block');
     if (resParties) resParties.classList.toggle('hidden', !isResidential);
     if (comParties) comParties.classList.toggle('hidden', !isCommercial);
     if (vehParties) vehParties.classList.toggle('hidden', !isVehicle);
     if (empParties) empParties.classList.toggle('hidden', !isEmployment);
+    if (reParties) reParties.classList.toggle('hidden', !isRealEstate);
 
-    // Section 2 Blocks (Property / Vehicle Specs / Employment Position)
+    // Section 2 Blocks (Property / Vehicle Specs / Employment Position / Real Estate Specs)
     const propBlock = document.getElementById('property-specs-block');
     const vehSpecsBlock = document.getElementById('vehicle-specs-block');
     const empPosBlock = document.getElementById('employment-position-block');
+    const reSpecsBlock = document.getElementById('real-estate-specs-block');
     if (propBlock) propBlock.classList.toggle('hidden', !isLease);
     if (vehSpecsBlock) vehSpecsBlock.classList.toggle('hidden', !isVehicle);
     if (empPosBlock) empPosBlock.classList.toggle('hidden', !isEmployment);
+    if (reSpecsBlock) reSpecsBlock.classList.toggle('hidden', !isRealEstate);
 
-    // Section 3 Blocks (Rent / Vehicle Price / Employment Salary)
+    // Section 3 Blocks (Rent / Vehicle Price / Employment Salary / Real Estate Price)
     const leaseRentBlock = document.getElementById('lease-rent-block');
     const vehPricingBlock = document.getElementById('vehicle-pricing-block');
     const empSalaryBlock = document.getElementById('employment-salary-block');
+    const rePricingBlock = document.getElementById('real-estate-pricing-block');
     if (leaseRentBlock) leaseRentBlock.classList.toggle('hidden', !isLease);
     if (vehPricingBlock) vehPricingBlock.classList.toggle('hidden', !isVehicle);
     if (empSalaryBlock) empSalaryBlock.classList.toggle('hidden', !isEmployment);
+    if (rePricingBlock) rePricingBlock.classList.toggle('hidden', !isRealEstate);
 
-    // Section 4 Blocks (Term / Vehicle Inspection / Employment Term)
+    // Section 4 Blocks (Term / Vehicle Inspection / Employment Term / Real Estate Terms)
     const leaseTermBlock = document.getElementById('lease-term-block');
     const vehCondBlock = document.getElementById('vehicle-condition-block');
     const empTermBlock = document.getElementById('employment-term-block');
+    const reTermsBlock = document.getElementById('real-estate-terms-block');
     if (leaseTermBlock) leaseTermBlock.classList.toggle('hidden', !isLease);
     if (vehCondBlock) vehCondBlock.classList.toggle('hidden', !isVehicle);
     if (empTermBlock) empTermBlock.classList.toggle('hidden', !isEmployment);
+    if (reTermsBlock) reTermsBlock.classList.toggle('hidden', !isRealEstate);
 
     // Section 5 (Occupants - Residential Only)
     const sec5Occupants = document.getElementById('section-5-occupants') || document.querySelector('.accordion-item.residential-only');
@@ -86,8 +96,8 @@ export class FormController {
     const leaseAnn2 = document.getElementById('lease-annex2-accordion');
     const resAnn3 = document.getElementById('residential-annex3-accordion');
     const comAnn3 = document.getElementById('commercial-annex3-accordion');
-    if (leaseAnn1) leaseAnn1.classList.toggle('hidden', !isLease);
-    if (leaseAnn2) leaseAnn2.classList.toggle('hidden', !isLease);
+    if (leaseAnn1) leaseAnn1.classList.toggle('hidden', !isLeaseOrRE);
+    if (leaseAnn2) leaseAnn2.classList.toggle('hidden', !isLeaseOrRE);
     if (resAnn3) resAnn3.classList.toggle('hidden', !isResidential);
     if (comAnn3) comAnn3.classList.toggle('hidden', !isCommercial);
 
@@ -96,6 +106,7 @@ export class FormController {
     document.querySelectorAll('.residential-only').forEach(el => el.classList.toggle('hidden', !isResidential));
     document.querySelectorAll('.vehicle-only').forEach(el => el.classList.toggle('hidden', !isVehicle));
     document.querySelectorAll('.employment-only').forEach(el => el.classList.toggle('hidden', !isEmployment));
+    document.querySelectorAll('.real-estate-only').forEach(el => el.classList.toggle('hidden', !isRealEstate));
 
     if (isEmployment) {
       const termType = this.state.employment?.term_type || 'indefinite';
@@ -158,6 +169,10 @@ export class FormController {
       if (gAddr) gAddr.style.display = isGuar ? 'block' : 'none';
     }
 
+    if (isRealEstate) {
+      this.updateRealEstateVisibility();
+    }
+
     const docTypeSelect = document.getElementById('doctype-select');
     if (docTypeSelect && docTypeSelect.value !== this.state.meta.docType) {
       docTypeSelect.value = this.state.meta.docType || 'residential_lease';
@@ -168,6 +183,62 @@ export class FormController {
       regHint.textContent = isCommercial
         ? 'თუ გამორთავთ, პუნქტი 15.6 ამოიშლება ხელშეკრულებიდან'
         : 'თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან';
+    }
+  }
+
+  updateRealEstateVisibility() {
+    const re = this.state.real_estate || {};
+
+    // Co-sellers
+    const coSellersGrp = document.getElementById('re-co-sellers-group');
+    if (coSellersGrp) coSellersGrp.style.display = re.has_co_sellers ? 'block' : 'none';
+
+    // Co-buyers
+    const coBuyersGrp = document.getElementById('re-co-buyers-group');
+    if (coBuyersGrp) coBuyersGrp.style.display = re.multiple_buyers ? 'block' : 'none';
+
+    // Parking & Storage
+    const parkGrp = document.getElementById('re-parking-details-group');
+    if (parkGrp) parkGrp.style.display = re.has_parking ? 'block' : 'none';
+    const storeGrp = document.getElementById('re-storage-details-group');
+    if (storeGrp) storeGrp.style.display = re.has_storage ? 'block' : 'none';
+
+    // Construction
+    const isConstruction = Boolean(re.is_under_construction || re.property_type === 'მშენებარე');
+    const constDateGrp = document.getElementById('re-construction-date-group');
+    const constPermitGrp = document.getElementById('re-construction-permit-group');
+    if (constDateGrp) constDateGrp.style.display = isConstruction ? 'block' : 'none';
+    if (constPermitGrp) constPermitGrp.style.display = isConstruction ? 'block' : 'none';
+
+    // Existing mortgage & Tenants
+    const mortGrp = document.getElementById('re-existing-mortgage-group');
+    if (mortGrp) mortGrp.style.display = re.has_existing_mortgage ? 'block' : 'none';
+    const tenGrp = document.getElementById('re-tenants-vacate-group');
+    if (tenGrp) tenGrp.style.display = re.is_occupied_by_tenants ? 'block' : 'none';
+
+    // Payment model
+    const pModel = re.payment_model || 'full';
+    const isAdv = pModel === 'advance_earnest';
+    const isMort = pModel === 'mortgage';
+    const isInst = pModel === 'installments';
+
+    const advGrp = document.getElementById('re-advance-group');
+    const earnGrp = document.getElementById('re-earnest-group');
+    const advDateGrp = document.getElementById('re-advance-date-group');
+    const remGrp = document.getElementById('re-remainder-group');
+    const remDateGrp = document.getElementById('re-remainder-date-group');
+    if (advGrp) advGrp.style.display = isAdv ? 'block' : 'none';
+    if (earnGrp) earnGrp.style.display = isAdv ? 'block' : 'none';
+    if (advDateGrp) advDateGrp.style.display = isAdv ? 'block' : 'none';
+    if (remGrp) remGrp.style.display = isAdv ? 'block' : 'none';
+    if (remDateGrp) remDateGrp.style.display = isAdv ? 'block' : 'none';
+
+    const mortBlock = document.getElementById('re-mortgage-group');
+    if (mortBlock) mortBlock.style.display = isMort ? 'block' : 'none';
+
+    const vehAnn3 = document.getElementById('vehicle-annex3-accordion');
+    if (vehAnn3 && (this.state.meta?.docType === 'real_estate_sale')) {
+      vehAnn3.classList.toggle('hidden', !isInst);
     }
   }
 
@@ -233,6 +304,13 @@ export class FormController {
         let val = input.type === 'checkbox' ? input.checked : input.value;
         this.setDeepValue(this.state, path, val);
 
+        // Synchronize duplicate inputs bound to the same data-path
+        document.querySelectorAll(`[data-path="${path}"]`).forEach(other => {
+          if (other !== input) {
+            this.setInputValue(other, val);
+          }
+        });
+
         if (path === 'meta.docType') {
           this.updateDocTypeVisibility();
         } else if (path === 'annexes.include_annex_3') {
@@ -249,10 +327,12 @@ export class FormController {
           this.syncRentAmounts(val);
         } else if (path === 'rent.guarantee_type') {
           this.updateGuaranteeVisibility();
-          this.syncRentAmounts(val);
+          this.syncRentAmounts(this.state.rent.amount);
         } else if (path === 'term.start_date' || path === 'term.end_date') {
           this.calculateDatesAndDuration();
           this.updateGuaranteeVisibility();
+        } else if (path.startsWith('real_estate.')) {
+          this.updateRealEstateVisibility();
         }
 
         this.triggerChange();
@@ -754,6 +834,7 @@ export class FormController {
     this.renderDynamicInventory();
     this.renderDynamicDefects();
     this.renderDynamicEquipment();
+    this.renderEmploymentEquipment();
     this.renderDynamicInstallments();
     this.calculateDatesAndDuration();
     this.updateGuaranteeVisibility();
@@ -770,6 +851,15 @@ export class FormController {
       if (!input) return;
       const group = input.closest('.form-group');
       if (!group) return;
+
+      // Do not flag errors on hidden sections or fields
+      if (input.closest('.hidden') || input.closest('[style*="display: none"]')) {
+        group.classList.remove('has-error');
+        const errSpan = group.querySelector('.validation-error-msg');
+        if (errSpan) errSpan.remove();
+        return;
+      }
+
       let errSpan = group.querySelector('.validation-error-msg');
       if (isError) {
         group.classList.add('has-error');
@@ -1011,6 +1101,23 @@ export class FormController {
         setFieldError(empIban, !isValidIban, dict['validation.iban_invalid'] || 'IBAN უნდა იწყებოდეს GE-ით (22 სიმბოლო)');
       }
     }
+
+    // 13. Real Estate Validations
+    if (this.state.meta?.docType === 'real_estate_sale') {
+      const cadastralInput = document.querySelector('[data-path="real_estate.cadastral_code"]');
+      if (cadastralInput) {
+        const val = (this.state.real_estate?.cadastral_code || '').trim();
+        const isValidCadastral = !val || /^[0-9]{2}(\.[0-9]{2}){3,6}(\.[0-9]{2,3})?$/i.test(val) || val.length >= 8;
+        setFieldError(cadastralInput, !isValidCadastral, 'საკადასტრო კოდი უნდა იყოს სწორი ფორმატის (მაგ. 01.14.03.012.045...)');
+      }
+
+      const reIban = document.querySelector('[data-path="real_estate.iban"]');
+      if (reIban) {
+        const val = (this.state.real_estate?.iban || '').trim();
+        const isValidIban = !val || /^GE\d{2}[A-Z]{2}\d{16}$/i.test(val.replace(/\s+/g, ''));
+        setFieldError(reIban, !isValidIban, dict['validation.iban_invalid'] || 'IBAN უნდა იწყებოდეს GE-ით (22 სიმბოლო)');
+      }
+    }
   }
 
   updateFormProgress() {
@@ -1018,8 +1125,10 @@ export class FormController {
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
     const isEmployment = docType === 'employment_contract';
+    const isRealEstate = docType === 'real_estate_sale';
     const comm = this.state.commercial || {};
     const veh = this.state.vehicle || {};
+    const re = this.state.real_estate || {};
     const seller = this.state.seller || {};
     const buyer = this.state.buyer || {};
     const emp = this.state.employment || {};
@@ -1027,7 +1136,24 @@ export class FormController {
     const employee = this.state.employee || {};
 
     let requiredChecks = [];
-    if (isEmployment) {
+    if (isRealEstate) {
+      requiredChecks = [
+        Boolean((this.state.meta.city || '').trim()),
+        Boolean((this.state.meta.agreement_date || '').trim()),
+        Boolean((seller.name || '').trim()),
+        Boolean((seller.id || '').trim()),
+        Boolean((seller.address || '').trim()),
+        Boolean((buyer.name || '').trim()),
+        Boolean((buyer.id || '').trim()),
+        Boolean((buyer.address || '').trim()),
+        Boolean((re.address || '').trim()),
+        Boolean((re.cadastral_code || '').trim()),
+        Boolean((re.total_area || '').trim()),
+        Boolean((re.price || '').trim()),
+        Boolean((re.payment_model || '').trim()),
+        Boolean((re.possession_transfer_date || '').trim())
+      ];
+    } else if (isEmployment) {
       requiredChecks = [
         Boolean((this.state.meta.city || '').trim()),
         Boolean((this.state.meta.agreement_date || '').trim()),

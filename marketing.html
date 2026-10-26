@@ -1944,13 +1944,13 @@ LegalTech — თქვენი საიმედო იურიდიულ�
 
     // Theme selector handling
     const themeSelect = document.getElementById('marketing-theme-select');
-    const savedTheme = localStorage.getItem('legaltech_theme') || 'system';
+    const savedTheme = localStorage.getItem('legal_contract_theme') || localStorage.getItem('legaltech_theme') || 'system';
     themeSelect.value = savedTheme;
     applyTheme(savedTheme);
 
     themeSelect.addEventListener('change', (e) => {
       const val = e.target.value;
-      localStorage.setItem('legaltech_theme', val);
+      localStorage.setItem('legal_contract_theme', val);
       applyTheme(val);
     });
 

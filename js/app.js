@@ -15,6 +15,7 @@ import {
   DEFAULT_COMMERCIAL_DATA,
   DEFAULT_EMPLOYMENT_DATA,
   DEFAULT_VEHICLE_DATA,
+  DEFAULT_REAL_ESTATE_DATA,
   EMPTY_FORM_DATA, 
   getEmptyFormData, 
   deepMerge 
@@ -23,10 +24,12 @@ import { FormController } from './form.js';
 import { DocumentPreview } from './preview.js';
 import { SignaturePad } from './signature.js';
 import { PDFExporter } from './pdf.js';
+import { agentAPI } from './agent-api.js';
 
 class App {
   constructor() {
     this.templates = TEMPLATES;
+    this.agentAPI = agentAPI;
 
     // Check if loaded from a share link
     const sharedData = LinkShare.loadFromShareLink();
@@ -137,9 +140,12 @@ class App {
             this.state = loadedData;
             this.formController.state = this.state;
             this.formController.updateAllFieldsFromState();
+            this.formController.updateDocTypeVisibility();
+            this.updateDocTypeUI(this.state.meta?.docType || 'residential_lease');
             this.preview.update(this.state);
             this.renderSignatureBoxes();
             this.renderPhotoThumbnails();
+            this.initDraftsDropdown();
             this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.backup_imported']);
           });
         }
@@ -367,7 +373,13 @@ class App {
     if (drawerLoadSample) {
       drawerLoadSample.addEventListener('click', () => {
         closeDrawer();
-        const pData = PresetsManager.getPreset('standard');
+        const docType = this.state.meta?.docType || 'residential_lease';
+        const sampleKey = docType === 'employment_contract' ? 'employment_tech'
+          : docType === 'vehicle_sale' ? 'vehicle_standard'
+          : docType === 'commercial_lease' ? 'commercial_office'
+          : docType === 'real_estate_sale' ? 'real_estate_apartment'
+          : 'standard';
+        const pData = PresetsManager.getPreset(sampleKey);
         const preservedMeta = {
           uiLanguage: this.state.meta.uiLanguage || 'ka',
           previewLanguage: this.state.meta.previewLanguage || 'ka',
@@ -424,6 +436,7 @@ class App {
     const isCommercial = newType === 'commercial_lease';
     const isVehicle = newType === 'vehicle_sale';
     const isEmployment = newType === 'employment_contract';
+    const isRealEstate = newType === 'real_estate_sale';
     const allDrafts = DraftsManager.listDrafts();
     
     // Look for the most recently updated draft of the requested type
@@ -435,14 +448,14 @@ class App {
       DraftsManager.setActiveDraftId(targetDraft.id);
       const baseData = isEmployment
         ? DEFAULT_EMPLOYMENT_DATA
-        : (isVehicle ? DEFAULT_VEHICLE_DATA : (isCommercial ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA));
+        : (isVehicle ? DEFAULT_VEHICLE_DATA : (isCommercial ? DEFAULT_COMMERCIAL_DATA : (isRealEstate ? DEFAULT_REAL_ESTATE_DATA : DEFAULT_RESIDENTIAL_DATA)));
       this.state = deepMerge(baseData, targetDraft.data);
       this.state.meta.docType = newType;
     } else {
       // If user doesn't have ANY draft of this type, create one
       const newName = isEmployment
         ? 'უფროსი დეველოპერი (შრომითი)'
-        : (isVehicle ? 'Toyota RAV4 (ავტონასყიდობა)' : (isCommercial ? 'ვაკის კომერციული ფართი' : 'ვაკის ბინა (საცხოვრებელი)'));
+        : (isVehicle ? 'Toyota RAV4 (ავტონასყიდობა)' : (isCommercial ? 'ვაკის კომერციული ფართი' : (isRealEstate ? 'ჭავჭავაძის ბინა (ნასყიდობა)' : 'ვაკის ბინა (საცხოვრებელი)')));
       targetDraft = DraftsManager.createNewDraft(newName, newType);
       this.state = targetDraft.data;
       this.state.meta.docType = newType;
@@ -465,7 +478,9 @@ class App {
           ? '🚗 ჩაიტვირთა ავტომობილის ნასყიდობის ხელშეკრულება'
           : (isCommercial
               ? '🏢 ჩაიტვირთა კომერციული ფართის იჯარის ხელშეკრულება და ველები'
-              : '🏠 ჩაიტვირთა საცხოვრებელი ბინის ქირავნობის ხელშეკრულება'));
+              : (isRealEstate
+                  ? '🏡 ჩაიტვირთა უძრავი ქონების ნასყიდობის ხელშეკრულება და დანართები'
+                  : '🏠 ჩაიტვირთა საცხოვრებელი ბინის ქირავნობის ხელშეკრულება')));
     this.showToast(msg);
   }
 
@@ -473,6 +488,7 @@ class App {
     const isCommercial = docType === 'commercial_lease';
     const isVehicle = docType === 'vehicle_sale';
     const isEmployment = docType === 'employment_contract';
+    const isRealEstate = docType === 'real_estate_sale';
 
     // Update Header Subtitle
     const subtitleEl = document.querySelector('[data-i18n="app.subtitle"]');
@@ -483,7 +499,9 @@ class App {
             ? 'ავტომობილის ნასყიდობის ხელშეკრულება და დანართები'
             : (isCommercial
                 ? 'კომერციული ფართის იჯარის ხელშეკრულება და დანართები'
-                : 'საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები'));
+                : (isRealEstate
+                    ? 'უძრავი ქონების ნასყიდობის ხელშეკრულება (სამოქალაქო კოდექსი, საჯარო რეესტრი) და დანართები'
+                    : 'საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები')));
     }
 
     // Update Doctype Dropdown value
@@ -494,57 +512,57 @@ class App {
 
     // Update Section Accordion Titles
     const s1Title = document.querySelector('[data-i18n="section.parties"]');
-    if (s1Title) s1Title.textContent = isEmployment ? '1. მხარეები (დამსაქმებელი / დასაქმებული)' : (isVehicle ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isCommercial ? '1. ხელშეკრულების მხარეები (მეიჯარე / მოიჯარე)' : '1. ხელშეკრულების მხარეები'));
+    if (s1Title) s1Title.textContent = isEmployment ? '1. მხარეები (დამსაქმებელი / დასაქმებული)' : (isVehicle ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isRealEstate ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isCommercial ? '1. ხელშეკრულების მხარეები (მეიჯარე / მოიჯარე)' : '1. ხელშეკრულების მხარეები')));
 
     const s2Title = document.getElementById('section-2-title') || document.querySelector('[data-i18n="section.property"]');
-    if (s2Title) s2Title.textContent = isEmployment ? '2. თანამდებობა, ფუნქციები და სამუშაო ადგილი' : (isVehicle ? '2. ავტომობილის მონაცემები & იდენტიფიკაცია' : (isCommercial ? '2. კომერციული ფართის მონაცემები & საქმიანობის მიზანი' : '2. ბინის მონაცემები'));
+    if (s2Title) s2Title.textContent = isEmployment ? '2. თანამდებობა, ფუნქციები და სამუშაო ადგილი' : (isVehicle ? '2. ავტომობილის მონაცემები & იდენტიფიკაცია' : (isRealEstate ? '2. უძრავი ქონების მონაცემები & საკადასტრო კოდი' : (isCommercial ? '2. კომერციული ფართის მონაცემები & საქმიანობის მიზანი' : '2. ბინის მონაცემები')));
 
     const s2Icon = document.getElementById('section-2-icon');
-    if (s2Icon) s2Icon.textContent = isEmployment ? '👔' : (isVehicle ? '🚗' : '🏢');
+    if (s2Icon) s2Icon.textContent = isEmployment ? '👔' : (isVehicle ? '🚗' : (isRealEstate ? '🏡' : '🏢'));
 
     const s3Title = document.getElementById('section-3-title') || document.querySelector('[data-i18n="section.rent"]');
-    if (s3Title) s3Title.textContent = isEmployment ? '3. შრომის ანაზღაურება, გადასახადები & ბონუსი' : (isVehicle ? '3. ავტომობილის ფასი, გადახდის მოდელი და ანგარიშსწორება' : (isCommercial ? '3. საიჯარო ქირა, დღგ, ინდექსაცია & CAM ხარჯები' : '3. ქირა, წინასწარი გადახდა და გარანტია'));
+    if (s3Title) s3Title.textContent = isEmployment ? '3. შრომის ანაზღაურება, გადასახადები & ბონუსი' : (isVehicle ? '3. ავტომობილის ფასი, გადახდის მოდელი და ანგარიშსწორება' : (isRealEstate ? '3. ნასყიდობის ფასი, ანგარიშსწორება & საბანკო რეკვიზიტები' : (isCommercial ? '3. საიჯარო ქირა, დღგ, ინდექსაცია & CAM ხარჯები' : '3. ქირა, წინასწარი გადახდა და გარანტია')));
 
     const s3Icon = document.getElementById('section-3-icon');
-    if (s3Icon) s3Icon.textContent = isEmployment ? '💼' : (isVehicle ? '💰' : (isCommercial ? '🏢' : '💳'));
+    if (s3Icon) s3Icon.textContent = isEmployment ? '💼' : (isVehicle ? '💰' : (isRealEstate ? '💰' : (isCommercial ? '🏢' : '💳')));
 
     const s4Title = document.getElementById('section-4-title') || document.querySelector('[data-i18n="section.term"]');
-    if (s4Title) s4Title.textContent = isEmployment ? '4. ხელშეკრულების ვადა, გამოსაცდელი პერიოდი და შვებულება' : (isVehicle ? '4. ტექნიკური მდგომარეობა, შემოწმება & საგარანტიო პირობები' : (isCommercial ? '4. ვადა, დაზღვევა, თავდებობა და შეწყვეტის პირობები' : '4. ხელშეკრულების ვადა'));
+    if (s4Title) s4Title.textContent = isEmployment ? '4. ხელშეკრულების ვადა, გამოსაცდელი პერიოდი და შვებულება' : (isVehicle ? '4. ტექნიკური მდგომარეობა, შემოწმება & საგარანტიო პირობები' : (isRealEstate ? '4. უფლებრივი უნაკლობა, მფლობელობის გადაცემა & საჯარო რეესტრი' : (isCommercial ? '4. ვადა, დაზღვევა, თავდებობა და შეწყვეტის პირობები' : '4. ხელშეკრულების ვადა')));
 
     const s4Icon = document.getElementById('section-4-icon');
-    if (s4Icon) s4Icon.textContent = isEmployment ? '📅' : (isVehicle ? '🔧' : '📅');
+    if (s4Icon) s4Icon.textContent = isEmployment ? '📅' : (isVehicle ? '🔧' : (isRealEstate ? '⚖️' : '📅'));
 
     const s6Title = document.getElementById('section-6-title') || document.querySelector('[data-i18n="section.rules"]');
-    if (s6Title) s6Title.textContent = isEmployment ? '6. სამუშაო განრიგი, შესვენება და ზეგანაკვეთური' : (isVehicle ? '6. დამატებითი პირობები & შეთანხმება' : '6. წესები, პირობები და აკრძალვები');
+    if (s6Title) s6Title.textContent = isEmployment ? '6. სამუშაო განრიგი, შესვენება და ზეგანაკვეთური' : (isVehicle ? '6. დამატებითი პირობები & შეთანხმება' : (isRealEstate ? '6. დამატებითი პირობები & გარანტიები' : '6. წესები, პირობები და აკრძალვები'));
 
     const s6Icon = document.getElementById('section-6-icon');
-    if (s6Icon) s6Icon.textContent = isEmployment ? '⏰' : (isVehicle ? '📝' : '📜');
+    if (s6Icon) s6Icon.textContent = isEmployment ? '⏰' : (isVehicle ? '📝' : (isRealEstate ? '📝' : '📜'));
 
     // Update Annex Toggles (Section 8)
     const tAnn1 = document.getElementById('label-toggle-annex1');
     if (tAnn1) tAnn1.textContent = isEmployment
       ? 'ჩაირთოს დანართი №1 (სამუშაოს აღწერილობა და მოვალეობები)'
-      : (isVehicle ? 'ჩაირთოს დანართი №1 (ავტომობილის მიღება-ჩაბარების აქტი)' : (isCommercial ? 'ჩაირთოს დანართი №1 (ფართის მიღება-ჩაბარების აქტი)' : 'ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)'));
+      : (isVehicle ? 'ჩაირთოს დანართი №1 (ავტომობილის მიღება-ჩაბარების აქტი)' : (isCommercial ? 'ჩაირთოს დანართი №1 (ფართის მიღება-ჩაბარების აქტი)' : (isRealEstate ? 'ჩაირთოს დანართი №1 (უძრავი ქონების მიღება-ჩაბარების აქტი & ფოტოები)' : 'ჩაირთოს დანართი №1 (მიღება-ჩაბარების აქტი)')));
     
     const tAnn2 = document.getElementById('label-toggle-annex2');
     if (tAnn2) tAnn2.textContent = isEmployment
       ? 'ჩაირთოს დანართი №2 (ტექნიკისა და ინვენტარის გადაცემის აქტი)'
-      : (isVehicle ? 'ჩაირთოს დანართი №2 (დოკუმენტაციისა და კომპლექტაციის ნუსხა)' : (isCommercial ? 'ჩაირთოს დანართი №2 (ინვენტარისა და აღჭურვილობის ნუსხა)' : 'ჩაირთოს დანართი №2 (ავეჯის ნუსხა)'));
+      : (isVehicle ? 'ჩაირთოს დანართი №2 (დოკუმენტაციისა და კომპლექტაციის ნუსხა)' : (isCommercial ? 'ჩაირთოს დანართი №2 (ინვენტარისა და აღჭურვილობის ნუსხა)' : (isRealEstate ? 'ჩაირთოს დანართი №2 (ავეჯისა და ტექნიკის ნუსხა)' : 'ჩაირთოს დანართი №2 (ავეჯის ნუსხა)')));
 
     const tAnn3 = document.getElementById('label-toggle-annex3');
     if (tAnn3) tAnn3.textContent = isEmployment
       ? 'ჩაირთოს დანართი №3 (კონფიდენციალურობისა და მონაცემთა დაცვა — NDA)'
-      : (isVehicle ? 'ჩაირთოს დანართი №3 (განვადება / მინდობილობა / თავდებობა)' : (isCommercial ? 'ჩაირთოს დანართი №3 (სოლიდარული თავდებობის ხელშეკრულება)' : 'ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)'));
+      : (isVehicle ? 'ჩაირთოს დანართი №3 (განვადება / მინდობილობა / თავდებობა)' : (isCommercial ? 'ჩაირთოს დანართი №3 (სოლიდარული თავდებობის ხელშეკრულება)' : (isRealEstate ? 'ჩაირთოს დანართი №3 (ანგარიშსწორების გრაფიკი / ბე / იპოთეკა)' : 'ჩაირთოს დანართი №3 (მცხოვრებთა ნუსხა)')));
 
     // Update Annex Accordion Titles
     const titleAnn1 = document.getElementById('title-annex1');
-    if (titleAnn1) titleAnn1.textContent = isVehicle ? 'დანართი №1: ავტომობილის მიღება-ჩაბარების აქტი & ფოტოები' : (isCommercial ? 'დანართი №1: ფართის მიღება-ჩაბარების აქტი & ფოტოები' : 'დანართი №1: მიღება-ჩაბარების აქტი & ფოტოები');
+    if (titleAnn1) titleAnn1.textContent = isVehicle ? 'დანართი №1: ავტომობილის მიღება-ჩაბარების აქტი & ფოტოები' : (isCommercial ? 'დანართი №1: ფართის მიღება-ჩაბარების აქტი & ფოტოები' : (isRealEstate ? 'დანართი №1: მიღება-ჩაბარების აქტი, მრიცხველები & ფოტოები' : 'დანართი №1: მიღება-ჩაბარების აქტი & ფოტოები'));
 
     const iconAnn1 = document.getElementById('icon-annex1');
     if (iconAnn1) iconAnn1.textContent = isVehicle ? '🚗' : (isCommercial ? '🏢' : '📋');
 
     const titleAnn2 = document.getElementById('title-annex2');
-    if (titleAnn2) titleAnn2.textContent = isVehicle ? 'დანართი №2: დოკუმენტაციისა და კომპლექტაციის ნუსხა' : (isCommercial ? 'დანართი №2: ინვენტარისა და აღჭურვილობის ნუსხა' : 'დანართი №2: ავეჯისა და ტექნიკის ნუსხა');
+    if (titleAnn2) titleAnn2.textContent = isVehicle ? 'დანართი №2: დოკუმენტაციისა და კომპლექტაციის ნუსხა' : (isCommercial ? 'დანართი №2: ინვენტარისა და აღჭურვილობის ნუსხა' : (isRealEstate ? 'დანართი №2: დარჩენილი ავეჯისა და ტექნიკის ნუსხა' : 'დანართი №2: ავეჯისა და ტექნიკის ნუსხა'));
 
     const iconAnn2 = document.getElementById('icon-annex2');
     if (iconAnn2) iconAnn2.textContent = isVehicle ? '🔧' : (isCommercial ? '🖨️' : '🛋️');
@@ -589,6 +607,15 @@ class App {
         <button type="button" class="btn-preset" data-preset="commercial_office">🏢 საოფისე იჯარა</button>
         <button type="button" class="btn-preset" data-preset="commercial_retail">🛍️ სავაჭრო / მაღაზია</button>
         <button type="button" class="btn-preset" data-preset="commercial_premium">🏦 პრემიუმ ბიზნეს იჯარა</button>
+      `;
+    } else if (docType === 'real_estate_sale') {
+      banner.innerHTML = `
+        <span class="preset-label">სწრაფი შაბლონები:</span>
+        <button type="button" class="btn-preset" data-preset="real_estate_apartment">🏙️ სტანდარტული ბინა</button>
+        <button type="button" class="btn-preset" data-preset="real_estate_advance">💰 ავანსი + ბე (რეესტრით)</button>
+        <button type="button" class="btn-preset" data-preset="real_estate_mortgage">🏦 საბანკო იპოთეკა</button>
+        <button type="button" class="btn-preset" data-preset="real_estate_land">🌱 მიწის ნაკვეთი</button>
+        <button type="button" class="btn-preset" data-preset="real_estate_commercial">🏬 კომერციული ფართი</button>
       `;
     } else {
       banner.innerHTML = `
@@ -643,7 +670,8 @@ class App {
       const isEmp = d.docType === 'employment_contract' || (d.data && d.data.meta && d.data.meta.docType === 'employment_contract');
       const isVeh = d.docType === 'vehicle_sale' || (d.data && d.data.meta && d.data.meta.docType === 'vehicle_sale');
       const isComm = d.docType === 'commercial_lease' || (d.data && d.data.meta && d.data.meta.docType === 'commercial_lease');
-      const icon = isEmp ? '💼' : (isVeh ? '🚗' : (isComm ? '🏢' : '🏠'));
+      const isRE = d.docType === 'real_estate_sale' || (d.data && d.data.meta && d.data.meta.docType === 'real_estate_sale');
+      const icon = isEmp ? '💼' : (isVeh ? '🚗' : (isComm ? '🏢' : (isRE ? '🏡' : '🏠')));
       opt.textContent = `${icon} ${d.name}`;
       if (d.id === activeId) opt.selected = true;
       draftsSelect.appendChild(opt);
@@ -658,9 +686,10 @@ class App {
         const isEmp = selected.docType === 'employment_contract' || (selected.data && selected.data.meta && selected.data.meta.docType === 'employment_contract');
         const isVeh = selected.docType === 'vehicle_sale' || (selected.data && selected.data.meta && selected.data.meta.docType === 'vehicle_sale');
         const isComm = selected.docType === 'commercial_lease' || (selected.data && selected.data.meta && selected.data.meta.docType === 'commercial_lease');
-        const baseModel = isEmp ? DEFAULT_EMPLOYMENT_DATA : (isVeh ? DEFAULT_VEHICLE_DATA : (isComm ? DEFAULT_COMMERCIAL_DATA : DEFAULT_RESIDENTIAL_DATA));
+        const isRE = selected.docType === 'real_estate_sale' || (selected.data && selected.data.meta && selected.data.meta.docType === 'real_estate_sale');
+        const baseModel = isEmp ? DEFAULT_EMPLOYMENT_DATA : (isVeh ? DEFAULT_VEHICLE_DATA : (isComm ? DEFAULT_COMMERCIAL_DATA : (isRE ? DEFAULT_REAL_ESTATE_DATA : DEFAULT_RESIDENTIAL_DATA)));
         this.state = deepMerge(baseModel, selected.data);
-        this.state.meta.docType = isEmp ? 'employment_contract' : (isVeh ? 'vehicle_sale' : (isComm ? 'commercial_lease' : 'residential_lease'));
+        this.state.meta.docType = isEmp ? 'employment_contract' : (isVeh ? 'vehicle_sale' : (isComm ? 'commercial_lease' : (isRE ? 'real_estate_sale' : 'residential_lease')));
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
         this.formController.updateAllFieldsFromState();
@@ -682,7 +711,9 @@ class App {
               ? `ავტონასყიდობა #${drafts.length + 1}`
               : (currentDocType === 'commercial_lease' 
                   ? `კომერციული იჯარა #${drafts.length + 1}` 
-                  : `საცხოვრებელი ბინა #${drafts.length + 1}`));
+                  : (currentDocType === 'real_estate_sale'
+                      ? `უძრავი ქონების ნასყიდობა #${drafts.length + 1}`
+                      : `საცხოვრებელი ბინა #${drafts.length + 1}`)));
         const name = prompt('შეიყვანეთ ახალი ხელშეკრულების სახელი:', defaultName);
         if (!name) return;
         const newD = DraftsManager.createNewDraft(name, currentDocType);
@@ -692,7 +723,9 @@ class App {
               ? JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA))
               : (currentDocType === 'commercial_lease'
                   ? JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
-                  : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA))));
+                  : (currentDocType === 'real_estate_sale'
+                      ? JSON.parse(JSON.stringify(DEFAULT_REAL_ESTATE_DATA))
+                      : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA)))));
           
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
@@ -773,7 +806,7 @@ class App {
       `;
       eeBox.querySelector('#btn-sign-employee').addEventListener('click', () => this.openSignatureModal('employee'));
       container.appendChild(eeBox);
-    } else if (isVehicle) {
+    } else if (isVehicle || docType === 'real_estate_sale') {
       // Seller box
       const sBox = document.createElement('div');
       sBox.className = 'sig-card';
@@ -798,8 +831,8 @@ class App {
       bBox.querySelector('#btn-sign-buyer').addEventListener('click', () => this.openSignatureModal('buyer'));
       container.appendChild(bBox);
 
-      // Guarantor box if enabled
-      if (veh.guarantor_enabled) {
+      // Guarantor box if enabled (Vehicle only)
+      if (isVehicle && veh.guarantor_enabled) {
         const gBox = document.createElement('div');
         gBox.className = 'sig-card';
         const gName = veh.guarantor_name || 'თავდები';
@@ -1190,11 +1223,17 @@ class App {
         if (!this.state.vehicle) this.state.vehicle = {};
         if (!this.state.seller) this.state.seller = {};
         if (!this.state.buyer) this.state.buyer = {};
+        if (!this.state.employer) this.state.employer = {};
+        if (!this.state.employee) this.state.employee = {};
 
         if (this.currentSigTarget === 'seller') {
           this.state.seller.signature = dataUrl;
         } else if (this.currentSigTarget === 'buyer') {
           this.state.buyer.signature = dataUrl;
+        } else if (this.currentSigTarget === 'employer') {
+          this.state.employer.signature = dataUrl;
+        } else if (this.currentSigTarget === 'employee') {
+          this.state.employee.signature = dataUrl;
         } else if (this.currentSigTarget === 'vehicle_guarantor') {
           this.state.vehicle.guarantor_signature = dataUrl;
         } else if (this.currentSigTarget === 'landlord') {
@@ -1236,11 +1275,17 @@ class App {
       const veh = this.state.vehicle || {};
       const seller = this.state.seller || {};
       const buyer = this.state.buyer || {};
+      const er = this.state.employer || {};
+      const ee = this.state.employee || {};
 
       if (target === 'seller' && seller.signature) {
         this.sigPad.loadDataURL(seller.signature);
       } else if (target === 'buyer' && buyer.signature) {
         this.sigPad.loadDataURL(buyer.signature);
+      } else if (target === 'employer' && er.signature) {
+        this.sigPad.loadDataURL(er.signature);
+      } else if (target === 'employee' && ee.signature) {
+        this.sigPad.loadDataURL(ee.signature);
       } else if (target === 'vehicle_guarantor' && veh.guarantor_signature) {
         this.sigPad.loadDataURL(veh.guarantor_signature);
       } else if (target === 'landlord' && this.state.landlord.signature) {

@@ -52,6 +52,7 @@
           <option value="commercial_lease">🏢 კომერციული ფართი</option>
           <option value="vehicle_sale">🚗 ავტომობილის ნასყიდობა</option>
           <option value="employment_contract">💼 შრომითი ხელშეკრულება</option>
+          <option value="real_estate_sale">🏡 უძრავი ქონების ნასყიდობა</option>
         </select>
       </div>
 
@@ -558,6 +559,155 @@
               </div>
             </div>
           </div>
+
+          <!-- Real Estate Parties Block -->
+          <div id="real-estate-parties-block" class="real-estate-only hidden">
+            <!-- Seller -->
+            <div class="dynamic-card mb-4">
+              <div class="dynamic-card-header">
+                <div class="card-tag landlord-tag">🏡 გამყიდველი (მესაკუთრე)</div>
+                <h4>გამყიდველის რეკვიზიტები</h4>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="required">გამყიდველის სახელი / კომპანიის დასახელება</label>
+                  <input type="text" data-path="seller.name" placeholder="გიორგი ბერიძე ან შპს „დეველოპმენტ გრუპი“" />
+                </div>
+                <div class="form-group">
+                  <label class="required">სამართლებრივი სტატუსი</label>
+                  <select data-path="seller.legal_form">
+                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
+                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="required">პირადი ნომერი / საიდენტიფიკაციო კოდი</label>
+                  <input type="text" data-path="seller.id" placeholder="01024056789 ან 405123456" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="required">იურიდიული / რეგისტრაციის მისამართი</label>
+                  <input type="text" data-path="seller.address" placeholder="ქ. თბილისი, ი. ჭავჭავაძის გამზ. №25, ბინა 12" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის თანამდებობა (თუ კომპანიაა/მინდობილია)</label>
+                  <input type="text" data-path="seller.rep_title" placeholder="დირექტორი / მინდობილი პირი" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის სახელი და გვარი</label>
+                  <input type="text" data-path="seller.rep_name" placeholder="წარმომადგენლის სახელი გვარი" />
+                </div>
+                <div class="form-group full-width">
+                  <label>წარმომადგენლობის საფუძველი</label>
+                  <input type="text" data-path="seller.rep_basis" placeholder="წესდება / სანოტარო მინდობილობა №123456" />
+                </div>
+                <div class="form-group">
+                  <label>ტელეფონი</label>
+                  <input type="tel" data-path="seller.phone" placeholder="+995 599 11 22 33" />
+                </div>
+                <div class="form-group">
+                  <label>ელფოსტა</label>
+                  <input type="email" data-path="seller.email" placeholder="seller@example.ge" />
+                </div>
+
+                <!-- Co-sellers Toggle -->
+                <div class="toggle-group full-width">
+                  <div class="toggle-info">
+                    <span class="toggle-label">ქონებას ჰყავს თანაგამყიდველი(ები) / თანამესაკუთრე(ები)</span>
+                    <span class="toggle-hint">თუ ჩართავთ, ჩაირთვება სოლიდარული პასუხისმგებლობის პუნქტი 1.3</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" data-path="real_estate.has_co_sellers" id="re-has-co-sellers-toggle" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="form-group full-width" id="re-co-sellers-group" style="display: none;">
+                  <label>თანაგამყიდველ(ებ)ის რეკვიზიტები</label>
+                  <input type="text" data-path="real_estate.co_sellers_details" placeholder="სახელი გვარი, პ/ნ, მისამართი" />
+                </div>
+
+                <!-- Spousal Consent Toggle -->
+                <div class="toggle-group full-width">
+                  <div class="toggle-info">
+                    <span class="toggle-label">საჭიროა მეუღლის თანხმობა (საერთო საქორწინო საკუთრება)</span>
+                    <span class="toggle-hint">პუნქტი 1.5: გამყიდველი ადასტურებს მეუღლის ნოტარიულ თანხმობას</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" data-path="real_estate.spousal_consent_required" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Buyer -->
+            <div class="dynamic-card">
+              <div class="dynamic-card-header">
+                <div class="card-tag tenant-tag">🔑 მყიდველი</div>
+                <h4>მყიდველის რეკვიზიტები</h4>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="required">მყიდველის სახელი / კომპანიის დასახელება</label>
+                  <input type="text" data-path="buyer.name" placeholder="დავით კვარაცხელია ან შპს „ინვესტ გრუპი“" />
+                </div>
+                <div class="form-group">
+                  <label class="required">სამართლებრივი სტატუსი</label>
+                  <select data-path="buyer.legal_form">
+                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
+                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="required">პირადი ნომერი / საიდენტიფიკაციო კოდი</label>
+                  <input type="text" data-path="buyer.id" placeholder="01024099887 ან 406223344" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="required">იურიდიული / რეგისტრაციის მისამართი</label>
+                  <input type="text" data-path="buyer.address" placeholder="ქ. თბილისი, ი. აბაშიძის ქ. №10, ბინა 5" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის თანამდებობა</label>
+                  <input type="text" data-path="buyer.rep_title" placeholder="დირექტორი / რწმუნებული" />
+                </div>
+                <div class="form-group">
+                  <label>წარმომადგენლის სახელი და გვარი</label>
+                  <input type="text" data-path="buyer.rep_name" placeholder="წარმომადგენლის სახელი გვარი" />
+                </div>
+                <div class="form-group full-width">
+                  <label>წარმომადგენლობის საფუძველი</label>
+                  <input type="text" data-path="buyer.rep_basis" placeholder="წესდება / მინდობილობა №987654" />
+                </div>
+                <div class="form-group">
+                  <label>ტელეფონი</label>
+                  <input type="tel" data-path="buyer.phone" placeholder="+995 595 77 88 99" />
+                </div>
+                <div class="form-group">
+                  <label>ელფოსტა</label>
+                  <input type="email" data-path="buyer.email" placeholder="buyer@example.ge" />
+                </div>
+
+                <!-- Multiple Buyers Toggle -->
+                <div class="toggle-group full-width">
+                  <div class="toggle-info">
+                    <span class="toggle-label">მყიდველი ერთზე მეტი პირია (თანამყიდველები)</span>
+                    <span class="toggle-hint">თუ ჩართავთ, ჩაირთვება თანამყიდველთა სოლიდარული ვალდებულების პუნქტი 1.4</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" data-path="real_estate.multiple_buyers" id="re-multiple-buyers-toggle" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="form-group full-width" id="re-co-buyers-group" style="display: none;">
+                  <label>თანამყიდველ(ებ)ის რეკვიზიტები</label>
+                  <input type="text" data-path="real_estate.co_buyers_details" placeholder="სახელი გვარი, პ/ნ, მისამართი" />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -760,6 +910,139 @@
                 <label class="required">ძირითადი ფუნქცია-მოვალეობების მოკლე აღწერა</label>
                 <textarea data-path="employment.job_duties" rows="3" placeholder="პროგრამული სისტემების არქიტექტურის შექმნა, კოდის წერა, ტესტირება და დეველოპერთა გუნდის მენტორობა"></textarea>
                 <span class="field-hint">დეტალური მოვალეობები გაიწერება დანართ №1-ში (სამუშაოს აღწერილობა)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Estate Property Identification Block -->
+          <div id="real-estate-specs-block" class="real-estate-only hidden">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="required">უძრავი ქონების მისამართი</label>
+                <input type="text" data-path="real_estate.address" placeholder="ქ. თბილისი, ვაკე, ი. ჭავჭავაძის გამზ. №37" />
+              </div>
+              <div class="form-group">
+                <label class="required">საკადასტრო კოდი</label>
+                <input type="text" data-path="real_estate.cadastral_code" placeholder="01.14.03.012.045.01.025" style="font-family: monospace; font-weight: 700;" />
+              </div>
+              <div class="form-group">
+                <label class="required">ქონების ტიპი</label>
+                <select data-path="real_estate.property_type" id="re-property-type-select">
+                  <option value="ბინა" selected>🏢 საცხოვრებელი ბინა</option>
+                  <option value="საცხოვრებელი სახლი">🏡 ინდივიდუალური საცხოვრებელი სახლი</option>
+                  <option value="მიწის ნაკვეთი">🌱 მიწის ნაკვეთი</option>
+                  <option value="კომერციული ფართი">🏬 კომერციული / საოფისე ფართი</option>
+                  <option value="მშენებარე">🏗️ მშენებარე უძრავი ქონება</option>
+                </select>
+              </div>
+              <div class="form-group" id="re-land-category-group">
+                <label>მიწის კატეგორია</label>
+                <select data-path="real_estate.land_category">
+                  <option value="არასასოფლო-სამეურნეო" selected>🏢 არასასოფლო-სამეურნეო</option>
+                  <option value="სასოფლო-სამეურნეო">🌾 სასოფლო-სამეურნეო (კანონმდებლობის შეზღუდვით)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required">საერთო ფართობი (კვ.მ)</label>
+                <input type="number" step="0.01" data-path="real_estate.total_area" placeholder="95.5" />
+              </div>
+              <div class="form-group">
+                <label>საცხოვრებელი ფართობი (კვ.მ)</label>
+                <input type="number" step="0.01" data-path="real_estate.living_area" placeholder="82.0" />
+              </div>
+              <div class="form-group">
+                <label>აივნის / ტერასის ფართობი (კვ.მ)</label>
+                <input type="number" step="0.01" data-path="real_estate.balcony_area" placeholder="13.5" />
+              </div>
+              <div class="form-group">
+                <label>კორპუსის / შენობის №</label>
+                <input type="text" data-path="real_estate.building_no" placeholder="კორპუსი B" />
+              </div>
+              <div class="form-group">
+                <label>სადარბაზო</label>
+                <input type="text" data-path="real_estate.entrance" placeholder="1" />
+              </div>
+              <div class="form-group">
+                <label>სართული / სართულიანობა</label>
+                <div class="input-pair">
+                  <input type="text" data-path="real_estate.floor" placeholder="სართული 7" />
+                  <input type="text" data-path="real_estate.total_floors" placeholder="სულ 12" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>ბინის / ერთეულის №</label>
+                <input type="text" data-path="real_estate.unit_no" placeholder="ბინა №24" />
+              </div>
+              <div class="form-group">
+                <label>ოთახების რაოდენობა</label>
+                <input type="number" data-path="real_estate.rooms" placeholder="3" />
+              </div>
+              <div class="form-group">
+                <label>საძინებლები</label>
+                <input type="number" data-path="real_estate.bedrooms" placeholder="2" />
+              </div>
+              <div class="form-group full-width">
+                <label class="required">ტექნიკური მდგომარეობა (რემონტი / კარკასი)</label>
+                <select data-path="real_estate.condition_status">
+                  <option value="ახალი გარემონტებული (უცხოვრებელი)" selected>✨ ახალი გარემონტებული (უცხოვრებელი)</option>
+                  <option value="ევრორემონტი">💎 პრემიუმ ევრორემონტი</option>
+                  <option value="მწვანე კარკასი">🌿 მწვანე კარკასი</option>
+                  <option value="თეთრი კარკასი">🏢 თეთრი კარკასი</option>
+                  <option value="შავი კარკასი">🏗️ შავი კარკასი</option>
+                  <option value="ძველი გარემონტებული">🛋️ ძველი გარემონტებული</option>
+                  <option value="სარემონტო">🔧 სარემონტო მდგომარეობა</option>
+                </select>
+              </div>
+
+              <!-- Parking & Storage Toggles -->
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">მოყვება საპარკინგე ადგილი / ავტოფარეხი</span>
+                  <span class="toggle-hint">მუხლი 2.2: პარკინგის გადაცემა და საკადასტრო კოდი</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="real_estate.has_parking" id="re-has-parking-toggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group full-width" id="re-parking-details-group" style="display: none;">
+                <label>საპარკინგე ადგილის აღწერა &amp; საკადასტრო კოდი</label>
+                <input type="text" data-path="real_estate.parking_details" placeholder="მიწისქვეშა პარკინგი №12, საკადასტრო: 01.14.03.012.045.01.501" />
+              </div>
+
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">მოყვება დამხმარე სათავსო / სარდაფი</span>
+                  <span class="toggle-hint">მუხლი 2.2: სათავსოს ფართობი და აღწერა</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="real_estate.has_storage" id="re-has-storage-toggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group full-width" id="re-storage-details-group" style="display: none;">
+                <label>სათავსოს აღწერა &amp; ფართობი</label>
+                <input type="text" data-path="real_estate.storage_details" placeholder="სარდაფი №4, ფართობი 8 კვ.მ" />
+              </div>
+
+              <!-- Construction fields -->
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">ქონება არის მშენებარე / დეველოპერული პროექტი</span>
+                  <span class="toggle-hint">მუხლი 2.5: დასრულების ვადა და სამშენებლო ნებართვა</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="real_estate.is_under_construction" id="re-under-construction-toggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group" id="re-construction-date-group" style="display: none;">
+                <label>მშენებლობის ექსპლუატაციაში მიღების ვადა</label>
+                <input type="date" data-path="real_estate.construction_completion_date" />
+              </div>
+              <div class="form-group" id="re-construction-permit-group" style="display: none;">
+                <label>სამშენებლო ნებართვის №</label>
+                <input type="text" data-path="real_estate.construction_permit_no" placeholder="ნებართვა №01-1234/2024" />
               </div>
             </div>
           </div>
@@ -1055,6 +1338,107 @@
               <input type="text" data-path="employment.bonus_conditions" placeholder="კვარტალური ბონუსი კომპანიის მიზნებისა და ინდივიდუალური KPI მაჩვენებლების შესრულების მიხედვით" />
             </div>
           </div>
+
+          <!-- Real Estate Pricing & Payment Block -->
+          <div id="real-estate-pricing-block" class="real-estate-only hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">ნასყიდობის სრული ფასი</label>
+                <input type="number" data-path="real_estate.price" placeholder="125000" />
+              </div>
+              <div class="form-group">
+                <label class="required">ვალუტა</label>
+                <select data-path="real_estate.currency" class="currency-highlight-select">
+                  <option value="USD" selected>$ აშშ დოლარი (USD) — სებ-ის კურსით</option>
+                  <option value="GEL">₾ ლარი (GEL)</option>
+                  <option value="EUR">€ ევრო (EUR) — სებ-ის კურსით</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">საგადასახადო რეჟიმი</label>
+                <select data-path="real_estate.tax_condition">
+                  <option value="ფიზიკურ პირებს შორის ნასყიდობა (საშემოსავლო / საგადასახადო გათავისუფლება)">👤 ფიზიკურ პირებს შორის ნასყიდობა (კანონით გათვალისწინებული რეჟიმით)</option>
+                  <option value="შეიცავს კანონით დადგენილ დღგ-ს (18%)">✅ შეიცავს დღგ-ს (18% — დეველოპერი/იურიდიული პირი)</option>
+                  <option value="არ შეიცავს დღგ-ს და მას ემატება დღგ (18%)">➕ ემატება დღგ (18%)</option>
+                  <option value="გათავისუფლებულია დღგ-სგან">🚫 გათავისუფლებულია დღგ-სგან</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">გადახდის მოდელი</label>
+                <select data-path="real_estate.payment_model" id="re-payment-model-select">
+                  <option value="full" selected>💵 სრული გადახდა (რეესტრში რეგისტრაციის მომენტში)</option>
+                  <option value="advance_earnest">⏳ ავანსი + ბე (წინასწარი თანხა და ნაშთი რეესტრში)</option>
+                  <option value="mortgage">🏦 საბანკო იპოთეკური სესხით დაფინანსება</option>
+                  <option value="installments">📅 ეტაპობრივი განვადება (გრაფიკით)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="required">ანგარიშსწორების ფორმა</label>
+                <select data-path="real_estate.payment_method">
+                  <option value="bank" selected>💳 უნაღდო საბანკო გადარიცხვა (IBAN)</option>
+                  <option value="cash">💵 ნაღდი ანგარიშსწორება (ნოტარიული ხელწერილით)</option>
+                </select>
+              </div>
+
+              <!-- Bank Details -->
+              <div class="form-group full-width">
+                <label class="required">გამყიდველის ბანკი</label>
+                <input type="text" data-path="real_estate.bank_name" placeholder="საქართველოს ბანკი (Bank of Georgia)" />
+              </div>
+              <div class="form-group">
+                <label class="required">ანგარიშის № (IBAN)</label>
+                <input type="text" data-path="real_estate.iban" placeholder="GE29BG0000000123456789" style="text-transform: uppercase;" />
+              </div>
+              <div class="form-group">
+                <label class="required">ანგარიშის მფლობელი</label>
+                <input type="text" data-path="real_estate.account_holder" placeholder="გიორგი ბერიძე" />
+              </div>
+
+              <!-- Advance + Earnest Money fields -->
+              <div class="form-group" id="re-advance-group" style="display: none;">
+                <label class="required">ავანსის ოდენობა</label>
+                <input type="number" data-path="real_estate.advance_amount" placeholder="15000" />
+              </div>
+              <div class="form-group" id="re-earnest-group" style="display: none;">
+                <label class="required">ბეს ოდენობა (სამოქალაქო კოდექსის მუხ. 421)</label>
+                <input type="number" data-path="real_estate.earnest_money_amount" placeholder="5000" />
+              </div>
+              <div class="form-group" id="re-advance-date-group" style="display: none;">
+                <label class="required">ავანსის/ბეს გადახდის ვადა</label>
+                <input type="date" data-path="real_estate.advance_payment_date" />
+              </div>
+              <div class="form-group" id="re-remainder-group" style="display: none;">
+                <label class="required">ნარჩენი თანხა</label>
+                <input type="number" data-path="real_estate.remainder_amount" placeholder="110000" />
+              </div>
+              <div class="form-group" id="re-remainder-date-group" style="display: none;">
+                <label class="required">ნარჩენი თანხის გადახდის ვადა</label>
+                <input type="date" data-path="real_estate.remainder_payment_date" />
+              </div>
+
+              <!-- Bank Mortgage fields -->
+              <div class="form-group full-width" id="re-mortgage-group" style="display: none;">
+                <div class="form-grid">
+                  <div class="form-group full-width">
+                    <label class="required">დამფინანსებელი ბანკი (იპოთეკარი)</label>
+                    <input type="text" data-path="real_estate.mortgage_bank_name" placeholder="სს „თიბისი ბანკი“ / სს „საქართველოს ბანკი“" />
+                  </div>
+                  <div class="form-group">
+                    <label class="required">ბანკის მიერ გასაცემი სესხის თანხა</label>
+                    <input type="number" data-path="real_estate.mortgage_loan_amount" placeholder="90000" />
+                  </div>
+                  <div class="form-group">
+                    <label class="required">მყიდველის საკუთარი თანამონაწილეობა (Equity)</label>
+                    <input type="number" data-path="real_estate.own_equity_amount" placeholder="35000" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label class="required">საბანკო დაფინანსების დამტკიცების ვადა (სამუშაო დღე)</label>
+                    <input type="number" data-path="real_estate.mortgage_approval_deadline_days" placeholder="14" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1303,6 +1687,106 @@
                   <option value="3" selected>3 წელი (რეკომენდებული)</option>
                   <option value="5">5 წელი</option>
                 </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Estate Terms, Encumbrances & Handover Block -->
+          <div id="real-estate-terms-block" class="real-estate-only hidden">
+            <h4 class="sub-heading">⚖️ სამართლებრივი გარანტიები &amp; უფლებრივი უნაკლობა</h4>
+            <div class="form-grid">
+              <!-- Mortgage toggle -->
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">ქონება დატვირთულია არსებული იპოთეკით</span>
+                  <span class="toggle-hint">მუხლი 4.2: გამყიდველის ვალდებულება მოხსნას იპოთეკა თანხის გადახდისას</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="real_estate.has_existing_mortgage" id="re-existing-mortgage-toggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group full-width" id="re-existing-mortgage-group" style="display: none;">
+                <label>არსებული იპოთეკის დეტალები (ბანკი, ვალდებულების ნაშთი)</label>
+                <input type="text" data-path="real_estate.existing_mortgage_details" placeholder="იპოთეკარი სს თიბისი ბანკი, ნაშთი $25,000, დაიფარება ნასყიდობის ფასიდან" />
+              </div>
+
+              <!-- Tenant occupancy toggle -->
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">ქონებაში ამჟამად ცხოვრობს მოიჯარე / დამქირავებელი</span>
+                  <span class="toggle-hint">მუხლი 4.3: მოიჯარის მიერ ფართის გათავისუფლების ვადა</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="real_estate.is_occupied_by_tenants" id="re-tenants-toggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group full-width" id="re-tenants-vacate-group" style="display: none;">
+                <label>მოიჯარის მიერ ქონების გათავისუფლების ბოლო ვადა</label>
+                <input type="date" data-path="real_estate.tenant_vacate_date" />
+              </div>
+            </div>
+
+            <h4 class="sub-heading sub-heading-mt">🔑 მფლობელობის გადაცემა, გასაღებები &amp; ამხანაგობა</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">მფლობელობაში (გასაღებების) გადაცემის თარიღი</label>
+                <input type="date" data-path="real_estate.possession_transfer_date" />
+              </div>
+              <div class="form-group">
+                <label class="required">გათავისუფლების ვადა რეგისტრაციიდან (დღე)</label>
+                <input type="number" data-path="real_estate.vacate_deadline_days" placeholder="3" />
+              </div>
+              <div class="form-group">
+                <label class="required">პირგასამტეხლო ვადის გადაცილებაზე (% დღეზე)</label>
+                <input type="text" data-path="real_estate.penalty_per_day_percent" placeholder="0.1%" />
+              </div>
+              <div class="form-group">
+                <label>ბინის გასაღებების რაოდენობა (ცალი)</label>
+                <input type="number" data-path="real_estate.keys_count" placeholder="3" />
+              </div>
+              <div class="form-group">
+                <label>სადარბაზოს / დომოფონის ჩიპები (ცალი)</label>
+                <input type="number" data-path="real_estate.keys_entrance_count" placeholder="2" />
+              </div>
+              <div class="form-group">
+                <label>საფოსტო ყუთის გასაღები (ცალი)</label>
+                <input type="number" data-path="real_estate.keys_mailbox_count" placeholder="1" />
+              </div>
+              <div class="form-group full-width">
+                <label class="required">ბინათმესაკუთრეთა ამხანაგობის (HOA) დავალიანების სტატუსი</label>
+                <input type="text" data-path="real_estate.hoa_debt_status" placeholder="დავალიანება არ ერიცხება, გადახდილია სრულად" />
+              </div>
+            </div>
+
+            <h4 class="sub-heading sub-heading-mt">🏛️ საჯარო რეესტრში რეგისტრაცია</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">რეგისტრაციის საფასურის გადამხდელი</label>
+                <select data-path="real_estate.registration_fee_payer">
+                  <option value="მყიდველი" selected>👤 მყიდველი</option>
+                  <option value="გამყიდველი">🏡 გამყიდველი</option>
+                  <option value="მხარეები თანაბრად (50%/50%)">⚖️ მხარეები თანაბრად (50% / 50%)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required">რეგისტრაციის ვადის რეჟიმი</label>
+                <select data-path="real_estate.registration_term">
+                  <option value="სტანდარტული 4 სამუშაო დღე" selected>📅 სტანდარტული (4 სამუშაო დღე)</option>
+                  <option value="დაჩქარებული 1 სამუშაო დღე">⚡ დაჩქარებული (1 სამუშაო დღე)</option>
+                  <option value="იმავე დღეს (დაჩქარებული)">🚀 იმავე დღეს</option>
+                </select>
+              </div>
+              <div class="toggle-group full-width">
+                <div class="toggle-info">
+                  <span class="toggle-label">წინასწარი რეგისტრაცია საჯარო რეესტრში (უპირატესი უფლება)</span>
+                  <span class="toggle-hint">მუხლი 6.2: მყიდველის საკუთრების უფლების წინასწარი რეგისტრაცია განვადების/ავანსისას</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-path="real_estate.preliminary_registration" />
+                  <span class="slider"></span>
+                </label>
               </div>
             </div>
           </div>
@@ -2766,6 +3250,6 @@
     <span class="fab-text" data-i18n="nav.lawyer_consult">იურიდიული კონსულტაცია</span>
   </button>
 
-  <script src="js/bundle.js?v=19.2"></script>
+  <script src="js/bundle.js?v=20.0"></script>
 </body>
 </html>
