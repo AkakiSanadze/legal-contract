@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://legaltech-rouge.vercel.app/sitemap.xml

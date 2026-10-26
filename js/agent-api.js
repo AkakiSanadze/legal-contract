@@ -1,17 +1,75 @@
 /**
  * LegalTech Agent API & Hermes Agent Integration SDK
- * Version: 2.0.0-agent-ready
+ * Version: 2.5.0-agent-ready
  * 
  * Provides:
- * 1. Global JS SDK (window.LegalTechAPI) for programmatic contract generation & manipulation
+ * 1. Global JS SDK (window.LegalTechAPI) with Bidirectional Path Aliasing
  * 2. Bi-directional postMessage bridge for iframe / sandboxed agent communication
- * 3. Deep-link URL Query & Hash auto-filler (?docType=...&preset=...&lang=...&data=...)
- * 4. Contract validation & headless document export triggers
+ * 3. Deep-link URL Query & Hash auto-filler (?docType=...&preset=...&lang=...&uiLang=...&data=...)
+ * 4. Contract validation, headless document inspection & export triggers
  */
+
+import { PRESET_ALIASES, getPresetDocType, PresetsManager } from './storage.js';
+import { PDFExporter } from './pdf.js';
+
+// Bidirectional Path Aliases mapping agent-friendly / snake_case names to internal DOM data-paths
+export const PATH_ALIASES = {
+  // Parties
+  'seller.fullName': 'seller.name',
+  'seller.name': 'seller.fullName',
+  'seller.personalId': 'seller.id',
+  'seller.id': 'seller.personalId',
+
+  'buyer.fullName': 'buyer.name',
+  'buyer.name': 'buyer.fullName',
+  'buyer.personalId': 'buyer.id',
+  'buyer.id': 'buyer.personalId',
+
+  'landlord.fullName': 'landlord.name',
+  'landlord.name': 'landlord.fullName',
+  'landlord.personalId': 'landlord.id',
+  'landlord.id': 'landlord.personalId',
+
+  'tenant.fullName': 'tenant.name',
+  'tenant.name': 'tenant.fullName',
+  'tenant.personalId': 'tenant.id',
+  'tenant.id': 'tenant.personalId',
+
+  'employer.company_name': 'employer.name',
+  'employer.name': 'employer.company_name',
+  'employer.tax_id': 'employer.id',
+  'employer.id': 'employer.tax_id',
+
+  'employee.fullName': 'employee.name',
+  'employee.name': 'employee.fullName',
+  'employee.personalId': 'employee.id',
+  'employee.id': 'employee.personalId',
+
+  // Specifications
+  'real_estate.price_amount': 'real_estate.price',
+  'real_estate.price': 'real_estate.price_amount',
+  'real_estate.cadastral': 'real_estate.cadastral_code',
+  'real_estate.cadastral_code': 'real_estate.cadastral',
+
+  'vehicle.price_amount': 'vehicle.price',
+  'vehicle.price': 'vehicle.price_amount',
+
+  'property.cadastral': 'property.cadastral_code',
+  'property.cadastral_code': 'property.cadastral',
+
+  'employment.salary_amount': 'employment.salary',
+  'employment.salary': 'employment.salary_amount',
+
+  // Meta
+  'meta.preview_language': 'meta.previewLanguage',
+  'meta.previewLanguage': 'meta.preview_language',
+  'meta.ui_language': 'meta.uiLanguage',
+  'meta.uiLanguage': 'meta.ui_language'
+};
 
 export class LegalTechAPI {
   constructor() {
-    this.version = '2.0.0-agent-ready';
+    this.version = '2.5.0-agent-ready';
     this.eventListeners = new Map();
     this.isReady = false;
 
@@ -105,9 +163,10 @@ export class LegalTechAPI {
     const presetMap = {
       real_estate_sale: [
         'real_estate_apartment',
-        'real_estate_house',
-        'real_estate_commercial',
-        'real_estate_installment'
+        'real_estate_advance',
+        'real_estate_mortgage',
+        'real_estate_land',
+        'real_estate_commercial'
       ],
       residential_lease: [
         'standard',
@@ -122,13 +181,15 @@ export class LegalTechAPI {
       ],
       vehicle_sale: [
         'vehicle_standard',
+        'vehicle_advance',
         'vehicle_installment',
         'vehicle_dealer',
         'vehicle_imported'
       ],
       employment_contract: [
         'employment_tech',
-        'employment_sales'
+        'employment_sales',
+        'employment_fixed'
       ]
     };
     return presetMap[targetType] || [];
@@ -136,9 +197,23 @@ export class LegalTechAPI {
 
   applyPreset(presetName) {
     if (!window.app) throw new Error('App not ready');
-    window.app.applyPreset(presetName);
-    this.emit('presetApplied', { presetName, state: this.getState() });
-    return { success: true, presetName, state: this.getState() };
+    if (!presetName) throw new Error('Preset name required');
+
+    const canonical = PRESET_ALIASES[presetName] || presetName;
+    const presetDocType = getPresetDocType(canonical);
+
+    // If preset is for a specific docType that differs from active, switch docType first
+    if (presetDocType && presetDocType !== this.getCurrentDocType()) {
+      window.app.switchDocType(presetDocType);
+    }
+
+    const applied = window.app.applyPreset(canonical);
+    if (!applied) {
+      return { success: false, error: `Unknown preset: "${presetName}" (canonical: "${canonical}")` };
+    }
+
+    this.emit('presetApplied', { presetName: canonical, state: this.getState() });
+    return { success: true, presetName: canonical, docType: this.getCurrentDocType(), state: this.getState() };
   }
 
   getState() {
@@ -156,18 +231,24 @@ export class LegalTechAPI {
       throw new Error('Data must be an object');
     }
 
-    // Deep merge partialData into current state
-    this.deepMergeInto(window.app.state, partialData);
+    // Expand path aliases in incoming partialData
+    const normalizedData = this.normalizeAliases(partialData);
+
+    // Deep merge normalizedData into current state
+    this.deepMergeInto(window.app.state, normalizedData);
 
     // If docType changed in data, switch docType
-    if (partialData.docType && partialData.docType !== window.app.currentDocType) {
-      window.app.switchDocType(partialData.docType);
+    const targetDocType = normalizedData.docType || (normalizedData.meta && normalizedData.meta.docType);
+    if (targetDocType && targetDocType !== this.getCurrentDocType()) {
+      window.app.switchDocType(targetDocType);
     }
 
     // Refresh form UI inputs
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
+      formCtrl.state = window.app.state;
       formCtrl.updateAllFieldsFromState();
+      formCtrl.updateDocTypeVisibility();
     }
 
     // Re-render preview
@@ -195,22 +276,31 @@ export class LegalTechAPI {
     if (!window.app || !window.app.state) throw new Error('App not ready');
     if (!path || typeof path !== 'string') throw new Error('Path must be a string (e.g. "real_estate.cadastral_code")');
 
-    // Set value deeply in state
+    // 1. Set canonical path
     this.setDeepValue(window.app.state, path, value);
 
-    // Update all matching DOM elements
-    const elements = document.querySelectorAll(`[data-path="${path}"]`);
-    elements.forEach(el => {
-      if (el.type === 'checkbox') {
-        el.checked = Boolean(value);
-      } else if (el.type === 'radio') {
-        el.checked = (el.value === String(value));
-      } else {
-        el.value = value != null ? String(value) : '';
-      }
+    // 2. Set alias path if defined
+    const aliasPath = PATH_ALIASES[path];
+    if (aliasPath) {
+      this.setDeepValue(window.app.state, aliasPath, value);
+    }
+
+    // 3. Update all matching DOM elements for both canonical and alias paths
+    const pathsToUpdate = aliasPath ? [path, aliasPath] : [path];
+    pathsToUpdate.forEach(p => {
+      const elements = document.querySelectorAll(`[data-path="${p}"]`);
+      elements.forEach(el => {
+        if (el.type === 'checkbox') {
+          el.checked = Boolean(value);
+        } else if (el.type === 'radio') {
+          el.checked = (el.value === String(value));
+        } else {
+          el.value = value != null ? String(value) : '';
+        }
+      });
     });
 
-    // Update form visibility / conditional blocks if needed
+    // 4. Update form visibility / conditional blocks if needed
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
       if (formCtrl.updateRealEstateVisibility) {
@@ -224,7 +314,7 @@ export class LegalTechAPI {
       }
     }
 
-    // Update preview
+    // 5. Update preview
     const previewCtrl = window.app.preview || window.app.previewManager;
     if (previewCtrl && typeof previewCtrl.update === 'function') {
       previewCtrl.update(window.app.state);
@@ -232,18 +322,22 @@ export class LegalTechAPI {
       window.app.updatePreview();
     }
 
-    // Save state
+    // 6. Save state
     if (window.app.storageManager) {
       window.app.storageManager.saveData(window.app.state);
     }
 
-    this.emit('fieldChange', { path, value, state: this.getState() });
+    this.emit('fieldChange', { path, value, aliasPath, state: this.getState() });
     return { success: true, path, value };
   }
 
   getField(path) {
     if (!window.app || !window.app.state) return undefined;
-    return this.getDeepValue(window.app.state, path);
+    let val = this.getDeepValue(window.app.state, path);
+    if (val === undefined && PATH_ALIASES[path]) {
+      val = this.getDeepValue(window.app.state, PATH_ALIASES[path]);
+    }
+    return val;
   }
 
   setPreviewLanguage(lang) {
@@ -253,24 +347,20 @@ export class LegalTechAPI {
       throw new Error(`Invalid preview language: "${lang}". Allowed: ${validLangs.join(', ')}`);
     }
 
-    window.app.currentPreviewLang = lang;
-    if (window.app.state && window.app.state.meta) {
-      window.app.state.meta.preview_language = lang;
-    }
-
-    // Update radio button if present in UI
-    const radio = document.querySelector(`input[name="preview-language"][value="${lang}"]`);
-    if (radio) radio.checked = true;
-
-    const previewCtrl = window.app.preview || window.app.previewManager;
-    if (previewCtrl && typeof previewCtrl.update === 'function') {
-      previewCtrl.update(window.app.state);
-    } else if (typeof window.app.updatePreview === 'function') {
-      window.app.updatePreview();
-    }
-
-    if (window.app.storageManager) {
-      window.app.storageManager.saveData(window.app.state);
+    // Use native App method to ensure select and form state update
+    if (typeof window.app.setDocumentLanguage === 'function') {
+      window.app.setDocumentLanguage(lang);
+    } else {
+      if (window.app.state && window.app.state.meta) {
+        window.app.state.meta.previewLanguage = lang;
+        window.app.state.meta.preview_language = lang;
+      }
+      const select = document.getElementById('preview-lang-select');
+      if (select) select.value = lang;
+      const previewCtrl = window.app.preview || window.app.previewManager;
+      if (previewCtrl && typeof previewCtrl.update === 'function') {
+        previewCtrl.update(window.app.state);
+      }
     }
 
     this.emit('previewLanguageChange', { language: lang });
@@ -278,7 +368,8 @@ export class LegalTechAPI {
   }
 
   getPreviewLanguage() {
-    return window.app ? window.app.currentPreviewLang : 'ka';
+    if (!window.app || !window.app.state) return 'ka';
+    return window.app.state.meta?.previewLanguage || window.app.state.meta?.preview_language || 'ka';
   }
 
   setUILanguage(lang) {
@@ -288,24 +379,75 @@ export class LegalTechAPI {
       throw new Error(`Invalid UI language: "${lang}". Allowed: ${validLangs.join(', ')}`);
     }
 
-    if (window.app.i18n && typeof window.app.i18n.setLanguage === 'function') {
+    if (typeof window.app.setLanguage === 'function') {
+      window.app.setLanguage(lang);
+    } else if (window.app.i18n && typeof window.app.i18n.setLanguage === 'function') {
       window.app.i18n.setLanguage(lang);
-    } else if (typeof window.app.applyLanguage === 'function') {
-      window.app.applyLanguage(lang);
     }
 
-    const select = document.getElementById('lang-select');
+    const select = document.getElementById('ui-lang-select');
     if (select) select.value = lang;
 
     this.emit('uiLanguageChange', { language: lang });
     return { success: true, language: lang };
   }
 
+  getUILanguage() {
+    if (!window.app || !window.app.state) return 'ka';
+    return window.app.state.meta?.uiLanguage || window.app.state.meta?.ui_language || 'ka';
+  }
+
+  // ==========================================
+  // Inspection & Content Extraction for Agents
+  // ==========================================
+
+  getPreviewHTML() {
+    const container = document.getElementById('preview-paper-container');
+    return container ? container.innerHTML : '';
+  }
+
+  getPreviewText() {
+    const container = document.getElementById('preview-paper-container');
+    return container ? (container.innerText || container.textContent || '') : '';
+  }
+
+  getDocumentMeta() {
+    const state = this.getState() || {};
+    const meta = state.meta || {};
+    return {
+      docType: this.getCurrentDocType(),
+      contractNumber: meta.contract_number || '',
+      city: meta.city || 'თბილისი',
+      agreementDate: meta.agreement_date || '',
+      previewLanguage: this.getPreviewLanguage(),
+      uiLanguage: this.getUILanguage()
+    };
+  }
+
+  capabilities() {
+    return {
+      version: this.version,
+      docTypes: this.getDocTypes(),
+      previewLanguages: ['ka', 'en', 'ru', 'ka_en', 'ka_ru'],
+      uiLanguages: ['ka', 'en', 'ru'],
+      exports: ['word', 'pdf', 'json'],
+      features: [
+        'deep-linking-url-query',
+        'deep-linking-url-hash',
+        'bidirectional-path-aliases',
+        'preset-aliases',
+        'postMessage-bridge',
+        'offline-pwa-storage',
+        'strict-input-html-escaping'
+      ]
+    };
+  }
+
   validate() {
     const state = this.getState();
     if (!state) return { valid: false, errors: ['App state not available'] };
 
-    const docType = state.docType || (state.meta && state.meta.docType) || 'residential_lease';
+    const docType = this.getCurrentDocType();
     const errors = [];
 
     const checkAny = (paths, name) => {
@@ -322,7 +464,7 @@ export class LegalTechAPI {
       checkAny(['buyer.name', 'buyer.fullName'], 'მყიდველის სახელი და გვარი');
       checkAny(['buyer.id', 'buyer.personalId'], 'მყიდველის პირადი ნომერი / საიდენტიფიკაციო კოდი');
       checkAny(['buyer.address'], 'მყიდველის მისამართი');
-      checkAny(['real_estate.cadastral_code'], 'საკადასტრო კოდი');
+      checkAny(['real_estate.cadastral_code', 'real_estate.cadastral'], 'საკადასტრო კოდი');
       checkAny(['real_estate.address'], 'უძრავი ქონების მისამართი');
       checkAny(['real_estate.price', 'real_estate.price_amount'], 'ნასყიდობის ფასი');
     } else if (docType === 'vehicle_sale') {
@@ -366,22 +508,16 @@ export class LegalTechAPI {
     };
   }
 
-  exportWord() {
+  exportWord(options = {}) {
     if (!window.app) throw new Error('App not ready');
-    if (typeof window.app.exportWord === 'function') {
-      window.app.exportWord();
-      return { success: true, message: 'Word export triggered' };
-    }
-    return { success: false, error: 'Word export method not available' };
+    PDFExporter.exportWordDocument(window.app.state);
+    return { success: true, message: 'Word export triggered' };
   }
 
-  exportPDF() {
+  exportPDF(options = {}) {
     if (!window.app) throw new Error('App not ready');
-    if (typeof window.app.exportPDF === 'function') {
-      window.app.exportPDF();
-      return { success: true, message: 'PDF print dialog triggered' };
-    }
-    return { success: false, error: 'PDF export method not available' };
+    PDFExporter.exportPDF(window.app.state, window.app.templates, options.mode || 'single');
+    return { success: true, message: 'PDF export triggered' };
   }
 
   exportJSON() {
@@ -435,33 +571,53 @@ export class LegalTechAPI {
       const searchParams = new URLSearchParams(window.location.search);
       let payloadData = null;
 
-      // 1. Check docType parameter
-      const docType = searchParams.get('docType') || searchParams.get('doctype') || searchParams.get('type');
-      if (docType && this.getDocTypes().includes(docType)) {
+      // 1. Resolve docType & preset
+      const docTypeParam = searchParams.get('docType') || searchParams.get('doctype') || searchParams.get('type');
+      const presetParam = searchParams.get('preset');
+
+      let targetDocType = null;
+      if (docTypeParam && this.getDocTypes().includes(docTypeParam)) {
+        targetDocType = docTypeParam;
+      }
+
+      // If preset given without explicit docType, infer docType from preset
+      if (presetParam && !targetDocType) {
+        targetDocType = getPresetDocType(presetParam);
+      }
+
+      // Switch docType if required
+      if (targetDocType && targetDocType !== this.getCurrentDocType()) {
         if (window.app && window.app.switchDocType) {
-          window.app.switchDocType(docType);
+          window.app.switchDocType(targetDocType);
         }
       }
 
-      // 2. Check preset parameter
-      const preset = searchParams.get('preset');
-      if (preset && window.app && window.app.applyPreset) {
-        window.app.applyPreset(preset);
+      // Apply preset if provided
+      if (presetParam) {
+        const canonical = PRESET_ALIASES[presetParam] || presetParam;
+        const presetBelongsTo = getPresetDocType(canonical);
+
+        // Only apply preset if it matches current docType or no docType conflict
+        if (!targetDocType || !presetBelongsTo || presetBelongsTo === targetDocType) {
+          this.applyPreset(canonical);
+        } else {
+          console.warn(`[LegalTechAPI] Preset "${presetParam}" does not match requested docType "${targetDocType}"`);
+        }
       }
 
-      // 3. Check preview language
-      const lang = searchParams.get('lang') || searchParams.get('previewLang');
+      // 2. Check preview language
+      const lang = searchParams.get('lang') || searchParams.get('previewLang') || searchParams.get('preview_lang');
       if (lang) {
         this.setPreviewLanguage(lang);
       }
 
-      // 4. Check UI language
-      const uiLang = searchParams.get('uiLang');
+      // 3. Check UI language
+      const uiLang = searchParams.get('uiLang') || searchParams.get('ui_lang') || searchParams.get('uilang');
       if (uiLang) {
         this.setUILanguage(uiLang);
       }
 
-      // 5. Check encoded data in query (?data=...) or hash (#data=...)
+      // 4. Check encoded data in query (?data=...) or hash (#data=...)
       const rawData = searchParams.get('data') || this.extractHashData();
       if (rawData) {
         payloadData = this.parseEncodedData(rawData);
@@ -470,13 +626,13 @@ export class LegalTechAPI {
         }
       }
 
-      // 6. Check headless export parameter
+      // 5. Check headless export parameter
       const exportType = searchParams.get('export');
-      if (exportType) {
+      if (exportType && exportType !== 'none') {
         setTimeout(() => {
           if (exportType === 'word') this.exportWord();
           else if (exportType === 'pdf') this.exportPDF();
-        }, 300);
+        }, 400);
       }
     } catch (e) {
       console.warn('[LegalTechAPI] Error parsing URL parameters:', e);
@@ -522,7 +678,6 @@ export class LegalTechAPI {
     const data = event.data;
     if (!data || typeof data !== 'object') return;
 
-    // Support both Hermes Agent action naming and standard actions
     const action = data.action || data.type;
     const requestId = data.requestId || data.id;
 
@@ -549,6 +704,7 @@ export class LegalTechAPI {
           result = this.switchDocType(data.payload || data.docType);
           break;
         case 'getPresets':
+        case 'listPresets':
           result = this.getPresets(data.payload?.docType || data.docType);
           break;
         case 'applyPreset':
@@ -577,14 +733,29 @@ export class LegalTechAPI {
         case 'setUILanguage':
           result = this.setUILanguage(data.payload?.lang || data.lang || data.payload);
           break;
+        case 'getUILanguage':
+          result = this.getUILanguage();
+          break;
+        case 'getPreviewHTML':
+          result = this.getPreviewHTML();
+          break;
+        case 'getPreviewText':
+          result = this.getPreviewText();
+          break;
+        case 'getDocumentMeta':
+          result = this.getDocumentMeta();
+          break;
+        case 'capabilities':
+          result = this.capabilities();
+          break;
         case 'validate':
           result = this.validate();
           break;
         case 'exportWord':
-          result = this.exportWord();
+          result = this.exportWord(data.payload);
           break;
         case 'exportPDF':
-          result = this.exportPDF();
+          result = this.exportPDF(data.payload);
           break;
         case 'exportJSON':
           result = this.exportJSON();
@@ -613,6 +784,51 @@ export class LegalTechAPI {
   // ==========================================
   // Helper Utilities
   // ==========================================
+
+  normalizeAliases(source) {
+    if (!source || typeof source !== 'object') return source;
+    const cloned = JSON.parse(JSON.stringify(source));
+
+    // Handle party aliases
+    const partyTypes = ['seller', 'buyer', 'landlord', 'tenant', 'employee', 'employer'];
+    partyTypes.forEach(p => {
+      if (cloned[p] && typeof cloned[p] === 'object') {
+        if (cloned[p].fullName && !cloned[p].name) cloned[p].name = cloned[p].fullName;
+        if (cloned[p].name && !cloned[p].fullName) cloned[p].fullName = cloned[p].name;
+        if (cloned[p].personalId && !cloned[p].id) cloned[p].id = cloned[p].personalId;
+        if (cloned[p].id && !cloned[p].personalId) cloned[p].personalId = cloned[p].id;
+      }
+    });
+
+    if (cloned.employer && typeof cloned.employer === 'object') {
+      if (cloned.employer.company_name && !cloned.employer.name) cloned.employer.name = cloned.employer.company_name;
+      if (cloned.employer.tax_id && !cloned.employer.id) cloned.employer.id = cloned.employer.tax_id;
+    }
+
+    if (cloned.real_estate && typeof cloned.real_estate === 'object') {
+      if (cloned.real_estate.price_amount && !cloned.real_estate.price) cloned.real_estate.price = cloned.real_estate.price_amount;
+      if (cloned.real_estate.cadastral && !cloned.real_estate.cadastral_code) cloned.real_estate.cadastral_code = cloned.real_estate.cadastral;
+    }
+
+    if (cloned.vehicle && typeof cloned.vehicle === 'object') {
+      if (cloned.vehicle.price_amount && !cloned.vehicle.price) cloned.vehicle.price = cloned.vehicle.price_amount;
+    }
+
+    if (cloned.employment && typeof cloned.employment === 'object') {
+      if (cloned.employment.salary_amount && !cloned.employment.salary) cloned.employment.salary = cloned.employment.salary_amount;
+    }
+
+    if (cloned.property && typeof cloned.property === 'object') {
+      if (cloned.property.cadastral && !cloned.property.cadastral_code) cloned.property.cadastral_code = cloned.property.cadastral;
+    }
+
+    if (cloned.meta && typeof cloned.meta === 'object') {
+      if (cloned.meta.preview_language && !cloned.meta.previewLanguage) cloned.meta.previewLanguage = cloned.meta.preview_language;
+      if (cloned.meta.ui_language && !cloned.meta.uiLanguage) cloned.meta.uiLanguage = cloned.meta.ui_language;
+    }
+
+    return cloned;
+  }
 
   deepMergeInto(target, source) {
     if (!source || typeof source !== 'object') return target;

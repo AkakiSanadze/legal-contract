@@ -5,8 +5,17 @@
  */
 
 import { UI_TRANSLATIONS, numberToWords, formatDate, resolveTextForLang } from './i18n.js';
-import { StorageManager } from './storage.js';
 import { DOCUMENT_TEMPLATES, COMMERCIAL_TEMPLATES, REAL_ESTATE_TEMPLATES } from './templates.js';
+
+export function escapeHTML(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 
 export class DocumentPreview {
   constructor(previewContainer, templates) {
@@ -334,10 +343,12 @@ export class DocumentPreview {
   createPlaceholder(val, fallbackPath, label, lang = 'ka') {
     const resolvedVal = resolveTextForLang(val, lang);
     if (resolvedVal !== undefined && resolvedVal !== null && String(resolvedVal).trim() !== '') {
-      return `<span class="doc-val">${resolvedVal}</span>`;
+      return `<span class="doc-val">${escapeHTML(resolvedVal)}</span>`;
     }
     const emptyNotice = lang === 'en' ? 'Click to fill: ' : (lang === 'ru' ? 'Нажмите для заполнения: ' : 'დააკლიკეთ შესავსებად: ');
-    return `<span class="doc-missing" data-focus-path="${fallbackPath}" title="${emptyNotice}${label || ''}">[ ${label || '...'} ]</span>`;
+    const safeLabel = escapeHTML(label || '');
+    const safePath = escapeHTML(fallbackPath || '');
+    return `<span class="doc-missing" data-focus-path="${safePath}" title="${escapeHTML(emptyNotice)}${safeLabel}">[ ${safeLabel || '...'} ]</span>`;
   }
 
   getActiveTemplateBundle() {

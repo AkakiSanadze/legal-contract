@@ -1343,8 +1343,85 @@ export class DraftsManager {
   }
 }
 
+export const PRESET_ALIASES = {
+  // Residential Lease
+  'standard': 'standard',
+  'residential_standard': 'standard',
+  'short_term': 'short_term',
+  'pet_friendly': 'pet_friendly',
+  'premium_residential': 'premium_residential',
+  'residential_premium': 'premium_residential',
+
+  // Commercial Lease
+  'commercial_office': 'commercial_office',
+  'office_standard': 'commercial_office',
+  'commercial_retail': 'commercial_retail',
+  'retail_mall': 'commercial_retail',
+  'commercial_premium': 'commercial_premium',
+  'commercial': 'commercial_office',
+
+  // Vehicle Sale
+  'vehicle_standard': 'vehicle_standard',
+  'car_standard_cash': 'vehicle_standard',
+  'vehicle_advance': 'vehicle_advance',
+  'vehicle_installment': 'vehicle_installment',
+  'car_installment': 'vehicle_installment',
+  'vehicle_dealer': 'vehicle_dealer',
+  'car_dealer_warranty': 'vehicle_dealer',
+  'vehicle_imported': 'vehicle_imported',
+  'car_as_is': 'vehicle_imported',
+
+  // Employment Contract
+  'employment_tech': 'employment_tech',
+  'it_developer_remote': 'employment_tech',
+  'employment': 'employment_tech',
+  'employment_sales': 'employment_sales',
+  'sales_representative': 'employment_sales',
+  'employment_fixed': 'employment_fixed',
+  'office_manager_fulltime': 'employment_fixed',
+  'trial_period_standard': 'employment_fixed',
+
+  // Real Estate Sale
+  'real_estate_apartment': 'real_estate_apartment',
+  'tbilisi_apartment_bank': 'real_estate_apartment',
+  'real_estate': 'real_estate_apartment',
+  'real_estate_sale': 'real_estate_apartment',
+  'real_estate_advance': 'real_estate_advance',
+  'direct_cash_handover': 'real_estate_advance',
+  'real_estate_mortgage': 'real_estate_mortgage',
+  'real_estate_land': 'real_estate_land',
+  'land_plot_cadastre': 'real_estate_land',
+  'real_estate_commercial': 'real_estate_commercial',
+  'commercial_property_vat': 'real_estate_commercial',
+  'real_estate_house': 'real_estate_land',
+  'real_estate_installment': 'real_estate_advance'
+};
+
+export function getPresetDocType(name) {
+  if (!name) return null;
+  const canonical = PRESET_ALIASES[name] || name;
+  if (['standard', 'short_term', 'pet_friendly', 'premium_residential'].includes(canonical)) {
+    return 'residential_lease';
+  }
+  if (['commercial_office', 'commercial_retail', 'commercial_premium'].includes(canonical)) {
+    return 'commercial_lease';
+  }
+  if (['vehicle_standard', 'vehicle_advance', 'vehicle_installment', 'vehicle_dealer', 'vehicle_imported'].includes(canonical)) {
+    return 'vehicle_sale';
+  }
+  if (['employment_tech', 'employment_sales', 'employment_fixed'].includes(canonical)) {
+    return 'employment_contract';
+  }
+  if (['real_estate_apartment', 'real_estate_advance', 'real_estate_mortgage', 'real_estate_land', 'real_estate_commercial'].includes(canonical)) {
+    return 'real_estate_sale';
+  }
+  return null;
+}
+
 export class PresetsManager {
-  static getPreset(type) {
+  static getPreset(name) {
+    if (!name) return null;
+    const type = PRESET_ALIASES[name] || name;
     if (type === 'employment_tech' || type === 'employment') {
       const base = JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA));
       base.meta.docType = 'employment_contract';
@@ -1794,7 +1871,7 @@ export class PresetsManager {
         { num: '4', date: new Date(Date.now() + 360 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '37500', principal: '37500', interest: '0', remaining: '0', note: 'საბოლოო შენატანი (ექსპლუატაციაში მიღება)' }
       ];
       return base;
-    } else {
+    } else if (type === 'standard' || type === 'residential_standard') {
       // standard residential
       const base = JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA));
       base.meta.docType = 'residential_lease';
@@ -1805,6 +1882,9 @@ export class PresetsManager {
       base.rules.smoking_allowed = false;
       base.rules.sublease_allowed = false;
       return base;
+    } else {
+      console.warn(`[PresetsManager] Unknown preset: "${name}" (canonical: "${type}")`);
+      return null;
     }
   }
 }

@@ -1,10 +1,10 @@
 # LegalTech Georgia — Machine & Agent Interface Specification (llms.txt)
-> Version: 2.0.0-agent-ready
+> Version: 2.5.0-agent-ready
 > Standards: llms.txt, JSON Schema Draft-07, Georgian Civil Code & Labor Code
-> Integration Target: Hermes Agent, Gemini 3.8 Flash, Autonomous Legal Agents & Web Browsers
+> Integration Target: Hermes Agent, Gemini 3.8 Flash, Autonomous Legal Agents & Headless Browsers
 
 ## 1. Overview
-LegalTech Georgia is a client-side, offline-first smart legal document generation platform built in accordance with the legislation of Georgia. It is architected for seamless operation by both human users and autonomous AI agents (specifically Hermes Agent).
+LegalTech Georgia is a client-side, offline-first smart legal document generation platform built in accordance with the legislation of Georgia. It is architected for seamless operation by both human users and autonomous AI agents (Hermes Agent, Gemini Flash, etc.).
 
 All legal documents are fully verified by Georgian legal practice, cite exact statutory articles of the Civil Code of Georgia (საქართველოს სამოქალაქო კოდექსი) and the Labor Code of Georgia (საქართველოს შრომის კოდექსი), and support 5 languages/modes:
 - `ka`: Georgian (Primary legal governing text)
@@ -15,62 +15,136 @@ All legal documents are fully verified by Georgian legal practice, cite exact st
 
 ---
 
-## 2. Supported Document Types (`docType`)
-1. `real_estate_sale`: უძრავი ქონების ნასყიდობის ხელშეკრულება (Real Estate Purchase & Sale Agreement)
-   - Governed by: Civil Code of Georgia, Arts. 183 (registration requirement), 312 (presumption of registry accuracy), 421–423 (earnest money / penalty), 477–520 (sale of rights & property), NBG FX regulations.
-   - Structure: 12 Articles + Annex 1 (Handover Act with meters, keys, defects, photos) + Annex 2 (Furniture & appliances inventory) + Annex 3 (Payment schedule & mortgage/earnest money addendum).
-   - Presets: `tbilisi_apartment_bank`, `direct_cash_handover`, `commercial_property_vat`, `land_plot_cadastre`.
+## 2. Supported Document Types (`docType`) & Presets
 
-2. `residential_lease`: საცხოვრებელი ბინის ქირავნობის ხელშეკრულება (Residential Apartment Lease)
-   - Governed by: Civil Code Arts. 531–575.
-   - Structure: 12 Articles + Annex 1 (Handover Act) + Annex 2 (Inventory) + Annex 3 (Occupants / Guarantors).
-   - Presets: `standard`, `short_term`, `pet_friendly`, `commercial`.
+### 1. `real_estate_sale`: უძრავი ქონების ნასყიდობის ხელშეკრულება
+- **Governed by**: Civil Code of Georgia, Arts. 183 (registration requirement), 312 (presumption of registry accuracy), 421–423 (earnest money / penalty), 477–520 (sale of rights & property), NBG FX regulations.
+- **Structure**: 12 Articles + Annex 1 (Handover Act with meters, keys, defects, photos) + Annex 2 (Furniture & appliances inventory) + Annex 3 (Payment schedule & mortgage/earnest money addendum).
+- **Canonical Presets**:
+  - `real_estate_apartment`: Standard city apartment with bank transfer
+  - `real_estate_advance`: Staged payment with earnest money deposit
+  - `real_estate_mortgage`: Purchase with bank mortgage financing
+  - `real_estate_land`: Private house or non-agricultural land plot
+  - `real_estate_commercial`: Commercial property transaction
+- **Documented Aliases**:
+  - `tbilisi_apartment_bank` -> `real_estate_apartment`
+  - `direct_cash_handover` -> `real_estate_advance`
+  - `land_plot_cadastre` -> `real_estate_land`
+  - `commercial_property_vat` -> `real_estate_commercial`
+  - `real_estate_house` -> `real_estate_land`
+  - `real_estate_installment` -> `real_estate_advance`
+  - `real_estate` -> `real_estate_apartment`
 
-3. `commercial_lease`: კომერციული ფართის იჯარის ხელშეკრულება (Commercial Property Lease)
-   - Governed by: Civil Code Arts. 581–606, Tax Code of Georgia (VAT / CAM / Indexation).
-   - Structure: 15 Articles.
-   - Presets: `office_standard`, `retail_mall`, `warehouse_logistics`, `restaurant_cafe`.
+### 2. `residential_lease`: საცხოვრებელი ბინის ქირავნობის ხელშეკრულება
+- **Governed by**: Civil Code Arts. 531–575.
+- **Structure**: 12 Articles + Annex 1 (Handover Act) + Annex 2 (Inventory) + Annex 3 (Occupants / Guarantors).
+- **Canonical Presets**:
+  - `standard`: Standard 12-month residential apartment lease
+  - `short_term`: 1 to 6-month short-term lease
+  - `pet_friendly`: Pet-permitted lease with dedicated cleaning deposit
+  - `premium_residential`: High-value apartment with strict utility and maintenance clauses
+- **Documented Aliases**:
+  - `residential_standard` -> `standard`
+  - `residential_premium` -> `premium_residential`
 
-4. `vehicle_sale`: ავტოსატრანსპორტო საშუალების ნასყიდობის ხელშეკრულება (Vehicle Purchase & Sale)
-   - Governed by: Civil Code Arts. 477–520, MIA Service Agency (მომსახურების სააგენტო) registration rules.
-   - Structure: 13 Articles.
-   - Presets: `car_standard_cash`, `car_installment`, `car_dealer_warranty`, `car_as_is`.
+### 3. `commercial_lease`: კომერციული ფართის იჯარის ხელშეკრულება
+- **Governed by**: Civil Code Arts. 581–606, Tax Code of Georgia (VAT, indexation, CAM).
+- **Structure**: 15 Articles + Annexes.
+- **Canonical Presets**:
+  - `commercial_office`: Corporate office premises
+  - `commercial_retail`: Retail mall / shopping space
+  - `commercial_premium`: Grade-A business center lease
+- **Documented Aliases**:
+  - `office_standard` -> `commercial_office`
+  - `retail_mall` -> `commercial_retail`
+  - `commercial` -> `commercial_office`
 
-5. `employment_contract`: ინდივიდუალური შრომითი ხელშეკრულება (Individual Employment Contract)
-   - Governed by: Labor Code of Georgia (organic law), health & safety regulations.
-   - Structure: 13 Articles.
-   - Presets: `it_developer_remote`, `office_manager_fulltime`, `sales_representative`, `trial_period_standard`.
+### 4. `vehicle_sale`: ავტოსატრანსპორტო საშუალების ნასყიდობის ხელშეკრულება
+- **Governed by**: Civil Code Arts. 477–520, MIA Service Agency rules.
+- **Structure**: 13 Articles + Annexes.
+- **Canonical Presets**:
+  - `vehicle_standard`: Standard full payment at signing
+  - `vehicle_advance`: Deposit/advance payment before deregistration
+  - `vehicle_installment`: Monthly installment schedule with retention of title
+  - `vehicle_dealer`: Dealership sale with limited warranty
+  - `vehicle_imported`: "As-is" sale for imported/auction vehicle
+- **Documented Aliases**:
+  - `car_standard_cash` -> `vehicle_standard`
+  - `car_installment` -> `vehicle_installment`
+  - `car_dealer_warranty` -> `vehicle_dealer`
+  - `car_as_is` -> `vehicle_imported`
+
+### 5. `employment_contract`: ინდივიდუალური შრომითი ხელშეკრულება
+- **Governed by**: Labor Code of Georgia (organic law), health & safety regulations.
+- **Structure**: 13 Articles.
+- **Canonical Presets**:
+  - `employment_tech`: IT / remote software engineer with NDA and IP assignment
+  - `employment_sales`: Commercial sales representative with KPI commission
+  - `employment_fixed`: Standard full-time office employment
+- **Documented Aliases**:
+  - `it_developer_remote` -> `employment_tech`
+  - `sales_representative` -> `employment_sales`
+  - `office_manager_fulltime` -> `employment_fixed`
+  - `trial_period_standard` -> `employment_fixed`
+  - `employment` -> `employment_tech`
 
 ---
 
-## 3. Global JavaScript SDK (`window.LegalTechAPI`)
+## 3. Bidirectional Field Aliasing
+Agents can pass either canonical field names or common LLM aliases. The platform automatically normalizes them in both directions:
+
+| Canonical Path | Supported Alias | Description |
+|---|---|---|
+| `seller.name` | `seller.fullName` | Full legal name of seller |
+| `seller.id` | `seller.personalId` | 11-digit personal ID or 9-digit tax ID |
+| `buyer.name` | `buyer.fullName` | Full legal name of buyer |
+| `buyer.id` | `buyer.personalId` | 11-digit personal ID or 9-digit tax ID |
+| `landlord.name` | `landlord.fullName` | Landlord full legal name |
+| `landlord.id` | `landlord.personalId` | Landlord personal or tax ID |
+| `tenant.name` | `tenant.fullName` | Tenant full legal name |
+| `tenant.id` | `tenant.personalId` | Tenant personal or tax ID |
+| `employer.name` | `employer.company_name` | Employer company legal title |
+| `employer.id` | `employer.tax_id` | Employer 9-digit tax ID |
+| `employee.name` | `employee.fullName` | Employee full legal name |
+| `employee.id` | `employee.personalId` | Employee 11-digit personal ID |
+| `real_estate.price` | `real_estate.price_amount` | Purchase price |
+| `real_estate.cadastral_code` | `real_estate.cadastral` | NAPR Cadastral code |
+| `property.cadastral_code` | `property.cadastral` | Leased property cadastral code |
+| `vehicle.price` | `vehicle.price_amount` | Vehicle sale price |
+| `employment.salary` | `employment.salary_amount` | Monthly gross/net salary |
+| `meta.previewLanguage` | `meta.preview_language` | Document preview language |
+| `meta.uiLanguage` | `meta.ui_language` | Interface language |
+
+---
+
+## 4. Global JavaScript SDK (`window.LegalTechAPI`)
 Autonomous agents running in the browser can manipulate any contract synchronously via `window.LegalTechAPI`:
 
 ```javascript
 // Check version and readiness
-const version = window.LegalTechAPI.getVersion(); // "2.0.0-agent-ready"
+const version = window.LegalTechAPI.getVersion(); // "2.5.0-agent-ready"
 const docTypes = window.LegalTechAPI.getDocTypes();
 
 // Switch active contract
 window.LegalTechAPI.switchDocType('real_estate_sale');
 
-// Apply pre-configured legal preset
-window.LegalTechAPI.applyPreset('tbilisi_apartment_bank');
+// Apply preset (supports both canonical IDs and aliases)
+window.LegalTechAPI.applyPreset('tbilisi_apartment_bank'); // -> maps to real_estate_apartment
 
 // Query and update full contract state
 const state = window.LegalTechAPI.getState();
 window.LegalTechAPI.setState({
   seller: { fullName: "გიორგი ბერიძე", personalId: "01001011122" },
-  real_estate: { cadastral_code: "01.14.03.022.045", price_amount: 125000, price_currency: "USD" }
+  real_estate: { cadastral: "01.14.03.022.045", price_amount: 125000, currency: "USD" }
 });
 
-// Update specific fields
+// Update specific field with automatic aliasing
 window.LegalTechAPI.setField('real_estate.cadastral_code', '01.14.03.022.045');
 const value = window.LegalTechAPI.getField('real_estate.cadastral_code');
 
 // Language selection
 window.LegalTechAPI.setPreviewLanguage('ka_en'); // "ka" | "en" | "ru" | "ka_en" | "ka_ru"
-window.LegalTechAPI.setUILanguage('ka');          // "ka" | "en" | "ru"
+window.LegalTechAPI.setUILanguage('en');          // "ka" | "en" | "ru"
 
 // Run legal validation
 const report = window.LegalTechAPI.validate();
@@ -84,28 +158,37 @@ const json = window.LegalTechAPI.exportJSON();
 
 ---
 
-## 4. URL Query & Hash Deep-Linking
-Hermes Agent and external systems can pre-fill contracts, set doc types, select language, or trigger instant exports via direct URLs:
+## 5. URL Query & Hash Deep-Linking
+Hermes Agent and external systems can pre-fill contracts, switch doc types, set language, or trigger instant exports via direct URLs:
 
 ### URL Syntax
 `https://domain.tld/?docType={type}&preset={preset}&lang={lang}&uiLang={uiLang}&data={encoded_json}&export={word|pdf}`
 
+### URL Parameters
+- `docType`: `residential_lease`, `commercial_lease`, `vehicle_sale`, `employment_contract`, `real_estate_sale`
+- `preset`: Any canonical preset or alias listed in Section 2
+- `lang` / `previewLang`: Document preview language (`ka`, `en`, `ru`, `ka_en`, `ka_ru`)
+- `uiLang` / `ui_lang`: User interface language (`ka`, `en`, `ru`)
+- `data`: URL-encoded or base64-encoded JSON object deep-merged into form state
+- `#data=`: Hash payload (useful for bypassing URL query length limits in browsers)
+- `#share=`: Compressed share link containing contract state
+- `export`: `word` or `pdf` (triggers headless download/print)
+
 ### Examples
-- Open Real Estate Purchase in Georgian-English:
-  `https://domain.tld/?docType=real_estate_sale&preset=tbilisi_apartment_bank&lang=ka_en`
-- Pre-fill full contract via Base64 JSON:
-  `https://domain.tld/?docType=real_estate_sale&data=eyJzZWxsZXIiOnsiZnVsbE5hbWUiOiL...?`
-- Pre-fill long payloads via URL hash (bypasses URL length limits):
-  `https://domain.tld/#data={"seller":{"fullName":"დავით%20მაისურაძე"}}`
+- Open Vehicle Sale with alias preset:
+  `https://domain.tld/?docType=vehicle_sale&preset=car_standard_cash`
+- Open Real Estate Purchase in English preview and English UI:
+  `https://domain.tld/?docType=real_estate_sale&preset=real_estate_apartment&lang=en&uiLang=en`
+- Pre-fill city without losing contract metadata:
+  `https://domain.tld/?data={"meta":{"city":"ქუთაისი"}}`
 - Headless Word Export:
-  `https://domain.tld/?docType=commercial_lease&preset=office_standard&export=word`
+  `https://domain.tld/?docType=commercial_lease&preset=commercial_office&export=word`
 
 ---
 
-## 5. PostMessage Bridge Protocol (Iframe / Multi-Agent)
+## 6. PostMessage Bridge Protocol (Iframe / Multi-Agent)
 Hermes Agent can control LegalTech inside an iframe or sandboxed popup:
 
-### Message Format (Agent -> LegalTech)
 ```json
 {
   "action": "legaltech:setField",
@@ -116,42 +199,6 @@ Hermes Agent can control LegalTech inside an iframe or sandboxed popup:
   }
 }
 ```
-
-### Response Format (LegalTech -> Agent)
-```json
-{
-  "responseTo": "legaltech:setField",
-  "requestId": "req-9876",
-  "success": true,
-  "data": { "success": true, "path": "real_estate.cadastral_code", "value": "01.14.03.022.045" },
-  "error": null
-}
-```
-
-Supported Commands:
-- `legaltech:ping`
-- `legaltech:getDocTypes`
-- `legaltech:getCurrentDocType`
-- `legaltech:switchDocType`
-- `legaltech:getPresets`
-- `legaltech:applyPreset`
-- `legaltech:getState`
-- `legaltech:setState`
-- `legaltech:setField`
-- `legaltech:getField`
-- `legaltech:setPreviewLanguage`
-- `legaltech:validate`
-- `legaltech:exportWord`
-- `legaltech:exportPDF`
-- `legaltech:exportJSON`
-- `legaltech:importJSON`
-
----
-
-## 6. DOM Architecture & Data Binding
-All form fields are bound via declarative `[data-path]` attributes.
-Example: `<input data-path="real_estate.cadastral_code" />`
-Input changes automatically update the reactive state, synchronize duplicate inputs across tabs, and trigger real-time A4 preview re-rendering.
 
 ---
 

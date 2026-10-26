@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "LegalTech Georgia Contract Schema",
-  "description": "JSON Schema defining contract state models for LegalTech Georgia contracts usable by humans and autonomous agents",
+  "description": "JSON Schema defining contract state models for LegalTech Georgia contracts usable by humans and autonomous agents (Hermes, Gemini). Canonical fields and bidirectional aliases are both fully supported.",
   "type": "object",
   "properties": {
     "docType": {
@@ -19,21 +19,41 @@
       "type": "object",
       "properties": {
         "city": { "type": "string", "default": "თბილისი" },
+        "contract_number": { "type": "string" },
         "agreement_date": { "type": "string", "format": "date" },
+        "previewLanguage": {
+          "type": "string",
+          "enum": ["ka", "en", "ru", "ka_en", "ka_ru"],
+          "default": "ka",
+          "description": "Canonical preview language"
+        },
         "preview_language": {
           "type": "string",
           "enum": ["ka", "en", "ru", "ka_en", "ka_ru"],
-          "default": "ka"
+          "description": "Alias for previewLanguage"
+        },
+        "uiLanguage": {
+          "type": "string",
+          "enum": ["ka", "en", "ru"],
+          "default": "ka",
+          "description": "Canonical UI language"
+        },
+        "ui_language": {
+          "type": "string",
+          "enum": ["ka", "en", "ru"],
+          "description": "Alias for uiLanguage"
         },
         "theme": { "type": "string", "enum": ["system", "light", "dark"], "default": "system" }
       }
     },
     "seller": {
       "type": "object",
-      "description": "Seller party details (used in real_estate_sale and vehicle_sale)",
+      "description": "Seller party details (real_estate_sale and vehicle_sale)",
       "properties": {
-        "fullName": { "type": "string" },
-        "personalId": { "type": "string" },
+        "name": { "type": "string", "description": "Canonical seller full name" },
+        "fullName": { "type": "string", "description": "Alias for seller name" },
+        "id": { "type": "string", "description": "Canonical seller personal ID / tax ID" },
+        "personalId": { "type": "string", "description": "Alias for seller id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
         "email": { "type": "string" },
@@ -44,10 +64,12 @@
     },
     "buyer": {
       "type": "object",
-      "description": "Buyer party details (used in real_estate_sale and vehicle_sale)",
+      "description": "Buyer party details (real_estate_sale and vehicle_sale)",
       "properties": {
-        "fullName": { "type": "string" },
-        "personalId": { "type": "string" },
+        "name": { "type": "string", "description": "Canonical buyer full name" },
+        "fullName": { "type": "string", "description": "Alias for buyer name" },
+        "id": { "type": "string", "description": "Canonical buyer personal ID / tax ID" },
+        "personalId": { "type": "string", "description": "Alias for buyer id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
         "email": { "type": "string" },
@@ -58,10 +80,12 @@
     },
     "landlord": {
       "type": "object",
-      "description": "Landlord/Lessor party details (used in residential_lease and commercial_lease)",
+      "description": "Landlord/Lessor party details (residential_lease and commercial_lease)",
       "properties": {
-        "fullName": { "type": "string" },
-        "personalId": { "type": "string" },
+        "name": { "type": "string", "description": "Canonical landlord name" },
+        "fullName": { "type": "string", "description": "Alias for landlord name" },
+        "id": { "type": "string", "description": "Canonical landlord personal/tax ID" },
+        "personalId": { "type": "string", "description": "Alias for landlord id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
         "email": { "type": "string" }
@@ -69,10 +93,12 @@
     },
     "tenant": {
       "type": "object",
-      "description": "Tenant/Lessee party details (used in residential_lease and commercial_lease)",
+      "description": "Tenant/Lessee party details (residential_lease and commercial_lease)",
       "properties": {
-        "fullName": { "type": "string" },
-        "personalId": { "type": "string" },
+        "name": { "type": "string", "description": "Canonical tenant name" },
+        "fullName": { "type": "string", "description": "Alias for tenant name" },
+        "id": { "type": "string", "description": "Canonical tenant personal/tax ID" },
+        "personalId": { "type": "string", "description": "Alias for tenant id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
         "email": { "type": "string" }
@@ -80,10 +106,12 @@
     },
     "employer": {
       "type": "object",
-      "description": "Employer party details (used in employment_contract)",
+      "description": "Employer party details (employment_contract)",
       "properties": {
-        "company_name": { "type": "string" },
-        "tax_id": { "type": "string" },
+        "name": { "type": "string", "description": "Canonical employer name / company name" },
+        "company_name": { "type": "string", "description": "Alias for employer name" },
+        "id": { "type": "string", "description": "Canonical employer ID / tax ID" },
+        "tax_id": { "type": "string", "description": "Alias for employer tax ID" },
         "legal_address": { "type": "string" },
         "rep_name": { "type": "string" },
         "rep_position": { "type": "string" },
@@ -93,10 +121,12 @@
     },
     "employee": {
       "type": "object",
-      "description": "Employee party details (used in employment_contract)",
+      "description": "Employee party details (employment_contract)",
       "properties": {
-        "fullName": { "type": "string" },
-        "personalId": { "type": "string" },
+        "name": { "type": "string", "description": "Canonical employee full name" },
+        "fullName": { "type": "string", "description": "Alias for employee name" },
+        "id": { "type": "string", "description": "Canonical employee personal ID" },
+        "personalId": { "type": "string", "description": "Alias for employee id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
         "email": { "type": "string" }
@@ -106,20 +136,23 @@
       "type": "object",
       "description": "Real Estate purchase and sale specifications",
       "properties": {
-        "cadastral_code": { "type": "string", "description": "NAPR Cadastral Code (e.g. 01.14.03.022.045)" },
+        "cadastral_code": { "type": "string", "description": "Canonical NAPR Cadastral Code (e.g. 01.14.03.022.045)" },
+        "cadastral": { "type": "string", "description": "Alias for cadastral_code" },
         "address": { "type": "string" },
-        "property_type": { "type": "string", "enum": ["apartment", "commercial", "house", "land"] },
+        "property_type": { "type": "string" },
         "area": { "type": "string" },
         "floor": { "type": "string" },
         "rooms": { "type": "string" },
         "has_co_sellers": { "type": "boolean" },
         "co_sellers_details": { "type": "string" },
         "spousal_consent_required": { "type": "boolean" },
-        "price_amount": { "type": "string" },
+        "price": { "type": "string", "description": "Canonical real estate purchase price" },
+        "price_amount": { "type": "string", "description": "Alias for real estate price" },
         "price_words": { "type": "string" },
         "price_currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
+        "currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
         "is_vat_inclusive": { "type": "boolean" },
-        "payment_method": { "type": "string", "enum": ["full_on_signing", "escrow_bank", "installment_registry", "cash_verified"] },
+        "payment_method": { "type": "string" },
         "bank_name": { "type": "string" },
         "bank_iban": { "type": "string" },
         "earnest_amount": { "type": "string" },
@@ -142,7 +175,8 @@
       "description": "Leased property specifications",
       "properties": {
         "address": { "type": "string" },
-        "cadastral": { "type": "string" },
+        "cadastral_code": { "type": "string", "description": "Canonical cadastral code" },
+        "cadastral": { "type": "string", "description": "Alias for cadastral_code" },
         "area": { "type": "string" },
         "rooms": { "type": "string" },
         "floor": { "type": "string" }
@@ -158,8 +192,10 @@
         "year": { "type": "string" },
         "plate_number": { "type": "string" },
         "color": { "type": "string" },
-        "price_amount": { "type": "string" },
-        "price_currency": { "type": "string" }
+        "price": { "type": "string", "description": "Canonical vehicle price" },
+        "price_amount": { "type": "string", "description": "Alias for vehicle price" },
+        "price_currency": { "type": "string" },
+        "currency": { "type": "string" }
       }
     },
     "employment": {
@@ -171,8 +207,10 @@
         "workplace": { "type": "string" },
         "start_date": { "type": "string" },
         "is_indefinite": { "type": "boolean" },
-        "salary_amount": { "type": "string" },
+        "salary": { "type": "string", "description": "Canonical employment salary" },
+        "salary_amount": { "type": "string", "description": "Alias for employment salary" },
         "salary_currency": { "type": "string" },
+        "currency": { "type": "string" },
         "working_hours": { "type": "string" }
       }
     },

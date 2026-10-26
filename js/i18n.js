@@ -1387,7 +1387,7 @@ export function resolveTextForLang(rawText, targetLang = 'ka') {
   if (str === '' || str === '-') return str;
 
   // 1. Check for slash-separated multilingual input (e.g. "Georgian / English" or "Georgian / English / Russian")
-  if (str.includes('/')) {
+  if (str.includes('/') && !str.includes('</') && !/<[^>]+>/.test(str)) {
     const parts = str.split('/').map(p => p.trim());
     if (parts.length >= 3) {
       if (targetLang === 'ka') return parts[0];

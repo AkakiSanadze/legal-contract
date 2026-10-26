@@ -34,7 +34,17 @@ class App {
     // Check if loaded from a share link
     const sharedData = LinkShare.loadFromShareLink();
     if (sharedData) {
-      this.state = deepMerge(EMPTY_FORM_DATA, sharedData);
+      const sharedDocType = sharedData.docType || (sharedData.meta && sharedData.meta.docType) || 'residential_lease';
+      const baseDefault = sharedDocType === 'employment_contract'
+        ? DEFAULT_EMPLOYMENT_DATA
+        : (sharedDocType === 'vehicle_sale'
+            ? DEFAULT_VEHICLE_DATA
+            : (sharedDocType === 'commercial_lease'
+                ? DEFAULT_COMMERCIAL_DATA
+                : (sharedDocType === 'real_estate_sale'
+                    ? PresetsManager.getPreset('real_estate_apartment')
+                    : DEFAULT_RESIDENTIAL_DATA)));
+      this.state = deepMerge(JSON.parse(JSON.stringify(baseDefault)), sharedData);
       StorageManager.saveData(this.state);
       this.showToast('ხელშეკრულება ჩაიტვირთა გაზიარებული ბმულიდან!');
     } else {
@@ -423,12 +433,20 @@ class App {
     this.state.meta.previewLanguage = lang;
     StorageManager.saveData(this.state);
     const prevLangSelect = document.getElementById('preview-lang-select');
-    if (prevLangSelect && prevLangSelect.value !== lang) {
+    if (prevLangSelect) {
       prevLangSelect.value = lang;
+      Array.from(prevLangSelect.options).forEach(opt => {
+        if (opt.value === lang) opt.setAttribute('selected', 'selected');
+        else opt.removeAttribute('selected');
+      });
     }
     const formDocLangSelect = document.querySelector('[data-path="meta.previewLanguage"]');
-    if (formDocLangSelect && formDocLangSelect.value !== lang) {
+    if (formDocLangSelect) {
       formDocLangSelect.value = lang;
+      Array.from(formDocLangSelect.options).forEach(opt => {
+        if (opt.value === lang) opt.setAttribute('selected', 'selected');
+        else opt.removeAttribute('selected');
+      });
     }
     this.syncDrawerStates();
     this.preview.update(this.state);
@@ -639,10 +657,14 @@ class App {
 
   applyPreset(pType) {
     const pData = PresetsManager.getPreset(pType);
+    if (!pData) {
+      console.warn(`[LegalTech] Cannot apply unknown preset: "${pType}"`);
+      return false;
+    }
     const preservedMeta = {
-      uiLanguage: this.state.meta.uiLanguage || 'ka',
-      previewLanguage: this.state.meta.previewLanguage || 'ka',
-      theme: this.state.meta.theme || 'system'
+      uiLanguage: this.state?.meta?.uiLanguage || 'ka',
+      previewLanguage: this.state?.meta?.previewLanguage || 'ka',
+      theme: this.state?.meta?.theme || 'system'
     };
     this.state = JSON.parse(JSON.stringify(pData));
     this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
@@ -654,7 +676,8 @@ class App {
     this.preview.update(this.state);
     this.renderSignatureBoxes();
     this.renderPhotoThumbnails();
-    this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.preset_applied'] || 'შაბლონი ჩაიტვირთა!');
+    this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]?.['msg.preset_applied'] || 'შაბლონი ჩაიტვირთა!');
+    return true;
   }
 
   initDraftsDropdown() {
@@ -912,8 +935,12 @@ class App {
     this.state.meta.uiLanguage = lang;
     StorageManager.saveData(this.state);
     const langSelect = document.getElementById('ui-lang-select');
-    if (langSelect && langSelect.value !== lang) {
+    if (langSelect) {
       langSelect.value = lang;
+      Array.from(langSelect.options).forEach(opt => {
+        if (opt.value === lang) opt.setAttribute('selected', 'selected');
+        else opt.removeAttribute('selected');
+      });
     }
     this.syncDrawerStates();
     this.applyTranslations(lang);
