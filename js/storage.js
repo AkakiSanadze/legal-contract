@@ -1232,7 +1232,21 @@ export class DraftsManager {
         localStorage.setItem(DRAFTS_KEY, JSON.stringify(initList));
         return initList;
       }
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const hasRealEstate = parsed.some(d => d.docType === 'real_estate_sale' || (d.data && d.data.meta && d.data.meta.docType === 'real_estate_sale'));
+        if (!hasRealEstate) {
+          parsed.push({
+            id: 'draft_real_estate_default',
+            name: 'ვაკის ბინა (ნასყიდობა)',
+            docType: 'real_estate_sale',
+            updatedAt: new Date().toISOString(),
+            data: PresetsManager.getPreset('real_estate_apartment')
+          });
+          localStorage.setItem(DRAFTS_KEY, JSON.stringify(parsed));
+        }
+      }
+      return parsed;
     } catch (e) {
       return [];
     }

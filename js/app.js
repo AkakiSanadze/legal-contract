@@ -72,6 +72,8 @@ class App {
       this.preview.update(this.state);
       this.renderSignatureBoxes();
     });
+    this.formManager = this.formController;
+    this.previewManager = this.preview;
 
     // 4. Document Type Switcher Dropdown in Header
     const docTypeSelect = document.getElementById('doctype-select');
@@ -448,7 +450,7 @@ class App {
       DraftsManager.setActiveDraftId(targetDraft.id);
       const baseData = isEmployment
         ? DEFAULT_EMPLOYMENT_DATA
-        : (isVehicle ? DEFAULT_VEHICLE_DATA : (isCommercial ? DEFAULT_COMMERCIAL_DATA : (isRealEstate ? DEFAULT_REAL_ESTATE_DATA : DEFAULT_RESIDENTIAL_DATA)));
+        : (isVehicle ? DEFAULT_VEHICLE_DATA : (isCommercial ? DEFAULT_COMMERCIAL_DATA : (isRealEstate ? PresetsManager.getPreset('real_estate_apartment') : DEFAULT_RESIDENTIAL_DATA)));
       this.state = deepMerge(baseData, targetDraft.data);
       this.state.meta.docType = newType;
     } else {
@@ -717,15 +719,7 @@ class App {
         const name = prompt('შეიყვანეთ ახალი ხელშეკრულების სახელი:', defaultName);
         if (!name) return;
         const newD = DraftsManager.createNewDraft(name, currentDocType);
-        this.state = currentDocType === 'employment_contract'
-          ? JSON.parse(JSON.stringify(DEFAULT_EMPLOYMENT_DATA))
-          : (currentDocType === 'vehicle_sale'
-              ? JSON.parse(JSON.stringify(DEFAULT_VEHICLE_DATA))
-              : (currentDocType === 'commercial_lease'
-                  ? JSON.parse(JSON.stringify(DEFAULT_COMMERCIAL_DATA))
-                  : (currentDocType === 'real_estate_sale'
-                      ? JSON.parse(JSON.stringify(DEFAULT_REAL_ESTATE_DATA))
-                      : JSON.parse(JSON.stringify(DEFAULT_RESIDENTIAL_DATA)))));
+        this.state = JSON.parse(JSON.stringify(newD.data));
           
         StorageManager.saveData(this.state);
         this.formController.state = this.state;
@@ -1368,6 +1362,14 @@ class App {
     if (this.state && this.state.meta) {
       this.state.meta.theme = theme;
     }
+  }
+
+  exportWord() {
+    PDFExporter.exportWordDocument(this.state);
+  }
+
+  exportPDF(mode = 'single') {
+    PDFExporter.exportPDF(this.state, this.templates, mode);
   }
 }
 

@@ -44,7 +44,7 @@ export class LegalTechAPI {
     return new Promise((resolve) => {
       const startTime = Date.now();
       const check = () => {
-        if (window.app && window.app.state && window.app.formManager) {
+        if (window.app && window.app.state && (window.app.formController || window.app.formManager)) {
           this.isReady = true;
           resolve(window.app);
         } else if (Date.now() - startTime > timeoutMs) {
@@ -52,7 +52,7 @@ export class LegalTechAPI {
           this.isReady = true;
           resolve(window.app || null);
         } else {
-          setTimeout(check, 50);
+          setTimeout(check, 20);
         }
       };
       check();
@@ -84,7 +84,8 @@ export class LegalTechAPI {
   }
 
   getCurrentDocType() {
-    return window.app ? window.app.currentDocType : 'residential_lease';
+    if (!window.app || !window.app.state) return 'residential_lease';
+    return (window.app.state.meta && window.app.state.meta.docType) || window.app.currentDocType || 'residential_lease';
   }
 
   switchDocType(docType) {
@@ -164,12 +165,16 @@ export class LegalTechAPI {
     }
 
     // Refresh form UI inputs
-    if (window.app.formManager) {
-      window.app.formManager.updateAllFieldsFromState();
+    const formCtrl = window.app.formController || window.app.formManager;
+    if (formCtrl) {
+      formCtrl.updateAllFieldsFromState();
     }
 
     // Re-render preview
-    if (window.app.previewManager) {
+    const previewCtrl = window.app.preview || window.app.previewManager;
+    if (previewCtrl && typeof previewCtrl.update === 'function') {
+      previewCtrl.update(window.app.state);
+    } else if (typeof window.app.updatePreview === 'function') {
       window.app.updatePreview();
     }
 
@@ -206,20 +211,24 @@ export class LegalTechAPI {
     });
 
     // Update form visibility / conditional blocks if needed
-    if (window.app.formManager) {
-      if (window.app.formManager.updateRealEstateVisibility) {
-        window.app.formManager.updateRealEstateVisibility();
+    const formCtrl = window.app.formController || window.app.formManager;
+    if (formCtrl) {
+      if (formCtrl.updateRealEstateVisibility) {
+        formCtrl.updateRealEstateVisibility();
       }
-      if (window.app.formManager.updateVisibility) {
-        window.app.formManager.updateVisibility();
+      if (formCtrl.updateVisibility) {
+        formCtrl.updateVisibility();
       }
-      if (window.app.formManager.updateFormProgress) {
-        window.app.formManager.updateFormProgress();
+      if (formCtrl.updateFormProgress) {
+        formCtrl.updateFormProgress();
       }
     }
 
     // Update preview
-    if (window.app.updatePreview) {
+    const previewCtrl = window.app.preview || window.app.previewManager;
+    if (previewCtrl && typeof previewCtrl.update === 'function') {
+      previewCtrl.update(window.app.state);
+    } else if (typeof window.app.updatePreview === 'function') {
       window.app.updatePreview();
     }
 
@@ -253,7 +262,10 @@ export class LegalTechAPI {
     const radio = document.querySelector(`input[name="preview-language"][value="${lang}"]`);
     if (radio) radio.checked = true;
 
-    if (window.app.updatePreview) {
+    const previewCtrl = window.app.preview || window.app.previewManager;
+    if (previewCtrl && typeof previewCtrl.update === 'function') {
+      previewCtrl.update(window.app.state);
+    } else if (typeof window.app.updatePreview === 'function') {
       window.app.updatePreview();
     }
 
