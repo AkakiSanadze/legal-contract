@@ -1595,7 +1595,7 @@ export class PresetsManager {
       base.annexes.include_annex_3 = true;
       base.annexes.annex3_type = 'poa';
       return base;
-    } else if (type === 'real_estate_apartment' || type === 'real_estate' || type === 'real_estate_sale') {
+    } else if (type === 'real_estate_apartment' || type === 'real_estate_advance' || type === 'real_estate' || type === 'real_estate_sale') {
       const base = getEmptyFormData();
       base.meta.docType = 'real_estate_sale';
       base.meta.contract_number = '№ RE-01/2026';

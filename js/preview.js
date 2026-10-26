@@ -1393,21 +1393,23 @@ export class DocumentPreview {
 
   renderCommercialPartiesPreamble(data, lang, vars) {
     const comm = data.commercial || {};
+    const landlord = data.landlord || {};
+    const tenant0 = (data.tenants && data.tenants[0]) || data.tenant || {};
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
 
-    const lessorName = this.createPlaceholder(comm.lessor_legal_form || comm.lessor_rep_name, 'commercial.lessor_legal_form', 'მეიჯარის დასახელება', lang);
-    const lessorId = this.createPlaceholder(comm.lessor_id, 'commercial.lessor_id', 'ს/კ ან პ/ნ', lang);
-    const lessorAddr = this.createPlaceholder(comm.lessor_address, 'commercial.lessor_address', 'მისამართი', lang);
-    const lessorPhone = this.createPlaceholder(comm.lessor_phone, 'commercial.lessor_phone', 'ტელეფონი', lang);
-    const lessorEmail = this.createPlaceholder(comm.lessor_email, 'commercial.lessor_email', 'ელფოსტა', lang);
+    const lessorName = this.createPlaceholder(comm.lessor_legal_form || comm.lessor_rep_name || landlord.name, 'commercial.lessor_legal_form', 'მეიჯარის დასახელება', lang);
+    const lessorId = this.createPlaceholder(comm.lessor_id || landlord.id, 'commercial.lessor_id', 'ს/კ ან პ/ნ', lang);
+    const lessorAddr = this.createPlaceholder(comm.lessor_address || landlord.address, 'commercial.lessor_address', 'მისამართი', lang);
+    const lessorPhone = this.createPlaceholder(comm.lessor_phone || landlord.phone, 'commercial.lessor_phone', 'ტელეფონი', lang);
+    const lessorEmail = this.createPlaceholder(comm.lessor_email || landlord.email, 'commercial.lessor_email', 'ელფოსტა', lang);
     const lessorVat = comm.lessor_has_vat && comm.lessor_vat_id ? (lang === 'en' ? `, VAT No.: ${this.createPlaceholder(comm.lessor_vat_id, 'commercial.lessor_vat_id', 'VAT No', lang)}` : (lang === 'ru' ? `, № плательщика НДС: ${this.createPlaceholder(comm.lessor_vat_id, 'commercial.lessor_vat_id', 'НДС №', lang)}` : `, დღგ-ის გადამხდელის №: ${this.createPlaceholder(comm.lessor_vat_id, 'commercial.lessor_vat_id', 'დღგ №', lang)}`)) : '';
     const lessorRep = (comm.lessor_rep_name && comm.lessor_rep_name.trim() !== '') ? (lang === 'en' ? `, represented by its ${this.createPlaceholder(comm.lessor_rep_title || 'Director', 'commercial.lessor_rep_title', 'Title', lang)} ${this.createPlaceholder(comm.lessor_rep_name, 'commercial.lessor_rep_name', 'Representative', lang)}` : (lang === 'ru' ? `, в лице ${this.createPlaceholder(comm.lessor_rep_title || 'директора', 'commercial.lessor_rep_title', 'Должность', lang)} ${this.createPlaceholder(comm.lessor_rep_name, 'commercial.lessor_rep_name', 'Представитель', lang)}` : `, წარმოდგენილი მისი ${this.createPlaceholder(comm.lessor_rep_title || 'დირექტორის', 'commercial.lessor_rep_title', 'თანამდებობა', lang)} ${this.createPlaceholder(comm.lessor_rep_name, 'commercial.lessor_rep_name', 'წარმომადგენელი', lang)} მიერ`)) : '';
 
-    const lesseeName = this.createPlaceholder(comm.lessee_legal_form || comm.lessee_rep_name, 'commercial.lessee_legal_form', 'მოიჯარის დასახელება', lang);
-    const lesseeId = this.createPlaceholder(comm.lessee_id, 'commercial.lessee_id', 'ს/კ ან პ/ნ', lang);
-    const lesseeAddr = this.createPlaceholder(comm.lessee_address, 'commercial.lessee_address', 'მისამართი', lang);
-    const lesseePhone = this.createPlaceholder(comm.lessee_phone, 'commercial.lessee_phone', 'ტელეფონი', lang);
-    const lesseeEmail = this.createPlaceholder(comm.lessee_email, 'commercial.lessee_email', 'ელფოსტა', lang);
+    const lesseeName = this.createPlaceholder(comm.lessee_legal_form || comm.lessee_rep_name || tenant0.name, 'commercial.lessee_legal_form', 'მოიჯარის დასახელება', lang);
+    const lesseeId = this.createPlaceholder(comm.lessee_id || tenant0.id, 'commercial.lessee_id', 'ს/კ ან პ/ნ', lang);
+    const lesseeAddr = this.createPlaceholder(comm.lessee_address || tenant0.address, 'commercial.lessee_address', 'მისამართი', lang);
+    const lesseePhone = this.createPlaceholder(comm.lessee_phone || tenant0.phone, 'commercial.lessee_phone', 'ტელეფონი', lang);
+    const lesseeEmail = this.createPlaceholder(comm.lessee_email || tenant0.email, 'commercial.lessee_email', 'ელფოსტა', lang);
     const lesseeVat = comm.lessee_has_vat && comm.lessee_vat_id ? (lang === 'en' ? `, VAT No.: ${this.createPlaceholder(comm.lessee_vat_id, 'commercial.lessee_vat_id', 'VAT No', lang)}` : (lang === 'ru' ? `, № плательщика НДС: ${this.createPlaceholder(comm.lessee_vat_id, 'commercial.lessee_vat_id', 'НДС №', lang)}` : `, დღგ-ის გადამხდელის №: ${this.createPlaceholder(comm.lessee_vat_id, 'commercial.lessee_vat_id', 'დღგ №', lang)}`)) : '';
     const lesseeRep = (comm.lessee_rep_name && comm.lessee_rep_name.trim() !== '') ? (lang === 'en' ? `, represented by its ${this.createPlaceholder(comm.lessee_rep_title || 'Director', 'commercial.lessee_rep_title', 'Title', lang)} ${this.createPlaceholder(comm.lessee_rep_name, 'commercial.lessee_rep_name', 'Representative', lang)}` : (lang === 'ru' ? `, в лице ${this.createPlaceholder(comm.lessee_rep_title || 'директора', 'commercial.lessee_rep_title', 'Должность', lang)} ${this.createPlaceholder(comm.lessee_rep_name, 'commercial.lessee_rep_name', 'Представитель', lang)}` : `, წარმოდგენილი მისი ${this.createPlaceholder(comm.lessee_rep_title || 'დირექტორის', 'commercial.lessee_rep_title', 'თანამდებობა', lang)} ${this.createPlaceholder(comm.lessee_rep_name, 'commercial.lessee_rep_name', 'წარმომადგენელი', lang)} მიერ`)) : '';
 
@@ -1427,7 +1429,7 @@ export class DocumentPreview {
           <p class="clause-p">В соответствии с Гражданским кодексом Грузии, с одной стороны,</p>
           <p class="clause-p"><strong>${lessorName}</strong> (Идент./Личный №: ${lessorId}, Юридический адрес: ${lessorAddr}, Тел: ${lessorPhone}, Email: ${lessorEmail}${lessorVat})${lessorRep}, именуемый в дальнейшем <strong>«Арендодатель»</strong>,</p>
           <p class="clause-p" style="margin-top: 6px;">и с другой стороны,</p>
-          <p class="clause-p"><strong>${lesseeName}</strong> (Идент./Личный №: ${lesseeId}, Юридический адрес: ${lessorAddr}, Тел: ${lesseePhone}, Email: ${lesseeEmail}${lesseeVat})${lesseeRep}, именуемый в дальнейшем <strong>«Арендатор»</strong>,</p>
+          <p class="clause-p"><strong>${lesseeName}</strong> (Идент./Личный №: ${lesseeId}, Юридический адрес: ${lesseeAddr}, Тел: ${lesseePhone}, Email: ${lesseeEmail}${lesseeVat})${lesseeRep}, именуемый в дальнейшем <strong>«Арендатор»</strong>,</p>
           <p class="clause-p" style="margin-top: 6px;">совместно именуемые <strong>«Стороны»</strong>, заключили настоящий Договор коммерческой аренды о нижеследующем:</p>
         </div>
       `;
@@ -1629,14 +1631,14 @@ export class DocumentPreview {
       <div class="doc-signatures-container" style="margin-top: 25px;">
         <div class="sig-box">
           <div class="sig-title">${lang === 'en' ? 'Employer' : (lang === 'ru' ? 'Работодатель' : 'დამსაქმებელი')}</div>
-          <div class="sig-name"><strong>${er.name || '...'}</strong></div>
-          <div class="sig-sub" style="font-size: 0.8rem; color: var(--text-muted);">${er.rep_title || 'დირექტორი'}: ${er.rep_name || '...'}</div>
+          <div class="sig-name"><strong>${escapeHTML(er.name || '...')}</strong></div>
+          <div class="sig-sub" style="font-size: 0.8rem; color: var(--text-muted);">${escapeHTML(er.rep_title || 'დირექტორი')}: ${escapeHTML(er.rep_name || '...')}</div>
           <div class="sig-space">${erSig}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">${lang === 'en' ? 'Employee' : (lang === 'ru' ? 'Работник' : 'დასაქმებული')}</div>
-          <div class="sig-name"><strong>${ee.name || '...'}</strong></div>
-          <div class="sig-sub" style="font-size: 0.8rem; color: var(--text-muted);">პ/ნ: ${ee.id || '...'}</div>
+          <div class="sig-name"><strong>${escapeHTML(ee.name || '...')}</strong></div>
+          <div class="sig-sub" style="font-size: 0.8rem; color: var(--text-muted);">პ/ნ: ${escapeHTML(ee.id || '...')}</div>
           <div class="sig-space">${eeSig}</div>
         </div>
       </div>
@@ -1756,7 +1758,7 @@ export class DocumentPreview {
     const guarantorBlock = comm.guarantor_enabled ? `
       <div class="sig-box">
         <div class="sig-title">${guarantorTitle}</div>
-        <div class="sig-name"><strong>${comm.guarantor_name || '...'}</strong> (ID: ${comm.guarantor_id || '...'})</div>
+        <div class="sig-name"><strong>${escapeHTML(comm.guarantor_name || '...')}</strong> (ID: ${escapeHTML(comm.guarantor_id || '...')})</div>
         <div class="sig-space"><div class="sig-line"></div></div>
       </div>
     ` : '';
@@ -1765,12 +1767,12 @@ export class DocumentPreview {
       <div class="doc-signatures-container" style="margin-top: 25px;">
         <div class="sig-box">
           <div class="sig-title">${lessorTitle}</div>
-          <div class="sig-name"><strong>${comm.lessor_legal_form || comm.lessor_rep_name || data.landlord?.name || '...'}</strong> (ID: ${comm.lessor_id || data.landlord?.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(comm.lessor_legal_form || comm.lessor_rep_name || data.landlord?.name || '...')}</strong> (ID: ${escapeHTML(comm.lessor_id || data.landlord?.id || '...')})</div>
           <div class="sig-space">${lessorSig}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">${lesseeTitle}</div>
-          <div class="sig-name"><strong>${comm.lessee_legal_form || comm.lessee_rep_name || (data.tenants && data.tenants[0]?.name) || '...'}</strong> (ID: ${comm.lessee_id || (data.tenants && data.tenants[0]?.id) || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(comm.lessee_legal_form || comm.lessee_rep_name || (data.tenants && data.tenants[0]?.name) || '...')}</strong> (ID: ${escapeHTML(comm.lessee_id || (data.tenants && data.tenants[0]?.id) || '...')})</div>
           <div class="sig-space">${lesseeSig}</div>
         </div>
         ${guarantorBlock}
@@ -1807,12 +1809,12 @@ export class DocumentPreview {
       <div class="doc-signatures-container" style="margin-top: 25px;">
         <div class="sig-box">
           <div class="sig-title">${sTitle}</div>
-          <div class="sig-name"><strong>${s.name || '...'}</strong> (${idLbl}: ${s.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(s.name || '...')}</strong> (${idLbl}: ${escapeHTML(s.id || '...')})</div>
           <div class="sig-space">${sellerSig}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">${bTitle}</div>
-          <div class="sig-name"><strong>${b.name || '...'}</strong> (${idLbl}: ${b.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(b.name || '...')}</strong> (${idLbl}: ${escapeHTML(b.id || '...')})</div>
           <div class="sig-space">${buyerSig}</div>
         </div>
       </div>
@@ -1840,12 +1842,12 @@ export class DocumentPreview {
       <div class="doc-signatures-container" style="margin-top: 25px;">
         <div class="sig-box">
           <div class="sig-title">${sTitle1} / ${sTitle2}</div>
-          <div class="sig-name"><strong>${s.name || '...'}</strong> (ID: ${s.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(s.name || '...')}</strong> (ID: ${escapeHTML(s.id || '...')})</div>
           <div class="sig-space">${sellerSig}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">${bTitle1} / ${bTitle2}</div>
-          <div class="sig-name"><strong>${b.name || '...'}</strong> (ID: ${b.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(b.name || '...')}</strong> (ID: ${escapeHTML(b.id || '...')})</div>
           <div class="sig-space">${buyerSig}</div>
         </div>
       </div>
@@ -1868,7 +1870,7 @@ export class DocumentPreview {
     const guarantorBlock = (v.guarantor_enabled && v.guarantor_name) ? `
       <div class="sig-box">
         <div class="sig-title">სოლიდარული თავდები</div>
-        <div class="sig-name"><strong>${v.guarantor_name}</strong> (ID: ${v.guarantor_id || '...'})</div>
+        <div class="sig-name"><strong>${escapeHTML(v.guarantor_name)}</strong> (ID: ${escapeHTML(v.guarantor_id || '...')})</div>
         <div class="sig-space">${v.guarantor_signature ? `<img src="${v.guarantor_signature}" class="sig-img" alt="Guarantor Signature" />` : `<div class="sig-line"></div>`}</div>
       </div>
     ` : '';
@@ -1877,12 +1879,12 @@ export class DocumentPreview {
       <div class="doc-signatures-container" style="margin-top: 25px;">
         <div class="sig-box">
           <div class="sig-title">გამყიდველი</div>
-          <div class="sig-name"><strong>${s.name || '...'}</strong> (ID: ${s.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(s.name || '...')}</strong> (ID: ${escapeHTML(s.id || '...')})</div>
           <div class="sig-space">${sellerSig}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">მყიდველი</div>
-          <div class="sig-name"><strong>${b.name || '...'}</strong> (ID: ${b.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(b.name || '...')}</strong> (ID: ${escapeHTML(b.id || '...')})</div>
           <div class="sig-space">${buyerSig}</div>
         </div>
         ${guarantorBlock}
@@ -1911,12 +1913,12 @@ export class DocumentPreview {
       <div class="doc-signatures-container" style="margin-top: 25px;">
         <div class="sig-box">
           <div class="sig-title">${sTitle1} / ${sTitle2}</div>
-          <div class="sig-name"><strong>${s.name || '...'}</strong> (ID: ${s.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(s.name || '...')}</strong> (ID: ${escapeHTML(s.id || '...')})</div>
           <div class="sig-space">${sellerSig}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">${bTitle1} / ${bTitle2}</div>
-          <div class="sig-name"><strong>${b.name || '...'}</strong> (ID: ${b.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(b.name || '...')}</strong> (ID: ${escapeHTML(b.id || '...')})</div>
           <div class="sig-space">${buyerSig}</div>
         </div>
       </div>
@@ -2282,10 +2284,10 @@ export class DocumentPreview {
           </div>
         </div>
         <p class="clause-p">${lang === 'en'
-          ? `Pursuant to this Act, the Seller (<strong>${s.name || '...'}</strong>) handed over and the Buyer (<strong>${b.name || '...'}</strong>) accepted the Real Estate into physical possession in the following condition:`
+          ? `Pursuant to this Act, the Seller (<strong>${escapeHTML(s.name || '...')}</strong>) handed over and the Buyer (<strong>${escapeHTML(b.name || '...')}</strong>) accepted the Real Estate into physical possession in the following condition:`
           : (lang === 'ru'
-              ? `Настоящим Актом Продавец (<strong>${s.name || '...'}</strong>) передал, а Покупатель (<strong>${b.name || '...'}</strong>) принял Недвижимое имущество в фактическое владение в следующем состоянии:`
-              : `წინამდებარე აქტით გამყიდველმა (<strong>${s.name || '...'}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${b.name || '...'}</strong>) ჩაიბარა უძრავი ქონება ფაქტობრივ მფლობელობაში შემდეგი მდგომარეობით:`)}</p>
+              ? `Настоящим Актом Продавец (<strong>${escapeHTML(s.name || '...')}</strong>) передал, а Покупатель (<strong>${escapeHTML(b.name || '...')}</strong>) принял Недвижимое имущество в фактическое владение в следующем состоянии:`
+              : `წინამდებარე აქტით გამყიდველმა (<strong>${escapeHTML(s.name || '...')}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${escapeHTML(b.name || '...')}</strong>) ჩაიბარა უძრავი ქონება ფაქტობრივ მფლობელობაში შემდეგი მდგომარეობით:`)}</p>
 
         <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">1. ${lang === 'en' ? 'Utility Meters & Initial Readings' : (lang === 'ru' ? 'Показания коммунальных счетчиков' : 'კომუნალური მრიცხველები და ჩვენებები')}</h4>
         <table class="doc-table">
@@ -2353,8 +2355,8 @@ export class DocumentPreview {
       </div>
 
       <div class="bilingual-clause-row">
-        <div class="bi-col"><p class="clause-p">წინამდებარე აქტით გამყიდველმა (<strong>${s.name || '...'}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${b.name || '...'}</strong>) ჩაიბარა უძრავი ქონება ფაქტობრივ მფლობელობაში:</p></div>
-        <div class="bi-col"><p class="clause-p">${l2 === 'ru' ? `Настоящим Актом Продавец (${s.name || '...'}) передал, а Покупатель (${b.name || '...'}) принял Недвижимое имущество во владение:` : `Pursuant to this Act, the Seller (${s.name || '...'}) handed over and the Buyer (${b.name || '...'}) accepted the Real Estate into possession:`}</p></div>
+        <div class="bi-col"><p class="clause-p">წინამდებარე აქტით გამყიდველმა (<strong>${escapeHTML(s.name || '...')}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${escapeHTML(b.name || '...')}</strong>) ჩაიბარა უძრავი ქონება ფაქტობრივ მფლობელობაში:</p></div>
+        <div class="bi-col"><p class="clause-p">${l2 === 'ru' ? `Настоящим Актом Продавец (${escapeHTML(s.name || '...')}) передал, а Покупатель (${escapeHTML(b.name || '...')}) принял Недвижимое имущество во владение:` : `Pursuant to this Act, the Seller (${escapeHTML(s.name || '...')}) handed over and the Buyer (${escapeHTML(b.name || '...')}) accepted the Real Estate into possession:`}</p></div>
       </div>
 
       <div class="bilingual-clause-row" style="margin-top: 10px;">
@@ -2565,17 +2567,18 @@ export class DocumentPreview {
     const re = data.real_estate || {};
     const s = data.seller || {};
     const b = data.buyer || {};
-    const reCurr = re.currency || 'USD';
+    const reCurr = escapeHTML(re.currency || 'USD');
     const dateFormatted1 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
 
     const label1 = lang === 'en' ? 'Annex No. 3' : (lang === 'ru' ? 'Приложение №3' : 'დანართი №3');
     const title1 = lang === 'en' ? 'Payment Schedule & Financial Settlement Agreement' : (lang === 'ru' ? 'График расчетов и финансовые условия' : 'ანგარიშსწორების გრაფიკი და ფინანსური შეთანხმება');
 
     let bodyContentHTML = '';
+    const pPlan = re.payment_plan || re.payment_model || 'full';
 
-    if (re.payment_model === 'advance_remainder') {
+    if (pPlan === 'advance' || pPlan === 'advance_remainder') {
       const advDate = re.advance_deadline ? formatDate(re.advance_deadline, lang) : 'ხელმოწერისას';
-      const remDate = re.remainder_deadline ? formatDate(re.remainder_deadline, lang) : 'საჯარო რეესტრში რეგისტრაციისას';
+      const remDate = (re.remainder_date || re.remainder_deadline) ? formatDate(re.remainder_date || re.remainder_deadline, lang) : 'საჯარო რეესტრში რეგისტრაციისას';
       bodyContentHTML = `
         <div class="doc-section">
           <h3 class="section-title">${lang === 'en' ? 'Earnest Money & Remainder Settlement Schedule' : (lang === 'ru' ? 'График задатка и окончательного расчета' : 'ბეს (ავანსისა) და დარჩენილი თანხის გადახდის გრაფიკი')}</h3>
@@ -2584,8 +2587,8 @@ export class DocumentPreview {
               <tr><th>${lang === 'en' ? 'Stage' : (lang === 'ru' ? 'Этап' : 'ეტაპი')}</th><th>${lang === 'en' ? 'Amount' : (lang === 'ru' ? 'Сумма' : 'თანხა')}</th><th>${lang === 'en' ? 'Due Date' : (lang === 'ru' ? 'Срок' : 'ვადა')}</th><th>${lang === 'en' ? 'Status / Condition' : (lang === 'ru' ? 'Условие' : 'პირობა')}</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>1. ${lang === 'en' ? 'Earnest Money (Be)' : (lang === 'ru' ? 'Задаток (Бе)' : 'ბე (ავანსი)')}</strong></td><td><strong>${re.advance_amount || '0'} ${reCurr}</strong></td><td>${advDate}</td><td>${lang === 'en' ? 'Earnest money pursuant to Arts. 421-423 CCG' : (lang === 'ru' ? 'Задаток согласно ст. 421-423 ГК Грузии' : 'ბე სამოქალაქო კოდექსის 421-423-ე მუხლებით')}</td></tr>
-              <tr><td><strong>2. ${lang === 'en' ? 'Remainder Balance' : (lang === 'ru' ? 'Остаток суммы' : 'დარჩენილი თანხა')}</strong></td><td><strong>${re.remainder_amount || '0'} ${reCurr}</strong></td><td>${remDate}</td><td>${lang === 'en' ? 'Upon Public Registry registration of title' : (lang === 'ru' ? 'При регистрации права собственности в Реестре' : 'საჯარო რეესტრში რეგისტრაციისას')}</td></tr>
+              <tr><td><strong>1. ${lang === 'en' ? 'Earnest Money (Be)' : (lang === 'ru' ? 'Задаток (Бе)' : 'ბე (ავანსი)')}</strong></td><td><strong>${escapeHTML(re.advance_amount || '0')} ${reCurr}</strong></td><td>${escapeHTML(advDate)}</td><td>${lang === 'en' ? 'Earnest money pursuant to Arts. 421-423 CCG' : (lang === 'ru' ? 'Задаток согласно ст. 421-423 ГК Грузии' : 'ბე სამოქალაქო კოდექსის 421-423-ე მუხლებით')}</td></tr>
+              <tr><td><strong>2. ${lang === 'en' ? 'Remainder Balance' : (lang === 'ru' ? 'Остаток суммы' : 'დარჩენილი თანხა')}</strong></td><td><strong>${escapeHTML(re.remainder_amount || '0')} ${reCurr}</strong></td><td>${escapeHTML(remDate)}</td><td>${lang === 'en' ? 'Upon Public Registry registration of title' : (lang === 'ru' ? 'При регистрации права собственности в Реестре' : 'საჯარო რეესტრში რეგისტრაციისას')}</td></tr>
             </tbody>
           </table>
           <p class="clause-p" style="margin-top: 10px;">${lang === 'en'
@@ -2595,8 +2598,11 @@ export class DocumentPreview {
                 : 'საქართველოს სამოქალაქო კოდექსის 421-423-ე მუხლების შესაბამისად, თუ ხელშეკრულება არ შესრულდება მყიდველის ბრალით, ბე რჩება გამყიდველს. ხოლო თუ ხელშეკრულება არ შესრულდება გამყიდველის ბრალით, იგი ვალდებულია მყიდველს დაუბრუნოს ბეს ორმაგი ოდენობა (200%).')}</p>
         </div>
       `;
-    } else if (re.payment_model === 'bank_mortgage') {
-      const mDate = re.mortgage_deadline ? formatDate(re.mortgage_deadline, lang) : 'სარეგისტრაციო წარმოების დასრულებიდან 3 სამუშაო დღეში';
+    } else if (pPlan === 'mortgage' || pPlan === 'bank_mortgage') {
+      const mDate = re.mortgage_deadline ? formatDate(re.mortgage_deadline, lang) : `სარეგისტრაციო წარმოების დასრულებიდან ${escapeHTML(re.mortgage_disbursement_days || '5')} სამუშაო დღეში`;
+      const ownFunds = escapeHTML(re.mortgage_own_funds || re.advance_amount || '0');
+      const loanAmt = escapeHTML(re.mortgage_loan_amount || re.mortgage_amount || '0');
+      const mBank = escapeHTML(re.mortgage_bank_name || re.mortgage_bank || 'ბანკი');
       bodyContentHTML = `
         <div class="doc-section">
           <h3 class="section-title">${lang === 'en' ? 'Bank Mortgage Settlement Structure' : (lang === 'ru' ? 'Условия банковского ипотечного финансирования' : 'საბანკო იპოთეკური ანგარიშსწორების პირობები')}</h3>
@@ -2605,8 +2611,8 @@ export class DocumentPreview {
               <tr><th>${lang === 'en' ? 'Source of Funds' : (lang === 'ru' ? 'Источник средств' : 'დაფინანსების წყარო')}</th><th>${lang === 'en' ? 'Amount' : (lang === 'ru' ? 'Сумма' : 'თანხა')}</th><th>${lang === 'en' ? 'Disbursement Terms' : (lang === 'ru' ? 'Условия перечисления' : 'ჩარიცხვის პირობა')}</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>1. ${lang === 'en' ? 'Buyer’s Own Funds (Down Payment)' : (lang === 'ru' ? 'Собственные средства (первый взнос)' : 'მყიდველის პირადი თანამონაწილეობა')}</strong></td><td><strong>${re.advance_amount || '0'} ${reCurr}</strong></td><td>${lang === 'en' ? 'Paid upon signing this Agreement' : (lang === 'ru' ? 'Оплачивается при подписании договора' : 'იხდება ხელშეკრულების ხელმოწერისთანავე')}</td></tr>
-              <tr><td><strong>2. ${lang === 'en' ? 'Bank Mortgage Loan' : (lang === 'ru' ? 'Ипотечный кредит банка' : 'საბანკო იპოთეკური სესხი')}</strong></td><td><strong>${re.mortgage_amount || '0'} ${reCurr}</strong></td><td>${lang === 'en' ? `Bank: ${re.mortgage_bank || 'Bank'} (deadline: ${mDate})` : (lang === 'ru' ? `Банк: ${re.mortgage_bank || 'Банк'} (срок: ${mDate})` : `ბანკი: ${re.mortgage_bank || 'ბანკი'} (ჩარიცხვის ვადა: ${mDate})`)}</td></tr>
+              <tr><td><strong>1. ${lang === 'en' ? 'Buyer’s Own Funds (Down Payment)' : (lang === 'ru' ? 'Собственные средства (первый взнос)' : 'მყიდველის პირადი თანამონაწილეობა')}</strong></td><td><strong>${ownFunds} ${reCurr}</strong></td><td>${lang === 'en' ? 'Paid upon signing this Agreement' : (lang === 'ru' ? 'Оплачивается при подписании договора' : 'იხდება ხელშეკრულების ხელმოწერისთანავე')}</td></tr>
+              <tr><td><strong>2. ${lang === 'en' ? 'Bank Mortgage Loan' : (lang === 'ru' ? 'Ипотечный кредит банка' : 'საბანკო იპოთეკური სესხი')}</strong></td><td><strong>${loanAmt} ${reCurr}</strong></td><td>${lang === 'en' ? `Bank: ${mBank} (deadline: ${mDate})` : (lang === 'ru' ? `Банк: ${mBank} (срок: ${mDate})` : `ბანკი: ${mBank} (ჩარიცხვის ვადა: ${mDate})`)}</td></tr>
             </tbody>
           </table>
           <p class="clause-p" style="margin-top: 10px;">${lang === 'en'
@@ -2616,16 +2622,16 @@ export class DocumentPreview {
                 : 'მხარეები თანხმდებიან, რომ მყიდველი ქონებას იძენს დამფინანსებელი ბანკის იპოთეკური სესხით. გამყიდველი თანხმობას აცხადებს მყიდველზე საკუთრების რეგისტრაციასთან ერთად დარეგისტრირდეს ბანკის იპოთეკა, რის შემდეგაც ბანკი სესხის თანხას პირდაპირ ჩარიცხავს გამყიდველის საბანკო ანგარიშზე.')}</p>
         </div>
       `;
-    } else if (re.payment_model === 'installments') {
+    } else if (pPlan === 'installments' || pPlan === 'installment') {
       const instList = (re.installments && re.installments.length > 0) ? re.installments : (data.installments || []);
       const instRows = instList.map((inst, idx) => `
         <tr>
           <td>${idx + 1}</td>
           <td>${inst.date ? formatDate(inst.date, lang) : `თვე ${idx + 1}`}</td>
-          <td style="text-align:right;"><strong>${inst.total || inst.amount || '0'} ${reCurr}</strong></td>
-          <td style="text-align:right;">${inst.principal || '—'}</td>
-          <td style="text-align:right;">${inst.interest || '0'}</td>
-          <td style="text-align:right;">${inst.remaining || '—'}</td>
+          <td style="text-align:right;"><strong>${escapeHTML(inst.total || inst.amount || '0')} ${reCurr}</strong></td>
+          <td style="text-align:right;">${escapeHTML(inst.principal || '—')}</td>
+          <td style="text-align:right;">${escapeHTML(inst.interest || '0')}</td>
+          <td style="text-align:right;">${escapeHTML(inst.remaining || '—')}</td>
         </tr>
       `).join('');
 
@@ -2651,10 +2657,10 @@ export class DocumentPreview {
         <div class="doc-section">
           <h3 class="section-title">${lang === 'en' ? 'One-Time Full Settlement Confirmation' : (lang === 'ru' ? 'Условия единовременного полного расчета' : 'ერთდროული სრული ანგარიშსწორების პირობები')}</h3>
           <p class="clause-p">${lang === 'en'
-            ? `The purchase price of the Real Estate (${re.price || '0'} ${reCurr}) shall be paid in full by the Buyer upon execution of this Agreement or within 3 business days via bank wire transfer to the Seller’s verified account: Bank: ${re.bank_name || data.rent?.bank_name || '...'}, IBAN: ${re.iban || data.rent?.iban || '...'}, Beneficiary: ${re.account_holder || s.name || '...'}.`
+            ? `The purchase price of the Real Estate (${escapeHTML(re.price || '0')} ${reCurr}) shall be paid in full by the Buyer upon execution of this Agreement or within 3 business days via bank wire transfer to the Seller’s verified account: Bank: ${escapeHTML(re.bank_name || data.rent?.bank_name || '...')}, IBAN: ${escapeHTML(re.iban || data.rent?.iban || '...')}, Beneficiary: ${escapeHTML(re.account_holder || s.name || '...')}.`
             : (lang === 'ru'
-                ? `Покупная цена Недвижимости (${re.price || '0'} ${reCurr}) оплачивается Покупателем в полном объеме при подписании договора или в течение 3 рабочих дней безналичным переводом на счет Продавца: Банк: ${re.bank_name || data.rent?.bank_name || '...'}, IBAN: ${re.iban || data.rent?.iban || '...'}, Получатель: ${re.account_holder || s.name || '...'}.`
-                : `უძრავი ქონების ნასყიდობის სრული საფასური (${re.price || '0'} ${reCurr}) მყიდველის მიერ სრულად იფარება ხელშეკრულების ხელმოწერისას ან ხელმოწერიდან 3 სამუშაო დღეში გამყიდველის საბანკო ანგარიშზე ჩარიცხვით: ბანკი: ${re.bank_name || data.rent?.bank_name || '...'}, IBAN: ${re.iban || data.rent?.iban || '...'}, მიმღები: ${re.account_holder || s.name || '...'}.`)}</p>
+                ? `Покупная цена Недвижимости (${escapeHTML(re.price || '0')} ${reCurr}) оплачивается Покупателем в полном объеме при подписании договора или в течение 3 рабочих дней безналичным переводом на счет Продавца: Банк: ${escapeHTML(re.bank_name || data.rent?.bank_name || '...')}, IBAN: ${escapeHTML(re.iban || data.rent?.iban || '...')}, Получатель: ${escapeHTML(re.account_holder || s.name || '...')}.`
+                : `უძრავი ქონების ნასყიდობის სრული საფასური (${escapeHTML(re.price || '0')} ${reCurr}) მყიდველის მიერ სრულად იფარება ხელშეკრულების ხელმოწერისას ან ხელმოწერიდან 3 სამუშაო დღეში გამყიდველის საბანკო ანგარიშზე ჩარიცხვით: ბანკი: ${escapeHTML(re.bank_name || data.rent?.bank_name || '...')}, IBAN: ${escapeHTML(re.iban || data.rent?.iban || '...')}, მიმღები: ${escapeHTML(re.account_holder || s.name || '...')}.`)}</p>
         </div>
       `;
     }
@@ -2664,11 +2670,11 @@ export class DocumentPreview {
         <div class="annex-label">${label1}</div>
         <h2 class="doc-title">${title1}</h2>
         <div class="doc-meta-row" style="margin-bottom: 8px;">
-          <div>${dict1['field.address']}: <strong>${resolveTextForLang(re.address || data.property?.address, lang) || '...'}</strong></div>
+          <div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(re.address || data.property?.address, lang) || '...')}</strong></div>
           <div>${dateFormatted1}</div>
         </div>
         <div class="doc-meta-row">
-          <div>${lang === 'en' ? 'Total Purchase Price' : (lang === 'ru' ? 'Полная цена' : 'სრული ნასყიდობის ფასი')}: <strong>${re.price || '0'} ${reCurr}</strong></div>
+          <div>${lang === 'en' ? 'Total Purchase Price' : (lang === 'ru' ? 'Полная цена' : 'სრული ნასყიდობის ფასი')}: <strong>${escapeHTML(re.price || '0')} ${reCurr}</strong></div>
         </div>
       </div>
       ${bodyContentHTML}
@@ -3594,7 +3600,7 @@ export class DocumentPreview {
       return `
         <div class="sig-box">
           <div class="sig-title">${label}</div>
-          <div class="sig-name"><strong>${resolveTextForLang(t.name, lang) || '...'}</strong> (ID: ${t.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(resolveTextForLang(t.name, lang) || '...')}</strong> (ID: ${escapeHTML(t.id || '...')})</div>
           <div class="sig-space">${sigContent}</div>
         </div>
       `;
@@ -3604,7 +3610,7 @@ export class DocumentPreview {
       <div class="doc-signatures-container">
         <div class="sig-box">
           <div class="sig-title">${dict['sig.landlord_sign']}</div>
-          <div class="sig-name"><strong>${resolveTextForLang(data.landlord.name, lang) || '...'}</strong> (ID: ${data.landlord.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(resolveTextForLang(data.landlord.name, lang) || '...')}</strong> (ID: ${escapeHTML(data.landlord.id || '...')})</div>
           <div class="sig-space">${landlordSig}</div>
         </div>
         ${tenantsSigBlocks}
@@ -3636,7 +3642,7 @@ export class DocumentPreview {
       return `
         <div class="sig-box">
           <div class="sig-title">${label1} / ${label2}</div>
-          <div class="sig-name"><strong>${tNameBi}</strong> (ID: ${t.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(tNameBi)}</strong> (ID: ${escapeHTML(t.id || '...')})</div>
           <div class="sig-space">${sigContent}</div>
         </div>
       `;
@@ -3646,7 +3652,7 @@ export class DocumentPreview {
       <div class="doc-signatures-container" style="margin-top: 35px;">
         <div class="sig-box">
           <div class="sig-title">${dict1['sig.landlord_sign']} / ${dict2['sig.landlord_sign']}</div>
-          <div class="sig-name"><strong>${lNameBi}</strong> (ID: ${data.landlord.id || '...'})</div>
+          <div class="sig-name"><strong>${escapeHTML(lNameBi)}</strong> (ID: ${escapeHTML(data.landlord.id || '...')})</div>
           <div class="sig-space">${landlordSig}</div>
         </div>
         ${tenantsSigBlocks}

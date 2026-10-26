@@ -509,51 +509,78 @@ class App {
     const isVehicle = docType === 'vehicle_sale';
     const isEmployment = docType === 'employment_contract';
     const isRealEstate = docType === 'real_estate_sale';
+    const uiLang = (this.state && this.state.meta && this.state.meta.uiLanguage) || 'ka';
 
-    // Update Header Subtitle
+    // Update Header Subtitle with full i18n support (ka / en / ru)
     const subtitleEl = document.querySelector('[data-i18n="app.subtitle"]');
     if (subtitleEl) {
-      subtitleEl.textContent = isEmployment
-        ? 'შრომითი ხელშეკრულება (საქართველოს შრომის კოდექსი) და დანართები'
-        : (isVehicle
-            ? 'ავტომობილის ნასყიდობის ხელშეკრულება და დანართები'
-            : (isCommercial
-                ? 'კომერციული ფართის იჯარის ხელშეკრულება და დანართები'
-                : (isRealEstate
-                    ? 'უძრავი ქონების ნასყიდობის ხელშეკრულება (სამოქალაქო კოდექსი, საჯარო რეესტრი) და დანართები'
-                    : 'საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები')));
+      if (uiLang === 'en') {
+        subtitleEl.textContent = isEmployment
+          ? 'Employment Agreement (Labor Code of Georgia) & Annexes'
+          : (isVehicle
+              ? 'Vehicle Sale and Purchase Agreement & Annexes'
+              : (isCommercial
+                  ? 'Commercial Premises Lease Agreement & Annexes'
+                  : (isRealEstate
+                      ? 'Real Estate Sale and Purchase Agreement (Civil Code, Public Registry) & Annexes'
+                      : 'Residential Apartment Lease Agreement & Annexes')));
+      } else if (uiLang === 'ru') {
+        subtitleEl.textContent = isEmployment
+          ? 'Трудовой договор (Трудовой кодекс Грузии) и приложения'
+          : (isVehicle
+              ? 'Договор купли-продажи автомобиля и приложения'
+              : (isCommercial
+                  ? 'Договор аренды коммерческого помещения и приложения'
+                  : (isRealEstate
+                      ? 'Договор купли-продажи недвижимости (Гражданский кодекс, Публичный реестр) и приложения'
+                      : 'Договор аренды жилого помещения и приложения')));
+      } else {
+        subtitleEl.textContent = isEmployment
+          ? 'შრომითი ხელშეკრულება (საქართველოს შრომის კოდექსი) და დანართები'
+          : (isVehicle
+              ? 'ავტომობილის ნასყიდობის ხელშეკრულება და დანართები'
+              : (isCommercial
+                  ? 'კომერციული ფართის იჯარის ხელშეკრულება და დანართები'
+                  : (isRealEstate
+                      ? 'უძრავი ქონების ნასყიდობის ხელშეკრულება (სამოქალაქო კოდექსი, საჯარო რეესტრი) და დანართები'
+                      : 'საცხოვრებელი ბინის ქირავნობის ხელშეკრულება და დანართები')));
+      }
     }
 
-    // Update Doctype Dropdown value
+    // Update Doctype Dropdown value and <option selected> attribute
     const docTypeSelect = document.getElementById('doctype-select');
-    if (docTypeSelect && docTypeSelect.value !== docType) {
+    if (docTypeSelect) {
       docTypeSelect.value = docType;
+      Array.from(docTypeSelect.options).forEach(opt => {
+        if (opt.value === docType) opt.setAttribute('selected', 'selected');
+        else opt.removeAttribute('selected');
+      });
     }
 
-    // Update Section Accordion Titles
+    // Update Section Accordion Titles (respecting uiLang)
     const s1Title = document.querySelector('[data-i18n="section.parties"]');
-    if (s1Title) s1Title.textContent = isEmployment ? '1. მხარეები (დამსაქმებელი / დასაქმებული)' : (isVehicle ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isRealEstate ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isCommercial ? '1. ხელშეკრულების მხარეები (მეიჯარე / მოიჯარე)' : '1. ხელშეკრულების მხარეები')));
+    if (s1Title && uiLang === 'ka') s1Title.textContent = isEmployment ? '1. მხარეები (დამსაქმებელი / დასაქმებული)' : (isVehicle ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isRealEstate ? '1. ხელშეკრულების მხარეები (გამყიდველი / მყიდველი)' : (isCommercial ? '1. ხელშეკრულების მხარეები (მეიჯარე / მოიჯარე)' : '1. ხელშეკრულების მხარეები')));
 
     const s2Title = document.getElementById('section-2-title') || document.querySelector('[data-i18n="section.property"]');
-    if (s2Title) s2Title.textContent = isEmployment ? '2. თანამდებობა, ფუნქციები და სამუშაო ადგილი' : (isVehicle ? '2. ავტომობილის მონაცემები & იდენტიფიკაცია' : (isRealEstate ? '2. უძრავი ქონების მონაცემები & საკადასტრო კოდი' : (isCommercial ? '2. კომერციული ფართის მონაცემები & საქმიანობის მიზანი' : '2. ბინის მონაცემები')));
+    if (s2Title && uiLang === 'ka') s2Title.textContent = isEmployment ? '2. თანამდებობა, ფუნქციები და სამუშაო ადგილი' : (isVehicle ? '2. ავტომობილის მონაცემები & იდენტიფიკაცია' : (isRealEstate ? '2. უძრავი ქონების მონაცემები & საკადასტრო კოდი' : (isCommercial ? '2. კომერციული ფართის მონაცემები & საქმიანობის მიზანი' : '2. ბინის მონაცემები')));
 
     const s2Icon = document.getElementById('section-2-icon');
     if (s2Icon) s2Icon.textContent = isEmployment ? '👔' : (isVehicle ? '🚗' : (isRealEstate ? '🏡' : '🏢'));
 
     const s3Title = document.getElementById('section-3-title') || document.querySelector('[data-i18n="section.rent"]');
-    if (s3Title) s3Title.textContent = isEmployment ? '3. შრომის ანაზღაურება, გადასახადები & ბონუსი' : (isVehicle ? '3. ავტომობილის ფასი, გადახდის მოდელი და ანგარიშსწორება' : (isRealEstate ? '3. ნასყიდობის ფასი, ანგარიშსწორება & საბანკო რეკვიზიტები' : (isCommercial ? '3. საიჯარო ქირა, დღგ, ინდექსაცია & CAM ხარჯები' : '3. ქირა, წინასწარი გადახდა და გარანტია')));
+    if (s3Title && uiLang === 'ka') s3Title.textContent = isEmployment ? '3. შრომის ანაზღაურება, გადასახადები & ბონუსი' : (isVehicle ? '3. ავტომობილის ფასი, გადახდის მოდელი და ანგარიშსწორება' : (isRealEstate ? '3. ნასყიდობის ფასი, ანგარიშსწორება & საბანკო რეკვიზიტები' : (isCommercial ? '3. საიჯარო ქირა, დღგ, ინდექსაცია & CAM ხარჯები' : '3. ქირა, წინასწარი გადახდა და გარანტია')));
 
     const s3Icon = document.getElementById('section-3-icon');
     if (s3Icon) s3Icon.textContent = isEmployment ? '💼' : (isVehicle ? '💰' : (isRealEstate ? '💰' : (isCommercial ? '🏢' : '💳')));
 
     const s4Title = document.getElementById('section-4-title') || document.querySelector('[data-i18n="section.term"]');
-    if (s4Title) s4Title.textContent = isEmployment ? '4. ხელშეკრულების ვადა, გამოსაცდელი პერიოდი და შვებულება' : (isVehicle ? '4. ტექნიკური მდგომარეობა, შემოწმება & საგარანტიო პირობები' : (isRealEstate ? '4. უფლებრივი უნაკლობა, მფლობელობის გადაცემა & საჯარო რეესტრი' : (isCommercial ? '4. ვადა, დაზღვევა, თავდებობა და შეწყვეტის პირობები' : '4. ხელშეკრულების ვადა')));
+    if (s4Title && uiLang === 'ka') s4Title.textContent = isEmployment ? '4. ხელშეკრულების ვადა, გამოსაცდელი პერიოდი და შვებულება' : (isVehicle ? '4. ტექნიკური მდგომარეობა, შემოწმება & საგარანტიო პირობები' : (isRealEstate ? '4. უფლებრივი უნაკლობა, მფლობელობის გადაცემა & საჯარო რეესტრი' : (isCommercial ? '4. ვადა, დაზღვევა, თავდებობა და შეწყვეტის პირობები' : '4. ხელშეკრულების ვადა')));
 
     const s4Icon = document.getElementById('section-4-icon');
     if (s4Icon) s4Icon.textContent = isEmployment ? '📅' : (isVehicle ? '🔧' : (isRealEstate ? '⚖️' : '📅'));
 
     const s6Title = document.getElementById('section-6-title') || document.querySelector('[data-i18n="section.rules"]');
-    if (s6Title) s6Title.textContent = isEmployment ? '6. სამუშაო განრიგი, შესვენება და ზეგანაკვეთური' : (isVehicle ? '6. დამატებითი პირობები & შეთანხმება' : (isRealEstate ? '6. დამატებითი პირობები & გარანტიები' : '6. წესები, პირობები და აკრძალვები'));
+    if (s6Title && uiLang === 'ka') s6Title.textContent = isEmployment ? '6. სამუშაო განრიგი, შესვენება და ზეგანაკვეთური' : (isVehicle ? '6. დამატებითი პირობები & შეთანხმება' : (isRealEstate ? '6. დამატებითი პირობები & გარანტიები' : '6. წესები, პირობები და აკრძალვები'));
 
     const s6Icon = document.getElementById('section-6-icon');
     if (s6Icon) s6Icon.textContent = isEmployment ? '⏰' : (isVehicle ? '📝' : (isRealEstate ? '📝' : '📜'));
@@ -786,6 +813,7 @@ class App {
     if (!container) return;
     container.innerHTML = '';
 
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
     const docType = this.state.meta && this.state.meta.docType;
@@ -803,7 +831,7 @@ class App {
       // Employer box
       const erBox = document.createElement('div');
       erBox.className = 'sig-card';
-      const erName = er.name || 'დამსაქმებელი';
+      const erName = esc(er.name || 'დამსაქმებელი');
       erBox.innerHTML = `
         <h4>დამსაქმებლის ხელმოწერა (${erName})</h4>
         <div class="sig-status">${er.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
@@ -815,7 +843,7 @@ class App {
       // Employee box
       const eeBox = document.createElement('div');
       eeBox.className = 'sig-card';
-      const eeName = ee.name || 'დასაქმებული';
+      const eeName = esc(ee.name || 'დასაქმებული');
       eeBox.innerHTML = `
         <h4>დასაქმებულის ხელმოწერა (${eeName})</h4>
         <div class="sig-status">${ee.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
@@ -827,7 +855,7 @@ class App {
       // Seller box
       const sBox = document.createElement('div');
       sBox.className = 'sig-card';
-      const sName = seller.name || 'გამყიდველი';
+      const sName = esc(seller.name || 'გამყიდველი');
       sBox.innerHTML = `
         <h4>გამყიდველის ხელმოწერა (${sName})</h4>
         <div class="sig-status">${seller.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
@@ -839,7 +867,7 @@ class App {
       // Buyer box
       const bBox = document.createElement('div');
       bBox.className = 'sig-card';
-      const bName = buyer.name || 'მყიდველი';
+      const bName = esc(buyer.name || 'მყიდველი');
       bBox.innerHTML = `
         <h4>მყიდველის ხელმოწერა (${bName})</h4>
         <div class="sig-status">${buyer.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
@@ -852,7 +880,7 @@ class App {
       if (isVehicle && veh.guarantor_enabled) {
         const gBox = document.createElement('div');
         gBox.className = 'sig-card';
-        const gName = veh.guarantor_name || 'თავდები';
+        const gName = esc(veh.guarantor_name || 'თავდები');
         gBox.innerHTML = `
           <h4>თავდების ხელმოწერა (${gName})</h4>
           <div class="sig-status">${veh.guarantor_signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
@@ -865,7 +893,7 @@ class App {
       // Lessor box
       const lBox = document.createElement('div');
       lBox.className = 'sig-card';
-      const lessorName = comm.lessor_legal_form || comm.lessor_rep_name || 'მეიჯარე';
+      const lessorName = esc(comm.lessor_legal_form || comm.lessor_rep_name || 'მეიჯარე');
       const lessorSig = comm.lessor_signature || this.state.landlord.signature;
       lBox.innerHTML = `
         <h4>მეიჯარის ხელმოწერა (${lessorName})</h4>
@@ -878,7 +906,7 @@ class App {
       // Lessee box
       const lesBox = document.createElement('div');
       lesBox.className = 'sig-card';
-      const lesseeName = comm.lessee_legal_form || comm.lessee_rep_name || 'მოიჯარე';
+      const lesseeName = esc(comm.lessee_legal_form || comm.lessee_rep_name || 'მოიჯარე');
       const lesseeSig = comm.lessee_signature || (this.state.tenants && this.state.tenants[0]?.signature);
       lesBox.innerHTML = `
         <h4>მოიჯარის ხელმოწერა (${lesseeName})</h4>
@@ -892,7 +920,7 @@ class App {
       if (comm.guarantor_enabled) {
         const gBox = document.createElement('div');
         gBox.className = 'sig-card';
-        const gName = comm.guarantor_name || 'თავდები';
+        const gName = esc(comm.guarantor_name || 'თავდები');
         const gSig = comm.guarantor_signature;
         gBox.innerHTML = `
           <h4>თავდების ხელმოწერა (${gName})</h4>
@@ -906,7 +934,7 @@ class App {
       // Landlord box
       const lBox = document.createElement('div');
       lBox.className = 'sig-card';
-      const landlordName = this.state.landlord.name || '...';
+      const landlordName = esc(this.state.landlord.name || '...');
       lBox.innerHTML = `
         <h4>${dict['sig.landlord_sign']} (${landlordName})</h4>
         <div class="sig-status">${this.state.landlord.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
@@ -921,7 +949,7 @@ class App {
         tBox.className = 'sig-card';
         const label = this.state.tenants.length > 1 ? `${dict['sig.tenant_sign']} #${idx + 1}` : dict['sig.tenant_sign'];
         tBox.innerHTML = `
-          <h4>${label} (${tenant.name || '...'})</h4>
+          <h4>${label} (${esc(tenant.name || '...')})</h4>
           <div class="sig-status">${tenant.signature ? '✓ ' + dict['sig.has_signature'] : ''}</div>
           <button type="button" class="btn-secondary" id="btn-sign-tenant-${idx}">${dict['sig.open_pad']}</button>
         `;

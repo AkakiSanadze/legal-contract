@@ -39,18 +39,35 @@ export const PATH_ALIASES = {
   'employer.name': 'employer.company_name',
   'employer.tax_id': 'employer.id',
   'employer.id': 'employer.tax_id',
+  'employer.legal_address': 'employer.address',
+  'employer.address': 'employer.legal_address',
 
   'employee.fullName': 'employee.name',
   'employee.name': 'employee.fullName',
   'employee.personalId': 'employee.id',
   'employee.id': 'employee.personalId',
 
-  // Specifications
+  // Specifications — Real Estate
   'real_estate.price_amount': 'real_estate.price',
   'real_estate.price': 'real_estate.price_amount',
+  'real_estate.price_currency': 'real_estate.currency',
+  'real_estate.currency': 'real_estate.price_currency',
   'real_estate.cadastral': 'real_estate.cadastral_code',
   'real_estate.cadastral_code': 'real_estate.cadastral',
+  'real_estate.area': 'real_estate.total_area',
+  'real_estate.total_area': 'real_estate.area',
+  'real_estate.earnest_amount': 'real_estate.advance_amount',
+  'real_estate.advance_amount': 'real_estate.earnest_amount',
+  'real_estate.has_mortgage': 'real_estate.has_existing_mortgage',
+  'real_estate.has_existing_mortgage': 'real_estate.has_mortgage',
+  'real_estate.mortgage_relief_days': 'real_estate.existing_mortgage_days',
+  'real_estate.existing_mortgage_days': 'real_estate.mortgage_relief_days',
+  'real_estate.registration_bearer': 'real_estate.registration_fee_payer',
+  'real_estate.registration_fee_payer': 'real_estate.registration_bearer',
+  'real_estate.payment_model': 'real_estate.payment_plan',
+  'real_estate.payment_plan': 'real_estate.payment_model',
 
+  // Specifications — Vehicle, Property, Employment
   'vehicle.price_amount': 'vehicle.price',
   'vehicle.price': 'vehicle.price_amount',
 
@@ -59,6 +76,10 @@ export const PATH_ALIASES = {
 
   'employment.salary_amount': 'employment.salary',
   'employment.salary': 'employment.salary_amount',
+  'employment.workplace': 'employment.workplace_address',
+  'employment.workplace_address': 'employment.workplace',
+  'employment.working_hours': 'employment.work_hours_per_week',
+  'employment.work_hours_per_week': 'employment.working_hours',
 
   // Meta
   'meta.preview_language': 'meta.previewLanguage',
@@ -231,27 +252,53 @@ export class LegalTechAPI {
       throw new Error('Data must be an object');
     }
 
-    // Expand path aliases in incoming partialData
-    const normalizedData = this.normalizeAliases(partialData);
-
-    // Deep merge normalizedData into current state
-    this.deepMergeInto(window.app.state, normalizedData);
-
-    // If docType changed in data, switch docType
-    const targetDocType = normalizedData.docType || (normalizedData.meta && normalizedData.meta.docType);
-    if (targetDocType && targetDocType !== this.getCurrentDocType()) {
-      window.app.switchDocType(targetDocType);
+    // 1. Detect targetDocType BEFORE mutating window.app.state so switchDocType does not wipe incoming fields
+    const requestedDocType = partialData.docType || (partialData.meta && partialData.meta.docType);
+    if (requestedDocType && this.getDocTypes().includes(requestedDocType)) {
+      if (requestedDocType !== this.getCurrentDocType()) {
+        window.app.switchDocType(requestedDocType);
+      }
     }
 
-    // Refresh form UI inputs
+    // 2. Expand path aliases in incoming partialData
+    const normalizedData = this.normalizeAliases(partialData);
+    if (requestedDocType && this.getDocTypes().includes(requestedDocType)) {
+      if (!normalizedData.meta || typeof normalizedData.meta !== 'object') {
+        normalizedData.meta = {};
+      }
+      normalizedData.meta.docType = requestedDocType;
+    }
+
+    // 3. Deep merge normalizedData into current state
+    this.deepMergeInto(window.app.state, normalizedData);
+
+    // 4. Sync cross-model party structures (tenant <-> tenants[0], landlord/tenant <-> commercial.*)
+    this.syncCrossModelState(window.app.state, normalizedData);
+
+    // 5. Sync languages if passed in meta
+    if (normalizedData.meta?.previewLanguage) {
+      const prevSelect = document.getElementById('preview-lang-select');
+      if (prevSelect) prevSelect.value = normalizedData.meta.previewLanguage;
+    }
+    if (normalizedData.meta?.uiLanguage && typeof window.app.applyTranslations === 'function') {
+      window.app.applyTranslations(normalizedData.meta.uiLanguage);
+    }
+
+    // 6. Refresh form UI inputs & dynamic lists
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
       formCtrl.state = window.app.state;
       formCtrl.updateAllFieldsFromState();
       formCtrl.updateDocTypeVisibility();
     }
+    if (typeof window.app.updateDocTypeUI === 'function') {
+      window.app.updateDocTypeUI(this.getCurrentDocType());
+    }
+    if (typeof window.app.renderSignatureBoxes === 'function') {
+      window.app.renderSignatureBoxes();
+    }
 
-    // Re-render preview
+    // 7. Re-render preview
     const previewCtrl = window.app.preview || window.app.previewManager;
     if (previewCtrl && typeof previewCtrl.update === 'function') {
       previewCtrl.update(window.app.state);
@@ -259,7 +306,7 @@ export class LegalTechAPI {
       window.app.updatePreview();
     }
 
-    // Save state to storage
+    // 8. Save state to storage
     if (window.app.storageManager) {
       window.app.storageManager.saveData(window.app.state);
     }
@@ -285,8 +332,12 @@ export class LegalTechAPI {
       this.setDeepValue(window.app.state, aliasPath, value);
     }
 
-    // 3. Update all matching DOM elements for both canonical and alias paths
-    const pathsToUpdate = aliasPath ? [path, aliasPath] : [path];
+    // 3. Sync related cross-model paths (tenant <-> tenants.0, commercial.lessor_*/lessee_*)
+    const extraPaths = this.getRelatedPaths(path);
+    extraPaths.forEach(ep => this.setDeepValue(window.app.state, ep, value));
+
+    // 4. Update all matching DOM elements for canonical, alias, and related paths
+    const pathsToUpdate = Array.from(new Set([path, ...(aliasPath ? [aliasPath] : []), ...extraPaths]));
     pathsToUpdate.forEach(p => {
       const elements = document.querySelectorAll(`[data-path="${p}"]`);
       elements.forEach(el => {
@@ -300,9 +351,12 @@ export class LegalTechAPI {
       });
     });
 
-    // 4. Update form visibility / conditional blocks if needed
+    // 5. Update form visibility / dynamic tenant cards / signature boxes
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
+      if (pathsToUpdate.some(p => p.startsWith('tenants.')) && typeof formCtrl.renderDynamicTenants === 'function') {
+        formCtrl.renderDynamicTenants();
+      }
       if (formCtrl.updateRealEstateVisibility) {
         formCtrl.updateRealEstateVisibility();
       }
@@ -313,8 +367,11 @@ export class LegalTechAPI {
         formCtrl.updateFormProgress();
       }
     }
+    if (typeof window.app.renderSignatureBoxes === 'function') {
+      window.app.renderSignatureBoxes();
+    }
 
-    // 5. Update preview
+    // 6. Update preview
     const previewCtrl = window.app.preview || window.app.previewManager;
     if (previewCtrl && typeof previewCtrl.update === 'function') {
       previewCtrl.update(window.app.state);
@@ -322,7 +379,7 @@ export class LegalTechAPI {
       window.app.updatePreview();
     }
 
-    // 6. Save state
+    // 7. Save state
     if (window.app.storageManager) {
       window.app.storageManager.saveData(window.app.state);
     }
@@ -336,6 +393,12 @@ export class LegalTechAPI {
     let val = this.getDeepValue(window.app.state, path);
     if (val === undefined && PATH_ALIASES[path]) {
       val = this.getDeepValue(window.app.state, PATH_ALIASES[path]);
+    }
+    if (val === undefined) {
+      for (const rel of this.getRelatedPaths(path)) {
+        val = this.getDeepValue(window.app.state, rel);
+        if (val !== undefined) break;
+      }
     }
     return val;
   }
@@ -484,10 +547,10 @@ export class LegalTechAPI {
       checkAny(['employment.position'], 'თანამდებობა / პოზიცია');
       checkAny(['employment.salary', 'employment.salary_amount'], 'ხელფასის ოდენობა');
     } else if (docType === 'commercial_lease') {
-      checkAny(['landlord.name', 'landlord.fullName'], 'გამქირავებლის სახელი / დასახელება');
-      checkAny(['landlord.id', 'landlord.personalId'], 'გამქირავებლის საიდენტიფიკაციო კოდი / პ/ნ');
-      checkAny(['tenant.name', 'tenant.fullName', 'tenants.0.name'], 'მოიჯარის სახელი / დასახელება');
-      checkAny(['tenant.id', 'tenant.personalId', 'tenants.0.id'], 'მოიჯარის საიდენტიფიკაციო კოდი / პ/ნ');
+      checkAny(['commercial.lessor_legal_form', 'commercial.lessor_rep_name', 'landlord.name', 'landlord.fullName'], 'გამქირავებლის სახელი / დასახელება');
+      checkAny(['commercial.lessor_id', 'landlord.id', 'landlord.personalId'], 'გამქირავებლის საიდენტიფიკაციო კოდი / პ/ნ');
+      checkAny(['commercial.lessee_legal_form', 'commercial.lessee_rep_name', 'tenant.name', 'tenant.fullName', 'tenants.0.name'], 'მოიჯარის სახელი / დასახელება');
+      checkAny(['commercial.lessee_id', 'tenant.id', 'tenant.personalId', 'tenants.0.id'], 'მოიჯარის საიდენტიფიკაციო კოდი / პ/ნ');
       checkAny(['property.address'], 'კომერციული ფართის მისამართი');
       checkAny(['rent.amount'], 'საიჯარო ქირის ოდენობა');
     } else {
@@ -802,24 +865,49 @@ export class LegalTechAPI {
 
     if (cloned.employer && typeof cloned.employer === 'object') {
       if (cloned.employer.company_name && !cloned.employer.name) cloned.employer.name = cloned.employer.company_name;
+      if (cloned.employer.name && !cloned.employer.company_name) cloned.employer.company_name = cloned.employer.name;
       if (cloned.employer.tax_id && !cloned.employer.id) cloned.employer.id = cloned.employer.tax_id;
+      if (cloned.employer.id && !cloned.employer.tax_id) cloned.employer.tax_id = cloned.employer.id;
+      if (cloned.employer.legal_address && !cloned.employer.address) cloned.employer.address = cloned.employer.legal_address;
+      if (cloned.employer.address && !cloned.employer.legal_address) cloned.employer.legal_address = cloned.employer.address;
     }
 
     if (cloned.real_estate && typeof cloned.real_estate === 'object') {
-      if (cloned.real_estate.price_amount && !cloned.real_estate.price) cloned.real_estate.price = cloned.real_estate.price_amount;
-      if (cloned.real_estate.cadastral && !cloned.real_estate.cadastral_code) cloned.real_estate.cadastral_code = cloned.real_estate.cadastral;
+      const re = cloned.real_estate;
+      if (re.price_amount && !re.price) re.price = re.price_amount;
+      if (re.price && !re.price_amount) re.price_amount = re.price;
+      if (re.price_currency && !re.currency) re.currency = re.price_currency;
+      if (re.currency && !re.price_currency) re.price_currency = re.currency;
+      if (re.cadastral && !re.cadastral_code) re.cadastral_code = re.cadastral;
+      if (re.cadastral_code && !re.cadastral) re.cadastral = re.cadastral_code;
+      if (re.area && !re.total_area) re.total_area = re.area;
+      if (re.total_area && !re.area) re.area = re.total_area;
+      if (re.earnest_amount && !re.advance_amount) re.advance_amount = re.earnest_amount;
+      if (re.advance_amount && !re.earnest_amount) re.earnest_amount = re.advance_amount;
+      if (re.has_mortgage !== undefined && re.has_existing_mortgage === undefined) re.has_existing_mortgage = re.has_mortgage;
+      if (re.mortgage_relief_days && !re.existing_mortgage_days) re.existing_mortgage_days = re.mortgage_relief_days;
+      if (re.registration_bearer && !re.registration_fee_payer) re.registration_fee_payer = re.registration_bearer;
+      if (re.payment_model && !re.payment_plan) re.payment_plan = re.payment_model;
     }
 
     if (cloned.vehicle && typeof cloned.vehicle === 'object') {
       if (cloned.vehicle.price_amount && !cloned.vehicle.price) cloned.vehicle.price = cloned.vehicle.price_amount;
+      if (cloned.vehicle.price && !cloned.vehicle.price_amount) cloned.vehicle.price_amount = cloned.vehicle.price;
     }
 
     if (cloned.employment && typeof cloned.employment === 'object') {
-      if (cloned.employment.salary_amount && !cloned.employment.salary) cloned.employment.salary = cloned.employment.salary_amount;
+      const emp = cloned.employment;
+      if (emp.salary_amount && !emp.salary) emp.salary = emp.salary_amount;
+      if (emp.salary && !emp.salary_amount) emp.salary_amount = emp.salary;
+      if (emp.workplace && !emp.workplace_address) emp.workplace_address = emp.workplace;
+      if (emp.workplace_address && !emp.workplace) emp.workplace = emp.workplace_address;
+      if (emp.working_hours && !emp.work_hours_per_week) emp.work_hours_per_week = emp.working_hours;
+      if (emp.work_hours_per_week && !emp.working_hours) emp.working_hours = emp.work_hours_per_week;
     }
 
     if (cloned.property && typeof cloned.property === 'object') {
       if (cloned.property.cadastral && !cloned.property.cadastral_code) cloned.property.cadastral_code = cloned.property.cadastral;
+      if (cloned.property.cadastral_code && !cloned.property.cadastral) cloned.property.cadastral = cloned.property.cadastral_code;
     }
 
     if (cloned.meta && typeof cloned.meta === 'object') {
@@ -828,6 +916,92 @@ export class LegalTechAPI {
     }
 
     return cloned;
+  }
+
+  syncCrossModelState(state, incomingNormalized = {}) {
+    if (!state || typeof state !== 'object') return;
+    if (!Array.isArray(state.tenants) || state.tenants.length === 0) {
+      state.tenants = [{ name: '', id: '', address: '', phone: '', email: '', signature: '' }];
+    }
+    if (!state.tenant || typeof state.tenant !== 'object') {
+      state.tenant = {};
+    }
+    if (!state.commercial || typeof state.commercial !== 'object') {
+      state.commercial = {};
+    }
+
+    // If incoming had tenant.*, sync into tenants[0] and commercial.lessee_*
+    if (incomingNormalized.tenant && typeof incomingNormalized.tenant === 'object') {
+      const t = incomingNormalized.tenant;
+      const t0 = state.tenants[0];
+      if (t.name !== undefined) { t0.name = t.name; state.tenant.name = t.name; state.tenant.fullName = t.name; state.commercial.lessee_legal_form = t.name; }
+      if (t.id !== undefined) { t0.id = t.id; state.tenant.id = t.id; state.tenant.personalId = t.id; state.commercial.lessee_id = t.id; }
+      if (t.address !== undefined) { t0.address = t.address; state.tenant.address = t.address; state.commercial.lessee_address = t.address; }
+      if (t.phone !== undefined) { t0.phone = t.phone; state.tenant.phone = t.phone; state.commercial.lessee_phone = t.phone; }
+      if (t.email !== undefined) { t0.email = t.email; state.tenant.email = t.email; state.commercial.lessee_email = t.email; }
+    } else if (state.tenants[0]) {
+      // Populate state.tenant from state.tenants[0] for getField/getState consistency
+      const t0 = state.tenants[0];
+      if (t0.name && !state.tenant.name) { state.tenant.name = t0.name; state.tenant.fullName = t0.name; }
+      if (t0.id && !state.tenant.id) { state.tenant.id = t0.id; state.tenant.personalId = t0.id; }
+      if (t0.address && !state.tenant.address) state.tenant.address = t0.address;
+      if (t0.phone && !state.tenant.phone) state.tenant.phone = t0.phone;
+      if (t0.email && !state.tenant.email) state.tenant.email = t0.email;
+    }
+
+    // If incoming had landlord.*, sync into commercial.lessor_* as well
+    if (incomingNormalized.landlord && typeof incomingNormalized.landlord === 'object') {
+      const l = incomingNormalized.landlord;
+      if (l.name !== undefined) state.commercial.lessor_legal_form = l.name;
+      if (l.id !== undefined) state.commercial.lessor_id = l.id;
+      if (l.address !== undefined) state.commercial.lessor_address = l.address;
+      if (l.phone !== undefined) state.commercial.lessor_phone = l.phone;
+      if (l.email !== undefined) state.commercial.lessor_email = l.email;
+    }
+  }
+
+  getRelatedPaths(path) {
+    const map = {
+      'tenant.name': ['tenant.fullName', 'tenants.0.name', 'commercial.lessee_legal_form'],
+      'tenant.fullName': ['tenant.name', 'tenants.0.name', 'commercial.lessee_legal_form'],
+      'tenants.0.name': ['tenant.name', 'tenant.fullName', 'commercial.lessee_legal_form'],
+      'commercial.lessee_legal_form': ['tenant.name', 'tenant.fullName', 'tenants.0.name'],
+
+      'tenant.id': ['tenant.personalId', 'tenants.0.id', 'commercial.lessee_id'],
+      'tenant.personalId': ['tenant.id', 'tenants.0.id', 'commercial.lessee_id'],
+      'tenants.0.id': ['tenant.id', 'tenant.personalId', 'commercial.lessee_id'],
+      'commercial.lessee_id': ['tenant.id', 'tenant.personalId', 'tenants.0.id'],
+
+      'tenant.address': ['tenants.0.address', 'commercial.lessee_address'],
+      'tenants.0.address': ['tenant.address', 'commercial.lessee_address'],
+      'commercial.lessee_address': ['tenant.address', 'tenants.0.address'],
+
+      'tenant.phone': ['tenants.0.phone', 'commercial.lessee_phone'],
+      'tenants.0.phone': ['tenant.phone', 'commercial.lessee_phone'],
+      'commercial.lessee_phone': ['tenant.phone', 'tenants.0.phone'],
+
+      'tenant.email': ['tenants.0.email', 'commercial.lessee_email'],
+      'tenants.0.email': ['tenant.email', 'commercial.lessee_email'],
+      'commercial.lessee_email': ['tenant.email', 'tenants.0.email'],
+
+      'landlord.name': ['landlord.fullName', 'commercial.lessor_legal_form'],
+      'landlord.fullName': ['landlord.name', 'commercial.lessor_legal_form'],
+      'commercial.lessor_legal_form': ['landlord.name', 'landlord.fullName'],
+
+      'landlord.id': ['landlord.personalId', 'commercial.lessor_id'],
+      'landlord.personalId': ['landlord.id', 'commercial.lessor_id'],
+      'commercial.lessor_id': ['landlord.id', 'landlord.personalId'],
+
+      'landlord.address': ['commercial.lessor_address'],
+      'commercial.lessor_address': ['landlord.address'],
+
+      'landlord.phone': ['commercial.lessor_phone'],
+      'commercial.lessor_phone': ['landlord.phone'],
+
+      'landlord.email': ['commercial.lessor_email'],
+      'commercial.lessor_email': ['landlord.email']
+    };
+    return map[path] || [];
   }
 
   deepMergeInto(target, source) {
