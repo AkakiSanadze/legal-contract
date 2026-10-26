@@ -426,6 +426,51 @@ body {
   }
 }
 
+/* Laptop & Compact Desktop Header Adaptive Layout */
+@media (max-width: 1366px) {
+  .btn-label-secondary {
+    display: none !important;
+  }
+  .header-actions {
+    gap: 0.25rem;
+  }
+  .header-select, .btn-action {
+    padding: 0 0.45rem;
+  }
+  .drafts-manager-bar.doctype-bar {
+    max-width: 165px;
+  }
+  .drafts-manager-bar:not(.doctype-bar) {
+    max-width: 175px;
+  }
+  .header-select.theme-select {
+    max-width: 105px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .btn-label {
+    display: none !important;
+  }
+  .header-actions {
+    gap: 0.2rem;
+  }
+  .header-select, .btn-action {
+    padding: 0 0.4rem;
+  }
+  .header-select.theme-select {
+    max-width: 58px;
+    color: transparent;
+    text-shadow: 0 0 0 var(--text-main);
+  }
+  .drafts-manager-bar.doctype-bar {
+    max-width: 145px;
+  }
+  .drafts-manager-bar:not(.doctype-bar) {
+    max-width: 155px;
+  }
+}
+
 @media (max-width: 768px) {
   .desktop-only-actions {
     display: none !important;
