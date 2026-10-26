@@ -104,6 +104,12 @@ class App {
     this.initThemeManager();
     this.renderPresets();
 
+    // Ensure preview fits width gracefully on load
+    requestAnimationFrame(() => {
+      setTimeout(() => this.preview && this.preview.fitToWidth(), 40);
+      setTimeout(() => this.preview && this.preview.fitToWidth(), 200);
+    });
+
     // 5. Header Actions (Share Link, Word Export, Backup, Clear)
     const shareBtn = document.getElementById('btn-share-link');
     if (shareBtn) {

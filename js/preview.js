@@ -22,6 +22,7 @@ export class DocumentPreview {
     this.container = previewContainer;
     this.templates = templates;
     this.zoomLevel = 1.0;
+    this.userManualZoom = false;
     this.currentLang = 'ka';
     this.isFullscreen = false;
     this.initControls();
@@ -37,12 +38,30 @@ export class DocumentPreview {
     const langSelect = document.getElementById('preview-lang-select');
     const viewport = document.getElementById('preview-viewport');
 
-    if (zoomInBtn) zoomInBtn.addEventListener('click', () => this.setZoom(this.zoomLevel + 0.15));
-    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => this.setZoom(this.zoomLevel - 0.15));
-    if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => this.setZoom(1.0));
-    if (fitWidthBtn) fitWidthBtn.addEventListener('click', () => this.fitToWidth());
+    if (zoomInBtn) zoomInBtn.addEventListener('click', () => {
+      this.userManualZoom = true;
+      this.setZoom(this.zoomLevel + 0.15);
+    });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => {
+      this.userManualZoom = true;
+      this.setZoom(this.zoomLevel - 0.15);
+    });
+    if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => {
+      this.userManualZoom = false;
+      this.setZoom(1.0);
+    });
+    if (fitWidthBtn) fitWidthBtn.addEventListener('click', () => {
+      this.userManualZoom = false;
+      this.fitToWidth();
+    });
     if (fullscreenBtn) fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
     if (exitFullscreenQuickBtn) exitFullscreenQuickBtn.addEventListener('click', () => this.toggleFullscreen(false));
+
+    window.addEventListener('resize', () => {
+      if (!this.userManualZoom && !this.isFullscreen) {
+        this.fitToWidth();
+      }
+    });
 
     // Keyboard shortcut: Escape exits fullscreen mode, F toggles fullscreen
     document.addEventListener('keydown', (e) => {
@@ -301,6 +320,9 @@ export class DocumentPreview {
       formDocLang.value = this.currentLang;
     }
     this.render();
+    if (!this.userManualZoom && !this.isFullscreen) {
+      requestAnimationFrame(() => this.fitToWidth());
+    }
   }
 
   render() {
