@@ -42,17 +42,68 @@ export class PDFExporter {
     }
   }
 
+  static validateDocumentCompleteness() {
+    const container = document.getElementById('preview-paper-container');
+    if (!container) return { valid: true };
+
+    const text = container.innerText || '';
+    const rawTokens = text.match(/\{\{[a-zA-Z0-9_]+\}\}/g) || [];
+    const missingElements = container.querySelectorAll('.doc-missing');
+
+    const missingList = new Set(rawTokens);
+    missingElements.forEach(el => {
+      const t = el.innerText?.trim();
+      if (t) missingList.add(t);
+    });
+
+    if (missingList.size > 0) {
+      return {
+        valid: false,
+        missing: Array.from(missingList)
+      };
+    }
+    return { valid: true };
+  }
+
+  static showExportBlockedAlert(missingList) {
+    const lang = window.app?.state?.meta?.language || 'ka';
+    const missingCount = missingList.length;
+    const sample = missingList.slice(0, 8).join(', ') + (missingCount > 8 ? `... (+ კიდევ ${missingCount - 8})` : '');
+
+    const msgKa = `დოკუმენტის ექსპორტი დაბლოკილია!\n\nხელშეკრულებაში დარჩენილია ${missingCount} შეუვსებელი ცვლადი:\n${sample}\n\nსაქართველოს სამოქალაქო კოდექსის 327-ე მუხლის თანახმად, ხელშეკრულების არსებითი პირობები უნდა იყოს განსაზღვრული. გთხოვთ შეავსოთ აღნიშნული ველები ფორმაში ექსპორტამდე.`;
+    const msgEn = `Export blocked!\n\nThe document contains ${missingCount} unresolved variable(s):\n${sample}\n\nPursuant to Article 327 of the Civil Code of Georgia, material terms of the contract must be determined. Please fill in all required fields before exporting.`;
+    const msgRu = `Экспорт заблокирован!\n\nДокумент содержит ${missingCount} незаполненных переменных:\n${sample}\n\nСогласно статье 327 Гражданского кодекса Грузии, существенные условия договора должны быть согласованы. Пожалуйста, заполните обязательные поля перед экспортом.`;
+
+    const msg = lang === 'en' ? msgEn : (lang === 'ru' ? msgRu : msgKa);
+    alert(msg);
+  }
+
   static printCurrentDocument(state) {
+    const check = this.validateDocumentCompleteness();
+    if (!check.valid) {
+      this.showExportBlockedAlert(check.missing);
+      return false;
+    }
     this.prepareDocumentTitle(state);
     window.print();
   }
 
   static exportPDF(state, templates, mode = 'single') {
+    const check = this.validateDocumentCompleteness();
+    if (!check.valid) {
+      this.showExportBlockedAlert(check.missing);
+      return false;
+    }
     this.prepareDocumentTitle(state);
     window.print();
   }
 
   static exportWordDocument(state) {
+    const check = this.validateDocumentCompleteness();
+    if (!check.valid) {
+      this.showExportBlockedAlert(check.missing);
+      return false;
+    }
     const container = document.getElementById('preview-paper-container');
     if (!container) return;
 

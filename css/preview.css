@@ -538,12 +538,22 @@
 
   .clause-p {
     margin-bottom: 5px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
   .doc-parties-block {
     margin-bottom: 14px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
+  }
+
+  .doc-certification-block {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    border: 1px dashed #475569 !important;
+    margin-top: 20px !important;
+    padding: 10px 14px !important;
   }
 
   /* Missing Value Highlight in Print */

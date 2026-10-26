@@ -379,7 +379,15 @@ export class DocumentPreview {
   }
 
   // Dynamic Clause Filter: checks if an optional clause is active
-  isClauseActive(sectionId, clauseId, data, clauseObj = null) {
+  isClauseActive(sectionId, clauseId, data = null, clauseObj = null) {
+    if (typeof sectionId === 'object' && sectionId !== null && !clauseObj) {
+      clauseObj = sectionId;
+      if (typeof clauseId === 'object' && clauseId !== null) {
+        data = clauseId;
+      }
+      clauseId = clauseObj.id;
+    }
+    data = data || this.state || {};
     // Check explicit clause condition string if present
     if (clauseObj && clauseObj.condition) {
       const cond = clauseObj.condition;
@@ -409,17 +417,25 @@ export class DocumentPreview {
       if (cond === 'employment.probation_enabled') return Boolean(data.employment && data.employment.probation_enabled);
 
       // Real estate sale conditions
-      if (cond === 'real_estate.parking_or_storage') return Boolean(data.real_estate && data.real_estate.has_parking_or_storage);
-      if (cond === 'real_estate.has_co_sellers') return Boolean(data.real_estate && data.real_estate.has_co_sellers);
-      if (cond === 'real_estate.multiple_buyers') return Boolean(data.real_estate && data.real_estate.has_co_buyers);
-      if (cond === 'real_estate.is_under_construction') return Boolean(data.real_estate && data.real_estate.is_under_construction);
-      if (cond === 'real_estate.is_foreign_currency') return Boolean(data.real_estate && data.real_estate.currency && data.real_estate.currency !== 'GEL');
-      if (cond === 'real_estate.payment_full') return (!data.real_estate || !data.real_estate.payment_model || data.real_estate.payment_model === 'full');
-      if (cond === 'real_estate.payment_advance') return Boolean(data.real_estate && data.real_estate.payment_model === 'advance_remainder');
-      if (cond === 'real_estate.payment_mortgage') return Boolean(data.real_estate && data.real_estate.payment_model === 'bank_mortgage');
-      if (cond === 'real_estate.payment_installments') return Boolean(data.real_estate && data.real_estate.payment_model === 'installments');
-      if (cond === 'real_estate.has_existing_mortgage') return Boolean(data.real_estate && data.real_estate.has_existing_mortgage);
-      if (cond === 'real_estate.occupied_by_tenants') return Boolean(data.real_estate && data.real_estate.is_occupied_by_tenants);
+      if (cond.startsWith('real_estate.')) {
+        const re = data.real_estate || {};
+        const pm = re.payment_model || re.payment_plan || 'full';
+        if (cond === 'real_estate.parking_or_storage') {
+          return Boolean(re.has_parking || re.parking_included || re.has_storage || re.storage_included || re.has_parking_or_storage);
+        }
+        if (cond === 'real_estate.has_co_sellers') return Boolean(re.has_co_sellers || re.multiple_sellers);
+        if (cond === 'real_estate.multiple_buyers') return Boolean(re.multiple_buyers || re.has_co_buyers);
+        if (cond === 'real_estate.is_under_construction') {
+          return Boolean(re.is_under_construction || re.under_construction || re.property_type === 'მშენებარე' || re.property_type === 'under_construction');
+        }
+        if (cond === 'real_estate.is_foreign_currency') return Boolean(re.currency && re.currency !== 'GEL');
+        if (cond === 'real_estate.payment_full') return pm === 'full';
+        if (cond === 'real_estate.payment_advance') return pm === 'advance_earnest' || pm === 'advance' || pm === 'advance_remainder';
+        if (cond === 'real_estate.payment_mortgage') return pm === 'mortgage' || pm === 'bank_mortgage';
+        if (cond === 'real_estate.payment_installments') return pm === 'installments';
+        if (cond === 'real_estate.has_existing_mortgage') return Boolean(re.has_existing_mortgage);
+        if (cond === 'real_estate.occupied_by_tenants') return Boolean(re.is_occupied_by_tenants || re.occupied_by_tenants || re.has_tenants);
+      }
     }
 
     const docType = data.meta?.docType || 'residential_lease';
@@ -863,16 +879,16 @@ export class DocumentPreview {
     let reSpousalConsent = 'ქონება წარმოადგენს გამყიდველის ინდივიდუალურ საკუთრებას (თანამესაკუთრეების ან მეუღლის თანხმობა კანონით არ მოითხოვება)';
     if (re.spousal_consent_required) {
       reSpousalConsent = lang === 'en'
-        ? 'The Property constitutes marital community property; notarized spousal consent has been obtained and submitted to NAPR'
+        ? 'The Property constitutes marital community property (CCG Art. 1158); notarized spousal consent has been obtained and submitted to NAPR'
         : (lang === 'ru'
-            ? 'Имущество является совместной супружеской собственностью; нотариальное согласие супруга получено и передано в Реестр'
-            : 'ქონება წარმოადგენს მეუღლეთა თანასაკუთრებას; მეუღლის სანოტარო თანხმობა გაცემულია და თან ერთვის სარეგისტრაციო დოკუმენტაციას');
+            ? 'Имущество является совместной супружеской собственностью (ст. 1158 ГКГ); нотариальное согласие супруга получено и передано в Реестр'
+            : 'ქონება წარმოადგენს მეუღლეთა თანასაკუთრებას (სსკ 1158-ე მუხლი); მეუღლის სანოტარო თანხმობა გაცემულია და თან ერთვის სარეგისტრაციო დოკუმენტაციას');
     } else {
       reSpousalConsent = lang === 'en'
-        ? 'The Property is the sole individual property of the Seller (no spousal or co-owner consent is required)'
+        ? 'The Property is the sole individual property of the Seller pursuant to Article 1161 of the Civil Code of Georgia (acquired prior to marriage / by gift or inheritance; no spousal consent is required)'
         : (lang === 'ru'
-            ? 'Имущество является единоличной индивидуальной собственностью Продавца (согласие супруга или совладельцев не требуется)'
-            : 'ქონება წარმოადგენს გამყიდველის ინდივიდუალურ საკუთრებას (თანამესაკუთრეების ან მეუღლის თანხმობა კანონით არ მოითხოვება)');
+            ? 'Имущество является единоличной индивидуальной собственностью Продавца на основании ст. 1161 ГК Грузии (приобретено до брака / в дар или по наследству; согласие супруга не требуется)'
+            : (re.spousal_consent_basis || 'ქონება წარმოადგენს გამყიდველის ინდივიდუალურ საკუთრებას საქართველოს სამოქალაქო კოდექსის 1161-ე მუხლის საფუძველზე (შეძენილია ქორწინებამდე / ჩუქებით ან მემკვიდრეობით), რის გამოც მეუღლის თანხმობა კანონით არ მოითხოვება'));
     }
 
     let reRegFeePayer = 'მყიდველი';
@@ -911,7 +927,7 @@ export class DocumentPreview {
     }
 
     let reTenantsClause = '';
-    if (re.is_occupied_by_tenants) {
+    if (re.is_occupied_by_tenants || re.occupied_by_tenants) {
       reTenantsClause = lang === 'en'
         ? `The Property is currently leased to third-party tenants. The Seller guarantees that the tenants shall fully vacate the Property and remove personal belongings no later than ${re.tenants_vacate_date ? formatDate(re.tenants_vacate_date, lang) : 'agreed date'}.`
         : (lang === 'ru'
@@ -920,12 +936,12 @@ export class DocumentPreview {
     }
 
     let reConstructionClause = '';
-    if (re.is_under_construction) {
+    if (re.is_under_construction || re.under_construction) {
       reConstructionClause = lang === 'en'
-        ? `The Real Estate is under construction by Developer "${re.developer_name || '...'}" (Building Permit No: ${re.construction_permit_no || '...'}). The Seller / Developer undertakes to complete construction, obtain municipal commissioning / occupancy permit, and register individual title by no later than ${re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'agreed date'}. Failure to meet this deadline entitles the Buyer to a daily penalty of ${re.construction_delay_penalty || '0.1%'} of the paid amount.`
+        ? `The Real Estate is under construction by Developer "${re.developer_company || re.developer_name || '...'}" (Building Permit No: ${re.construction_permit_no || '...'}). The Seller / Developer undertakes to complete construction, obtain municipal commissioning / occupancy permit, and register individual title by no later than ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'agreed date')}. Failure to meet this deadline entitles the Buyer to a daily penalty of ${re.construction_delay_penalty || '0.1%'} of the paid amount.`
         : (lang === 'ru'
-            ? `Недвижимость находится на стадии строительства Застройщиком «${re.developer_name || '...'}» (Разрешение на строительство №: ${re.construction_permit_no || '...'}). Продавец/Застройщик обязуется завершить строительство, ввести объект в эксплуатацию и зарегистрировать право собственности не позднее ${re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'согласованной даты'}. В случае просрочки Покупателю выплачивается пеня ${re.construction_delay_penalty || '0,1%'} в день от уплаченной суммы.`
-            : `უძრავი ქონება წარმოადგენს მშენებარე ობიექტს. დეველოპერი/მშენებელი: „${re.developer_name || '...'}“ (მშენებლობის ნებართვის №: ${re.construction_permit_no || '...'}). გამყიდველი იღებს ვალდებულებას მშენებლობა დაასრულოს, შენობა ექსპლუატაციაში მიიღოს და ბინაზე ინდივიდუალური საკუთრების უფლება დაარეგისტრიროს არაუგვიანეს ${re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'შეთანხმებული ვადისა'}. ვადის დარღვევისას მყიდველს ერიცხება პირგასამტეხლო დღიურად ${re.construction_delay_penalty || '0.1%'}-ის ოდენობით.`);
+            ? `Недвижимость находится на стадии строительства Застройщиком «${re.developer_company || re.developer_name || '...'}» (Разрешение на строительство №: ${re.construction_permit_no || '...'}). Продавец/Застройщик обязуется завершить строительство, ввести объект в эксплуатацию и зарегистрировать право собственности не позднее ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'согласованной даты')}. В случае просрочки Покупателю выплачивается пеня ${re.construction_delay_penalty || '0,1%'} в день от уплаченной суммы.`
+            : `უძრავი ქონება წარმოადგენს მშენებარე ობიექტს. დეველოპერი/მშენებელი: „${re.developer_company || re.developer_name || '...'}“ (მშენებლობის ნებართვის №: ${re.construction_permit_no || '...'}). გამყიდველი იღებს ვალდებულებას მშენებლობა დაასრულოს, შენობა ექსპლუატაციაში მიიღოს და ბინაზე ინდივიდუალური საკუთრების უფლება დაარეგისტრიროს არაუგვიანეს ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'შეთანხმებული ვადისა')}. ვადის დარღვევისას მყიდველს ერიცხება პირგასამტეხლო დღიურად ${re.construction_delay_penalty || '0.1%'}-ის ოდენობით.`);
     }
 
     const reAdvancePurposeClause = (re.advance_is_earnest_money !== false)
@@ -942,7 +958,35 @@ export class DocumentPreview {
 
     const reAnnex1 = lang === 'en' ? 'Annex No. 1 (Handover Act)' : (lang === 'ru' ? 'Приложение №1 (Акт приёма-передачи)' : 'დანართი №1 (მიღება-ჩაბარების აქტი)');
     const reAnnex2 = lang === 'en' ? 'Annex No. 2 (Furniture & Fixtures List)' : (lang === 'ru' ? 'Приложение №2 (Опись мебели и техники)' : 'დანართი №2 (ავეჯისა და ტექნიკის ნუსხა)');
-    const reAnnex3 = lang === 'en' ? 'Annex No. 3 (Payment Schedule / Addendum)' : (lang === 'ru' ? 'Приложение №3 (График расчетов / Соглашение)' : 'დანართი №3 (ანგარიშსწორების გრაფიკი / ბეს / იპოთეკის შეთანხმება)');
+    
+    const rePm = re.payment_model || re.payment_plan || 'full';
+    let reAnnex3 = 'დანართი №3 (ანგარიშსწორების წესი და რეკვიზიტები)';
+    if (rePm === 'advance_earnest' || rePm === 'advance' || rePm === 'advance_remainder') {
+      reAnnex3 = lang === 'en'
+        ? 'Annex No. 3 (Earnest Money Agreement & Payment Schedule)'
+        : (lang === 'ru'
+            ? 'Приложение №3 (Соглашение о задатке и график расчетов)'
+            : 'დანართი №3 (ბეს შეთანხმება და ანგარიშსწორების გრაფიკი)');
+    } else if (rePm === 'mortgage' || rePm === 'bank_mortgage') {
+      reAnnex3 = lang === 'en'
+        ? 'Annex No. 3 (Bank Mortgage Financing Terms & Schedule)'
+        : (lang === 'ru'
+            ? 'Приложение №3 (Условия и график расчетов с банковской ипотекой)'
+            : 'დანართი №3 (საბანკო იპოთეკით ანგარიშსწორების პირობები და გრაფიკი)');
+    } else if (rePm === 'installments') {
+      reAnnex3 = lang === 'en'
+        ? 'Annex No. 3 (Installment Payment Schedule)'
+        : (lang === 'ru'
+            ? 'Приложение №3 (График поэтапной оплаты / рассрочки)'
+            : 'დანართი №3 (განვადებით ანგარიშსწორების გრაფიკი)');
+    } else {
+      reAnnex3 = lang === 'en'
+        ? 'Annex No. 3 (Payment Terms & Banking Details)'
+        : (lang === 'ru'
+            ? 'Приложение №3 (Порядок расчетов и банковские реквизиты)'
+            : 'დანართი №3 (ანგარიშსწორების წესი და რეკვიზიტები)');
+    }
+
     const reIncA1 = (data && data.annexes) ? (data.annexes.include_annex_1 !== false) : true;
     const reIncA2 = (data && data.annexes) ? (data.annexes.include_annex_2 !== false) : true;
     const reIncA3 = (data && data.annexes) ? (data.annexes.include_annex_3 !== false) : true;
@@ -1297,47 +1341,76 @@ export class DocumentPreview {
       '{{re_rooms}}': this.createPlaceholder(re.rooms || data.property?.rooms || '2', 'real_estate.rooms', 'ოთახები', lang),
       '{{re_bedrooms}}': this.createPlaceholder(re.bedrooms || '1', 'real_estate.bedrooms', 'საძინებელი', lang),
       '{{re_condition_status}}': this.createPlaceholder(reConditionStatusLabel, 'real_estate.condition_status', 'სარემონტო მდგომარეობა', lang),
-      '{{re_parking_storage_desc}}': this.createPlaceholder(re.parking_or_storage_desc || 'მიწისქვეშა საპარკინგე ადგილი №P-12 და სარდაფი 8 კვ.მ', 'real_estate.parking_or_storage_desc', 'პარკინგი/სათავსო', lang),
+      '{{re_parking_storage_desc}}': this.createPlaceholder(re.parking_details || re.parking_or_storage_desc || (re.parking_spot_no ? `${re.parking_spot_no}, საკადასტრო: ${re.parking_cadastral || re.cadastral_code}` : 'საპარკინგე ადგილი'), 'real_estate.parking_details', 'პარკინგი/სათავსო', lang),
+      '{{re_ownership_basis}}': this.createPlaceholder(re.ownership_basis || 'ნასყიდობის ხელშეკრულება №1820491, დამოწმებული სსიპ საჯარო რეესტრის ეროვნული სააგენტოს მიერ', 'real_estate.ownership_basis', 'საკუთრების საფუძველი', lang),
+      '{{re_extract_number}}': this.createPlaceholder(re.extract_number || '882026-091422', 'real_estate.extract_number', 'ამონაწერის №', lang),
+      '{{re_extract_date}}': this.createPlaceholder(re.extract_date ? formatDate(re.extract_date, lang) : formatDate(data.meta?.agreement_date, lang), 'real_estate.extract_date', 'ამონაწერის თარიღი', lang),
+      '{{re_co_sellers_info}}': this.createPlaceholder(re.co_sellers_details || re.co_sellers_info || 'თანამესაკუთრეების რეკვიზიტები და წილები მოცემულია საჯარო რეესტრის ამონაწერში', 'real_estate.co_sellers_details', 'თანაგამყიდველები', lang),
+      '{{re_co_buyers_info}}': this.createPlaceholder(re.co_buyers_details || re.co_buyers_info || 'თანამყიდველების რეკვიზიტები', 'real_estate.co_buyers_details', 'თანამყიდველები', lang),
+      '{{re_buyer_share_type}}': this.createPlaceholder(re.buyer_share_type || 'თანაბარ წილად (1/2 - 1/2) საერთო წილობრივ საკუთრებაში', 'real_estate.buyer_share_type', 'წილობრივი განაწილება', lang),
+      '{{re_developer_company}}': this.createPlaceholder(re.developer_company || re.developer_name || 'დეველოპერული კომპანია', 'real_estate.developer_company', 'დეველოპერი', lang),
+      '{{re_construction_completion_date}}': this.createPlaceholder(re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : ''), 'real_estate.construction_completion_date', 'მშენებლობის დასრულების თარიღი', lang),
+      '{{re_commissioning_deadline}}': this.createPlaceholder(re.commissioning_deadline ? formatDate(re.commissioning_deadline, lang) : '', 'real_estate.commissioning_deadline', 'ექსპლუატაციის ვადა', lang),
       '{{re_construction_completion_clause}}': reConstructionClause,
 
       '{{re_price}}': this.createPlaceholder(re.price, 'real_estate.price', 'ნასყიდობის ფასი', lang),
+      '{{re_currency}}': (reCurr === 'GEL' ? (lang === 'en' ? 'GEL' : (lang === 'ru' ? 'лари' : 'ლარი')) : (reCurr === 'EUR' ? (lang === 'en' ? 'EUR' : (lang === 'ru' ? 'евро' : 'ევრო')) : (lang === 'en' ? 'USD' : (lang === 'ru' ? 'долларов США' : 'აშშ დოლარი')))),
       '{{re_price_words}}': this.createPlaceholder(re.price ? numberToWords(re.price, lang, reCurr) : '', 'real_estate.price', '', lang),
+      '{{re_price_per_sqm}}': this.createPlaceholder(re.price_per_sqm || ((re.price && re.total_area && parseFloat(re.total_area) > 0) ? (Math.round((parseFloat(re.price) / parseFloat(re.total_area)) * 100) / 100).toLocaleString('en-US') : '1698'), 'real_estate.price_per_sqm', 'კვ.მ ფასი', lang),
       '{{re_tax_condition}}': this.createPlaceholder(reTaxCondition, 'real_estate.tax_condition', 'საგადასახადო პირობა', lang),
       '{{re_nbg_clause}}': reNbgClause,
       '{{re_payment_method}}': this.createPlaceholder(rePaymentMethod, 'real_estate.payment_method', 'ანგარიშსწორების ფორმა', lang),
 
+      '{{re_advance_type}}': this.createPlaceholder(re.advance_type || 'ბეს (საქართველოს სამოქალაქო კოდექსის 421–423-ე მუხლები)', 'real_estate.advance_type', 'ავანსის/ბეს ტიპი', lang),
       '{{re_advance_amount}}': this.createPlaceholder(re.advance_amount, 'real_estate.advance_amount', 'ბე / ავანსი', lang),
       '{{re_advance_amount_words}}': this.createPlaceholder(re.advance_amount ? numberToWords(re.advance_amount, lang, reCurr) : '', 'real_estate.advance_amount', '', lang),
-      '{{re_advance_deadline}}': this.createPlaceholder(re.advance_deadline ? formatDate(re.advance_deadline, lang) : '', 'real_estate.advance_deadline', 'ავანსის გადახდის თარიღი', lang),
+      '{{re_advance_deadline}}': this.createPlaceholder(re.advance_payment_date ? formatDate(re.advance_payment_date, lang) : (re.advance_deadline ? formatDate(re.advance_deadline, lang) : ''), 'real_estate.advance_payment_date', 'ავანსის გადახდის თარიღი', lang),
       '{{re_advance_purpose_clause}}': reAdvancePurposeClause,
 
       '{{re_remainder_amount}}': this.createPlaceholder(re.remainder_amount, 'real_estate.remainder_amount', 'დარჩენილი თანხა', lang),
       '{{re_remainder_amount_words}}': this.createPlaceholder(re.remainder_amount ? numberToWords(re.remainder_amount, lang, reCurr) : '', 'real_estate.remainder_amount', '', lang),
-      '{{re_remainder_deadline}}': this.createPlaceholder(re.remainder_deadline ? formatDate(re.remainder_deadline, lang) : '', 'real_estate.remainder_deadline', 'სრული გადახდის ვადა', lang),
+      '{{re_remainder_date}}': this.createPlaceholder(re.remainder_date ? formatDate(re.remainder_date, lang) : (re.remainder_payment_date ? formatDate(re.remainder_payment_date, lang) : (re.possession_transfer_date ? formatDate(re.possession_transfer_date, lang) : '')), 'real_estate.remainder_date', 'ნაშთის გადახდის ვადა', lang),
+      '{{re_remainder_deadline}}': this.createPlaceholder(re.remainder_date ? formatDate(re.remainder_date, lang) : (re.remainder_payment_date ? formatDate(re.remainder_payment_date, lang) : ''), 'real_estate.remainder_date', 'სრული გადახდის ვადა', lang),
 
-      '{{re_mortgage_bank}}': this.createPlaceholder(re.mortgage_bank || 'საქართველოს ბანკი', 'real_estate.mortgage_bank', 'იპოთეკარი ბანკი', lang),
-      '{{re_mortgage_amount}}': this.createPlaceholder(re.mortgage_amount, 'real_estate.mortgage_amount', 'იპოთეკური სესხის თანხა', lang),
-      '{{re_mortgage_amount_words}}': this.createPlaceholder(re.mortgage_amount ? numberToWords(re.mortgage_amount, lang, reCurr) : '', 'real_estate.mortgage_amount', '', lang),
+      '{{re_mortgage_bank}}': this.createPlaceholder(re.mortgage_bank_name || re.mortgage_bank || 'საქართველოს ბანკი', 'real_estate.mortgage_bank_name', 'იპოთეკარი ბანკი', lang),
+      '{{re_mortgage_bank_name}}': this.createPlaceholder(re.mortgage_bank_name || re.mortgage_bank || 'სს „თიბისი ბანკი“', 'real_estate.mortgage_bank_name', 'ბანკი', lang),
+      '{{re_mortgage_own_funds}}': this.createPlaceholder(re.mortgage_own_funds || re.own_equity_amount || '0', 'real_estate.mortgage_own_funds', 'თანამონაწილეობა', lang),
+      '{{re_mortgage_loan_amount}}': this.createPlaceholder(re.mortgage_loan_amount || re.mortgage_amount || '0', 'real_estate.mortgage_loan_amount', 'სესხის თანხა', lang),
+      '{{re_mortgage_amount}}': this.createPlaceholder(re.mortgage_loan_amount || re.mortgage_amount, 'real_estate.mortgage_loan_amount', 'იპოთეკური სესხის თანხა', lang),
+      '{{re_mortgage_amount_words}}': this.createPlaceholder((re.mortgage_loan_amount || re.mortgage_amount) ? numberToWords(re.mortgage_loan_amount || re.mortgage_amount, lang, reCurr) : '', 'real_estate.mortgage_loan_amount', '', lang),
+      '{{re_mortgage_disbursement_days}}': this.createPlaceholder(re.mortgage_disbursement_days || re.mortgage_approval_deadline_days || '5', 'real_estate.mortgage_disbursement_days', 'სამუშაო დღე', lang),
       '{{re_mortgage_deadline}}': this.createPlaceholder(re.mortgage_deadline ? formatDate(re.mortgage_deadline, lang) : '', 'real_estate.mortgage_deadline', 'ჩარიცხვის ვადა', lang),
 
+      '{{re_installment_down_payment}}': this.createPlaceholder(re.installment_down_payment || '0', 'real_estate.installment_down_payment', 'პირველადი შენატანი', lang),
+      '{{re_installment_security_type}}': this.createPlaceholder(re.installment_security_type || 'სამომავლო საკუთრების უფლების წინასწარი რეგისტრაცია საჯარო რეესტრში', 'real_estate.installment_security_type', 'უზრუნველყოფის ფორმა', lang),
+
       '{{re_spousal_consent_status}}': reSpousalConsent,
-      '{{re_encumbrances_note}}': this.createPlaceholder(re.encumbrances_note || 'ყადაღის, იპოთეკის, გირავნობისა და მესამე პირთა უფლებების გარეშე', 'real_estate.encumbrances_note', 'უფლებრივი ნაკლი', lang),
+      '{{re_encumbrances_note}}': this.createPlaceholder(re.encumbrances_note || 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობის, იჯარის, ქირავნობის, თხოვების, უზუფრუქტის, აღნაგობის, სერვიტუტის, მესამე პირთა ფაქტობრივი ფლობისა და სხვა სანივთო ან ვალდებულებითი უფლებრივი ტვირთისგან.', 'real_estate.encumbrances_note', 'უფლებრივი ნაკლი', lang),
+      '{{re_existing_mortgage_bank}}': this.createPlaceholder(re.existing_mortgage_bank || 'კრედიტორი ბანკი', 'real_estate.existing_mortgage_bank', 'ბანკი', lang),
+      '{{re_existing_mortgage_payoff_amount}}': this.createPlaceholder(re.existing_mortgage_payoff_amount || re.existing_mortgage_amount || '0', 'real_estate.existing_mortgage_payoff_amount', 'დაფარვის თანხა', lang),
+      '{{re_existing_mortgage_release_days}}': this.createPlaceholder(re.existing_mortgage_release_days || re.existing_mortgage_days || '5', 'real_estate.existing_mortgage_release_days', 'მოხსნის ვადა (დღე)', lang),
       '{{re_existing_mortgage_resolution_clause}}': reExistingMortgageClause,
+
+      '{{re_arrears_guarantee_date}}': this.createPlaceholder(re.arrears_guarantee_date ? formatDate(re.arrears_guarantee_date, lang) : (re.possession_transfer_date ? formatDate(re.possession_transfer_date, lang) : formatDate(data.meta?.agreement_date, lang)), 'real_estate.arrears_guarantee_date', 'დავალიანების გარანტიის თარიღი', lang),
+      '{{re_tenant_vacate_terms}}': this.createPlaceholder(re.tenant_vacate_terms || (re.tenant_vacate_date ? `დამქირავებელი ქონებას გაათავისუფლებს არაუგვიანეს ${formatDate(re.tenant_vacate_date, lang)}` : 'დამქირავებელი ათავისუფლებს ფართს ფლობის გადაცემის თარიღამდე'), 'real_estate.tenant_vacate_terms', 'მოიჯარის გათავისუფლების პირობა', lang),
       '{{re_tenants_resolution_clause}}': reTenantsClause,
 
       '{{re_possession_transfer_date}}': this.createPlaceholder(re.possession_transfer_date ? formatDate(re.possession_transfer_date, lang) : '', 'real_estate.possession_transfer_date', 'ჩაბარების თარიღი', lang),
-      '{{re_vacate_deadline_days}}': this.createPlaceholder(re.vacate_deadline_days || '7', 'real_estate.vacate_deadline_days', '7', lang),
-      '{{re_keys_count}}': this.createPlaceholder(re.keys_count || '3', 'real_estate.keys_count', '3', lang),
-      '{{re_meter_electricity}}': this.createPlaceholder(re.meter_electricity, 'real_estate.meter_electricity', 'ელ. მრიცხველი', lang),
-      '{{re_meter_gas}}': this.createPlaceholder(re.meter_gas, 'real_estate.meter_gas', 'გაზის მრიცხველი', lang),
-      '{{re_meter_water}}': this.createPlaceholder(re.meter_water, 'real_estate.meter_water', 'წყლის მრიცხველი', lang),
+      '{{re_vacate_deadline_days}}': this.createPlaceholder(re.vacate_deadline_days || '3', 'real_estate.vacate_deadline_days', '3', lang),
+      '{{re_keys_main_count}}': this.createPlaceholder(re.keys_main_count || re.keys_count || '2', 'real_estate.keys_main_count', 'ბინის გასაღებები', lang),
+      '{{re_keys_entrance_count}}': this.createPlaceholder(re.keys_entrance_count || '2', 'real_estate.keys_entrance_count', 'სადარბაზოს ჩიპები', lang),
+      '{{re_keys_parking_count}}': this.createPlaceholder((re.has_parking || re.parking_included) ? (re.keys_parking_count || '2') : '0 (პარკინგი არ შედის)', 'real_estate.keys_parking_count', 'პარკინგის პულტი', lang),
+      '{{re_vacate_penalty_per_day}}': this.createPlaceholder(re.vacate_penalty_per_day || '100', 'real_estate.vacate_penalty_per_day', 'პირგასამტეხლო (₾)', lang),
+      '{{re_meter_electricity}}': this.createPlaceholder(re.meter_electricity_sub || re.meter_electricity, 'real_estate.meter_electricity_sub', 'ელ. მრიცხველი', lang),
+      '{{re_meter_gas}}': this.createPlaceholder(re.meter_gas_sub || re.meter_gas, 'real_estate.meter_gas_sub', 'გაზის მრიცხველი', lang),
+      '{{re_meter_water}}': this.createPlaceholder(re.meter_water_sub || re.meter_water, 'real_estate.meter_water_sub', 'წყლის მრიცხველი', lang),
 
-      '{{re_penalty_rate}}': this.createPlaceholder(re.penalty_rate || '0.1%', 'real_estate.penalty_rate', '0.1%', lang),
-      '{{re_max_penalty_percent}}': this.createPlaceholder(re.max_penalty_percent || '10%', 'real_estate.max_penalty_percent', '10%', lang),
-      '{{re_vacate_daily_penalty}}': this.createPlaceholder(re.vacate_daily_penalty || '50', 'real_estate.vacate_daily_penalty', '50', lang),
-
+      '{{re_registration_days}}': this.createPlaceholder(re.registration_days || '10', 'real_estate.registration_days', 'რეგისტრაციის ვადა (დღე)', lang),
+      '{{re_registration_place}}': this.createPlaceholder(re.registration_place || 'თბილისის იუსტიციის სახლში (საჯარო რეესტრის ეროვნული სააგენტო)', 'real_estate.registration_place', 'რეგისტრაციის ადგილი', lang),
+      '{{re_registration_service_tier}}': this.createPlaceholder(re.registration_service_tier || reRegTermType, 'real_estate.registration_service_tier', 'სერვისის ტარიფი', lang),
       '{{re_registration_fee_payer}}': reRegFeePayer,
       '{{re_registration_term_type}}': reRegTermType,
+      '{{re_city}}': this.createPlaceholder(data.meta?.city || re.city || 'თბილისი', 'meta.city', 'ქალაქი', lang),
       '{{re_included_annexes_summary}}': reIncludedAnnexes,
 
       // Cross compatibility prefixed
@@ -1504,7 +1577,7 @@ export class DocumentPreview {
           <p class="clause-p"><strong>${sName}</strong> (Personal ID / Tax ID: ${sId}, Address: ${sAddr}, Phone: ${sPhone}, Email: ${sEmail})${sRep}${sCo}, hereinafter referred to as the <strong>"Seller"</strong>,</p>
           <p class="clause-p" style="margin-top: 6px;">and on the other part,</p>
           <p class="clause-p"><strong>${bName}</strong> (Personal ID / Tax ID: ${bId}, Address: ${bAddr}, Phone: ${bPhone}, Email: ${bEmail})${bRep}${bCo}, hereinafter referred to as the <strong>"Buyer"</strong>,</p>
-          <p class="clause-p" style="margin-top: 6px;">jointly referred to as the <strong>"Parties"</strong>, hereby enter into this Real Estate Purchase and Sale Agreement on the following terms:</p>
+          <p class="clause-p" style="margin-top: 6px;">jointly referred to as the <strong>"Parties"</strong>, acting in person (or on the basis of due power of attorney), confirming their full legal capacity and free will, hereby enter into this Real Estate Purchase and Sale Agreement on the following terms:</p>
         </div>
       `;
     } else if (lang === 'ru') {
@@ -1514,7 +1587,7 @@ export class DocumentPreview {
           <p class="clause-p"><strong>${sName}</strong> (Личный № / Идент. №: ${sId}, Адрес: ${sAddr}, Тел: ${sPhone}, Email: ${sEmail})${sRep}${sCo}, именуемый в дальнейшем <strong>«Продавец»</strong>,</p>
           <p class="clause-p" style="margin-top: 6px;">и с другой стороны,</p>
           <p class="clause-p"><strong>${bName}</strong> (Личный № / Идент. №: ${bId}, Адрес: ${bAddr}, Тел: ${bPhone}, Email: ${bEmail})${bRep}${bCo}, именуемый в дальнейшем <strong>«Покупатель»</strong>,</p>
-          <p class="clause-p" style="margin-top: 6px;">совместно именуемые <strong>«Стороны»</strong>, заключили настоящий Договор купли-продажи недвижимого имущества о нижеследующем:</p>
+          <p class="clause-p" style="margin-top: 6px;">совместно именуемые <strong>«Стороны»</strong>, действуя лично (или на основании надлежащей доверенности), подтверждая свою полную дееспособность и свободное волеизъявление, заключили настоящий Договор купли-продажи недвижимого имущества о нижеследующем:</p>
         </div>
       `;
     } else {
@@ -1524,7 +1597,7 @@ export class DocumentPreview {
           <p class="clause-p"><strong>${sName}</strong> (პ/ნ ან ს/კ: ${sId}, რეგისტრაციის/ფაქტობრივი მისამართი: ${sAddr}, ტელ: ${sPhone}, ელფოსტა: ${sEmail})${sRep}${sCo}, შემდგომში <strong>„გამყიდველი“</strong>,</p>
           <p class="clause-p" style="margin-top: 6px;">და მეორეს მხრივ,</p>
           <p class="clause-p"><strong>${bName}</strong> (პ/ნ ან ს/კ: ${bId}, რეგისტრაციის/ფაქტობრივი მისამართი: ${bAddr}, ტელ: ${bPhone}, ელფოსტა: ${bEmail})${bRep}${bCo}, შემდგომში <strong>„მყიდველი“</strong>,</p>
-          <p class="clause-p" style="margin-top: 6px;">ხოლო ორივე ერთად — <strong>„მხარეები“</strong>, ვდებთ წინამდებარე უძრავი ქონების ნასყიდობის ხელშეკრულებას შემდეგ პირობებზე:</p>
+          <p class="clause-p" style="margin-top: 6px;">ხოლო ორივე ერთად — <strong>„მხარეები“</strong>, ვმოქმედებთ რა პირადად (ან სათანადო რწმუნებულების საფუძველზე), ვადასტურებთ ჩვენს სრულ ქმედუნარიანობასა და ნების თავისუფალ გამოვლენას და საქართველოს კანონმდებლობის შესაბამისად ვდებთ წინამდებარე უძრავი ქონების ნასყიდობის ხელშეკრულებას შემდეგ პირობებზე:</p>
         </div>
       `;
     }
@@ -1814,6 +1887,7 @@ export class DocumentPreview {
   buildRealEstateSignaturesBlockHTML(data, lang) {
     const s = data.seller || {};
     const b = data.buyer || {};
+    const dateFormatted = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, lang) : '___ / ___ / 202_';
 
     const sellerSig = s.signature
       ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
@@ -1826,6 +1900,7 @@ export class DocumentPreview {
     const sTitle = lang === 'en' ? 'Seller' : (lang === 'ru' ? 'Продавец' : 'გამყიდველი');
     const bTitle = lang === 'en' ? 'Buyer' : (lang === 'ru' ? 'Покупатель' : 'მყიდველი');
     const idLbl = lang === 'en' ? 'ID' : (lang === 'ru' ? '№' : 'პ/ნ ან ს/კ');
+    const dateLbl = lang === 'en' ? 'Date' : (lang === 'ru' ? 'Дата' : 'თარიღი');
 
     return `
       <div class="doc-signatures-container" style="margin-top: 25px;">
@@ -1833,11 +1908,31 @@ export class DocumentPreview {
           <div class="sig-title">${sTitle}</div>
           <div class="sig-name"><strong>${escapeHTML(s.name || '...')}</strong> (${idLbl}: ${escapeHTML(s.id || '...')})</div>
           <div class="sig-space">${sellerSig}</div>
+          <div class="sig-date" style="font-size: 11px; color: #555; margin-top: 6px;">${dateLbl}: ${dateFormatted}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">${bTitle}</div>
           <div class="sig-name"><strong>${escapeHTML(b.name || '...')}</strong> (${idLbl}: ${escapeHTML(b.id || '...')})</div>
           <div class="sig-space">${buyerSig}</div>
+          <div class="sig-date" style="font-size: 11px; color: #555; margin-top: 6px;">${dateLbl}: ${dateFormatted}</div>
+        </div>
+      </div>
+
+      <div class="doc-certification-block" style="margin-top: 24px; border: 1px dashed #94a3b8; padding: 12px 16px; border-radius: 6px; font-size: 11px; line-height: 1.5; color: #334155; page-break-inside: avoid; break-inside: avoid;">
+        <div style="font-weight: 700; text-align: center; margin-bottom: 6px; text-transform: uppercase;">
+          ${lang === 'en' ? 'Public Registry Officer / Notary Certification' : (lang === 'ru' ? 'Удостоверительная надпись регистратора Публичного реестра / Нотариуса' : 'საჯარო რეესტრის სარეგისტრაციო სამსახურის / ნოტარიუსის დამამოწმებელი წარწერა')}
+        </div>
+        <div>
+          ${lang === 'en' 
+            ? 'I, the authorized officer of the National Agency of Public Registry / Notary, hereby certify that the Parties appeared before me in person, their identities and legal capacity have been duly verified, and they confirmed the authenticity of the transaction and affixed their signatures in my presence of their own free will.'
+            : (lang === 'ru'
+              ? 'Я, уполномоченное лицо Национального агентства публичного реестра / нотариус, подтверждаю, что Стороны явились лично, их личности и дееспособность проверены, подлинность волеизъявления и подписи подтверждены в моем присутствии.'
+              : 'მე, საჯარო რეესტრის ეროვნული სააგენტოს უფლებამოსილი პირი / ნოტარიუსი, ვადასტურებ, რომ მხარეები გამოცხადდნენ პირადად, მათი პირადობა და ქმედუნარიანობა გადამოწმებულია, ხოლო ხელშეკრულების შინაარსი და ნამდვილობა გამოხატავს მათ ნამდვილ ნებას, რასაც ადასტურებენ წინამდებარე ხელმოწერით ჩემს თანდასწრებით.')
+          }
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 14px; font-size: 11px;">
+          <span>${lang === 'en' ? 'Officer / Notary Full Name: _______________________' : (lang === 'ru' ? 'Ф.И.О. регистратора / нотариуса: _______________________' : 'უფლებამოსილი პირის სახელი, გვარი: _______________________')}</span>
+          <span>${lang === 'en' ? 'Signature / Stamp: _______________________' : (lang === 'ru' ? 'Подпись / Печать: _______________________' : 'ხელმოწერა / ბეჭედი: _______________________')}</span>
         </div>
       </div>
     `;
@@ -1846,6 +1941,8 @@ export class DocumentPreview {
   buildBilingualRealEstateSignaturesBlock(data, l1, l2) {
     const s = data.seller || {};
     const b = data.buyer || {};
+    const dateFormatted1 = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, l1) : '___ / ___ / 202_';
+    const dateFormatted2 = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, l2) : '___ / ___ / 202_';
 
     const sellerSig = s.signature
       ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
@@ -1866,11 +1963,26 @@ export class DocumentPreview {
           <div class="sig-title">${sTitle1} / ${sTitle2}</div>
           <div class="sig-name"><strong>${escapeHTML(s.name || '...')}</strong> (ID: ${escapeHTML(s.id || '...')})</div>
           <div class="sig-space">${sellerSig}</div>
+          <div class="sig-date" style="font-size: 11px; color: #555; margin-top: 6px;">${dateFormatted1} / ${dateFormatted2}</div>
         </div>
         <div class="sig-box">
           <div class="sig-title">${bTitle1} / ${bTitle2}</div>
           <div class="sig-name"><strong>${escapeHTML(b.name || '...')}</strong> (ID: ${escapeHTML(b.id || '...')})</div>
           <div class="sig-space">${buyerSig}</div>
+          <div class="sig-date" style="font-size: 11px; color: #555; margin-top: 6px;">${dateFormatted1} / ${dateFormatted2}</div>
+        </div>
+      </div>
+
+      <div class="doc-certification-block" style="margin-top: 24px; border: 1px dashed #94a3b8; padding: 12px 16px; border-radius: 6px; font-size: 11px; line-height: 1.5; color: #334155; page-break-inside: avoid; break-inside: avoid;">
+        <div style="font-weight: 700; text-align: center; margin-bottom: 6px; text-transform: uppercase;">
+          საჯარო რეესტრის სარეგისტრაციო სამსახურის / ნოტარიუსის დამამოწმებელი წარწერა / Official Certification
+        </div>
+        <div>
+          მე, საჯარო რეესტრის ეროვნული სააგენტოს უფლებამოსილი პირი / ნოტარიუსი, ვადასტურებ, რომ მხარეები გამოცხადდნენ პირადად, მათი პირადობა და ქმედუნარიანობა გადამოწმებულია, ხოლო ხელშეკრულების შინაარსი და ნამდვილობა გამოხატავს მათ ნამდვილ ნებას, რასაც ადასტურებენ წინამდებარე ხელმოწერით ჩემს თანდასწრებით. / I, the authorized officer / notary, certify that the parties appeared in person, verified their capacity, and signed of their free will.
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 14px; font-size: 11px;">
+          <span>უფლებამოსილი პირი / Officer: _______________________</span>
+          <span>ხელმოწერა / ბეჭედი / Stamp: _______________________</span>
         </div>
       </div>
     `;
@@ -2265,7 +2377,8 @@ export class DocumentPreview {
     const re = data.real_estate || {};
     const s = data.seller || {};
     const b = data.buyer || {};
-    const dateFormatted1 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
+    const dateFormatted1 = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
+    const isFutureTransfer = !!(re.possession_transfer_date && data.meta?.agreement_date && re.possession_transfer_date > data.meta?.agreement_date);
 
     const defects1 = (data.handover?.defects && data.handover.defects.length > 0)
       ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', lang)}</li>`).join('')
@@ -2276,21 +2389,39 @@ export class DocumentPreview {
       photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${p}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
     }
 
-    const mEl = this.createPlaceholder(re.meter_electricity || '10294857', 'real_estate.meter_electricity', 'მრიცხველი №', lang);
-    const rEl = this.createPlaceholder(re.reading_electricity || '04218', 'real_estate.reading_electricity', 'ჩვენება', lang);
-    const mGas = this.createPlaceholder(re.meter_gas || '4491028', 'real_estate.meter_gas', 'მრიცხველი №', lang);
-    const rGas = this.createPlaceholder(re.reading_gas || '01840', 'real_estate.reading_gas', 'ჩვენება', lang);
-    const mWater = this.createPlaceholder(re.meter_water || 'W-55019', 'real_estate.meter_water', 'მრიცხველი №', lang);
-    const rWater = this.createPlaceholder(re.reading_water || '00312', 'real_estate.reading_water', 'ჩვენება', lang);
+    const mEl = escapeHTML(re.el_meter_no || re.meter_electricity || '10294857');
+    const rEl = isFutureTransfer
+      ? (re.el_meter_reading ? escapeHTML(re.el_meter_reading) : (lang === 'en' ? '____________ (upon handover)' : (lang === 'ru' ? '____________ (при передаче)' : '____________ (ივსება გადაცემისას)')))
+      : escapeHTML(re.el_meter_reading || re.reading_electricity || '04218');
 
-    const keysCount = this.createPlaceholder(re.keys_count || '3', 'real_estate.keys_count', '3', lang);
-    const keysApartment = this.createPlaceholder(data.rules?.keys_apartment || '3', 'rules.keys_apartment', '3', lang);
-    const keysBuilding = this.createPlaceholder(data.rules?.keys_building || '2', 'rules.keys_building', '2', lang);
+    const mGas = escapeHTML(re.gas_meter_no || re.meter_gas || '4491028');
+    const rGas = isFutureTransfer
+      ? (re.gas_meter_reading ? escapeHTML(re.gas_meter_reading) : (lang === 'en' ? '____________ (upon handover)' : (lang === 'ru' ? '____________ (при передаче)' : '____________ (ივსება გადაცემისას)')))
+      : escapeHTML(re.gas_meter_reading || re.reading_gas || '01840');
+
+    const mWater = escapeHTML(re.water_meter_no || re.meter_water || 'W-55019');
+    const rWater = isFutureTransfer
+      ? (re.water_meter_reading ? escapeHTML(re.water_meter_reading) : (lang === 'en' ? '____________ (upon handover)' : (lang === 'ru' ? '____________ (при передаче)' : '____________ (ივსება გადაცემისას)')))
+      : escapeHTML(re.water_meter_reading || re.reading_water || '00312');
+
+    const keysMain = escapeHTML(re.keys_main_count || data.rules?.keys_apartment || '2');
+    const keysEntrance = escapeHTML(re.keys_entrance_count || data.rules?.keys_building || '2');
+    const keysParking = escapeHTML(re.keys_parking_count || '1');
 
     const title1 = lang === 'en' ? 'Real Estate Handover-Acceptance Act' : (lang === 'ru' ? 'Акт приёма-передачи недвижимого имущества' : 'უძრავი ქონების ფაქტობრივი მიღება-ჩაბარების აქტი');
     const label1 = lang === 'en' ? 'Annex No. 1' : (lang === 'ru' ? 'Приложение №1' : 'დანართი №1');
     const addr1 = resolveTextForLang(re.address || data.property?.address || '...', lang);
     const cad1 = re.cadastral_code || data.property?.cadastral_code || '...';
+
+    const handoverNoticeMonolingual = isFutureTransfer ? `
+      <div style="font-size: 11px; color: #475569; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 4px; margin-bottom: 12px;">
+        ${lang === 'en'
+          ? `<strong>Note:</strong> This Act constitutes a standard physical handover form/template, to be finally verified and signed by the Parties upon physical transfer of possession (on or before ${formatDate(re.possession_transfer_date, lang)}).`
+          : (lang === 'ru'
+            ? `<strong>Примечание:</strong> Настоящий Акт является стандартной формой/шаблоном приёма-передачи, окончательно заполняемой и подписываемой Сторонами в день фактической передачи Имущества (до ${formatDate(re.possession_transfer_date, lang)}).`
+            : `<strong>შენიშვნა:</strong> წინამდებარე აქტი წარმოადგენს მიღება-ჩაბარების სტანდარტულ ფორმას/შაბლონს, რომელიც საბოლოოდ შეივსება და ხელმოწერილი იქნება მხარეთა მიერ უძრავი ქონების ფაქტობრივი გადაცემის დღეს (${formatDate(re.possession_transfer_date, lang)}-მდე).`)}
+      </div>
+    ` : '';
 
     if (!isBilingual || !l2) {
       return `
@@ -2305,11 +2436,18 @@ export class DocumentPreview {
             <div>${lang === 'en' ? 'Cadastral Code' : (lang === 'ru' ? 'Кадастровый код' : 'საკადასტრო კოდი')}: <strong>${cad1}</strong></div>
           </div>
         </div>
+        ${handoverNoticeMonolingual}
         <p class="clause-p">${lang === 'en'
-          ? `Pursuant to this Act, the Seller (<strong>${escapeHTML(s.name || '...')}</strong>) handed over and the Buyer (<strong>${escapeHTML(b.name || '...')}</strong>) accepted the Real Estate into physical possession in the following condition:`
+          ? (isFutureTransfer
+              ? `The Parties agree that upon physical handover, the Seller (<strong>${escapeHTML(s.name || '...')}</strong>) transfers and the Buyer (<strong>${escapeHTML(b.name || '...')}</strong>) accepts the Real Estate into physical possession under the following conditions:`
+              : `Pursuant to this Act, the Seller (<strong>${escapeHTML(s.name || '...')}</strong>) handed over and the Buyer (<strong>${escapeHTML(b.name || '...')}</strong>) accepted the Real Estate into physical possession in the following condition:`)
           : (lang === 'ru'
-              ? `Настоящим Актом Продавец (<strong>${escapeHTML(s.name || '...')}</strong>) передал, а Покупатель (<strong>${escapeHTML(b.name || '...')}</strong>) принял Недвижимое имущество в фактическое владение в следующем состоянии:`
-              : `წინამდებარე აქტით გამყიდველმა (<strong>${escapeHTML(s.name || '...')}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${escapeHTML(b.name || '...')}</strong>) ჩაიბარა უძრავი ქონება ფაქტობრივ მფლობელობაში შემდეგი მდგომარეობით:`)}</p>
+              ? (isFutureTransfer
+                  ? `Стороны согласны, что при фактической передаче Продавец (<strong>${escapeHTML(s.name || '...')}</strong>) передает, а Покупатель (<strong>${escapeHTML(b.name || '...')}</strong>) принимает Недвижимое имущество в фактическое владение со следующими показателями:`
+                  : `Настоящим Актом Продавец (<strong>${escapeHTML(s.name || '...')}</strong>) передал, а Покупатель (<strong>${escapeHTML(b.name || '...')}</strong>) принял Недвижимое имущество в фактическое владение в следующем состоянии:`)
+              : (isFutureTransfer
+                  ? `მხარეები თანხმდებიან, რომ ფაქტობრივი გადაცემისას გამყიდველი (<strong>${escapeHTML(s.name || '...')}</strong>) გადასცემს, ხოლო მყიდველი (<strong>${escapeHTML(b.name || '...')}</strong>) ჩაიბარებს უძრავ ქონებას ფაქტობრივ მფლობელობაში შემდეგი მაჩვენებლებით:`
+                  : `წინამდებარე აქტით გამყიდველმა (<strong>${escapeHTML(s.name || '...')}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${escapeHTML(b.name || '...')}</strong>) ჩაიბარა უძრავი ქონება ფაქტობრივ მფლობელობაში შემდეგი მდგომარეობით:`))}</p>
 
         <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">1. ${lang === 'en' ? 'Utility Meters & Initial Readings' : (lang === 'ru' ? 'Показания коммунальных счетчиков' : 'კომუნალური მრიცხველები და ჩვენებები')}</h4>
         <table class="doc-table">
@@ -2329,10 +2467,10 @@ export class DocumentPreview {
 
         <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">2. ${lang === 'en' ? 'Keys and Security Access' : (lang === 'ru' ? 'Передача ключей и доступа' : 'გასაღებები და უსაფრთხოების წვდომა')}</h4>
         <p class="clause-p">${lang === 'en'
-          ? `The Seller transferred to the Buyer: Entrance door key sets: <strong>${keysApartment}</strong>; Building entrance / intercom electronic chips: <strong>${keysBuilding}</strong>; Mailbox / Auxiliary keys: <strong>${keysCount}</strong>.`
+          ? `The Seller transfers to the Buyer: Main entrance door key sets: <strong>${keysMain}</strong>; Building entrance / intercom electronic chips: <strong>${keysEntrance}</strong>; Parking / barrier remote controls: <strong>${keysParking}</strong>.`
           : (lang === 'ru'
-              ? `Продавец передал Покупателю: комплектов ключей от входной двери: <strong>${keysApartment}</strong>; электронных чипов домофона/подъезда: <strong>${keysBuilding}</strong>; ключей от почтового ящика/подсобных зон: <strong>${keysCount}</strong>.`
-              : `გამყიდველმა მყიდველს გადასცა: შემოსასვლელი კარის გასაღების <strong>${keysApartment}</strong> კომპლექტი; სადარბაზოს/დომოფონის <strong>${keysBuilding}</strong> ელექტრონული ჩიპი; საფოსტო ყუთისა და დამხმარე სივრცის <strong>${keysCount}</strong> გასაღები.`)}</p>
+              ? `Продавец передает Покупателю: комплектов ключей от входной двери: <strong>${keysMain}</strong>; электронных чипов домофона/подъезда: <strong>${keysEntrance}</strong>; пультов паркинга/шлагбаума: <strong>${keysParking}</strong>.`
+              : `გამყიდველი მყიდველს გადასცემს: შესასვლელი კარის გასაღების <strong>${keysMain}</strong> კომპლექტს; სადარბაზოს/ლიფტის <strong>${keysEntrance}</strong> ელექტრონულ ჩიპს; პარკინგის/შლაგბაუმის <strong>${keysParking}</strong> პულტს.`)}</p>
 
         <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">3. ${lang === 'en' ? 'Utility & HOA Clearance Statement' : (lang === 'ru' ? 'Подтверждение отсутствия задолженностей' : 'კომუნალური და ბინათმესაკუთრეთა ამხანაგობის დავალიანების არარსებობა')}</h4>
         <p class="clause-p">${lang === 'en'
@@ -2351,7 +2489,7 @@ export class DocumentPreview {
 
     // Bilingual Real Estate Annex 1
     const dict2 = UI_TRANSLATIONS[l2] || UI_TRANSLATIONS.en;
-    const dateFormatted2 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, l2) : '';
+    const dateFormatted2 = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, l2) : '';
     const title2 = l2 === 'ru' ? 'Акт приёма-передачи недвижимого имущества' : 'Real Estate Handover-Acceptance Act';
     const label2 = l2 === 'ru' ? 'Приложение №1' : 'Annex No. 1';
     const addr2 = resolveTextForLang(re.address || data.property?.address || '...', l2);
@@ -2359,6 +2497,12 @@ export class DocumentPreview {
     const defects2 = (data.handover?.defects && data.handover.defects.length > 0)
       ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', l2)}</li>`).join('')
       : (l2 === 'ru' ? '<li>Визуальных и технических дефектов при осмотре не выявлено.</li>' : '<li>No visual or technical defects identified upon inspection.</li>');
+
+    const handoverNoticeBilingual = isFutureTransfer ? `
+      <div style="font-size: 11px; color: #475569; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 4px; margin-bottom: 12px;">
+        <strong>შენიშვნა / Note:</strong> წინამდებარე აქტი წარმოადგენს მიღება-ჩაბარების სტანდარტულ ფორმას/შაბლონს, რომელიც საბოლოოდ შეივსება და ხელმოწერილი იქნება ფაქტობრივი გადაცემისას (${formatDate(re.possession_transfer_date, lang)}-მდე). / This Act is a standard handover template to be completed upon physical handover.
+      </div>
+    ` : '';
 
     return `
       <div class="bilingual-header-grid annex-header">
@@ -2375,10 +2519,11 @@ export class DocumentPreview {
           <div class="doc-meta-row"><div>${dict2['field.cadastral_code']}: <strong>${cad1}</strong></div></div>
         </div>
       </div>
+      ${handoverNoticeBilingual}
 
       <div class="bilingual-clause-row">
-        <div class="bi-col"><p class="clause-p">წინამდებარე აქტით გამყიდველმა (<strong>${escapeHTML(s.name || '...')}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${escapeHTML(b.name || '...')}</strong>) ჩაიბარა უძრავი ქონება ფაქტობრივ მფლობელობაში:</p></div>
-        <div class="bi-col"><p class="clause-p">${l2 === 'ru' ? `Настоящим Актом Продавец (${escapeHTML(s.name || '...')}) передал, а Покупатель (${escapeHTML(b.name || '...')}) принял Недвижимое имущество во владение:` : `Pursuant to this Act, the Seller (${escapeHTML(s.name || '...')}) handed over and the Buyer (${escapeHTML(b.name || '...')}) accepted the Real Estate into possession:`}</p></div>
+        <div class="bi-col"><p class="clause-p">${isFutureTransfer ? `მხარეები თანხმდებიან, რომ ფაქტობრივი გადაცემისას გამყიდველი (${escapeHTML(s.name || '...')}) გადასცემს, ხოლო მყიდველი (${escapeHTML(b.name || '...')}) ჩაიბარებს უძრავ ქონებას:` : `წინამდებარე აქტით გამყიდველმა (${escapeHTML(s.name || '...')}) გადასცა, ხოლო მყიდველმა (${escapeHTML(b.name || '...')}) ჩაიბარა უძრავი ქონება:`}</p></div>
+        <div class="bi-col"><p class="clause-p">${l2 === 'ru' ? (isFutureTransfer ? `Стороны согласны, что при передаче Продавец (${escapeHTML(s.name || '...')}) передает, а Покупатель (${escapeHTML(b.name || '...')}) принимает Имущество:` : `Настоящим Актом Продавец (${escapeHTML(s.name || '...')}) передал, а Покупатель (${escapeHTML(b.name || '...')}) принял Имущество:`) : (isFutureTransfer ? `The Parties agree that upon physical handover the Seller (${escapeHTML(s.name || '...')}) transfers and the Buyer (${escapeHTML(b.name || '...')}) accepts the Property:` : `Pursuant to this Act, the Seller (${escapeHTML(s.name || '...')}) handed over and the Buyer (${escapeHTML(b.name || '...')}) accepted the Real Estate:`)}</p></div>
       </div>
 
       <div class="bilingual-clause-row" style="margin-top: 10px;">
@@ -2401,8 +2546,8 @@ export class DocumentPreview {
       </table>
 
       <div class="bilingual-clause-row" style="margin-top: 12px;">
-        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">2. გასაღებები და წვდომა</h4><p class="clause-p">გადაცემულია შემოსასვლელი კარის გასაღების <strong>${keysApartment}</strong> კომპლექტი და სადარბაზოს ჩიპები: <strong>${keysBuilding}</strong>.</p></div>
-        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${l2 === 'ru' ? '2. Ключи и доступ' : '2. Keys & Access'}</h4><p class="clause-p">${l2 === 'ru' ? `Передано комплектов ключей от двери: ${keysApartment}, чипов подъезда: ${keysBuilding}.` : `Key sets transferred: ${keysApartment}, intercom chips: ${keysBuilding}.`}</p></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">2. გასაღებები და წვდომა</h4><p class="clause-p">შესასვლელი კარის გასაღები: <strong>${keysMain}</strong> კომპლ., სადარბაზოს ჩიპი: <strong>${keysEntrance}</strong>, პარკინგის პულტი: <strong>${keysParking}</strong>.</p></div>
+        <div class="bi-col"><h4 style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px;">${l2 === 'ru' ? '2. Ключи и доступ' : '2. Keys & Access'}</h4><p class="clause-p">${l2 === 'ru' ? `Ключи от двери: ${keysMain}, чипы подъезда: ${keysEntrance}, пульт паркинга: ${keysParking}.` : `Door keys: ${keysMain}, entrance chips: ${keysEntrance}, parking remotes: ${keysParking}.`}</p></div>
       </div>
 
       <div class="bilingual-clause-row" style="margin-top: 12px;">
@@ -2464,16 +2609,25 @@ export class DocumentPreview {
     const emptyText = lang === 'en' ? 'No items listed (Real Estate transferred without furniture/appliances)' : (lang === 'ru' ? 'Имущество не указано (недвижимость передается без мебели)' : 'ნუსხა ცარიელია (ქონება გადაეცემა ავეჯისა და ტექნიკის გარეშე)');
 
     if (!isBilingual || !l2) {
-      let rows = items.map((item, i) => `
+      let rows = items.map((item, i) => {
+        const serialText = (item.serial && item.serial.trim() !== '')
+          ? escapeHTML(item.serial)
+          : (lang === 'en'
+              ? 'No serial (identified by physical inspection / photos)'
+              : (lang === 'ru'
+                  ? 'Без серийного № (идентифицируется при осмотре / фото)'
+                  : 'სერიული ნომრის გარეშე (იდენტიფიცირდება ფაქტობრივი დათვალიერებით / ფოტოფიქსაციით)'));
+        return `
         <tr>
           <td>${i + 1}</td>
           <td><strong>${resolveTextForLang(item.description || '', lang)}</strong></td>
           <td>${item.quantity || '1'}</td>
-          <td>${item.serial || '—'}</td>
+          <td>${serialText}</td>
           <td>${getCondText(item.condition, lang)}</td>
           <td>${resolveTextForLang(item.note || '—', lang)}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       if (rows === '') {
         rows = `<tr><td colspan="6" style="text-align:center;">${emptyText}</td></tr>`;
@@ -2527,12 +2681,15 @@ export class DocumentPreview {
       const note1 = resolveTextForLang(item.note || '—', lang);
       const note2 = resolveTextForLang(item.note || '—', l2);
       const noteBi = (note1 === '—' && note2 === '—') ? '—' : (note1 === note2 ? note1 : `${note1} / ${note2}`);
+      const s1 = (item.serial && item.serial.trim() !== '') ? escapeHTML(item.serial) : 'სერიული ნომრის გარეშე';
+      const s2 = (item.serial && item.serial.trim() !== '') ? escapeHTML(item.serial) : (l2 === 'ru' ? 'Без серийного №' : 'No serial');
+      const serialBi = (item.serial && item.serial.trim() !== '') ? escapeHTML(item.serial) : `${s1} / ${s2}`;
       return `
         <tr>
           <td>${i + 1}</td>
           <td><strong>${descBi}</strong></td>
           <td>${item.quantity || '1'}</td>
-          <td>${item.serial || '—'}</td>
+          <td>${serialBi}</td>
           <td>${condBi}</td>
           <td>${noteBi}</td>
         </tr>
@@ -2590,17 +2747,17 @@ export class DocumentPreview {
     const s = data.seller || {};
     const b = data.buyer || {};
     const reCurr = escapeHTML(re.currency || 'USD');
-    const dateFormatted1 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
+    const dateFormatted1 = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
 
     const label1 = lang === 'en' ? 'Annex No. 3' : (lang === 'ru' ? 'Приложение №3' : 'დანართი №3');
     const title1 = lang === 'en' ? 'Payment Schedule & Financial Settlement Agreement' : (lang === 'ru' ? 'График расчетов и финансовые условия' : 'ანგარიშსწორების გრაფიკი და ფინანსური შეთანხმება');
 
     let bodyContentHTML = '';
-    const pPlan = re.payment_plan || re.payment_model || 'full';
+    const pPlan = re.payment_model || re.payment_plan || 'full';
 
-    if (pPlan === 'advance' || pPlan === 'advance_remainder') {
-      const advDate = re.advance_deadline ? formatDate(re.advance_deadline, lang) : 'ხელმოწერისას';
-      const remDate = (re.remainder_date || re.remainder_deadline) ? formatDate(re.remainder_date || re.remainder_deadline, lang) : 'საჯარო რეესტრში რეგისტრაციისას';
+    if (pPlan === 'advance' || pPlan === 'advance_remainder' || pPlan === 'advance_earnest') {
+      const advDate = re.advance_deadline ? formatDate(re.advance_deadline, lang) : (lang === 'en' ? 'Upon signing' : (lang === 'ru' ? 'При подписании' : 'ხელშეკრულების ხელმოწერისას'));
+      const remDate = (re.remainder_date || re.remainder_deadline) ? formatDate(re.remainder_date || re.remainder_deadline, lang) : (lang === 'en' ? 'Upon Public Registry registration' : (lang === 'ru' ? 'При регистрации в Реестре' : 'საჯარო რეესტრში რეგისტრაციისას'));
       bodyContentHTML = `
         <div class="doc-section">
           <h3 class="section-title">${lang === 'en' ? 'Earnest Money & Remainder Settlement Schedule' : (lang === 'ru' ? 'График задатка и окончательного расчета' : 'ბეს (ავანსისა) და დარჩენილი თანხის გადახდის გრაფიკი')}</h3>
@@ -2687,6 +2844,21 @@ export class DocumentPreview {
       `;
     }
 
+    const specialConditionsHTML = `
+      <div class="doc-section" style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
+        <h4 style="font-size: 11px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase;">
+          ${lang === 'en' ? 'Special Financial & Settlement Terms' : (lang === 'ru' ? 'Особые финансовые условия и порядок расчетов' : 'სპეციალური ფინანსური პირობები და ანგარიშსწორების წესი')}
+        </h4>
+        <p class="clause-p" style="font-size: 11px; line-height: 1.5; color: #334155;">
+          ${lang === 'en'
+            ? '1. Settlement Currency: Pursuant to the Organic Law on the National Bank of Georgia, settlement within Georgia is effected in Georgian Lari (GEL) at the official NBG exchange rate on payment date.<br>2. Words Priority: If any discrepancy exists between numbers and words, the amount in words strictly prevails.<br>3. Escrow Release Condition: Funds deposited into escrow/guarantee are released to the Seller only upon presentation of a clean, certified extract from the Public Registry confirming registration of Buyer’s unencumbered title.'
+            : (lang === 'ru'
+              ? '1. Валюта расчетов: Согласно законодательству Грузии, расчеты производятся в лари (GEL) по официальному курсу НБГ на день оплаты.<br>2. Приоритет прописи: При расхождении между суммой цифрами и прописью приоритет имеет сумма прописью.<br>3. Условие эскроу: Средства с эскроу выплачиваются Продавцу исключительно после предоставления чистой выписки из Публичного реестра о праве собственности Покупателя.'
+              : '1. ანგარიშსწორების ვალუტა: საქართველოს კანონმდებლობის შესაბამისად, ანგარიშსწორება საქართველოს ტერიტორიაზე წარმოებს ეროვნულ ვალუტაში (ლარი) გადახდის დღეს ეროვნული ბანკის ოფიციალური კურსით.<br>2. უპირატესობის წესი: ციფრობრივ და სიტყვიერ თანხებს შორის შეუსაბამობისას უპირატესობა ენიჭება სიტყვიერ ჩანაწერს.<br>3. ესქრო/გარანტიიდან თანხის განაღდება: საბანკო ესქროდან თანხის გადარიცხვა გამყიდველის სასარგებლოდ ხორციელდება მხოლოდ საჯარო რეესტრიდან მყიდველის სახელზე საკუთრების სუფთა ამონაწერის (უფლებრივი ტვირთის გარეშე) წარდგენისას.')}
+        </p>
+      </div>
+    `;
+
     return `
       <div class="doc-header-block annex-header">
         <div class="annex-label">${label1}</div>
@@ -2700,6 +2872,7 @@ export class DocumentPreview {
         </div>
       </div>
       ${bodyContentHTML}
+      ${specialConditionsHTML}
       ${isBilingual && l2 ? this.buildBilingualRealEstateSignaturesBlock(data, lang, l2) : this.buildRealEstateSignaturesBlockHTML(data, lang)}
     `;
   }

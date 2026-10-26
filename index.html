@@ -992,6 +992,20 @@
                 </select>
               </div>
 
+              <!-- Ownership basis & Registry Extract -->
+              <div class="form-group full-width">
+                <label class="required">საკუთრების უფლების დამადასტურებელი საფუძველი</label>
+                <input type="text" data-path="real_estate.ownership_basis" placeholder="ნასყიდობის ხელშეკრულება №1820491, დამოწმებული საჯარო რეესტრის მიერ" />
+              </div>
+              <div class="form-group">
+                <label class="required">საჯარო რეესტრის ამონაწერის №</label>
+                <input type="text" data-path="real_estate.extract_number" placeholder="882026-091422" />
+              </div>
+              <div class="form-group">
+                <label class="required">ამონაწერის მომზადების თარიღი</label>
+                <input type="date" data-path="real_estate.extract_date" />
+              </div>
+
               <!-- Parking & Storage Toggles -->
               <div class="toggle-group full-width">
                 <div class="toggle-info">
@@ -1752,6 +1766,14 @@
                 <label>საფოსტო ყუთის გასაღები (ცალი)</label>
                 <input type="number" data-path="real_estate.keys_mailbox_count" placeholder="1" />
               </div>
+              <div class="form-group">
+                <label>პარკინგის პულტი / ბარათი (ცალი)</label>
+                <input type="number" data-path="real_estate.keys_parking_count" placeholder="2" />
+              </div>
+              <div class="form-group">
+                <label>ფართის დაცლის დღიური პირგასამტეხლო (₾)</label>
+                <input type="number" data-path="real_estate.vacate_penalty_per_day" placeholder="100" />
+              </div>
               <div class="form-group full-width">
                 <label class="required">ბინათმესაკუთრეთა ამხანაგობის (HOA) დავალიანების სტატუსი</label>
                 <input type="text" data-path="real_estate.hoa_debt_status" placeholder="დავალიანება არ ერიცხება, გადახდილია სრულად" />
@@ -1760,6 +1782,14 @@
 
             <h4 class="sub-heading sub-heading-mt">🏛️ საჯარო რეესტრში რეგისტრაცია</h4>
             <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="required">რეგისტრაციის ორგანო / ადგილი</label>
+                <input type="text" data-path="real_estate.registration_place" placeholder="თბილისის იუსტიციის სახლი (საჯარო რეესტრის ეროვნული სააგენტო)" />
+              </div>
+              <div class="form-group">
+                <label class="required">რეგისტრაციაზე გამოცხადების ვადა (დღე)</label>
+                <input type="number" data-path="real_estate.registration_days" placeholder="10" />
+              </div>
               <div class="form-group">
                 <label class="required">რეგისტრაციის საფასურის გადამხდელი</label>
                 <select data-path="real_estate.registration_fee_payer">
@@ -1768,7 +1798,7 @@
                   <option value="მხარეები თანაბრად (50%/50%)">⚖️ მხარეები თანაბრად (50% / 50%)</option>
                 </select>
               </div>
-              <div class="form-group">
+              <div class="form-group full-width">
                 <label class="required">რეგისტრაციის ვადის რეჟიმი</label>
                 <select data-path="real_estate.registration_term">
                   <option value="სტანდარტული 4 სამუშაო დღე" selected>📅 სტანდარტული (4 სამუშაო დღე)</option>
@@ -3172,6 +3202,6 @@
     </div>
   </div>
 
-  <script src="js/bundle.js?v=29.0"></script>
+  <script src="js/bundle.js?v=30.0"></script>
 </body>
 </html>

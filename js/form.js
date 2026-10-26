@@ -5,6 +5,19 @@
 import { UI_TRANSLATIONS, numberToWords } from './i18n.js';
 import { StorageManager } from './storage.js';
 
+export function isValidGeorgianIBAN(iban) {
+  if (!iban) return true;
+  const clean = String(iban).replace(/\s+/g, '').toUpperCase();
+  if (!/^GE\d{2}[A-Z0-9]{2}\d{16}$/.test(clean)) return false;
+  const rearranged = clean.slice(4) + clean.slice(0, 4);
+  const converted = rearranged.replace(/[A-Z]/g, ch => ch.charCodeAt(0) - 55);
+  try {
+    return BigInt(converted) % 97n === 1n;
+  } catch (e) {
+    return false;
+  }
+}
+
 export class FormController {
   constructor(appState, onChangeCallback) {
     this.state = appState;
@@ -191,20 +204,20 @@ export class FormController {
 
     // Co-sellers
     const coSellersGrp = document.getElementById('re-co-sellers-group');
-    if (coSellersGrp) coSellersGrp.style.display = re.has_co_sellers ? 'block' : 'none';
+    if (coSellersGrp) coSellersGrp.style.display = (re.has_co_sellers || re.multiple_sellers) ? 'block' : 'none';
 
     // Co-buyers
     const coBuyersGrp = document.getElementById('re-co-buyers-group');
-    if (coBuyersGrp) coBuyersGrp.style.display = re.multiple_buyers ? 'block' : 'none';
+    if (coBuyersGrp) coBuyersGrp.style.display = (re.multiple_buyers || re.has_co_buyers) ? 'block' : 'none';
 
     // Parking & Storage
     const parkGrp = document.getElementById('re-parking-details-group');
-    if (parkGrp) parkGrp.style.display = re.has_parking ? 'block' : 'none';
+    if (parkGrp) parkGrp.style.display = (re.has_parking || re.parking_included) ? 'block' : 'none';
     const storeGrp = document.getElementById('re-storage-details-group');
-    if (storeGrp) storeGrp.style.display = re.has_storage ? 'block' : 'none';
+    if (storeGrp) storeGrp.style.display = (re.has_storage || re.storage_included) ? 'block' : 'none';
 
     // Construction
-    const isConstruction = Boolean(re.is_under_construction || re.property_type === 'მშენებარე');
+    const isConstruction = Boolean(re.is_under_construction || re.under_construction || re.property_type === 'მშენებარე' || re.property_type === 'under_construction');
     const constDateGrp = document.getElementById('re-construction-date-group');
     const constPermitGrp = document.getElementById('re-construction-permit-group');
     if (constDateGrp) constDateGrp.style.display = isConstruction ? 'block' : 'none';
@@ -214,12 +227,12 @@ export class FormController {
     const mortGrp = document.getElementById('re-existing-mortgage-group');
     if (mortGrp) mortGrp.style.display = re.has_existing_mortgage ? 'block' : 'none';
     const tenGrp = document.getElementById('re-tenants-vacate-group');
-    if (tenGrp) tenGrp.style.display = re.is_occupied_by_tenants ? 'block' : 'none';
+    if (tenGrp) tenGrp.style.display = (re.is_occupied_by_tenants || re.occupied_by_tenants) ? 'block' : 'none';
 
     // Payment model
-    const pModel = re.payment_model || 'full';
-    const isAdv = pModel === 'advance_earnest';
-    const isMort = pModel === 'mortgage';
+    const pModel = re.payment_model || re.payment_plan || 'full';
+    const isAdv = pModel === 'advance_earnest' || pModel === 'advance' || pModel === 'advance_remainder';
+    const isMort = pModel === 'mortgage' || pModel === 'bank_mortgage';
     const isInst = pModel === 'installments';
 
     const advGrp = document.getElementById('re-advance-group');
@@ -1097,8 +1110,8 @@ export class FormController {
       const empIban = document.querySelector('[data-path="employee.iban"]');
       if (empIban) {
         const val = (this.state.employee?.iban || '').trim();
-        const isValidIban = !val || /^GE\d{2}[A-Z]{2}\d{16}$/i.test(val.replace(/\s+/g, ''));
-        setFieldError(empIban, !isValidIban, dict['validation.iban_invalid'] || 'IBAN უნდა იწყებოდეს GE-ით (22 სიმბოლო)');
+        const isValidIban = !val || isValidGeorgianIBAN(val);
+        setFieldError(empIban, !isValidIban, dict['validation.iban_invalid'] || 'IBAN უნდა აკმაყოფილებდეს GE-ის 22-სიმბოლოიან Mod-97 სტანდარტს');
       }
     }
 
@@ -1111,11 +1124,11 @@ export class FormController {
         setFieldError(cadastralInput, !isValidCadastral, 'საკადასტრო კოდი უნდა იყოს სწორი ფორმატის (მაგ. 01.14.03.012.045...)');
       }
 
-      const reIban = document.querySelector('[data-path="real_estate.iban"]');
+      const reIban = document.querySelector('[data-path="real_estate.iban"]') || document.querySelector('[data-path="rent.iban"]');
       if (reIban) {
-        const val = (this.state.real_estate?.iban || '').trim();
-        const isValidIban = !val || /^GE\d{2}[A-Z]{2}\d{16}$/i.test(val.replace(/\s+/g, ''));
-        setFieldError(reIban, !isValidIban, dict['validation.iban_invalid'] || 'IBAN უნდა იწყებოდეს GE-ით (22 სიმბოლო)');
+        const val = (this.state.real_estate?.iban || this.state.rent?.iban || '').trim();
+        const isValidIban = !val || isValidGeorgianIBAN(val);
+        setFieldError(reIban, !isValidIban, dict['validation.iban_invalid'] || 'IBAN უნდა აკმაყოფილებდეს GE-ის 22-სიმბოლოიან Mod-97 სტანდარტს');
       }
     }
   }

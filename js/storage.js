@@ -577,33 +577,38 @@ export const DEFAULT_REAL_ESTATE_DATA = {
   rooms: '',
   bedrooms: '',
   condition_status: 'გარემონტებული (საცხოვრებლად ვარგისი)',
+  has_parking: false,
   parking_included: false,
   parking_cadastral: '',
   parking_spot_no: '',
+  has_storage: false,
   storage_included: false,
   storage_cadastral: '',
   storage_area: '',
-  ownership_basis: 'საჯარო რეესტრის ეროვნული სააგენტოს ამონაწერი უძრავ ნივთებზე უფლებათა რეესტრიდან',
+  ownership_basis: 'ნასყიდობის ხელშეკრულება №1820491, დამოწმებული სსიპ საჯარო რეესტრის ეროვნული სააგენტოს მიერ',
   extract_date: '',
-  extract_number: '',
+  extract_number: '882026-091422',
   has_co_sellers: false,
   co_sellers_info: '',
   multiple_buyers: false,
   co_buyers_info: '',
   buyer_share_type: 'თანაბარი წილობრივი საკუთრება (1/2 - 1/2)',
-  spousal_consent_status: 'გამყიდველი ადასტურებს, რომ ქონება არ წარმოადგენს მეუღლეთა თანასაკუთრებას ან მოპოვებულია მეუღლის წერილობითი/ნოტარიული თანხმობა',
+  spousal_consent_required: false,
+  spousal_consent_status: 'გამყიდველი ადასტურებს, რომ ქონება წარმოადგენს ინდივიდუალურ საკუთრებას (სსკ 1161-ე მუხლი)',
+  spousal_consent_basis: 'ქონება წარმოადგენს გამყიდველის ინდივიდუალურ საკუთრებას საქართველოს სამოქალაქო კოდექსის 1161-ე მუხლის საფუძველზე (შეძენილია ქორწინებამდე / ჩუქებით ან მემკვიდრეობით), რის გამოც მეუღლის თანხმობა კანონით არ მოითხოვება',
   price: '',
   currency: 'USD',
   is_foreign_currency: true,
   price_per_sqm: '',
   tax_condition: 'საშემოსავლო/მოგების გადასახადის ჩათვლით (ასეთის არსებობისას)',
   payment_method: 'უნაღდო ანგარიშსწორებით გამყიდველის საბანკო ანგარიშზე ჩარიცხვით',
-  payment_plan: 'full',
+  payment_model: 'advance_earnest',
+  payment_plan: 'advance_earnest',
   advance_type: 'ბე (სსკ 421–423 მუხლები)',
   advance_amount: '',
   remainder_amount: '',
   remainder_date: '',
-  mortgage_bank_name: 'სს „საქართველოს ბანკი“',
+  mortgage_bank_name: 'სს „თიბისი ბანკი“',
   mortgage_own_funds: '',
   mortgage_loan_amount: '',
   mortgage_disbursement_days: '5',
@@ -614,21 +619,25 @@ export const DEFAULT_REAL_ESTATE_DATA = {
   existing_mortgage_bank: '',
   existing_mortgage_payoff_amount: '',
   existing_mortgage_release_days: '5',
-  encumbrances_note: 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობის, იჯარის, ქირავნობის, უზუფრუქტის, აღნაგობისა და მესამე პირთა ნებისმიერი უფლებისაგან',
+  encumbrances_note: 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობის, იჯარის, ქირავნობის, თხოვების, უზუფრუქტის, აღნაგობის, სერვიტუტის, მესამე პირთა ფაქტობრივი ფლობისა და სხვა სანივთო ან ვალდებულებითი უფლებრივი ტვირთისგან.',
   arrears_guarantee_date: '',
+  is_occupied_by_tenants: false,
   occupied_by_tenants: false,
-  tenant_vacate_terms: '',
+  tenant_vacate_terms: 'დამქირავებელი ათავისუფლებს ფართს ფლობის გადაცემის თარიღამდე',
   possession_transfer_date: '',
   vacate_deadline_days: '3',
   vacate_penalty_per_day: '100',
   keys_main_count: '2',
   keys_entrance_count: '2',
   keys_parking_count: '0',
-  registration_place: 'იუსტიციის სახლი / საჯარო რეესტრის ეროვნული სააგენტო (ან ავტორიზებული ბანკი)',
-  registration_days: '3',
+  registered_persons_status: 'უძრავ ქონებაში რეგისტრირებულია მხოლოდ გამყიდველი (სხვა პირი რეგისტრირებული არ არის)',
+  deregistration_penalty_per_day: '50',
+  registration_place: 'თბილისის იუსტიციის სახლში (საჯარო რეესტრის ეროვნული სააგენტო)',
+  registration_days: '10',
   registration_fee_payer: 'მყიდველი',
-  registration_service_tier: 'ჩვეულებრივი წესით (4 სამუშაო დღე)',
+  registration_service_tier: 'ჩვეულებრივი (4 სამუშაო დღე)',
   is_under_construction: false,
+  under_construction: false,
   developer_company: '',
   construction_completion_date: '',
   commissioning_deadline: '',
@@ -1627,9 +1636,11 @@ export class PresetsManager {
         signature: ''
       };
       base.rent.bank_name = 'სს „თიბისი ბანკი“';
-      base.rent.iban = 'GE29TB7000000012345678';
+      base.rent.iban = 'GE31TB7000000012345678';
       base.rent.beneficiary = 'გიორგი ბერიძე';
       base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        bank_name: base.rent.bank_name,
+        iban: base.rent.iban,
         property_type: 'საცხოვრებელი ბინა',
         cadastral_code: '01.14.04.015.002.01.501',
         address: 'ქ. თბილისი, ვაკე, ი. ჭავჭავაძის გამზ. №49, კორპ. 2, სართ. 5, ბინა 18',
@@ -1645,9 +1656,11 @@ export class PresetsManager {
         rooms: '3',
         bedrooms: '2',
         condition_status: 'ახალი გარემონტებული',
+        has_parking: true,
         parking_included: true,
         parking_cadastral: '01.14.04.015.002.01.501.P1',
         parking_spot_no: 'P-12 (მიწისქვეშა სართული -1)',
+        has_storage: false,
         storage_included: false,
         ownership_basis: 'საჯარო რეესტრის ეროვნული სააგენტოს ამონაწერი (განცხადების რეგისტრაციის №882024123456, თარიღი: 15.01.2024)',
         extract_date: '15.01.2024',
@@ -1656,28 +1669,29 @@ export class PresetsManager {
         currency: 'USD',
         is_foreign_currency: true,
         price_per_sqm: '1698',
-        payment_plan: 'advance',
+        payment_model: 'advance_earnest',
+        payment_plan: 'advance_earnest',
         advance_type: 'ბე (სსკ 421–423 მუხლები)',
         advance_amount: '15000',
         remainder_amount: '130000',
         remainder_date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        encumbrances_note: 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობისა და მესამე პირთა უფლებებისაგან',
+        encumbrances_note: 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობის, იჯარის, ქირავნობის, თხოვების, უზუფრუქტის, აღნაგობის, სერვიტუტის, მესამე პირთა ფაქტობრივი ფლობისა და სხვა სანივთო ან ვალდებულებითი უფლებრივი ტვირთისგან.',
         possession_transfer_date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         vacate_deadline_days: '3',
         vacate_penalty_per_day: '100',
         keys_main_count: '2',
         keys_entrance_count: '2',
-        keys_parking_count: '1',
-        registration_place: 'თბილისის იუსტიციის სახლი (საჯარო რეესტრის ეროვნული სააგენტო)',
-        registration_days: '3',
+        keys_parking_count: '2',
+        registration_place: 'თბილისის იუსტიციის სახლში (საჯარო რეესტრის ეროვნული სააგენტო)',
+        registration_days: '10',
         registration_fee_payer: 'მყიდველი',
-        registration_service_tier: 'ჩვეულებრივი წესით (4 სამუშაო დღე)',
-        meter_electricity_sub: '100455891',
-        meter_electricity_reading: '14520',
-        meter_gas_sub: '20098412',
-        meter_gas_reading: '3840',
-        meter_water_sub: '3007124',
-        meter_water_reading: '492',
+        registration_service_tier: 'ჩვეულებრივი (4 სამუშაო დღე)',
+        meter_electricity_sub: '10294857',
+        meter_electricity_reading: '04218',
+        meter_gas_sub: '4491028',
+        meter_gas_reading: '01840',
+        meter_water_sub: 'W-55019',
+        meter_water_reading: '00312',
         hoa_debt_status: 'სრულად დაფარულია (დავალიანება 0 ლარი)'
       });
       base.annexes = { include_annex_1: true, include_annex_2: true, include_annex_3: true };
@@ -1713,9 +1727,11 @@ export class PresetsManager {
         signature: ''
       };
       base.rent.bank_name = 'სს „საქართველოს ბანკი“';
-      base.rent.iban = 'GE00BG0000000987654321';
+      base.rent.iban = 'GE11BG0000000987654321';
       base.rent.beneficiary = 'ნინო ლომიძე';
       base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        bank_name: base.rent.bank_name,
+        iban: base.rent.iban,
         property_type: 'საცხოვრებელი ბინა',
         cadastral_code: '01.10.12.008.014.01.035',
         address: 'ქ. თბილისი, საბურთალო, მიცკევიჩის ქ. №22, სართ. 7, ბინა 35',
@@ -1733,6 +1749,7 @@ export class PresetsManager {
         currency: 'USD',
         is_foreign_currency: true,
         price_per_sqm: '1636',
+        payment_model: 'mortgage',
         payment_plan: 'mortgage',
         mortgage_bank_name: 'სს „საქართველოს ბანკი“',
         mortgage_own_funds: '36000',
@@ -1775,9 +1792,11 @@ export class PresetsManager {
         signature: ''
       };
       base.rent.bank_name = 'სს „საქართველოს ბანკი“';
-      base.rent.iban = 'GE55BG0000000334455667';
+      base.rent.iban = 'GE15BG0000000334455667';
       base.rent.beneficiary = 'ზურაბ ჩხეიძე';
       base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        bank_name: base.rent.bank_name,
+        iban: base.rent.iban,
         property_type: 'კერძო სახლი ეზოთი',
         cadastral_code: '72.16.14.890',
         address: 'მცხეთის მუნიციპალიტეტი, სოფ. წოდორეთი, მუხრანის ქ. №12',
@@ -1792,6 +1811,7 @@ export class PresetsManager {
         currency: 'USD',
         is_foreign_currency: true,
         price_per_sqm: '1083',
+        payment_model: 'full',
         payment_plan: 'full',
         encumbrances_note: 'მიწის ნაკვეთი და საცხოვრებელი სახლი თავისუფალია ყოველგვარი ყადაღის, იპოთეკისა და სერვიტუტისგან; საკადასტრო საზღვრები ზუსტად არის დაცული',
         keys_main_count: '3',
@@ -1834,9 +1854,11 @@ export class PresetsManager {
         signature: ''
       };
       base.rent.bank_name = 'სს „თიბისი ბანკი“';
-      base.rent.iban = 'GE77TB7000000099887766';
+      base.rent.iban = 'GE97TB7000000099887766';
       base.rent.beneficiary = 'შპს „ბათუმი დეველოპმენტ გრუპი“';
       base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
+        bank_name: base.rent.bank_name,
+        iban: base.rent.iban,
         property_type: 'კომერციული ფართი',
         cadastral_code: '05.24.08.112.01.502',
         address: 'ქ. ბათუმი, ხიმშიაშვილის გამზ. №15 (ახალი ბულვარი), სართ. 1',
@@ -1847,6 +1869,7 @@ export class PresetsManager {
         unit_no: 'C-01',
         condition_status: 'თეთრი კარკასი',
         is_under_construction: true,
+        under_construction: true,
         developer_company: 'შპს „ბათუმი დეველოპმენტ გრუპი“',
         construction_completion_date: '30.12.2026',
         commissioning_deadline: '31.03.2027',
@@ -1855,6 +1878,7 @@ export class PresetsManager {
         is_foreign_currency: true,
         price_per_sqm: '1500',
         tax_condition: 'შეიცავს კანონით დადგენილ დღგ-ს',
+        payment_model: 'installments',
         payment_plan: 'installments',
         installment_down_payment: '75000',
         installment_grace_days: '10',
