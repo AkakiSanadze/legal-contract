@@ -860,25 +860,6 @@ body {
     padding-bottom: 0.3rem;
   }
 
-  /* Lawyer Modal on Mobile */
-  .lawyer-modal-box {
-    width: 100% !important;
-    max-width: 100% !important;
-    max-height: 92vh !important;
-    border-radius: 20px 20px 0 0 !important;
-    position: fixed;
-    bottom: 0;
-    margin: 0 !important;
-  }
-
-  .lawyer-modal-body {
-    padding: 1rem 1rem calc(1.5rem + var(--safe-bottom));
-  }
-
-  .lawyer-fields-grid {
-    grid-template-columns: 1fr;
-  }
-
   /* Footer on Mobile */
   .app-footer {
     margin-top: 1rem;
@@ -917,8 +898,6 @@ body {
   #mobile-menu-drawer,
   .mobile-drawer-content,
   .floating-preview-fab,
-  .fab-lawyer-action,
-  #btn-lawyer-consult,
   .app-footer,
   footer.app-footer,
   .mobile-tabs-nav,
@@ -933,38 +912,5 @@ body {
     position: absolute !important;
     left: -9999px !important;
     top: -9999px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .fab-lawyer-action {
-    bottom: calc(5rem + var(--safe-bottom));
-    right: 1rem;
-    width: 46px;
-    height: 46px;
-    padding: 0;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 96;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-  }
-  .fab-lawyer-action:active {
-    transform: scale(0.92);
-  }
-  .fab-lawyer-action .fab-text {
-    display: none;
-  }
-  .fab-lawyer-action .fab-icon {
-    font-size: 22px;
-    line-height: 1;
-    margin: 0;
-  }
-
-  body.preview-fullscreen-active .fab-lawyer-action,
-  #preview-column.fullscreen-mode ~ .fab-lawyer-action,
-  #preview-column.fullscreen-mode .fab-lawyer-action {
-    display: none !important;
   }
 }

@@ -2647,10 +2647,6 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
             <span data-i18n="btn.fullscreen">სრული ეკრანი</span>
           </button>
-          <button type="button" id="drawer-btn-lawyer-consult" class="drawer-action-btn">
-            <span class="drawer-btn-icon">👨‍⚖️</span>
-            <span data-i18n="nav.lawyer_consult">იურისტის კონსულტაცია</span>
-          </button>
           <button type="button" id="drawer-btn-about-faq" class="drawer-action-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
             <span data-i18n="nav.about_faq">ℹ️ პროექტის შესახებ & FAQ</span>
@@ -3179,75 +3175,6 @@
     </div>
   </div>
 
-  <!-- Lawyer Consultation Modal -->
-  <div id="lawyer-consult-modal" class="modal-backdrop">
-    <div class="modal-box lawyer-modal-box">
-      <div class="modal-header lawyer-modal-header">
-        <div class="lawyer-profile-header">
-          <div class="lawyer-avatar">👨‍⚖️</div>
-          <div class="lawyer-info">
-            <h3 class="lawyer-name" data-i18n="lawyer.modal_title">იურიდიული კონსულტაცია</h3>
-            <span class="lawyer-title" data-i18n="lawyer.modal_subtitle">უძრავი ქონების მიმართულებით</span>
-          </div>
-        </div>
-        <button type="button" id="btn-close-lawyer" class="btn-close-modal" aria-label="დახურვა">✕</button>
-      </div>
-
-      <div class="lawyer-modal-body">
-        <div class="lawyer-intro-note">
-          <p>გაქვთ არასტანდარტული შემთხვევა ან გსურთ ხელშეკრულების ინდივიდუალური სამართლებრივი რევიზია? შეავსეთ ფორმა და იურისტი უმოკლეს ვადაში გაგიწევთ კვალიფიციურ კონსულტაციას.</p>
-        </div>
-
-        <form id="lawyer-form" class="lawyer-form">
-          <div class="form-group full-width">
-            <label for="lawyer-service-type">მომსახურების ტიპი</label>
-            <select id="lawyer-service-type" name="service_type" required>
-              <option value="ხელშეკრულების რევიზია">📄 ხელშეკრულების რევიზია</option>
-              <option value="არასტანდარტული ხელშეკრულების შედგენა">✍️ არასტანდარტული ხელშეკრულების შედგენა</option>
-              <option value="დავა">⚖️ დავა</option>
-              <option value="რეგისტრაცია">🏛️ რეგისტრაცია</option>
-              <option value="სხვა">💬 სხვა</option>
-            </select>
-          </div>
-
-          <div class="form-grid lawyer-fields-grid">
-            <div class="form-group">
-              <label for="lawyer-name">სახელი და გვარი</label>
-              <input type="text" id="lawyer-name" name="name" placeholder="სახელი და გვარი" required />
-            </div>
-
-            <div class="form-group">
-              <label for="lawyer-phone">ტელეფონი</label>
-              <input type="tel" id="lawyer-phone" name="phone" placeholder="ტელეფონი" required />
-            </div>
-          </div>
-
-          <div class="form-group full-width">
-            <label for="lawyer-email">ელ. ფოსტა</label>
-            <input type="email" id="lawyer-email" name="email" placeholder="ელ. ფოსტა" />
-          </div>
-
-          <div class="form-group full-width">
-            <label for="lawyer-message">სიტუაციის აღწერა</label>
-            <textarea id="lawyer-message" name="message" rows="4" placeholder="სიტუაციის აღწერა..." required></textarea>
-          </div>
-
-          <div class="lawyer-modal-actions">
-            <button type="submit" id="btn-submit-lawyer" class="btn-primary btn-submit-lawyer">
-              <span>გაგზავნა</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lawyer Consultation FAB -->
-  <button type="button" id="btn-lawyer-consult" class="fab-lawyer-action" title="იურიდიული კონსულტაცია" aria-label="იურიდიული კონსულტაცია">
-    <span class="fab-icon">👨‍⚖️</span>
-    <span class="fab-text" data-i18n="nav.lawyer_consult">იურიდიული კონსულტაცია</span>
-  </button>
-
-  <script src="js/bundle.js?v=27.0"></script>
+  <script src="js/bundle.js?v=28.0"></script>
 </body>
 </html>
