@@ -47,7 +47,7 @@ export class PDFExporter {
     if (!container) return { valid: true };
 
     const text = container.innerText || '';
-    const rawTokens = text.match(/\{\{[a-zA-Z0-9_]+\}\}/g) || [];
+    const rawTokens = text.match(/\{\{[a-zA-Z0-9_.:]+\}\}/g) || [];
     const missingElements = container.querySelectorAll('.doc-missing');
 
     const missingList = new Set(rawTokens);
@@ -66,9 +66,14 @@ export class PDFExporter {
   }
 
   static showExportBlockedAlert(missingList) {
-    const lang = window.app?.state?.meta?.language || 'ka';
+    const lang = window.app?.state?.meta?.uiLanguage || 'ka';
     const missingCount = missingList.length;
-    const sample = missingList.slice(0, 8).join(', ') + (missingCount > 8 ? `... (+ კიდევ ${missingCount - 8})` : '');
+    const moreSuffix = lang === 'en'
+      ? `... (+ ${missingCount - 8} more)`
+      : (lang === 'ru'
+          ? `... (+ ещё ${missingCount - 8})`
+          : `... (+ კიდევ ${missingCount - 8})`);
+    const sample = missingList.slice(0, 8).join(', ') + (missingCount > 8 ? moreSuffix : '');
 
     const msgKa = `დოკუმენტის ექსპორტი დაბლოკილია!\n\nხელშეკრულებაში დარჩენილია ${missingCount} შეუვსებელი ცვლადი:\n${sample}\n\nსაქართველოს სამოქალაქო კოდექსის 327-ე მუხლის თანახმად, ხელშეკრულების არსებითი პირობები უნდა იყოს განსაზღვრული. გთხოვთ შეავსოთ აღნიშნული ველები ფორმაში ექსპორტამდე.`;
     const msgEn = `Export blocked!\n\nThe document contains ${missingCount} unresolved variable(s):\n${sample}\n\nPursuant to Article 327 of the Civil Code of Georgia, material terms of the contract must be determined. Please fill in all required fields before exporting.`;
@@ -89,13 +94,7 @@ export class PDFExporter {
   }
 
   static exportPDF(state, templates, mode = 'single') {
-    const check = this.validateDocumentCompleteness();
-    if (!check.valid) {
-      this.showExportBlockedAlert(check.missing);
-      return false;
-    }
-    this.prepareDocumentTitle(state);
-    window.print();
+    return this.printCurrentDocument(state);
   }
 
   static exportWordDocument(state) {

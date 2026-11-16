@@ -19,7 +19,6 @@ export const UI_TRANSLATIONS = {
     "nav.export_backup": "JSON ექსპორტი",
     "nav.import_backup": "JSON იმპორტი",
     "nav.share_link": "ბმულის გაზიარება",
-    "nav.lawyer_consult": "იურისტის კონსულტაცია",
     "nav.export_word": "Word (.doc)",
     "nav.drafts": "დრაფტები",
     "theme.system": "💻 სისტემური",
@@ -163,10 +162,15 @@ export const UI_TRANSLATIONS = {
     "annex2.col_serial": "სერია/მოდელი",
     "annex2.col_condition": "მდგომარეობა",
     "annex2.col_note": "შენიშვნა",
+    "annex2.cond_ideal": "იდეალური",
     "annex2.cond_good": "ახალი / უნაკლო",
     "annex2.cond_normal": "კარგი / გამართული",
     "annex2.cond_used": "ნახმარი (ცვეთით)",
     "annex2.add_item": "+ ნივთის დამატება",
+    "annexes.toggle_1": "დანართი №1-ის ჩართვა (მიღება-ჩაბარების აქტი)",
+    "annexes.toggle_2": "დანართი №2-ის ჩართვა (ინვენტარის/ტექნიკის სია)",
+    "annexes.toggle_3": "დანართი №3-ის ჩართვა",
+    "hint.include_reg": "თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან",
 
     // Signatures
     "sig.landlord_sign": "გამქირავებლის ხელმოწერა",
@@ -232,7 +236,7 @@ export const UI_TRANSLATIONS = {
 
     "about.principle_title": "როგორ მუშაობს LegalTech? (მუშაობის პრინციპი)",
     "about.step1_title": "1. მონაცემთა შეყვანა & პრესეტები",
-    "about.step1_desc": "შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების (ვაკე/პრემიუმი, საოფისე, სავაჭრო, სტანდარტული) გამოყენებით.",
+    "about.step1_desc": "შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების გამოყენებით თითოეული ტიპის ხელშეკრულებისთვის.",
     "about.step2_title": "2. Live Real-Time Preview",
     "about.step2_desc": "თითოეული სიმბოლო და არჩევანი რეალურ დროში აისახება A4 სტანდარტის ოფიციალურ დოკუმენტზე მარჯვენა პანელში.",
     "about.step3_title": "3. ენისა და ვალუტის მორგება",
@@ -244,6 +248,9 @@ export const UI_TRANSLATIONS = {
 
     "about.privacy_title": "მონაცემთა კონფიდენციალურობა",
     "about.privacy_text": "ხელშეკრულების მონაცემები ჩვეულებრივ მუშაობისას მუშავდება ბრაუზერში და ინახება LocalStorage-ში დაშიფვრის გარეშე. Google Fonts იტვირთება გარე სერვისიდან. გაზიარების ბმული ხელშეკრულების მონაცემებს შექცევადად კოდირებულ URL-ში ათავსებს და მისი გამგზავრება მესამე პირს მონაცემებს უმჟღავნებს.",
+    "about.faq_subtitle": "ყველა მნიშვნელოვანი კითხვა და იურიდიული განმარტება სხვადასხვა ტიპის ხელშეკრულებების შესახებ",
+    "about.footer_text": "LegalTech — იურიდიული ხელშეკრულებების გენერატორი & დოკუმენტების ავტომატიზაცია",
+    "about.footer_cta": "ხელშეკრულების შექმნის დაწყება",
 
     "faq.search_placeholder": "მოძებნეთ კითხვა ან საკვანძო სიტყვა...",
     "faq.all_filter": "ყველა კითხვა",
@@ -276,7 +283,7 @@ export const UI_TRANSLATIONS = {
     "faq.q8_ans": "აპლიკაციაში ჩაშენებულია ელექტრონული ხელმოწერის მოდული (Signature Pad). გამქირავებელსა და დამქირავებელ(ებ)ს შეუძლიათ ხელი მოაწერონ უშუალოდ მობილურის/ტაბლეტის სენსორულ ეკრანზე ან კომპიუტერის მაუსით. ხელმოწერა მომენტალურად და სუფთად თავსდება როგორც ხელშეკრულების ბოლოს, ასევე სამივე დანართის ხელმოწერის ველებში.",
 
     "faq.q9_title": "როგორ მუშაობს დრაფტების (მრავალი ხელშეკრულების) და მზა პრესეტების სისტემა?",
-    "faq.q9_ans": "ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (ვაკე/პრემიუმი, სტანდარტული ოჯახი, სტუდენტური ბიუჯეტი, მოქნილი ვადა), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.",
+    "faq.q9_ans": "ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (სტანდარტული, მოკლევადიანი, კომერციული ოფისი, ავტო, შრომითი, უძრავი ქონება), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.",
 
     "faq.q10_title": "სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?",
     "faq.q10_ans": "ხელშეკრულების მონაცემები ჩვეულებრივ მუშაობისას ბრაუზერში მუშავდება და LocalStorage-ში დაშიფვრის გარეშე ინახება. Google Fonts იტვირთება გარე სერვისიდან. PDF ინახება ბრაუზერის ბეჭდვის ფანჯრიდან, Word-თან თავსებადი ექსპორტი არის .doc ფაილი, ხოლო სარეზერვო ასლი — JSON. გაზიარების ბმული ხელშეკრულების მონაცემებს შექცევადად კოდირებულ URL-ში ათავსებს და დაშიფრული არ არის; გაუგზავნეთ მხოლოდ სანდო მიმღებს.",
@@ -299,13 +306,17 @@ export const UI_TRANSLATIONS = {
     "faq.q16_title": "რა თავისებურებები აქვს კომერციული ფართის იჯარის ხელშეკრულებას (დღგ, ინდექსაცია, CAM)?",
     "faq.q16_ans": "კომერციული იჯარა მოიცავს ბიზნეს-სპეციფიკურ პირობებს: 1) დღგ-ის რეგულირება (შეიცავს თუ ემატება დღგ); 2) წლიური ინდექსაცია (ქირის გადახედვა ყოველ 12 თვეში); 3) CAM (საერთო სარგებლობის ფართების საექსპლუატაციო ხარჯების) პროპორციული განაწილება; 4) სარემონტო/Fit-out საშეღავათო პერიოდი; 5) მესამე პირის სოლიდარული თავდებობა (დანართი №3); 6) სამოქალაქო პასუხისმგებლობის დაზღვევა.",
 
-    "faq.q17_title": "როგორ ხდება საცხოვრებელ და კომერციულ ხელშეკრულებებს შორის გადართვა?",
-    "faq.q17_ans": "ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი ბინა“ / „🏢 კომერციული ფართი“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, შესაბამის სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.",
+    "faq.q17_title": "როგორ ხდება ხელშეკრულების ტიპებს შორის გადართვა (ქირავნობა, იჯარა, ავტო, შრომითი, უძრავი ქონება)?",
+    "faq.q17_ans": "ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი“, „🏢 კომერციული“, „🚗 ავტომობილი“, „👔 შრომითი“, „🏡 უძრავი ქონება“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.",
 
     "faq.q18_title": "რა გადასახადები მოქმედებს კომერციული ფართის იჯარისას (დღგ, საშემოსავლო)?",
     "faq.q18_ans": "საგადასახადო ვალდებულებები დამოკიდებულია მხარეთა სტატუსზე, ქონების გამოყენებასა და მოქმედ კანონმდებლობაზე. გენერატორი გადასახადებს არ ითვლის და საგადასახადო კონსულტაციას არ ცვლის. გადაამოწმეთ თქვენი შემთხვევა ბუღალტერთან ან საგადასახადო იურისტთან; ხელშეკრულებაში დღგ-ის პირობის ჩაწერა გადასახადის ვალდებულებას თავისთავად არ ადგენს.",
     "faq.q19_title": "როგორ იცავს ავტონასყიდობის ხელშეკრულება მყიდველსა და გამყიდველს?",
     "faq.q19_ans": "ხელშეკრულების პროექტი შეიცავს ავტომობილის მონაცემების, ანგარიშსწორების, გადაცემისა და დანართების ველებს. შაბლონი არ ამოწმებს საკუთრების უფლებას, ჯარიმებს ან მომსახურების სააგენტოს მოთხოვნებს; გადაამოწმეთ მონაცემები და პირობები იურისტთან და შესაბამის უწყებასთან.",
+    "faq.q20_title": "რა პირობებს მოიცავს შრომითი ხელშეკრულება და NDA დანართები?",
+    "faq.q20_ans": "შრომითი ხელშეკრულება მოიცავს პოზიციას, გამოსაცდელ ვადას, ანაზღაურებას (Gross/Net), სამუშაო გრაფიკს, შვებულებას და 3 დანართს: №1 (თანამდებობრივი ინსტრუქცია), №2 (გადაცემული ტექნიკა) და №3 (კონფიდენციალურობა/NDA).",
+    "faq.q21_title": "როგორ მუშაობს უძრავი ქონების ნასყიდობის ხელშეკრულება (ავანსი, ბე, იპოთეკა, განვადება)?",
+    "faq.q21_ans": "უძრავი ქონების მოდული ფარავს საკადასტრო მონაცემებს, სრული/ავანსი+ბე/იპოთეკა/განვადების მოდელებს, მოქმედი იპოთეკის გათავისუფლებას, წინასწარ რეგისტრაციას საჯარო რეესტრში და 3 დანართს (მიღება-ჩაბარება, ინვენტარი, გადახდის გრაფიკი).",
 
     "faq.empty_state": "🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.",
     "progress.label": "შევსების პროგრესი:",
@@ -314,13 +325,108 @@ export const UI_TRANSLATIONS = {
     "photo.counter": "ფოტოები (მაქს. 8)",
     "msg.photo_limit_reached": "მაქსიმუმ 8 ფოტოს ატვირთვაა შესაძლებელი.",
     "msg.photo_invalid": "აირჩიეთ JPEG, PNG ან WebP ფოტო (მაქსიმუმ 20 მბ).",
-    "msg.storage_quota_warning": "მეხსიერების ლიმიტი: ფოტოების ზომა ოპტიმიზირდა.",
+    "msg.storage_quota_warning": "მეხსიერების ლიმიტი: შენახვა ვერ მოხერხდა, გაათავისუფლეთ ადგილი ან შეამცირეთ ფოტოები.",
+    "msg.share_loaded": "გაზიარებული ხელშეკრულება ჩაიტვირთა!",
+    "msg.backup_error": "სარეზერვო ფაილის იმპორტი ვერ მოხერხდა.",
     "validation.id_invalid": "პირადი ნომერი / პასპორტის № უნდა შეიცავდეს მინიმუმ 4 სიმბოლოს",
     "validation.id_11_digits": "პირადი ნომერი / პასპორტის № უნდა შეიცავდეს მინიმუმ 4 სიმბოლოს",
+    "validation.iban_invalid": "არასწორი IBAN ფორმატი ან საკონტროლო ჯამი (Mod-97)",
+    "validation.vin_invalid": "VIN კოდი უნდა შედგებოდეს ზუსტად 17 სიმბოლოსგან (I, O, Q გარეშე)",
+    "validation.year_invalid": "მიუთითეთ ვალიდური გამოშვების წელი (1950–2030)",
+    "validation.mileage_invalid": "გარბენი არ შეიძლება იყოს უარყოფითი",
+    "validation.cadastral_invalid": "საკადასტრო კოდი უნდა შეიცავდეს მინიმუმ 6 სიმბოლოს",
     "field.id_placeholder": "11-ნიშნა პ/ნ ან პასპორტის №",
     "validation.dates_invalid": "დასრულების თარიღი უნდა იყოს დაწყების თარიღზე გვიან",
     "validation.email_invalid": "არასწორი ელფოსტის ფორმატი (მაგ. user@example.com)",
-    "validation.phone_invalid": "არასწორი ტელეფონის ფორმატი (მაგ. +995 599 00 00 00)"
+    "validation.phone_invalid": "არასწორი ტელეფონის ფორმატი (მაგ. +995 599 00 00 00)",
+
+    "quicknav.parties": "👥 მხარეები",
+    "quicknav.property": "🏠 ქონება",
+    "quicknav.finance": "💰 ქირა & დღგ",
+    "quicknav.term": "📅 ვადა",
+    "quicknav.rules": "📋 პირობები",
+    "quicknav.utilities": "💡 კომუნალურები",
+    "quicknav.annexes": "📎 დანართები",
+    "quicknav.signatures": "✍️ ხელმოწერა",
+    "btn.view_document": "დოკუმენტის ნახვა",
+    "btn.share": "გაზიარება",
+    "drawer.title": "⚙️ პარამეტრები და მოქმედებები",
+    "drawer.theme": "🎨 აპლიკაციის თემა",
+    "drawer.ui_lang": "🌐 ინტერფეისის ენა",
+    "drawer.drafts": "📁 სამუშაო დრაფტები",
+    "drawer.actions": "⚡ დამატებითი ოპერაციები",
+    "draft.new_btn": "+ ახალი დრაფტი",
+    "draft.duplicate_btn": "📄 დუბლირება",
+    "draft.rename_btn": "✏️ გადარქმევა",
+    "draft.delete_btn": "🗑️ დრაფტის წაშლა",
+    "drafts.rename": "გადარქმევა",
+    "drafts.confirm_delete": "დარწმუნებული ხართ, რომ გსურთ ამ დრაფტის წაშლა?",
+    "drafts.prompt_new": "შეიყვანეთ ახალი დრაფტის სახელი:",
+    "drafts.prompt_rename": "შეიყვანეთ დრაფტის ახალი სახელი:",
+    "drafts.min_one_error": "ბოლო დარჩენილი დრაფტის წაშლა შეუძლებელია.",
+    "draft.copy_suffix": "ასლი",
+
+    "sig.canvas_hint": "დახატეთ ხელმოწერა თითით ან მაუსით",
+    "sig.employer_sign": "დამსაქმებლის ხელმოწერა",
+    "sig.employee_sign": "თანამშრომლის ხელმოწერა",
+    "sig.seller_sign": "გამყიდველის ხელმოწერა",
+    "sig.buyer_sign": "მყიდველის ხელმოწერა",
+    "sig.lessor_sign": "მეიჯარის (უფლებამოსილი პირის) ხელმოწერა",
+    "sig.lessee_sign": "მოიჯარის (უფლებამოსილი პირის) ხელმოწერა",
+    "sig.guarantor_sign": "თავდების ხელმოწერა (დანართი №3)",
+
+    "doctype.residential": "🏠 საცხოვრებელი ბინის ქირავნობა",
+    "doctype.commercial": "🏢 კომერციული ფართის იჯარა",
+    "doctype.vehicle": "🚗 ავტომობილის ნასყიდობა",
+    "doctype.employment": "👔 შრომითი ხელშეკრულება",
+    "doctype.real_estate": "🏡 უძრავი ქონების ნასყიდობა",
+
+    "section.parties.residential": "1. მხარეთა რეკვიზიტები",
+    "section.parties.commercial": "1. მხარეები (მეიჯარე & მოიჯარე)",
+    "section.parties.vehicle": "1. მხარეები (გამყიდველი & მყიდველი)",
+    "section.parties.employment": "1. დამსაქმებელი და თანამშრომელი",
+    "section.parties.real_estate": "1. მხარეები (გამყიდველი & მყიდველი)",
+    "section.property.residential": "2. ქირავნობის საგანი",
+    "section.property.commercial": "2. კომერციული ფართი",
+    "section.property.vehicle": "2. ავტომობილის მახასიათებლები",
+    "section.property.employment": "2. პოზიცია და სამუშაო ადგილი",
+    "section.property.real_estate": "2. უძრავი ქონების მონაცემები",
+    "section.finance.residential": "3. ქირა, გარანტია და ბანკი",
+    "section.finance.commercial": "3. იჯარა, დღგ, ინდექსაცია & CAM",
+    "section.finance.vehicle": "3. ფასი, გადახდა და გარანტია",
+    "section.finance.employment": "3. ხელფასი და ბონუსი",
+    "section.finance.real_estate": "3. ფასი, ბე, იპოთეკა და ბანკი",
+    "section.term.residential": "4. ხელშეკრულების ვადა",
+    "section.term.commercial": "4. ვადა, Fit-out და დაზღვევა",
+    "section.term.vehicle": "4. ტექნიკური მდგომარეობა და გარანტია",
+    "section.term.employment": "4. ვადა, გამოსაცდელი და შვებულება",
+    "section.term.real_estate": "4. გარანტიები, გადაცემა და რეესტრი",
+    "section.rules.residential": "6. წესები, პირობები და აკრძალვები",
+    "section.rules.commercial": "6. გამოყენების წესები და შეწყვეტა",
+    "section.rules.vehicle": "6. გადაცემა, რეგისტრაცია და თავდებობა",
+    "section.rules.employment": "6. სამუშაო გრაფიკი და დასვენება",
+
+    "preset.label": "⚡ სწრაფი შაბლონები:",
+    "preset.emp_tech": "💻 IT / ტექნოლოგიები (დისტანციური/ჰიბრიდი)",
+    "preset.emp_sales": "📈 გაყიდვები / კომერცია (+ბონუსი)",
+    "preset.emp_fixed": "📅 ვადიანი (პროექტული 1 წელი)",
+    "preset.re_apartment": "🏢 ბინა (ავანსი + ბე)",
+    "preset.re_advance": "💰 ავანსი + ბე (წინასწარი რეგისტრაციით)",
+    "preset.re_mortgage": "🏦 საბანკო იპოთეკით",
+    "preset.re_land": "🏡 სახლი / მიწის ნაკვეთი",
+    "preset.re_commercial": "🏗️ მშენებარე / განვადებით",
+    "preset.veh_standard": "🚗 სტანდარტული (სრული გადახდა)",
+    "preset.veh_advance": "⏳ ბე / ავანსი + ნაშთი",
+    "preset.veh_installment": "📑 განვადება + თავდებობა",
+    "preset.veh_dealer": "🏢 ავტოდილერი (დღგ + გარანტია)",
+    "preset.veh_imported": "🛳️ იმპორტირებული (მინდობილობით)",
+    "preset.comm_office": "💼 საოფისე (USD + CAM)",
+    "preset.comm_retail": "🏪 სავაჭრო (Fit-out 30 დღე)",
+    "preset.comm_premium": "🏢 A-კლასის ცენტრი (+თავდებობა)",
+    "preset.res_standard": "🏙️ 1-წლიანი სტანდარტული",
+    "preset.res_short": "📅 6-თვიანი მოკლევადიანი",
+    "preset.res_pet": "🐾 ცხოველებით დაშვებული",
+    "preset.res_premium": "✨ პრემიუმ აპარტამენტი"
   },
 
   en: {
@@ -337,7 +443,6 @@ export const UI_TRANSLATIONS = {
     "nav.export_backup": "Export JSON",
     "nav.import_backup": "Import JSON",
     "nav.share_link": "Share Link",
-    "nav.lawyer_consult": "Lawyer Consultation",
     "nav.export_word": "Word (.doc)",
     "nav.drafts": "Drafts",
     "theme.system": "💻 System",
@@ -473,10 +578,15 @@ export const UI_TRANSLATIONS = {
     "annex2.col_serial": "Serial / Model",
     "annex2.col_condition": "Condition",
     "annex2.col_note": "Notes",
+    "annex2.cond_ideal": "Ideal / Mint",
     "annex2.cond_good": "New / Flawless",
     "annex2.cond_normal": "Good / Functional",
     "annex2.cond_used": "Used (Normal wear)",
     "annex2.add_item": "+ Add Item",
+    "annexes.toggle_1": "Include Annex No. 1 (Handover Act)",
+    "annexes.toggle_2": "Include Annex No. 2 (Inventory / Equipment)",
+    "annexes.toggle_3": "Include Annex No. 3",
+    "hint.include_reg": "If disabled, Clause 12.6 is excluded from the contract",
 
     "sig.landlord_sign": "Landlord's Signature",
     "sig.tenant_sign": "Tenant's Signature",
@@ -539,7 +649,7 @@ export const UI_TRANSLATIONS = {
 
     "about.principle_title": "How Does LegalTech Work? (Working Principle)",
     "about.step1_title": "1. Input Data & Presets",
-    "about.step1_desc": "Input details in the intuitive smart form or apply pre-configured real estate presets (Office Lease, Retail Store, Vake Luxury, Standard) with 1 click.",
+    "about.step1_desc": "Input details in the intuitive smart form or apply pre-configured presets for every contract type with 1 click.",
     "about.step2_title": "2. Real-Time Live Preview",
     "about.step2_desc": "Every keystroke immediately renders onto an A4 document layout with accurate typography and formatting.",
     "about.step3_title": "3. Language & Currency Options",
@@ -551,6 +661,9 @@ export const UI_TRANSLATIONS = {
 
     "about.privacy_title": "Privacy and data storage",
     "about.privacy_text": "Contract data is processed in your browser and stored in LocalStorage without encryption. Google Fonts loads from an external service. Share links place reversibly encoded contract data in the URL and disclose it to anyone you send the link to.",
+    "about.faq_subtitle": "Key answers and legal explanations covering all supported contract types",
+    "about.footer_text": "LegalTech — Legal Contract Generator & Document Automation",
+    "about.footer_cta": "Start Creating a Contract",
 
     "faq.search_placeholder": "Search questions or keywords...",
     "faq.all_filter": "All Questions",
@@ -583,7 +696,7 @@ export const UI_TRANSLATIONS = {
     "faq.q8_ans": "The application includes an in-browser digital Signature Pad. Landlords and tenants can sign directly on mobile/tablet touchscreens or using a desktop mouse. Signatures are automatically and cleanly embedded into the contract and all three annex signature blocks.",
 
     "faq.q9_title": "How does the multi-contract Drafts and Presets system work?",
-    "faq.q9_ans": "From the top navigation bar, you can create unlimited drafts (e.g. for different rental apartments), save them, rename, or duplicate them. Pre-configured real estate presets (Office Lease, Retail, Vake Luxury, Standard Family) allow you to pre-fill all legal and financial parameters in a single click.",
+    "faq.q9_ans": "From the top navigation bar, you can create unlimited drafts (e.g. for different apartments or deals), save them, rename, duplicate, or delete them. Pre-configured presets across all 5 contract types allow you to pre-fill legal and financial parameters in a single click.",
 
     "faq.q10_title": "Where is my data stored and how does export (PDF, Word, Share Link) work?",
     "faq.q10_ans": "Contract data is processed in your browser and stored in LocalStorage without encryption. Google Fonts loads from an external service. Save a PDF from the browser print dialog, export a Word-compatible .doc file, or create a JSON backup. A share link contains reversibly encoded contract data and is not encrypted; send it only to a trusted recipient.",
@@ -606,13 +719,17 @@ export const UI_TRANSLATIONS = {
     "faq.q16_title": "What specific clauses exist in Commercial Lease Agreements (VAT, Indexation, CAM)?",
     "faq.q16_ans": "Commercial leases feature business-critical terms: 1) VAT treatment (included vs. plus VAT); 2) Annual indexation (rent review every 12 months); 3) Proportional CAM (common area maintenance) fees; 4) Fit-out / rent-free improvement grace period; 5) Third-party solidary guarantee agreement (Annex No. 3); 6) Commercial general liability insurance.",
 
-    "faq.q17_title": "How do I switch between Residential and Commercial lease contracts?",
-    "faq.q17_ans": "Use the Document Type dropdown in the top navigation bar ('🏠 Residential Apartment' / '🏢 Commercial Space') to switch with 1 click. The app dynamically adapts input fields, sample drafts, presets, annexes, and the A4 document template.",
+    "faq.q17_title": "How do I switch between contract types (Lease, Commercial, Vehicle, Employment, Real Estate)?",
+    "faq.q17_ans": "Use the Document Type dropdown in the top navigation bar ('🏠 Residential', '🏢 Commercial', '🚗 Vehicle', '👔 Employment', '🏡 Real Estate') to switch with 1 click. The app dynamically adapts input fields, sample drafts, presets, annexes, and the A4 document template.",
 
     "faq.q18_title": "What taxes apply to Commercial Leases in Georgia (VAT, Income Tax)?",
     "faq.q18_ans": "Tax obligations depend on the parties' status, property use, and current law. The generator does not calculate taxes or provide tax advice. Check your case with an accountant or tax lawyer; adding a VAT term to the contract does not determine tax liability by itself.",
     "faq.q19_title": "How does the vehicle sale agreement address buyer and seller needs?",
     "faq.q19_ans": "The draft includes fields for vehicle details, payment, handover, and annexes. The template does not verify ownership, fines, or Service Agency requirements; check the information and terms with a lawyer and the relevant authority.",
+    "faq.q20_title": "What terms and annexes are included in the Employment Contract & NDA?",
+    "faq.q20_ans": "The employment module covers role, probation period, Gross/Net compensation, work schedule, vacation, and 3 annexes: No. 1 (Job Description), No. 2 (Equipment Handover), and No. 3 (Confidentiality / NDA).",
+    "faq.q21_title": "How does the Real Estate Sale Agreement handle advance/earnest money, mortgages, and installments?",
+    "faq.q21_ans": "The real estate module supports cadastral attributes, full/advance+earnest/mortgage/installment payment models, existing mortgage payoff releases, Public Registry preliminary registration, and 3 annexes (Handover, Inventory, Installment Schedule).",
 
     "faq.empty_state": "🔍 No questions found matching your search.",
     "progress.label": "Form Completion:",
@@ -621,13 +738,108 @@ export const UI_TRANSLATIONS = {
     "photo.counter": "Photos (Max 8)",
     "msg.photo_limit_reached": "Maximum 8 photos allowed.",
     "msg.photo_invalid": "Choose a JPEG, PNG, or WebP image no larger than 20 MB.",
-    "msg.storage_quota_warning": "Storage limit: images were compressed.",
+    "msg.storage_quota_warning": "Storage limit: could not save changes, free space or reduce photo attachments.",
+    "msg.share_loaded": "Shared contract loaded!",
+    "msg.backup_error": "Failed to import backup file.",
     "validation.id_invalid": "Personal ID / Passport number must contain at least 4 characters",
     "validation.id_11_digits": "Personal ID / Passport number must contain at least 4 characters",
+    "validation.iban_invalid": "Invalid IBAN format or Mod-97 checksum",
+    "validation.vin_invalid": "VIN must be exactly 17 characters (excluding I, O, Q)",
+    "validation.year_invalid": "Enter a valid manufacturing year (1950–2030)",
+    "validation.mileage_invalid": "Mileage cannot be negative",
+    "validation.cadastral_invalid": "Cadastral code must contain at least 6 characters",
     "field.id_placeholder": "11-digit Personal No. or Passport No.",
     "validation.dates_invalid": "End date must be later than start date",
     "validation.email_invalid": "Invalid email address format (e.g. user@example.com)",
-    "validation.phone_invalid": "Invalid phone format (e.g. +995 599 00 00 00)"
+    "validation.phone_invalid": "Invalid phone format (e.g. +995 599 00 00 00)",
+
+    "quicknav.parties": "👥 Parties",
+    "quicknav.property": "🏠 Property",
+    "quicknav.finance": "💰 Rent & VAT",
+    "quicknav.term": "📅 Term",
+    "quicknav.rules": "📋 Rules",
+    "quicknav.utilities": "💡 Utilities",
+    "quicknav.annexes": "📎 Annexes",
+    "quicknav.signatures": "✍️ Signatures",
+    "btn.view_document": "View Document",
+    "btn.share": "Share",
+    "drawer.title": "⚙️ Settings & Actions",
+    "drawer.theme": "🎨 App Theme",
+    "drawer.ui_lang": "🌐 Interface Language",
+    "drawer.drafts": "📁 Working Drafts",
+    "drawer.actions": "⚡ Additional Actions",
+    "draft.new_btn": "+ New Draft",
+    "draft.duplicate_btn": "📄 Duplicate",
+    "draft.rename_btn": "✏️ Rename",
+    "draft.delete_btn": "🗑️ Delete Draft",
+    "drafts.rename": "Rename",
+    "drafts.confirm_delete": "Are you sure you want to delete this draft?",
+    "drafts.prompt_new": "Enter name for the new draft:",
+    "drafts.prompt_rename": "Enter new name for the draft:",
+    "drafts.min_one_error": "Cannot delete the last remaining draft.",
+    "draft.copy_suffix": "Copy",
+
+    "sig.canvas_hint": "Draw your signature with finger or mouse",
+    "sig.employer_sign": "Employer Signature",
+    "sig.employee_sign": "Employee Signature",
+    "sig.seller_sign": "Seller Signature",
+    "sig.buyer_sign": "Buyer Signature",
+    "sig.lessor_sign": "Lessor (Authorized Signatory) Signature",
+    "sig.lessee_sign": "Lessee (Authorized Signatory) Signature",
+    "sig.guarantor_sign": "Guarantor Signature (Annex No. 3)",
+
+    "doctype.residential": "🏠 Residential Lease Agreement",
+    "doctype.commercial": "🏢 Commercial Property Lease",
+    "doctype.vehicle": "🚗 Vehicle Sale Agreement",
+    "doctype.employment": "👔 Employment Contract",
+    "doctype.real_estate": "🏡 Real Estate Sale Agreement",
+
+    "section.parties.residential": "1. Party Details",
+    "section.parties.commercial": "1. Parties (Lessor & Lessee)",
+    "section.parties.vehicle": "1. Parties (Seller & Buyer)",
+    "section.parties.employment": "1. Employer & Employee",
+    "section.parties.real_estate": "1. Parties (Seller & Buyer)",
+    "section.property.residential": "2. Leased Premises",
+    "section.property.commercial": "2. Commercial Premises",
+    "section.property.vehicle": "2. Vehicle Specifications",
+    "section.property.employment": "2. Position & Workplace",
+    "section.property.real_estate": "2. Real Estate Details",
+    "section.finance.residential": "3. Rent, Guarantee & Bank",
+    "section.finance.commercial": "3. Rent, VAT, Indexation & CAM",
+    "section.finance.vehicle": "3. Price, Payment & Warranty",
+    "section.finance.employment": "3. Salary & Bonus",
+    "section.finance.real_estate": "3. Price, Earnest Money, Mortgage & Bank",
+    "section.term.residential": "4. Lease Term",
+    "section.term.commercial": "4. Term, Fit-out & Insurance",
+    "section.term.vehicle": "4. Technical Condition & Warranty",
+    "section.term.employment": "4. Term, Probation & Leave",
+    "section.term.real_estate": "4. Warranties, Handover & Registry",
+    "section.rules.residential": "6. Rules, Conditions & Restrictions",
+    "section.rules.commercial": "6. Operating Rules & Termination",
+    "section.rules.vehicle": "6. Handover, Registration & Guarantee",
+    "section.rules.employment": "6. Work Schedule & Rest",
+
+    "preset.label": "⚡ Quick Presets:",
+    "preset.emp_tech": "💻 IT / Tech (Remote / Hybrid)",
+    "preset.emp_sales": "📈 Sales / Commercial (+Bonus)",
+    "preset.emp_fixed": "📅 Fixed-Term (1-Year Project)",
+    "preset.re_apartment": "🏢 Apartment (Advance + Earnest)",
+    "preset.re_advance": "💰 Advance + Earnest (Pre-Registration)",
+    "preset.re_mortgage": "🏦 Bank Mortgage Financing",
+    "preset.re_land": "🏡 House / Land Plot",
+    "preset.re_commercial": "🏗️ Under Construction / Installments",
+    "preset.veh_standard": "🚗 Standard (Full Payment)",
+    "preset.veh_advance": "⏳ Advance / Earnest + Remainder",
+    "preset.veh_installment": "📑 Installments + Guarantor",
+    "preset.veh_dealer": "🏢 Auto Dealer (VAT + Warranty)",
+    "preset.veh_imported": "🛳️ Imported Vehicle (with POA)",
+    "preset.comm_office": "💼 Office Lease (USD + CAM)",
+    "preset.comm_retail": "🏪 Retail Store (Fit-out 30 days)",
+    "preset.comm_premium": "🏢 Class-A Business Center (+Guarantor)",
+    "preset.res_standard": "🏙️ 1-Year Standard",
+    "preset.res_short": "📅 6-Month Short Term",
+    "preset.res_pet": "🐾 Pet-Friendly Lease",
+    "preset.res_premium": "✨ Premium Apartment"
   },
 
   ru: {
@@ -644,7 +856,6 @@ export const UI_TRANSLATIONS = {
     "nav.export_backup": "Экспорт JSON",
     "nav.import_backup": "Импорт JSON",
     "nav.share_link": "Поделиться",
-    "nav.lawyer_consult": "Консультация юриста",
     "nav.export_word": "Word (.doc)",
     "nav.drafts": "Договоры",
     "theme.system": "💻 Системная",
@@ -780,10 +991,15 @@ export const UI_TRANSLATIONS = {
     "annex2.col_serial": "Серия/Модель",
     "annex2.col_condition": "Состояние",
     "annex2.col_note": "Примечание",
+    "annex2.cond_ideal": "Идеальное",
     "annex2.cond_good": "Новое / Отличное",
     "annex2.cond_normal": "Хорошее / Исправное",
     "annex2.cond_used": "Бывшее в употреблении",
     "annex2.add_item": "+ Добавить предмет",
+    "annexes.toggle_1": "Включить Приложение №1 (Акт передачи)",
+    "annexes.toggle_2": "Включить Приложение №2 (Опись / Оборудование)",
+    "annexes.toggle_3": "Включить Приложение №3",
+    "hint.include_reg": "Если отключено, пункт 12.6 исключается из договора",
 
     "sig.landlord_sign": "Подпись Арендодателя",
     "sig.tenant_sign": "Подпись Арендатора",
@@ -846,7 +1062,7 @@ export const UI_TRANSLATIONS = {
 
     "about.principle_title": "Как работает LegalTech? (Принцип работы)",
     "about.step1_title": "1. Заполнение данных & Пресеты",
-    "about.step1_desc": "Интерактивная умная форма или быстрая загрузка готовых шаблонов (Офис, Магазин, Люкс/Ваке, Стандартный) в 1 клик.",
+    "about.step1_desc": "Интерактивная умная форма или быстрая загрузка готовых шаблонов для каждого типа договора в 1 клик.",
     "about.step2_title": "2. Real-Time Live Preview",
     "about.step2_desc": "Любое изменение мгновенно отображается на макете официального документа формата A4 в правой панели.",
     "about.step3_title": "3. Выбор языка и валюты",
@@ -858,6 +1074,9 @@ export const UI_TRANSLATIONS = {
 
     "about.privacy_title": "Конфиденциальность и хранение данных",
     "about.privacy_text": "Данные договора обрабатываются в браузере и хранятся в LocalStorage без шифрования. Google Fonts загружается с внешнего сервиса. Ссылка помещает обратимо закодированные данные договора в URL и раскрывает их тому, кому вы ее отправите.",
+    "about.faq_subtitle": "Важные ответы и юридические пояснения по всем поддерживаемым типам договоров",
+    "about.footer_text": "LegalTech — Генератор юридических договоров и автоматизация документов",
+    "about.footer_cta": "Начать создание договора",
 
     "faq.search_placeholder": "Поиск вопросов или ключевых слов...",
     "faq.all_filter": "Все вопросы",
@@ -890,7 +1109,7 @@ export const UI_TRANSLATIONS = {
     "faq.q8_ans": "В приложение встроен модуль цифровой подписи (Signature Pad). Стороны могут расписаться прямо на экране смартфона/планшета или мышью. Подписи автоматически и аккуратно вставляются в договор и во все три приложения.",
 
     "faq.q9_title": "Как работает система черновиков (драфтов) и готовых пресетов?",
-    "faq.q9_ans": "В верхней панели можно создавать неограниченное количество черновиков (для разных помещений), переключаться между ними и дублировать. Также доступны готовые пресеты (Офис, Торговля, Люкс/Ваке, Стандартный), заполняющие параметры в 1 клик.",
+    "faq.q9_ans": "В верхней панели можно создавать неограниченное количество черновиков (для разных объектов и сделок), переключаться между ними, переименовывать, дублировать и удалять их. Также доступны готовые пресеты для всех 5 типов договоров, заполняющие параметры в 1 клик.",
 
     "faq.q10_title": "Где сохраняются данные и как экспортировать документ (PDF, Word, Share Link)?",
     "faq.q10_ans": "Данные договора обрабатываются в браузере и хранятся в LocalStorage без шифрования. Google Fonts загружается с внешнего сервиса. PDF можно сохранить через окно печати, экспорт Word создает совместимый файл .doc, резервная копия создается в формате JSON. Ссылка содержит данные договора в обратимо закодированном, незашифрованном виде; отправляйте ее только доверенному получателю.",
@@ -913,13 +1132,17 @@ export const UI_TRANSLATIONS = {
     "faq.q16_title": "Какие особенности у договора аренды коммерческой недвижимости (НДС, Индексация, CAM)?",
     "faq.q16_ans": "Коммерческая аренда включает деловые условия: 1) Учет НДС (включает или без НДС); 2) Ежегодная индексация (пересмотр ставки каждые 12 месяцев); 3) Распределение эксплуатационных расходов CAM; 4) Арендные каникулы (Fit-out период на ремонт); 5) Договор поручительства третьего лица (Приложение №3); 6) Страхование гражданской ответственности.",
 
-    "faq.q17_title": "Как переключаться между договорами жилой и коммерческой аренды?",
-    "faq.q17_ans": "С помощью выпадающего списка «Тип документа» в верхней панели («🏠 Жилая квартира» / «🏢 Коммерческое помещение») переключение происходит в 1 клик. Система автоматически адаптирует поля формы, образцы данных, пресеты, приложения и шаблон A4.",
+    "faq.q17_title": "Как переключаться между типами договоров (Жилье, Коммерция, Авто, Трудовой, Недвижимость)?",
+    "faq.q17_ans": "С помощью выпадающего списка «Тип документа» в верхней панели («🏠 Жилье», «🏢 Коммерция», «🚗 Авто», «👔 Трудовой», «🏡 Недвижимость») переключение происходит в 1 клик. Система автоматически адаптирует поля формы, образцы данных, пресеты, приложения и шаблон A4.",
 
     "faq.q18_title": "Какие налоги действуют при аренде коммерческой недвижимости (НДС, подоходный)?",
     "faq.q18_ans": "Налоговые обязательства зависят от статуса сторон, использования недвижимости и действующего законодательства. Генератор не рассчитывает налоги и не заменяет налоговую консультацию. Уточните свой случай у бухгалтера или налогового юриста; условие о НДС в договоре само по себе не устанавливает налоговую обязанность.",
     "faq.q19_title": "Как договор купли-продажи автомобиля учитывает интересы сторон?",
     "faq.q19_ans": "Проект содержит поля для данных автомобиля, оплаты, передачи и приложений. Шаблон не проверяет право собственности, штрафы или требования Сервисного агентства; проверьте сведения и условия с юристом и соответствующим ведомством.",
+    "faq.q20_title": "Какие условия и приложения включены в трудовой договор и NDA?",
+    "faq.q20_ans": "Трудовой модуль охватывает должность, испытательный срок, зарплату (Gross/Net), график работы, отпуск и 3 приложения: №1 (Должностные обязанности), №2 (Переданная техника) и №3 (Конфиденциальность / NDA).",
+    "faq.q21_title": "Как устроен договор купли-продажи недвижимости (аванс, задаток, ипотека, рассрочка)?",
+    "faq.q21_ans": "Модуль недвижимости охватывает кадастровые параметры, модели оплаты (полная, аванс+задаток, ипотека, рассрочка), снятие действующей ипотеки, предварительную регистрацию в Публичном реестре и 3 приложения (Акт передачи, Опись, График платежей).",
 
     "faq.empty_state": "🔍 Вопрос по вашему запросу не найден.",
     "progress.label": "Прогресс заполнения:",
@@ -928,13 +1151,108 @@ export const UI_TRANSLATIONS = {
     "photo.counter": "Фотографии (макс. 8)",
     "msg.photo_limit_reached": "Максимально разрешено 8 фотографий.",
     "msg.photo_invalid": "Выберите JPEG, PNG или WebP размером не более 20 МБ.",
-    "msg.storage_quota_warning": "Лимит памяти: фото были сжаты.",
+    "msg.storage_quota_warning": "Лимит памяти: не удалось сохранить изменения, освободите место или уменьшите фото.",
+    "msg.share_loaded": "Договор по ссылке загружен!",
+    "msg.backup_error": "Не удалось импортировать файл резервной копии.",
     "validation.id_invalid": "Личный номер / номер паспорта должен содержать не менее 4 символов",
     "validation.id_11_digits": "Личный номер / номер паспорта должен содержать не менее 4 символов",
+    "validation.iban_invalid": "Неверный формат IBAN или контрольная сумма (Mod-97)",
+    "validation.vin_invalid": "VIN-код должен состоять ровно из 17 символов (без I, O, Q)",
+    "validation.year_invalid": "Укажите корректный год выпуска (1950–2030)",
+    "validation.mileage_invalid": "Пробег не может быть отрицательным",
+    "validation.cadastral_invalid": "Кадастровый код должен содержать не менее 6 символов",
     "field.id_placeholder": "11-значный личный номер или номер паспорта",
     "validation.dates_invalid": "Дата окончания должна быть позже даты начала",
     "validation.email_invalid": "Неверный формат эл. почты (например, user@example.com)",
-    "validation.phone_invalid": "Неверный формат телефона (например, +995 599 00 00 00)"
+    "validation.phone_invalid": "Неверный формат телефона (например, +995 599 00 00 00)",
+
+    "quicknav.parties": "👥 Стороны",
+    "quicknav.property": "🏠 Объект",
+    "quicknav.finance": "💰 Оплата & НДС",
+    "quicknav.term": "📅 Срок",
+    "quicknav.rules": "📋 Условия",
+    "quicknav.utilities": "💡 Коммунальные",
+    "quicknav.annexes": "📎 Приложения",
+    "quicknav.signatures": "✍️ Подписи",
+    "btn.view_document": "Смотреть документ",
+    "btn.share": "Поделиться",
+    "drawer.title": "⚙️ Настройки и действия",
+    "drawer.theme": "🎨 Тема оформления",
+    "drawer.ui_lang": "🌐 Язык интерфейса",
+    "drawer.drafts": "📁 Рабочие черновики",
+    "drawer.actions": "⚡ Дополнительные действия",
+    "draft.new_btn": "+ Новый черновик",
+    "draft.duplicate_btn": "📄 Дублировать",
+    "draft.rename_btn": "✏️ Переименовать",
+    "draft.delete_btn": "🗑️ Удалить черновик",
+    "drafts.rename": "Переименовать",
+    "drafts.confirm_delete": "Вы уверены, что хотите удалить этот черновик?",
+    "drafts.prompt_new": "Введите название нового черновика:",
+    "drafts.prompt_rename": "Введите новое название черновика:",
+    "drafts.min_one_error": "Нельзя удалить последний оставшийся черновик.",
+    "draft.copy_suffix": "Копия",
+
+    "sig.canvas_hint": "Нарисуйте подпись пальцем или мышью",
+    "sig.employer_sign": "Подпись работодателя",
+    "sig.employee_sign": "Подпись работника",
+    "sig.seller_sign": "Подпись продавца",
+    "sig.buyer_sign": "Подпись покупателя",
+    "sig.lessor_sign": "Подпись арендодателя (уполном. лица)",
+    "sig.lessee_sign": "Подпись арендатора (уполном. лица)",
+    "sig.guarantor_sign": "Подпись поручителя (Приложение №3)",
+
+    "doctype.residential": "🏠 Договор аренды жилья",
+    "doctype.commercial": "🏢 Аренда коммерческого помещения",
+    "doctype.vehicle": "🚗 Купля-продажа автомобиля",
+    "doctype.employment": "👔 Трудовой договор",
+    "doctype.real_estate": "🏡 Купля-продажа недвижимости",
+
+    "section.parties.residential": "1. Реквизиты сторон",
+    "section.parties.commercial": "1. Стороны (Арендодатель и Арендатор)",
+    "section.parties.vehicle": "1. Стороны (Продавец и Покупатель)",
+    "section.parties.employment": "1. Работодатель и Работник",
+    "section.parties.real_estate": "1. Стороны (Продавец и Покупатель)",
+    "section.property.residential": "2. Предмет найма",
+    "section.property.commercial": "2. Коммерческое помещение",
+    "section.property.vehicle": "2. Данные автомобиля",
+    "section.property.employment": "2. Должность и место работы",
+    "section.property.real_estate": "2. Данные недвижимости",
+    "section.finance.residential": "3. Аренда, гарантия и банк",
+    "section.finance.commercial": "3. Аренда, НДС, индексация и CAM",
+    "section.finance.vehicle": "3. Цена, оплата и гарантия",
+    "section.finance.employment": "3. Зарплата и бонус",
+    "section.finance.real_estate": "3. Цена, задаток, ипотека и банк",
+    "section.term.residential": "4. Срок договора",
+    "section.term.commercial": "4. Срок, Fit-out и страхование",
+    "section.term.vehicle": "4. Техническое состояние и гарантия",
+    "section.term.employment": "4. Срок, испытание и отпуск",
+    "section.term.real_estate": "4. Гарантии, передача и реестр",
+    "section.rules.residential": "6. Правила, условия и ограничения",
+    "section.rules.commercial": "6. Правила эксплуатации и расторжение",
+    "section.rules.vehicle": "6. Передача, регистрация и поручительство",
+    "section.rules.employment": "6. График работы и отдых",
+
+    "preset.label": "⚡ Быстрые шаблоны:",
+    "preset.emp_tech": "💻 IT / Технологии (удаленка/гибрид)",
+    "preset.emp_sales": "📈 Продажи / Коммерция (+бонус)",
+    "preset.emp_fixed": "📅 Срочный (проектный 1 год)",
+    "preset.re_apartment": "🏢 Квартира (Аванс + Задаток)",
+    "preset.re_advance": "💰 Аванс + Задаток (Предв. регистрация)",
+    "preset.re_mortgage": "🏦 Банковская ипотека",
+    "preset.re_land": "🏡 Дом / Земельный участок",
+    "preset.re_commercial": "🏗️ Строящийся / В рассрочку",
+    "preset.veh_standard": "🚗 Стандартный (Полная оплата)",
+    "preset.veh_advance": "⏳ Задаток / Аванс + Остаток",
+    "preset.veh_installment": "📑 Рассрочка + Поручитель",
+    "preset.veh_dealer": "🏢 Автодилер (НДС + Гарантия)",
+    "preset.veh_imported": "🛳️ Импортированный (с доверенностью)",
+    "preset.comm_office": "💼 Офис (USD + CAM)",
+    "preset.comm_retail": "🏪 Магазин (Fit-out 30 дней)",
+    "preset.comm_premium": "🏢 Бизнес-центр A-класса (+Поручитель)",
+    "preset.res_standard": "🏙️ 1 год (Стандартный)",
+    "preset.res_short": "📅 6 месяцев (Краткосрочный)",
+    "preset.res_pet": "🐾 Можно с животными",
+    "preset.res_premium": "✨ Премиум апартаменты"
   }
 };
 
@@ -1162,7 +1480,17 @@ export function numberToWords(num, lang = 'ka', currency = '') {
 
 export function formatDate(dateStr, lang = 'ka') {
   if (!dateStr) return '';
-  const d = new Date(dateStr);
+  const trimmed = String(dateStr).trim();
+  let d;
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T|\s)/);
+  const dmyMatch = !isoMatch ? trimmed.match(/^(\d{2})\.(\d{2})\.(\d{4})$/) : null;
+  if (isoMatch) {
+    d = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+  } else if (dmyMatch) {
+    d = new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
+  } else {
+    d = new Date(trimmed);
+  }
   // Invalid values can come from imported backups or share links. Do not
   // echo them into the document HTML as raw user-controlled text.
   if (isNaN(d.getTime())) return '';
@@ -1421,24 +1749,23 @@ export function resolveTextForLang(rawText, targetLang = 'ka') {
   let str = String(rawText).trim();
   if (str === '' || str === '-') return str;
 
-  // 1. Check for slash-separated multilingual input (e.g. "Georgian / English" or "Georgian / English / Russian")
+  // 1. Check for slash-separated multilingual input ONLY when parts actually use distinct scripts
   if (str.includes('/') && !str.includes('</') && !/<[^>]+>/.test(str)) {
     const parts = str.split('/').map(p => p.trim());
-    if (parts.length >= 3) {
+    const hasGeo = (s) => /[\u10A0-\u10FF]/.test(s);
+    const hasCyr = (s) => /[\u0400-\u04FF]/.test(s);
+    const hasLat = (s) => /[A-Za-z]/.test(s);
+
+    if (parts.length === 3 && hasGeo(parts[0]) && !hasGeo(parts[1]) && hasLat(parts[1]) && !hasGeo(parts[2]) && hasCyr(parts[2])) {
       if (targetLang === 'ka') return parts[0];
       if (targetLang === 'en') return parts[1];
       if (targetLang === 'ru') return parts[2];
       return parts[0];
-    } else if (parts.length === 2) {
+    } else if (parts.length === 2 && hasGeo(parts[0]) && !hasGeo(parts[1]) && (hasLat(parts[1]) || hasCyr(parts[1]))) {
       if (targetLang === 'ka') return parts[0];
-      if (targetLang === 'en') return parts[1];
-      if (targetLang === 'ru') {
-        if (SMART_TRANSLATION_DICTIONARY[parts[0]] && SMART_TRANSLATION_DICTIONARY[parts[0]].ru) {
-          return SMART_TRANSLATION_DICTIONARY[parts[0]].ru;
-        }
-        return transliterateKaToRu(parts[0]);
-      }
-      return parts[0];
+      if (targetLang === 'en' && hasLat(parts[1])) return parts[1];
+      if (targetLang === 'ru' && hasCyr(parts[1])) return parts[1];
+      str = parts[0];
     }
   }
 

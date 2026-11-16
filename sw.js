@@ -1,4 +1,4 @@
-const CACHE_NAME = "legal-contract-cache-v36";
+const CACHE_NAME = "legal-contract-cache-v37";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -54,13 +54,26 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Network first for HTML, JS and CSS so updates are loaded immediately
-  if (
+  if (event.request.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(event.request.url);
+  } catch {
+    return;
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+  const isSameOrigin = url.origin === self.location.origin;
+  const isMetadataDoc = isSameOrigin && /\/(?:schema\.json|llms\.txt|manifest\.json|sitemap\.xml|robots\.txt)$/.test(url.pathname);
+  const isNetworkFirst =
     event.request.mode === 'navigate' ||
     event.request.destination === 'script' ||
     event.request.destination === 'style' ||
-    event.request.destination === 'document'
-  ) {
+    event.request.destination === 'document' ||
+    isMetadataDoc;
+
+  if (isNetworkFirst) {
     event.respondWith(
       fetch(event.request)
         .then(async (response) => {
@@ -70,22 +83,33 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request, { ignoreSearch: true }))
+        .catch(async () => {
+          const match = isSameOrigin
+            ? await caches.match(event.request, { ignoreSearch: true })
+            : await caches.match(event.request);
+          if (match) return match;
+          if (event.request.mode === 'navigate') {
+            return (await caches.match('./index.html')) || Response.error();
+          }
+          return Response.error();
+        })
     );
     return;
   }
 
-  // Cache first for static assets (images, fonts)
+  // Cache first for static assets (images, fonts); preserve query params for external fonts
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse;
-      return fetch(event.request).then(async (response) => {
-        if (response && response.status === 200) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(event.request, response.clone());
-        }
-        return response;
-      });
-    })
+    (isSameOrigin ? caches.match(event.request, { ignoreSearch: true }) : caches.match(event.request))
+      .then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+        return fetch(event.request).then(async (response) => {
+          if (response && response.status === 200) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(event.request, response.clone());
+          }
+          return response;
+        });
+      })
+      .catch(() => Response.error())
   );
 });

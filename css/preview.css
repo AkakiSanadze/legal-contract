@@ -186,13 +186,6 @@
   letter-spacing: 0.02em;
 }
 
-.doc-subtitle {
-  font-size: 13px;
-  font-weight: 600;
-  color: #334155;
-  margin-bottom: 8px;
-}
-
 .doc-meta-row {
   display: flex;
   justify-content: space-between;
@@ -209,11 +202,6 @@
 
 .doc-parties-block p {
   margin-bottom: 8px;
-}
-
-.doc-preamble {
-  font-style: italic;
-  color: #475569;
 }
 
 .doc-section {
@@ -291,12 +279,6 @@
   margin: 8px 0;
 }
 
-.doc-small-text {
-  font-size: 10.5px;
-  color: #64748b;
-  line-height: 1.45;
-}
-
 /* Signatures Block */
 .doc-signatures-container {
   margin-top: 30px;
@@ -364,11 +346,9 @@
 
   .app-header,
   .presets-banner,
-  .privacy-banner,
   .form-column,
   .preview-toolbar,
   .mobile-tabs-nav,
-  #mobile-tabs-nav,
   .modal-backdrop,
   .toast-alert,
   #app-toast,
@@ -388,10 +368,7 @@
   .modal-box,
   .signature-modal-box,
   .faq-modal-box,
-  .about-modal-box,
   #signature-modal,
-  #app-about-modal,
-  #faq-modal,
   .header-actions,
   .drafts-manager-bar {
     display: none !important;
@@ -668,12 +645,6 @@
   }
 
   /* Photos in Print */
-  .annex-photos-section {
-    margin-top: 10px !important;
-    page-break-inside: auto !important;
-    break-inside: auto !important;
-  }
-
   .annex-photos-grid {
     display: grid !important;
     grid-template-columns: repeat(4, 1fr) !important;
@@ -719,11 +690,6 @@
 }
 
 /* Photos Grid in Annex 1 Preview */
-.annex-photos-section {
-  margin-top: 15px;
-  page-break-inside: avoid;
-}
-
 .annex-photos-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -60,7 +61,10 @@
       <div class="drafts-manager-bar">
         <span class="draft-icon">📁</span>
         <select id="drafts-select" class="header-select draft-select" aria-label="ხელშეკრულებები"></select>
-        <button type="button" id="btn-new-draft" class="btn-action btn-new-draft-action" title="ახალი ხელშეკრულება">+</button>
+        <button type="button" id="btn-new-draft" class="btn-action btn-new-draft-action" title="ახალი ხელშეკრულება" aria-label="ახალი ხელშეკრულება">+</button>
+        <button type="button" id="btn-duplicate-draft" class="btn-action btn-new-draft-action" title="დუბლირება" aria-label="დუბლირება">⧉</button>
+        <button type="button" id="btn-rename-draft" class="btn-action btn-new-draft-action" title="სახელის შეცვლა" aria-label="სახელის შეცვლა">✎</button>
+        <button type="button" id="btn-delete-draft" class="btn-action btn-new-draft-action btn-draft-delete" title="წაშლა" aria-label="წაშლა">✕</button>
       </div>
 
       <!-- Desktop Header Actions -->
@@ -165,18 +169,18 @@
 
       <!-- Quick Section Jump Navigation Pills -->
       <nav class="form-quick-nav" id="form-quick-nav" aria-label="Section Navigation">
-        <button type="button" class="quick-nav-pill" data-target-acc="0">👥 მხარეები</button>
-        <button type="button" class="quick-nav-pill" data-target-acc="1">🏠 ქონება</button>
-        <button type="button" class="quick-nav-pill" data-target-acc="2">💰 ქირა & დღგ</button>
-        <button type="button" class="quick-nav-pill" data-target-acc="3">📅 ვადა</button>
-        <button type="button" class="quick-nav-pill residential-only" data-target-acc="4">📋 წესები</button>
-        <button type="button" class="quick-nav-pill" data-target-acc="5">💡 კომუნალურები</button>
-        <button type="button" class="quick-nav-pill" data-target-acc="6">✍️ ხელმოწერა</button>
-        <button type="button" class="quick-nav-pill" data-target-acc="7">📎 დანართები</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="section-1-accordion" data-i18n="quicknav.parties">👥 მხარეები</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="section-2-accordion" data-i18n="quicknav.property">🏠 ქონება</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="section-3-accordion" data-i18n="quicknav.finance">💰 ქირა &amp; დღგ</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="section-4-accordion" data-i18n="quicknav.term">📅 ვადა</button>
+        <button type="button" class="quick-nav-pill not-real-estate" data-target-acc="section-6-accordion" data-i18n="quicknav.rules">📋 პირობები</button>
+        <button type="button" class="quick-nav-pill lease-only" data-target-acc="section-7-utilities" data-i18n="quicknav.utilities">💡 კომუნალურები</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="section-8-annexes" data-i18n="quicknav.annexes">📎 დანართები</button>
+        <button type="button" class="quick-nav-pill" data-target-acc="section-9-signatures" data-i18n="quicknav.signatures">✍️ ხელმოწერა</button>
       </nav>
 
       <!-- 1. Parties Section -->
-      <div class="accordion-item open">
+      <div class="accordion-item open" id="section-1-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon">👥</span>
@@ -364,10 +368,10 @@
                 <div class="form-group">
                   <label class="required">სამართლებრივი სტატუსი</label>
                   <select data-path="seller.legal_form">
-                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
-                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
-                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
-                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                    <option value="individual">👤 ფიზიკური პირი</option>
+                    <option value="sole_proprietor">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="llc">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="jsc">🏦 სააქციო საზოგადოება (სს)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -427,10 +431,10 @@
                 <div class="form-group">
                   <label class="required">სამართლებრივი სტატუსი</label>
                   <select data-path="buyer.legal_form">
-                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
-                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
-                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
-                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                    <option value="individual">👤 ფიზიკური პირი</option>
+                    <option value="sole_proprietor">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="llc">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="jsc">🏦 სააქციო საზოგადოება (სს)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -475,7 +479,8 @@
                 </div>
               </div>
             </div>
-          
+          </div>
+
           <!-- Employment Parties Block -->
           <div id="employment-parties-block" class="employment-only hidden">
             <!-- Employer -->
@@ -553,7 +558,7 @@
                 </div>
                 <div class="form-group full-width">
                   <label class="required">საბანკო ანგარიში (IBAN — ხელფასისთვის)</label>
-                  <input type="text" data-path="employee.iban" placeholder="GE00BG0000000123456789" style="text-transform: uppercase;" />
+                  <input type="text" data-path="employee.iban" placeholder="GE11BG0000000987654321" style="text-transform: uppercase;" />
                 </div>
               </div>
             </div>
@@ -575,10 +580,10 @@
                 <div class="form-group">
                   <label class="required">სამართლებრივი სტატუსი</label>
                   <select data-path="seller.legal_form">
-                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
-                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
-                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
-                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                    <option value="individual">👤 ფიზიკური პირი</option>
+                    <option value="sole_proprietor">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="llc">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="jsc">🏦 სააქციო საზოგადოება (სს)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -623,7 +628,7 @@
                 </div>
                 <div class="form-group full-width" id="re-co-sellers-group" style="display: none;">
                   <label>თანაგამყიდველ(ებ)ის რეკვიზიტები</label>
-                  <input type="text" data-path="real_estate.co_sellers_details" placeholder="სახელი გვარი, პ/ნ, მისამართი" />
+                  <input type="text" data-path="real_estate.co_sellers_info" placeholder="სახელი გვარი, პ/ნ, მისამართი" />
                 </div>
 
                 <!-- Spousal Consent Toggle -->
@@ -654,10 +659,10 @@
                 <div class="form-group">
                   <label class="required">სამართლებრივი სტატუსი</label>
                   <select data-path="buyer.legal_form">
-                    <option value="ფიზიკური პირი">👤 ფიზიკური პირი</option>
-                    <option value="ინდივიდუალური მეწარმე">💼 ინდ. მეწარმე (ი/მ)</option>
-                    <option value="შპს">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
-                    <option value="სს">🏦 სააქციო საზოგადოება (სს)</option>
+                    <option value="individual">👤 ფიზიკური პირი</option>
+                    <option value="sole_proprietor">💼 ინდ. მეწარმე (ი/მ)</option>
+                    <option value="llc">🏢 შეზღუდული პასუხისმგებლობის საზოგადოება (შპს)</option>
+                    <option value="jsc">🏦 სააქციო საზოგადოება (სს)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -702,7 +707,7 @@
                 </div>
                 <div class="form-group full-width" id="re-co-buyers-group" style="display: none;">
                   <label>თანამყიდველ(ებ)ის რეკვიზიტები</label>
-                  <input type="text" data-path="real_estate.co_buyers_details" placeholder="სახელი გვარი, პ/ნ, მისამართი" />
+                  <input type="text" data-path="real_estate.co_buyers_info" placeholder="სახელი გვარი, პ/ნ, მისამართი" />
                 </div>
               </div>
             </div>
@@ -927,18 +932,18 @@
               <div class="form-group">
                 <label class="required">ქონების ტიპი</label>
                 <select data-path="real_estate.property_type" id="re-property-type-select">
-                  <option value="ბინა" selected>🏢 საცხოვრებელი ბინა</option>
-                  <option value="საცხოვრებელი სახლი">🏡 ინდივიდუალური საცხოვრებელი სახლი</option>
-                  <option value="მიწის ნაკვეთი">🌱 მიწის ნაკვეთი</option>
-                  <option value="კომერციული ფართი">🏬 კომერციული / საოფისე ფართი</option>
-                  <option value="მშენებარე">🏗️ მშენებარე უძრავი ქონება</option>
+                  <option value="apartment" selected>🏢 საცხოვრებელი ბინა</option>
+                  <option value="house">🏡 ინდივიდუალური საცხოვრებელი სახლი</option>
+                  <option value="land">🌱 მიწის ნაკვეთი</option>
+                  <option value="commercial">🏬 კომერციული / საოფისე ფართი</option>
+                  <option value="under_construction">🏗️ მშენებარე უძრავი ქონება</option>
                 </select>
               </div>
               <div class="form-group" id="re-land-category-group">
                 <label>მიწის კატეგორია</label>
                 <select data-path="real_estate.land_category">
-                  <option value="არასასოფლო-სამეურნეო" selected>🏢 არასასოფლო-სამეურნეო</option>
-                  <option value="სასოფლო-სამეურნეო">🌾 სასოფლო-სამეურნეო (კანონმდებლობის შეზღუდვით)</option>
+                  <option value="non_agricultural" selected>🏢 არასასოფლო-სამეურნეო</option>
+                  <option value="agricultural">🌾 სასოფლო-სამეურნეო (კანონმდებლობის შეზღუდვით)</option>
                 </select>
               </div>
               <div class="form-group">
@@ -983,13 +988,13 @@
               <div class="form-group full-width">
                 <label class="required">ტექნიკური მდგომარეობა (რემონტი / კარკასი)</label>
                 <select data-path="real_estate.condition_status">
-                  <option value="ახალი გარემონტებული (უცხოვრებელი)" selected>✨ ახალი გარემონტებული (უცხოვრებელი)</option>
-                  <option value="ევრორემონტი">💎 პრემიუმ ევრორემონტი</option>
-                  <option value="მწვანე კარკასი">🌿 მწვანე კარკასი</option>
-                  <option value="თეთრი კარკასი">🏢 თეთრი კარკასი</option>
-                  <option value="შავი კარკასი">🏗️ შავი კარკასი</option>
-                  <option value="ძველი გარემონტებული">🛋️ ძველი გარემონტებული</option>
-                  <option value="სარემონტო">🔧 სარემონტო მდგომარეობა</option>
+                  <option value="new_renovated" selected>✨ ახალი გარემონტებული (უცხოვრებელი)</option>
+                  <option value="premium_renovated">💎 პრემიუმ ევრორემონტი</option>
+                  <option value="green_frame">🌿 მწვანე კარკასი</option>
+                  <option value="white_frame">🏢 თეთრი კარკასი</option>
+                  <option value="black_frame">🏗️ შავი კარკასი</option>
+                  <option value="renovated">🛋️ ძველი გარემონტებული</option>
+                  <option value="needs_renovation">🔧 სარემონტო მდგომარეობა</option>
                 </select>
               </div>
 
@@ -1206,7 +1211,7 @@
               </div>
               <div class="form-group">
                 <label class="required" data-i18n="field.iban">ანგარიში / IBAN</label>
-                <input type="text" data-path="rent.iban" placeholder="GE00BG0000000123456789" aria-label="ანგარიში / IBAN" />
+                <input type="text" data-path="rent.iban" placeholder="GE59BG0000000123456789" aria-label="ანგარიში / IBAN" />
               </div>
               <div class="form-group">
                 <label class="required" data-i18n="field.beneficiary">მიმღების დასახელება / სახელი</label>
@@ -1261,7 +1266,7 @@
               </div>
               <div class="form-group">
                 <label class="required">ანგარიშის № (IBAN)</label>
-                <input type="text" data-path="vehicle.iban" placeholder="GE78TB7000000123456789" />
+                <input type="text" data-path="vehicle.iban" placeholder="GE29TB7000000123456789" />
               </div>
               <div class="form-group">
                 <label class="required">ანგარიშის მფლობელი</label>
@@ -1370,10 +1375,10 @@
               <div class="form-group full-width">
                 <label class="required">საგადასახადო რეჟიმი</label>
                 <select data-path="real_estate.tax_condition">
-                  <option value="მხარეთა სტატუსისა და გარიგების მიხედვით განსაზღვრული საგადასახადო რეჟიმი">👤 ფიზიკურ პირებს შორის ნასყიდობა — საგადასახადო რეჟიმი გადაამოწმეთ</option>
-                  <option value="შეიცავს მოქმედი წესებით გადასახდელ დღგ-ს, თუ გამოიყენება">✅ შეიცავს მოქმედი დღგ-ის პირობას (თუ გამოიყენება)</option>
-                  <option value="არ შეიცავს დღგ-ს; მოქმედი წესებით გადასახდელი დღგ ემატება, თუ გამოიყენება">➕ ემატება მოქმედი დღგ, თუ გამოიყენება</option>
-                  <option value="გათავისუფლებულია დღგ-სგან">🚫 გათავისუფლებულია დღგ-სგან</option>
+                  <option value="individual_exempt">👤 ფიზიკურ პირებს შორის ნასყიდობა — საგადასახადო რეჟიმი გადაამოწმეთ</option>
+                  <option value="includes_vat">✅ შეიცავს მოქმედი დღგ-ის პირობას (თუ გამოიყენება)</option>
+                  <option value="plus_vat">➕ ემატება მოქმედი დღგ, თუ გამოიყენება</option>
+                  <option value="vat_exempt">🚫 გათავისუფლებულია დღგ-სგან</option>
                 </select>
               </div>
               <div class="form-group full-width">
@@ -1400,7 +1405,7 @@
               </div>
               <div class="form-group">
                 <label class="required">ანგარიშის № (IBAN)</label>
-                <input type="text" data-path="real_estate.iban" placeholder="GE29BG0000000123456789" style="text-transform: uppercase;" />
+                <input type="text" data-path="real_estate.iban" placeholder="GE31TB7000000012345678" style="text-transform: uppercase;" />
               </div>
               <div class="form-group">
                 <label class="required">ანგარიშის მფლობელი</label>
@@ -1426,7 +1431,7 @@
               </div>
               <div class="form-group" id="re-remainder-date-group" style="display: none;">
                 <label class="required">ნარჩენი თანხის გადახდის ვადა</label>
-                <input type="date" data-path="real_estate.remainder_payment_date" />
+                <input type="date" data-path="real_estate.remainder_date" />
               </div>
 
               <!-- Bank Mortgage fields -->
@@ -1442,11 +1447,11 @@
                   </div>
                   <div class="form-group">
                     <label class="required">მყიდველის საკუთარი თანამონაწილეობა (Equity)</label>
-                    <input type="number" data-path="real_estate.own_equity_amount" placeholder="35000" />
+                    <input type="number" data-path="real_estate.mortgage_own_funds" placeholder="35000" />
                   </div>
                   <div class="form-group full-width">
                     <label class="required">საბანკო დაფინანსების დამტკიცების ვადა (სამუშაო დღე)</label>
-                    <input type="number" data-path="real_estate.mortgage_approval_deadline_days" placeholder="14" />
+                    <input type="number" data-path="real_estate.mortgage_disbursement_days" placeholder="14" />
                   </div>
                 </div>
               </div>
@@ -1481,9 +1486,18 @@
                 <input type="number" min="1" data-path="term.duration_months" inputmode="numeric" placeholder="12" aria-label="ხანგრძლივობა (თვე)" />
               </div>
               <div class="form-group">
+                <label class="required" data-i18n="field.end_date">დასრულების თარიღი</label>
+                <input type="date" data-path="term.end_date" aria-label="დასრულების თარიღი" />
+              </div>
+              <div class="form-group">
                 <label class="required" data-i18n="field.notice_period_days">გაფრთხილების ვადა (დღე)</label>
                 <input type="number" min="1" data-path="term.notice_period_days" inputmode="numeric" placeholder="30" aria-label="გაფრთხილების ვადა (დღე)" />
               </div>
+            </div>
+
+            <div id="long-term-notice" class="info-alert warning toggle-group-mt-sm" style="display: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span data-i18n="msg.long_term_warning">1 წელზე მეტი ვადით იჯარა/ქირავნობა ექვემდებარება სავალდებულო რეგისტრაციას საჯარო რეესტრში (სკ მუხლი 311¹ და 544).</span>
             </div>
 
             <!-- Commercial Insurance Requirements -->
@@ -1499,11 +1513,11 @@
             </div>
             <div class="form-group commercial-only hidden">
               <label>დაზღვევის პოლისის წარმოდგენის ვადა (დღე)</label>
-              <input type="number" data-path="commercial.insurance_days" placeholder="15" />
+              <input type="number" data-path="commercial.insurance_proof_days" placeholder="15" />
             </div>
             <div class="form-group full-width commercial-only hidden">
               <label>მესამე პირის წინაშე პასუხისმგებლობის ლიმიტი</label>
-              <input type="text" data-path="commercial.insurance_liability_limit" placeholder="არანაკლებ 50,000 აშშ დოლარის ექვივალენტი" />
+              <input type="text" data-path="commercial.liability_insurance_amount" placeholder="არანაკლებ 50,000 აშშ დოლარის ექვივალენტი" />
             </div>
 
             <!-- Commercial Guarantor Toggle -->
@@ -1583,7 +1597,8 @@
                 <label class="required">საცდელი გზა (Test Drive)</label>
                 <select data-path="vehicle.test_drive">
                   <option value="passed">✅ გაიარა წარმატებით</option>
-                  <option value="refused">❌ უარი თქვა საკუთარი ნებით</option>
+                  <option value="waived">❌ უარი თქვა საკუთარი ნებით</option>
+                  <option value="not_conducted">⏸️ არ ჩატარებულა (შეთანხმებით)</option>
                 </select>
               </div>
               <div class="form-group">
@@ -1757,7 +1772,7 @@
               </div>
               <div class="form-group">
                 <label>ბინის გასაღებების რაოდენობა (ცალი)</label>
-                <input type="number" data-path="real_estate.keys_count" placeholder="3" />
+                <input type="number" data-path="real_estate.keys_main_count" placeholder="3" />
               </div>
               <div class="form-group">
                 <label>სადარბაზოს / დომოფონის ჩიპები (ცალი)</label>
@@ -1794,17 +1809,17 @@
               <div class="form-group">
                 <label class="required">რეგისტრაციის საფასურის გადამხდელი</label>
                 <select data-path="real_estate.registration_fee_payer">
-                  <option value="მყიდველი" selected>👤 მყიდველი</option>
-                  <option value="გამყიდველი">🏡 გამყიდველი</option>
-                  <option value="მხარეები თანაბრად (50%/50%)">⚖️ მხარეები თანაბრად (50% / 50%)</option>
+                  <option value="buyer" selected>👤 მყიდველი</option>
+                  <option value="seller">🏡 გამყიდველი</option>
+                  <option value="both">⚖️ მხარეები თანაბრად (50% / 50%)</option>
                 </select>
               </div>
               <div class="form-group full-width">
                 <label class="required">რეგისტრაციის ვადის რეჟიმი</label>
                 <select data-path="real_estate.registration_term">
-                  <option value="სტანდარტული 4 სამუშაო დღე" selected>📅 სტანდარტული (4 სამუშაო დღე)</option>
-                  <option value="დაჩქარებული 1 სამუშაო დღე">⚡ დაჩქარებული (1 სამუშაო დღე)</option>
-                  <option value="იმავე დღეს (დაჩქარებული)">🚀 იმავე დღეს</option>
+                  <option value="standard" selected>📅 სტანდარტული (4 სამუშაო დღე)</option>
+                  <option value="next_day">⚡ დაჩქარებული (1 სამუშაო დღე)</option>
+                  <option value="same_day">🚀 იმავე დღეს</option>
                 </select>
               </div>
               <div class="toggle-group full-width">
@@ -1823,7 +1838,7 @@
       </div>
 
       <!-- 5. Permitted Occupants (Residential only) -->
-      <div class="accordion-item residential-only">
+      <div class="accordion-item residential-only" id="section-5-occupants">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon">👨‍👩‍👧</span>
@@ -1939,6 +1954,102 @@
               <span>ზეგანაკვეთური სამუშაოს ანაზღაურების ან დამატებითი დასვენებით კომპენსირების წესი ხელშეკრულებაში მკაფიოდ შეათანხმეთ და მოქმედ შრომის კანონმდებლობასთან გადაამოწმეთ.</span>
             </div>
           </div>
+
+          <!-- Vehicle Handover, Registration, POA & Guarantor Block -->
+          <div id="vehicle-additional-block" class="vehicle-only hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">ავტომობილის გადაცემის ადგილი</label>
+                <input type="text" data-path="vehicle.handover_place" placeholder="ქ. თბილისი / მომსახურების სააგენტო" />
+              </div>
+              <div class="form-group">
+                <label>გადაცემის თარიღი და დრო</label>
+                <input type="text" data-path="vehicle.handover_datetime" placeholder="ხელშეკრულების გაფორმების დღეს" />
+              </div>
+              <div class="form-group full-width">
+                <label>უფლებრივი ტვირთის სტატუსი (გირავნობა / ყადაღა / ჯარიმები)</label>
+                <input type="text" data-path="vehicle.encumbrances" placeholder="თავისუფალია ყადაღისგან, გირავნობისგან და მესამე პირთა უფლებებისგან" />
+              </div>
+              <div class="form-group">
+                <label class="required">საკუთრების უფლების გადასვლის მომენტი</label>
+                <select data-path="vehicle.title_transfer">
+                  <option value="registration" selected>🏛️ მომსახურების სააგენტოში რეგისტრაციისას</option>
+                  <option value="handover">🔑 ფაქტობრივი გადაცემისა და აქტის ხელმოწერისას</option>
+                  <option value="payment">💵 ნასყიდობის ფასის სრულად დაფარვისას</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>გადაფორმების ვადა (დღე)</label>
+                <input type="number" min="1" data-path="vehicle.registration_days" placeholder="5" />
+              </div>
+              <div class="form-group">
+                <label>გადაფორმების საფასურის გადამხდელი</label>
+                <select data-path="vehicle.registration_fee_payer">
+                  <option value="buyer" selected>👤 მყიდველი</option>
+                  <option value="seller">🚗 გამყიდველი</option>
+                  <option value="both">⚖️ მხარეები თანაბრად (50% / 50%)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>სახელმწიფო ნომრების პირობა</label>
+                <input type="text" data-path="vehicle.plates_rule" placeholder="მოქმედი სახელმწიფო ნომრები გადადის მყიდველზე" />
+              </div>
+            </div>
+
+            <div class="toggle-group full-width toggle-group-mt">
+              <div class="toggle-info">
+                <span class="toggle-label">მინდობილობა / წარმომადგენლობა გადაფორმებისთვის (POA)</span>
+                <span class="toggle-hint">თუ რეგისტრაციას ასრულებს წარმომადგენელი ან გამყიდველის მინდობილი პირი</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="vehicle.poa_enabled" aria-label="მინდობილობა ჩართულია" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="form-grid form-grid-mt">
+              <div class="form-group hidden" id="vehicle-poa-name-group">
+                <label>წარმომადგენლის სახელი და გვარი</label>
+                <input type="text" data-path="vehicle.attorney_name" placeholder="მაგ: ირაკლი ნადირაძე" />
+              </div>
+              <div class="form-group hidden" id="vehicle-poa-id-group">
+                <label>წარმომადგენლის პირადი №</label>
+                <input type="text" data-path="vehicle.attorney_id" placeholder="01008012345" />
+              </div>
+              <div class="form-group hidden" id="vehicle-poa-date-group">
+                <label>მინდობილობის მოქმედების ვადა</label>
+                <input type="date" data-path="vehicle.poa_until" />
+              </div>
+            </div>
+
+            <div class="toggle-group full-width toggle-group-mt">
+              <div class="toggle-info">
+                <span class="toggle-label">სოლიდარული თავდებობა (Guarantor)</span>
+                <span class="toggle-hint">დანართი №3: ფიზიკური ან იურიდიული პირის თავდებობა განვადების/ნაშთის უზრუნველსაყოფად</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" data-path="vehicle.guarantor_enabled" aria-label="ავტომობილის თავდებობა ჩართულია" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="form-grid form-grid-mt">
+              <div class="form-group hidden" id="vehicle-guarantor-name-group">
+                <label>თავდების სახელი / დასახელება</label>
+                <input type="text" data-path="vehicle.guarantor_name" placeholder="მაგ: ნინო გელაშვილი" />
+              </div>
+              <div class="form-group hidden" id="vehicle-guarantor-id-group">
+                <label>თავდების პირადი № / ს/კ</label>
+                <input type="text" data-path="vehicle.guarantor_id" placeholder="01001054321" />
+              </div>
+              <div class="form-group hidden" id="vehicle-guarantor-phone-group">
+                <label>თავდების ტელეფონი</label>
+                <input type="text" data-path="vehicle.guarantor_phone" placeholder="+995 599 00 11 22" />
+              </div>
+              <div class="form-group full-width hidden" id="vehicle-guarantor-addr-group">
+                <label>თავდების მისამართი</label>
+                <input type="text" data-path="vehicle.guarantor_address" placeholder="ქ. თბილისი, ვაჟა-ფშაველას გამზ. №45" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1972,7 +2083,7 @@
       </div>
 
       <!-- 8. Annexes Configuration -->
-      <div class="accordion-item">
+      <div class="accordion-item" id="section-8-annexes">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon" id="icon-annexes-config">📎</span>
@@ -2292,8 +2403,8 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="toggle-row">
-            <div class="toggle-text">
+          <div class="toggle-group">
+            <div class="toggle-info">
               <span class="toggle-label">დანართი №1-ის ჩართვა დოკუმენტში</span>
               <span class="toggle-hint">განსაზღვრავს თანამშრომლის დეტალურ ფუნქცია-მოვალეობებს</span>
             </div>
@@ -2326,8 +2437,8 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="toggle-row">
-            <div class="toggle-text">
+          <div class="toggle-group">
+            <div class="toggle-info">
               <span class="toggle-label">დანართი №2-ის ჩართვა დოკუმენტში</span>
               <span class="toggle-hint">დამსაქმებლის მიერ თანამშრომლისთვის გადაცემული ტექნიკის აღრიცხვა (ლეპტოპი, ტელეფონი, საშვი)</span>
             </div>
@@ -2374,8 +2485,8 @@
           </div>
         </div>
         <div class="accordion-body">
-          <div class="toggle-row">
-            <div class="toggle-text">
+          <div class="toggle-group">
+            <div class="toggle-info">
               <span class="toggle-label">დანართი №3-ის ჩართვა დოკუმენტში (NDA)</span>
               <span class="toggle-hint">კომერციული საიდუმლოების, კლიენტთა ბაზებისა და პერსონალურ მონაცემთა დაცვა</span>
             </div>
@@ -2390,7 +2501,7 @@
         </div>
       </div>
 
-      <div class="accordion-item vehicle-only hidden" id="vehicle-annex3-accordion">
+      <div class="accordion-item hidden" id="vehicle-annex3-accordion">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon">📑</span>
@@ -2476,7 +2587,7 @@
       </div>
 
       <!-- 9. Signatures Section -->
-      <div class="accordion-item">
+      <div class="accordion-item" id="section-9-signatures">
         <div class="accordion-header">
           <div class="acc-title-left">
             <span class="acc-icon">✍️</span>
@@ -2496,7 +2607,7 @@
       <!-- Mobile Floating Quick Preview Trigger on Form Tab -->
       <button type="button" id="floating-preview-fab" class="floating-preview-fab" title="დოკუმენტის გადახედვა">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-        <span>დოკუმენტის ნახვა</span>
+        <span data-i18n="btn.view_document">დოკუმენტის ნახვა</span>
       </button>
 
     </section>
@@ -2583,11 +2694,11 @@
         </button>
         <button type="button" id="mobile-dock-print" class="mobile-dock-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-          <span>ბეჭდვა</span>
+          <span data-i18n="btn.print">ბეჭდვა</span>
         </button>
         <button type="button" id="mobile-dock-share" class="mobile-dock-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-          <span>გაზიარება</span>
+          <span data-i18n="btn.share">გაზიარება</span>
         </button>
       </div>
 
@@ -2638,21 +2749,21 @@
     <div class="mobile-drawer-content">
       <div class="drawer-header">
         <div class="drawer-title">
-          <span>⚙️ პარამეტრები და მოქმედებები</span>
+          <span data-i18n="drawer.title">⚙️ პარამეტრები და მოქმედებები</span>
         </div>
         <button type="button" id="btn-close-drawer" class="btn-close-modal" aria-label="დახურვა">✕</button>
       </div>
       <div class="drawer-body">
         <div class="drawer-section">
-          <label class="drawer-section-label">🎨 აპლიკაციის თემა</label>
+          <label class="drawer-section-label" data-i18n="drawer.theme">🎨 აპლიკაციის თემა</label>
           <div class="drawer-grid-3">
-            <button type="button" class="drawer-btn-theme" data-theme-val="system">💻 სისტემური</button>
-            <button type="button" class="drawer-btn-theme" data-theme-val="light">☀️ ღია</button>
-            <button type="button" class="drawer-btn-theme" data-theme-val="dark">🌙 მუქი</button>
+            <button type="button" class="drawer-btn-theme" data-theme-val="system" data-i18n="theme.system">💻 სისტემური</button>
+            <button type="button" class="drawer-btn-theme" data-theme-val="light" data-i18n="theme.light">☀️ ღია</button>
+            <button type="button" class="drawer-btn-theme" data-theme-val="dark" data-i18n="theme.dark">🌙 მუქი</button>
           </div>
         </div>
         <div class="drawer-section">
-          <label class="drawer-section-label">🌐 ინტერფეისის ენა</label>
+          <label class="drawer-section-label" data-i18n="drawer.ui_lang">🌐 ინტერფეისის ენა</label>
           <div class="drawer-grid-3">
             <button type="button" class="drawer-btn-lang" data-lang-val="ka">🇬🇪 KA</button>
             <button type="button" class="drawer-btn-lang" data-lang-val="en">🇬🇧 EN</button>
@@ -2670,7 +2781,22 @@
           </div>
         </div>
         <div class="drawer-section">
-          <label class="drawer-section-label">⚡ დამატებითი ოპერაციები</label>
+          <label class="drawer-section-label" data-i18n="drawer.drafts">📁 სამუშაო დრაფტები</label>
+          <button type="button" id="drawer-btn-new-draft" class="drawer-action-btn">
+            <span data-i18n="draft.new_btn">+ ახალი დრაფტი</span>
+          </button>
+          <button type="button" id="drawer-btn-duplicate-draft" class="drawer-action-btn">
+            <span data-i18n="draft.duplicate_btn">📄 დუბლირება</span>
+          </button>
+          <button type="button" id="drawer-btn-rename-draft" class="drawer-action-btn">
+            <span data-i18n="draft.rename_btn">✏️ გადარქმევა</span>
+          </button>
+          <button type="button" id="drawer-btn-delete-draft" class="drawer-action-btn btn-danger-action">
+            <span data-i18n="draft.delete_btn">🗑️ დრაფტის წაშლა</span>
+          </button>
+        </div>
+        <div class="drawer-section">
+          <label class="drawer-section-label" data-i18n="drawer.actions">⚡ დამატებითი ოპერაციები</label>
           <button type="button" id="drawer-btn-fullscreen" class="drawer-action-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
             <span data-i18n="btn.fullscreen">სრული ეკრანი</span>
@@ -2720,7 +2846,7 @@
       </div>
       <div class="canvas-wrapper">
         <canvas id="signature-canvas"></canvas>
-        <div class="canvas-hint">დახატეთ ხელმოწერა თითით ან მაუსით</div>
+        <div class="canvas-hint" data-i18n="sig.canvas_hint">დახატეთ ხელმოწერა თითით ან მაუსით</div>
       </div>
       <div class="modal-actions">
         <button type="button" id="modal-sig-clear" class="btn-secondary" data-i18n="sig.clear">გასუფთავება</button>

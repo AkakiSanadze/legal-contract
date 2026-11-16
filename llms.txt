@@ -6,7 +6,7 @@
 ## 1. Overview
 LegalTech Georgia is a client-side, offline-first smart legal document generation platform built in accordance with the legislation of Georgia. It is architected for seamless operation by both human users and autonomous AI agents (Hermes Agent, Gemini Flash, etc.).
 
-All legal documents are fully verified by Georgian legal practice, cite exact statutory articles of the Civil Code of Georgia (საქართველოს სამოქალაქო კოდექსი) and the Labor Code of Georgia (საქართველოს შრომის კოდექსი), and support 5 languages/modes:
+All generated documents are templates that reference relevant articles of the Civil Code of Georgia (საქართველოს სამოქალაქო კოდექსი) and the Labor Code of Georgia (საქართველოს შრომის კოდექსი). They are drafts only: the app does not verify that a template is suitable for a particular transaction or guarantee legal validity, so terms should be reviewed by a qualified lawyer before signing. Documents support 5 languages/modes:
 - `ka`: Georgian (Primary legal governing text)
 - `en`: English
 - `ru`: Russian
@@ -37,7 +37,7 @@ All legal documents are fully verified by Georgian legal practice, cite exact st
 
 ### 2. `residential_lease`: საცხოვრებელი ბინის ქირავნობის ხელშეკრულება
 - **Governed by**: Civil Code Arts. 531–575.
-- **Structure**: 12 Articles + Annex 1 (Handover Act) + Annex 2 (Inventory) + Annex 3 (Occupants / Guarantors).
+- **Structure**: 12 Articles + Annex 1 (Handover Act) + Annex 2 (Inventory) + Annex 3 (Occupants).
 - **Canonical Presets**:
   - `standard`: Standard 12-month residential apartment lease
   - `short_term`: 1 to 6-month short-term lease
@@ -76,7 +76,7 @@ All legal documents are fully verified by Georgian legal practice, cite exact st
 
 ### 5. `employment_contract`: ინდივიდუალური შრომითი ხელშეკრულება
 - **Governed by**: Labor Code of Georgia (organic law), health & safety regulations.
-- **Structure**: 13 Articles.
+- **Structure**: 12 Articles + Annex 1 (Job Description) + Annex 2 (Equipment Handover) + Annex 3 (Confidentiality / NDA).
 - **Canonical Presets**:
   - `employment_tech`: IT / remote software engineer with NDA and IP assignment
   - `employment_sales`: Commercial sales representative with KPI commission
@@ -91,29 +91,48 @@ All legal documents are fully verified by Georgian legal practice, cite exact st
 ---
 
 ## 3. Bidirectional Field Aliasing
-Agents can pass either canonical field names or common LLM aliases. The platform automatically normalizes them in both directions:
+Agents can pass either canonical field names or common LLM aliases. The platform automatically normalizes them in both directions (matching `PATH_ALIASES` and `schema.json` 1:1):
 
 | Canonical Path | Supported Alias | Description |
 |---|---|---|
+| `meta.docType` | `docType` (top-level `setState`/URL input) | Active document type |
+| `meta.previewLanguage` | `meta.preview_language` | Document preview language |
+| `meta.uiLanguage` | `meta.ui_language` | Interface language |
 | `seller.name` | `seller.fullName` | Full legal name of seller |
 | `seller.id` | `seller.personalId` | 11-digit personal ID or 9-digit tax ID |
 | `buyer.name` | `buyer.fullName` | Full legal name of buyer |
 | `buyer.id` | `buyer.personalId` | 11-digit personal ID or 9-digit tax ID |
 | `landlord.name` | `landlord.fullName` | Landlord full legal name |
 | `landlord.id` | `landlord.personalId` | Landlord personal or tax ID |
-| `tenant.name` | `tenant.fullName` | Tenant full legal name |
-| `tenant.id` | `tenant.personalId` | Tenant personal or tax ID |
+| `tenants[0].name` | `tenant.name` / `tenant.fullName` | Primary tenant full legal name |
+| `tenants[0].id` | `tenant.id` / `tenant.personalId` | Primary tenant personal or tax ID |
 | `employer.name` | `employer.company_name` | Employer company legal title |
 | `employer.id` | `employer.tax_id` | Employer 9-digit tax ID |
+| `employer.address` | `employer.legal_address` | Employer legal address |
 | `employee.name` | `employee.fullName` | Employee full legal name |
 | `employee.id` | `employee.personalId` | Employee 11-digit personal ID |
-| `real_estate.price` | `real_estate.price_amount` | Purchase price |
+| `commercial.insurance_proof_days` | `commercial.insurance_days` | Days to submit liability insurance proof |
+| `commercial.liability_insurance_amount` | `commercial.insurance_liability_limit` | Minimum civil liability insurance limit |
+| `real_estate.price` | `real_estate.price_amount` | Real estate purchase price |
+| `real_estate.currency` | `real_estate.price_currency` | Real estate price currency (`GEL`/`USD`/`EUR`) |
 | `real_estate.cadastral_code` | `real_estate.cadastral` | NAPR Cadastral code |
+| `real_estate.total_area` | `real_estate.area` | Total real estate area (sqm) |
+| `real_estate.advance_amount` | `real_estate.earnest_amount` | Advance / earnest money payment amount |
+| `real_estate.has_existing_mortgage` | `real_estate.has_mortgage` | Existing mortgage encumbrance flag |
+| `real_estate.existing_mortgage_release_days` | `real_estate.mortgage_relief_days` | Days to release existing mortgage |
+| `real_estate.keys_main_count` | `real_estate.keys_count` | Main door keys handed over |
+| `real_estate.co_sellers_info` | `real_estate.co_sellers_details` | Co-sellers identification details |
+| `real_estate.co_buyers_info` | `real_estate.co_buyers_details` | Co-buyers identification details |
+| `real_estate.remainder_date` | `real_estate.remainder_payment_date` | Remainder balance payment date |
+| `real_estate.mortgage_own_funds` | `real_estate.own_equity_amount` | Buyer own equity contribution |
+| `real_estate.mortgage_disbursement_days` | `real_estate.mortgage_approval_deadline_days` | Mortgage disbursement deadline (days) |
+| `real_estate.registration_fee_payer` | `real_estate.registration_bearer` | Public Registry fee bearer |
+| `real_estate.payment_model` | `real_estate.payment_plan` | Real estate payment model |
 | `property.cadastral_code` | `property.cadastral` | Leased property cadastral code |
 | `vehicle.price` | `vehicle.price_amount` | Vehicle sale price |
 | `employment.salary` | `employment.salary_amount` | Monthly gross/net salary |
-| `meta.previewLanguage` | `meta.preview_language` | Document preview language |
-| `meta.uiLanguage` | `meta.ui_language` | Interface language |
+| `employment.workplace_address` | `employment.workplace` | Workplace address |
+| `employment.work_hours_per_week` | `employment.working_hours` | Weekly working hours |
 
 ---
 

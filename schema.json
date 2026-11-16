@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "LegalTech Georgia Contract Schema",
-  "description": "JSON Schema defining contract state models for LegalTech Georgia contracts usable by humans and autonomous agents (Hermes, Gemini). Canonical fields and bidirectional aliases are both fully supported.",
+  "description": "JSON Schema defining contract state models for LegalTech Georgia contracts usable by humans and autonomous agents (Hermes, Gemini). Canonical fields match StorageManager.sanitizeData() and bidirectional aliases match PATH_ALIASES.",
   "type": "object",
   "properties": {
     "docType": {
@@ -13,11 +13,23 @@
         "employment_contract",
         "real_estate_sale"
       ],
-      "description": "Active contract document type"
+      "description": "Input alias for meta.docType (accepted by setState and URL deep-linking)"
     },
     "meta": {
       "type": "object",
       "properties": {
+        "docType": {
+          "type": "string",
+          "enum": [
+            "residential_lease",
+            "commercial_lease",
+            "vehicle_sale",
+            "employment_contract",
+            "real_estate_sale"
+          ],
+          "default": "residential_lease",
+          "description": "Canonical active contract document type"
+        },
         "city": { "type": "string", "default": "თბილისი" },
         "contract_number": { "type": "string" },
         "agreement_date": { "type": "string", "format": "date" },
@@ -30,7 +42,7 @@
         "preview_language": {
           "type": "string",
           "enum": ["ka", "en", "ru", "ka_en", "ka_ru"],
-          "description": "Alias for previewLanguage"
+          "description": "Alias for meta.previewLanguage"
         },
         "uiLanguage": {
           "type": "string",
@@ -41,41 +53,9 @@
         "ui_language": {
           "type": "string",
           "enum": ["ka", "en", "ru"],
-          "description": "Alias for uiLanguage"
+          "description": "Alias for meta.uiLanguage"
         },
         "theme": { "type": "string", "enum": ["system", "light", "dark"], "default": "system" }
-      }
-    },
-    "seller": {
-      "type": "object",
-      "description": "Seller party details (real_estate_sale and vehicle_sale)",
-      "properties": {
-        "name": { "type": "string", "description": "Canonical seller full name" },
-        "fullName": { "type": "string", "description": "Alias for seller name" },
-        "id": { "type": "string", "description": "Canonical seller personal ID / tax ID" },
-        "personalId": { "type": "string", "description": "Alias for seller id" },
-        "address": { "type": "string" },
-        "phone": { "type": "string" },
-        "email": { "type": "string" },
-        "rep_title": { "type": "string" },
-        "rep_name": { "type": "string" },
-        "rep_basis": { "type": "string" }
-      }
-    },
-    "buyer": {
-      "type": "object",
-      "description": "Buyer party details (real_estate_sale and vehicle_sale)",
-      "properties": {
-        "name": { "type": "string", "description": "Canonical buyer full name" },
-        "fullName": { "type": "string", "description": "Alias for buyer name" },
-        "id": { "type": "string", "description": "Canonical buyer personal ID / tax ID" },
-        "personalId": { "type": "string", "description": "Alias for buyer id" },
-        "address": { "type": "string" },
-        "phone": { "type": "string" },
-        "email": { "type": "string" },
-        "rep_title": { "type": "string" },
-        "rep_name": { "type": "string" },
-        "rep_basis": { "type": "string" }
       }
     },
     "landlord": {
@@ -83,25 +63,543 @@
       "description": "Landlord/Lessor party details (residential_lease and commercial_lease)",
       "properties": {
         "name": { "type": "string", "description": "Canonical landlord name" },
-        "fullName": { "type": "string", "description": "Alias for landlord name" },
+        "fullName": { "type": "string", "description": "Alias for landlord.name" },
         "id": { "type": "string", "description": "Canonical landlord personal/tax ID" },
-        "personalId": { "type": "string", "description": "Alias for landlord id" },
+        "personalId": { "type": "string", "description": "Alias for landlord.id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
-        "email": { "type": "string" }
+        "email": { "type": "string" },
+        "signature": { "type": "string", "description": "Base64 data URL signature" }
+      }
+    },
+    "tenants": {
+      "type": "array",
+      "description": "Canonical tenant/co-tenant party list (residential_lease)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "id": { "type": "string" },
+          "address": { "type": "string" },
+          "phone": { "type": "string" },
+          "email": { "type": "string" },
+          "signature": { "type": "string", "description": "Base64 data URL signature" }
+        }
       }
     },
     "tenant": {
       "type": "object",
-      "description": "Tenant/Lessee party details (residential_lease and commercial_lease)",
+      "description": "Input alias mapping primary tenant fields onto tenants[0]",
       "properties": {
-        "name": { "type": "string", "description": "Canonical tenant name" },
-        "fullName": { "type": "string", "description": "Alias for tenant name" },
-        "id": { "type": "string", "description": "Canonical tenant personal/tax ID" },
-        "personalId": { "type": "string", "description": "Alias for tenant id" },
+        "name": { "type": "string", "description": "Alias for tenants[0].name" },
+        "fullName": { "type": "string", "description": "Alias for tenants[0].name" },
+        "id": { "type": "string", "description": "Alias for tenants[0].id" },
+        "personalId": { "type": "string", "description": "Alias for tenants[0].id" }
+      }
+    },
+    "property": {
+      "type": "object",
+      "description": "Leased property specifications (residential_lease and commercial_lease)",
+      "properties": {
+        "address": { "type": "string" },
+        "cadastral_code": { "type": "string", "description": "Canonical cadastral code" },
+        "cadastral": { "type": "string", "description": "Alias for property.cadastral_code" },
+        "area": { "type": "string" },
+        "rooms": { "type": "string" },
+        "floor": { "type": "string" },
+        "has_additional_space": { "type": "boolean" },
+        "additional_space": { "type": "string" }
+      }
+    },
+    "rent": {
+      "type": "object",
+      "description": "Lease rent, deposit, and payment details",
+      "properties": {
+        "currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
+        "payment_method": { "type": "string" },
+        "guarantee_type": { "type": "string" },
+        "has_deposit": { "type": "boolean" },
+        "last_month_rent": { "type": "string" },
+        "amount": { "type": "string" },
+        "payment_day": { "type": "string" },
+        "first_month_rent": { "type": "string" },
+        "deposit_amount": { "type": "string" },
+        "bank_name": { "type": "string" },
+        "iban": { "type": "string" },
+        "beneficiary": { "type": "string" }
+      }
+    },
+    "term": {
+      "type": "object",
+      "description": "Lease term and registration details",
+      "properties": {
+        "start_date": { "type": "string", "format": "date" },
+        "end_date": { "type": "string", "format": "date" },
+        "duration_months": { "type": "string" },
+        "notice_period_days": { "type": "string" },
+        "auto_renewal": { "type": "boolean" },
+        "include_registration_clause": { "type": "boolean" },
+        "registration_cost_bearer": { "type": "string", "enum": ["landlord", "tenant", "both"] }
+      }
+    },
+    "occupants": {
+      "type": "array",
+      "description": "Authorized residential occupants (Annex 3)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "id": { "type": "string" },
+          "rel": { "type": "string" }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "description": "Residential house rules",
+      "properties": {
+        "pets_allowed": { "type": "boolean" },
+        "smoking_allowed": { "type": "boolean" },
+        "sublease_allowed": { "type": "boolean" },
+        "quiet_hours": { "type": "string" },
+        "keys_apartment": { "type": "string" },
+        "keys_building": { "type": "string" }
+      }
+    },
+    "utilities": {
+      "type": "object",
+      "description": "Utilities responsibility flags (true = tenant pays)",
+      "properties": {
+        "electricity": { "type": "boolean" },
+        "water": { "type": "boolean" },
+        "gas": { "type": "boolean" },
+        "cleaning": { "type": "boolean" },
+        "maintenance": { "type": "boolean" },
+        "internet": { "type": "boolean" },
+        "elevator": { "type": "boolean" }
+      }
+    },
+    "annexes": {
+      "type": "object",
+      "description": "Annex inclusion toggles across document types",
+      "properties": {
+        "include_annex_1": { "type": "boolean" },
+        "include_annex_2": { "type": "boolean" },
+        "include_annex_3": { "type": "boolean" },
+        "annex3_type": { "type": "string" }
+      }
+    },
+    "handover": {
+      "type": "object",
+      "description": "Residential handover act meters, cleanliness, defects, and photos",
+      "properties": {
+        "act_type": { "type": "string" },
+        "meters": {
+          "type": "object",
+          "properties": {
+            "electricity": {
+              "type": "object",
+              "properties": { "number": { "type": "string" }, "reading": { "type": "string" } }
+            },
+            "cold_water": {
+              "type": "object",
+              "properties": { "number": { "type": "string" }, "reading": { "type": "string" } }
+            },
+            "hot_water": {
+              "type": "object",
+              "properties": { "number": { "type": "string" }, "reading": { "type": "string" } }
+            },
+            "gas": {
+              "type": "object",
+              "properties": { "number": { "type": "string" }, "reading": { "type": "string" } }
+            }
+          }
+        },
+        "cleanliness": { "type": "string" },
+        "defects": { "type": "array", "items": { "type": "string" } },
+        "keys_count": { "type": "string" },
+        "photos": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "description": "Furniture and appliances inventory items (Annex 2)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "quantity": { "type": "string" },
+          "serial": { "type": "string" },
+          "condition": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "commercial": {
+      "type": "object",
+      "description": "Commercial lease specifications, VAT, indexation, CAM, insurance, and guarantor",
+      "properties": {
+        "lessor_legal_form": { "type": "string" },
+        "lessor_id": { "type": "string" },
+        "lessor_vat_id": { "type": "string" },
+        "lessor_has_vat": { "type": "boolean" },
+        "lessor_address": { "type": "string" },
+        "lessor_phone": { "type": "string" },
+        "lessor_email": { "type": "string" },
+        "lessor_rep_title": { "type": "string" },
+        "lessor_rep_name": { "type": "string" },
+        "lessor_signature": { "type": "string" },
+        "lessee_legal_form": { "type": "string" },
+        "lessee_id": { "type": "string" },
+        "lessee_vat_id": { "type": "string" },
+        "lessee_has_vat": { "type": "boolean" },
+        "lessee_address": { "type": "string" },
+        "lessee_phone": { "type": "string" },
+        "lessee_email": { "type": "string" },
+        "lessee_rep_title": { "type": "string" },
+        "lessee_rep_name": { "type": "string" },
+        "lessee_signature": { "type": "string" },
+        "cadastral_purpose": { "type": "string" },
+        "additional_area": { "type": "string" },
+        "common_areas": { "type": "string" },
+        "business_purpose": { "type": "string" },
+        "operating_hours": { "type": "string" },
+        "has_signage_permission": { "type": "boolean" },
+        "sublease_allowed": { "type": "boolean" },
+        "tax_condition_type": { "type": "string" },
+        "tax_condition": { "type": "string" },
+        "first_month_rent": { "type": "string" },
+        "last_month_rent_prepaid": { "type": "boolean" },
+        "last_month_rent": { "type": "string" },
+        "fitout_enabled": { "type": "boolean" },
+        "fitout_days": { "type": "string" },
+        "fitout_rent_condition": { "type": "string" },
+        "indexation_enabled": { "type": "boolean" },
+        "indexation_period": { "type": "string" },
+        "indexation_percent": { "type": "string" },
+        "indexation_method": { "type": "string" },
+        "cam_enabled": { "type": "boolean" },
+        "cam_rule": { "type": "string" },
+        "cam_payer": { "type": "string" },
+        "reimburse_days": { "type": "string" },
+        "shortage_days": { "type": "string" },
+        "deposit_return_days": { "type": "string" },
+        "insurance_required": { "type": "boolean" },
+        "liability_insurance_amount": { "type": "string" },
+        "insurance_liability_limit": { "type": "string", "description": "Alias for commercial.liability_insurance_amount" },
+        "insurance_proof_days": { "type": "string" },
+        "insurance_days": { "type": "string", "description": "Alias for commercial.insurance_proof_days" },
+        "guarantor_enabled": { "type": "boolean" },
+        "guarantor_name": { "type": "string" },
+        "guarantor_id": { "type": "string" },
+        "guarantor_phone": { "type": "string" },
+        "guarantor_address": { "type": "string" },
+        "guarantor_signature": { "type": "string" },
+        "return_condition": { "type": "string" },
+        "cure_days": { "type": "string" },
+        "nonpayment_days": { "type": "string" },
+        "vacate_days": { "type": "string" },
+        "early_exit_enabled": { "type": "boolean" },
+        "early_exit_notice": { "type": "string" },
+        "early_exit_penalty": { "type": "string" },
+        "meter_electricity_no": { "type": "string" },
+        "meter_gas_no": { "type": "string" },
+        "meter_water_no": { "type": "string" },
+        "keys_count": { "type": "string" },
+        "access_chips": { "type": "string" },
+        "alarm_access": { "type": "string" },
+        "defects_list": { "type": "string" },
+        "photo_fix": { "type": "string" }
+      }
+    },
+    "seller": {
+      "type": "object",
+      "description": "Seller party details (real_estate_sale and vehicle_sale)",
+      "properties": {
+        "name": { "type": "string", "description": "Canonical seller full name" },
+        "fullName": { "type": "string", "description": "Alias for seller.name" },
+        "legal_form": { "type": "string" },
+        "id": { "type": "string", "description": "Canonical seller personal ID / tax ID" },
+        "personalId": { "type": "string", "description": "Alias for seller.id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
-        "email": { "type": "string" }
+        "email": { "type": "string" },
+        "vat_id": { "type": "string" },
+        "has_vat": { "type": "boolean" },
+        "rep_title": { "type": "string" },
+        "rep_name": { "type": "string" },
+        "rep_basis": { "type": "string" },
+        "signature": { "type": "string", "description": "Base64 data URL signature" }
+      }
+    },
+    "buyer": {
+      "type": "object",
+      "description": "Buyer party details (real_estate_sale and vehicle_sale)",
+      "properties": {
+        "name": { "type": "string", "description": "Canonical buyer full name" },
+        "fullName": { "type": "string", "description": "Alias for buyer.name" },
+        "legal_form": { "type": "string" },
+        "id": { "type": "string", "description": "Canonical buyer personal ID / tax ID" },
+        "personalId": { "type": "string", "description": "Alias for buyer.id" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "vat_id": { "type": "string" },
+        "has_vat": { "type": "boolean" },
+        "rep_title": { "type": "string" },
+        "rep_name": { "type": "string" },
+        "rep_basis": { "type": "string" },
+        "signature": { "type": "string", "description": "Base64 data URL signature" }
+      }
+    },
+    "real_estate": {
+      "type": "object",
+      "description": "Real Estate purchase and sale specifications",
+      "properties": {
+        "property_type": { "type": "string" },
+        "cadastral_code": { "type": "string", "description": "Canonical NAPR Cadastral Code (e.g. 01.14.03.022.045)" },
+        "cadastral": { "type": "string", "description": "Alias for real_estate.cadastral_code" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "total_area": { "type": "string", "description": "Canonical total area in sqm" },
+        "area": { "type": "string", "description": "Alias for real_estate.total_area" },
+        "living_area": { "type": "string" },
+        "balcony_area": { "type": "string" },
+        "land_area": { "type": "string" },
+        "land_category": { "type": "string" },
+        "building_no": { "type": "string" },
+        "entrance": { "type": "string" },
+        "floor": { "type": "string" },
+        "total_floors": { "type": "string" },
+        "unit_no": { "type": "string" },
+        "rooms": { "type": "string" },
+        "bedrooms": { "type": "string" },
+        "condition_status": { "type": "string" },
+        "has_parking": { "type": "boolean" },
+        "parking_included": { "type": "boolean" },
+        "parking_cadastral": { "type": "string" },
+        "parking_spot_no": { "type": "string" },
+        "parking_details": { "type": "string" },
+        "has_storage": { "type": "boolean" },
+        "storage_included": { "type": "boolean" },
+        "storage_cadastral": { "type": "string" },
+        "storage_area": { "type": "string" },
+        "storage_details": { "type": "string" },
+        "ownership_basis": { "type": "string" },
+        "extract_date": { "type": "string" },
+        "extract_number": { "type": "string" },
+        "has_co_sellers": { "type": "boolean" },
+        "co_sellers_info": { "type": "string" },
+        "co_sellers_details": { "type": "string", "description": "Alias for real_estate.co_sellers_info" },
+        "multiple_buyers": { "type": "boolean" },
+        "co_buyers_info": { "type": "string" },
+        "co_buyers_details": { "type": "string", "description": "Alias for real_estate.co_buyers_info" },
+        "buyer_share_type": { "type": "string" },
+        "spousal_consent_required": { "type": "boolean" },
+        "spousal_consent_status": { "type": "string" },
+        "spousal_consent_basis": { "type": "string" },
+        "price": { "type": "string", "description": "Canonical real estate purchase price" },
+        "price_amount": { "type": "string", "description": "Alias for real_estate.price" },
+        "currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
+        "price_currency": { "type": "string", "enum": ["GEL", "USD", "EUR"], "description": "Alias for real_estate.currency" },
+        "is_foreign_currency": { "type": "boolean" },
+        "price_per_sqm": { "type": "string" },
+        "tax_condition": { "type": "string" },
+        "payment_method": { "type": "string" },
+        "payment_model": { "type": "string" },
+        "payment_plan": { "type": "string", "description": "Alias for real_estate.payment_model" },
+        "bank_name": { "type": "string" },
+        "iban": { "type": "string" },
+        "account_holder": { "type": "string" },
+        "advance_type": { "type": "string" },
+        "advance_amount": { "type": "string" },
+        "earnest_amount": { "type": "string", "description": "Alias for real_estate.advance_amount" },
+        "earnest_money_amount": { "type": "string" },
+        "advance_is_earnest_money": { "type": "boolean" },
+        "advance_payment_date": { "type": "string" },
+        "remainder_amount": { "type": "string" },
+        "remainder_date": { "type": "string" },
+        "remainder_payment_date": { "type": "string", "description": "Alias for real_estate.remainder_date" },
+        "mortgage_bank_name": { "type": "string" },
+        "mortgage_own_funds": { "type": "string" },
+        "own_equity_amount": { "type": "string", "description": "Alias for real_estate.mortgage_own_funds" },
+        "mortgage_loan_amount": { "type": "string" },
+        "mortgage_disbursement_days": { "type": "string" },
+        "mortgage_approval_deadline_days": { "type": "string", "description": "Alias for real_estate.mortgage_disbursement_days" },
+        "installment_down_payment": { "type": "string" },
+        "installment_grace_days": { "type": "string" },
+        "installment_security_type": { "type": "string" },
+        "has_existing_mortgage": { "type": "boolean" },
+        "has_mortgage": { "type": "boolean", "description": "Alias for real_estate.has_existing_mortgage" },
+        "existing_mortgage_bank": { "type": "string" },
+        "existing_mortgage_payoff_amount": { "type": "string" },
+        "existing_mortgage_release_days": { "type": "string" },
+        "mortgage_relief_days": { "type": "string", "description": "Alias for real_estate.existing_mortgage_release_days" },
+        "existing_mortgage_details": { "type": "string" },
+        "encumbrances_note": { "type": "string" },
+        "arrears_guarantee_date": { "type": "string" },
+        "is_occupied_by_tenants": { "type": "boolean" },
+        "occupied_by_tenants": { "type": "boolean" },
+        "tenant_vacate_date": { "type": "string" },
+        "tenant_vacate_terms": { "type": "string" },
+        "possession_transfer_date": { "type": "string" },
+        "vacate_deadline_days": { "type": "string" },
+        "penalty_per_day_percent": { "type": "string" },
+        "vacate_penalty_per_day": { "type": "string" },
+        "keys_main_count": { "type": "string" },
+        "keys_count": { "type": "string", "description": "Alias for real_estate.keys_main_count" },
+        "keys_entrance_count": { "type": "string" },
+        "keys_mailbox_count": { "type": "string" },
+        "keys_parking_count": { "type": "string" },
+        "registered_persons_status": { "type": "string" },
+        "deregistration_penalty_per_day": { "type": "string" },
+        "registration_place": { "type": "string" },
+        "registration_days": { "type": "string" },
+        "registration_fee_payer": { "type": "string", "enum": ["buyer", "seller", "both"] },
+        "registration_bearer": { "type": "string", "enum": ["buyer", "seller", "both"], "description": "Alias for real_estate.registration_fee_payer" },
+        "registration_term": { "type": "string" },
+        "registration_service_tier": { "type": "string" },
+        "preliminary_registration": { "type": "boolean" },
+        "is_under_construction": { "type": "boolean" },
+        "under_construction": { "type": "boolean" },
+        "developer_company": { "type": "string" },
+        "construction_permit_no": { "type": "string" },
+        "construction_delay_penalty": { "type": "string" },
+        "construction_completion_date": { "type": "string" },
+        "commissioning_deadline": { "type": "string" },
+        "meter_electricity_sub": { "type": "string" },
+        "meter_electricity_reading": { "type": "string" },
+        "el_meter_no": { "type": "string" },
+        "el_meter_reading": { "type": "string" },
+        "meter_gas_sub": { "type": "string" },
+        "meter_gas_reading": { "type": "string" },
+        "gas_meter_no": { "type": "string" },
+        "gas_meter_reading": { "type": "string" },
+        "meter_water_sub": { "type": "string" },
+        "meter_water_reading": { "type": "string" },
+        "water_meter_no": { "type": "string" },
+        "water_meter_reading": { "type": "string" },
+        "hoa_debt_status": { "type": "string" },
+        "handover_defects_note": { "type": "string" }
+      }
+    },
+    "vehicle": {
+      "type": "object",
+      "description": "Vehicle purchase specifications",
+      "properties": {
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "year": { "type": "string" },
+        "vin": { "type": "string" },
+        "engine_no": { "type": "string" },
+        "body_type": { "type": "string" },
+        "color": { "type": "string" },
+        "fuel": { "type": "string" },
+        "engine_volume": { "type": "string" },
+        "power": { "type": "string" },
+        "category": { "type": "string" },
+        "seats": { "type": "string" },
+        "mileage": { "type": "string" },
+        "plate_number": { "type": "string" },
+        "reg_cert": { "type": "string" },
+        "origin": { "type": "string" },
+        "customs_status": { "type": "string" },
+        "has_co_sellers": { "type": "boolean" },
+        "co_sellers": { "type": "array", "items": { "type": "object" } },
+        "multiple_buyers": { "type": "boolean" },
+        "co_buyers": { "type": "array", "items": { "type": "object" } },
+        "price": { "type": "string", "description": "Canonical vehicle price" },
+        "price_amount": { "type": "string", "description": "Alias for vehicle.price" },
+        "currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
+        "tax_condition_type": { "type": "string" },
+        "tax_condition": { "type": "string" },
+        "payment_model": { "type": "string" },
+        "payment_method": { "type": "string" },
+        "bank_name": { "type": "string" },
+        "iban": { "type": "string" },
+        "account_holder": { "type": "string" },
+        "advance_amount": { "type": "string" },
+        "remainder_amount": { "type": "string" },
+        "remainder_date": { "type": "string" },
+        "refund_days": { "type": "string" },
+        "installment_grace_days": { "type": "string" },
+        "condition_type": { "type": "string" },
+        "warranty_model": { "type": "string" },
+        "warranty_days": { "type": "string" },
+        "warranty_km": { "type": "string" },
+        "warranty_units": { "type": "string" },
+        "factory_warranty": { "type": "string" },
+        "test_drive": { "type": "string" },
+        "independent_inspection": { "type": "string" },
+        "accident_disclosure": { "type": "string" },
+        "body_repair": { "type": "string" },
+        "modifications": { "type": "string" },
+        "commercial_use": { "type": "string" },
+        "warning_lights": { "type": "string" },
+        "tech_until": { "type": "string" },
+        "insurance_info": { "type": "string" },
+        "encumbrances": { "type": "string" },
+        "handover_place": { "type": "string" },
+        "handover_datetime": { "type": "string" },
+        "title_transfer": { "type": "string" },
+        "tracker_disclosure": { "type": "string" },
+        "registration_days": { "type": "string" },
+        "registration_fee_payer": { "type": "string", "enum": ["buyer", "seller", "both"] },
+        "plates_rule": { "type": "string" },
+        "poa_enabled": { "type": "boolean" },
+        "attorney_name": { "type": "string" },
+        "attorney_id": { "type": "string" },
+        "poa_until": { "type": "string" },
+        "guarantor_enabled": { "type": "boolean" },
+        "guarantor_name": { "type": "string" },
+        "guarantor_id": { "type": "string" },
+        "guarantor_address": { "type": "string" },
+        "guarantor_phone": { "type": "string" },
+        "guarantor_signature": { "type": "string" },
+        "fuel_level": { "type": "string" },
+        "keys_count": { "type": "string" },
+        "spare_keys": { "type": "string" },
+        "alarm_access": { "type": "string" },
+        "chk_lights": { "type": "string" },
+        "chk_brakes": { "type": "string" },
+        "chk_steering": { "type": "string" },
+        "chk_ac": { "type": "string" },
+        "chk_windows": { "type": "string" },
+        "chk_audio": { "type": "string" },
+        "chk_spare": { "type": "string" },
+        "defects_list": { "type": "string" },
+        "photo_fix": { "type": "string" }
+      }
+    },
+    "vehicle_equipment": {
+      "type": "array",
+      "description": "Vehicle sale equipment checklist/accessories (Annex 2)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": { "type": "string" },
+          "name": { "type": "string" },
+          "quantity": { "type": "string" },
+          "status": { "type": "string" },
+          "condition": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "installments": {
+      "type": "array",
+      "description": "Payment installment schedule rows (vehicle_sale / real_estate_sale)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "num": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "total": { "type": "string" },
+          "principal": { "type": "string" },
+          "interest": { "type": "string" },
+          "remaining": { "type": "string" },
+          "note": { "type": "string" }
+        }
       }
     },
     "employer": {
@@ -109,14 +607,17 @@
       "description": "Employer party details (employment_contract)",
       "properties": {
         "name": { "type": "string", "description": "Canonical employer name / company name" },
-        "company_name": { "type": "string", "description": "Alias for employer name" },
+        "company_name": { "type": "string", "description": "Alias for employer.name" },
+        "legal_form": { "type": "string" },
         "id": { "type": "string", "description": "Canonical employer ID / tax ID" },
-        "tax_id": { "type": "string", "description": "Alias for employer tax ID" },
-        "legal_address": { "type": "string" },
-        "rep_name": { "type": "string" },
-        "rep_position": { "type": "string" },
+        "tax_id": { "type": "string", "description": "Alias for employer.id" },
+        "address": { "type": "string", "description": "Canonical employer legal address" },
+        "legal_address": { "type": "string", "description": "Alias for employer.address" },
         "phone": { "type": "string" },
-        "email": { "type": "string" }
+        "email": { "type": "string" },
+        "rep_name": { "type": "string" },
+        "rep_title": { "type": "string" },
+        "signature": { "type": "string", "description": "Base64 data URL signature" }
       }
     },
     "employee": {
@@ -124,78 +625,15 @@
       "description": "Employee party details (employment_contract)",
       "properties": {
         "name": { "type": "string", "description": "Canonical employee full name" },
-        "fullName": { "type": "string", "description": "Alias for employee name" },
+        "fullName": { "type": "string", "description": "Alias for employee.name" },
         "id": { "type": "string", "description": "Canonical employee personal ID" },
-        "personalId": { "type": "string", "description": "Alias for employee id" },
+        "personalId": { "type": "string", "description": "Alias for employee.id" },
         "address": { "type": "string" },
         "phone": { "type": "string" },
-        "email": { "type": "string" }
-      }
-    },
-    "real_estate": {
-      "type": "object",
-      "description": "Real Estate purchase and sale specifications",
-      "properties": {
-        "cadastral_code": { "type": "string", "description": "Canonical NAPR Cadastral Code (e.g. 01.14.03.022.045)" },
-        "cadastral": { "type": "string", "description": "Alias for cadastral_code" },
-        "address": { "type": "string" },
-        "property_type": { "type": "string" },
-        "area": { "type": "string" },
-        "floor": { "type": "string" },
-        "rooms": { "type": "string" },
-        "has_co_sellers": { "type": "boolean" },
-        "co_sellers_details": { "type": "string" },
-        "spousal_consent_required": { "type": "boolean" },
-        "price": { "type": "string", "description": "Canonical real estate purchase price" },
-        "price_amount": { "type": "string", "description": "Alias for real estate price" },
-        "price_words": { "type": "string" },
-        "price_currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
-        "currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
-        "is_vat_inclusive": { "type": "boolean" },
-        "payment_method": { "type": "string" },
+        "email": { "type": "string" },
         "bank_name": { "type": "string" },
-        "bank_iban": { "type": "string" },
-        "earnest_amount": { "type": "string" },
-        "earnest_deductible": { "type": "boolean" },
-        "has_mortgage": { "type": "boolean" },
-        "mortgage_bank": { "type": "string" },
-        "mortgage_relief_days": { "type": "string" },
-        "registration_days": { "type": "string" },
-        "registration_bearer": { "type": "string", "enum": ["buyer", "seller", "both"] },
-        "handover_days": { "type": "string" },
-        "defect_warranty_months": { "type": "string" },
-        "penalty_rate_daily": { "type": "string" },
-        "include_annex_1": { "type": "boolean" },
-        "include_annex_2": { "type": "boolean" },
-        "include_annex_3": { "type": "boolean" }
-      }
-    },
-    "property": {
-      "type": "object",
-      "description": "Leased property specifications",
-      "properties": {
-        "address": { "type": "string" },
-        "cadastral_code": { "type": "string", "description": "Canonical cadastral code" },
-        "cadastral": { "type": "string", "description": "Alias for cadastral_code" },
-        "area": { "type": "string" },
-        "rooms": { "type": "string" },
-        "floor": { "type": "string" }
-      }
-    },
-    "vehicle": {
-      "type": "object",
-      "description": "Vehicle purchase specifications",
-      "properties": {
-        "vin": { "type": "string" },
-        "make": { "type": "string" },
-        "model": { "type": "string" },
-        "year": { "type": "string" },
-        "plate_number": { "type": "string" },
-        "color": { "type": "string" },
-        "price": { "type": "string", "description": "Canonical vehicle price" },
-        "price_amount": { "type": "string", "description": "Alias for vehicle price" },
-        "price_currency": { "type": "string" },
-        "currency": { "type": "string" }
+        "iban": { "type": "string" },
+        "signature": { "type": "string", "description": "Base64 data URL signature" }
       }
     },
     "employment": {
@@ -204,26 +642,48 @@
       "properties": {
         "position": { "type": "string" },
         "department": { "type": "string" },
-        "workplace": { "type": "string" },
-        "start_date": { "type": "string" },
-        "is_indefinite": { "type": "boolean" },
+        "supervisor_title": { "type": "string" },
+        "supervisor_name": { "type": "string" },
+        "workplace_format": { "type": "string", "enum": ["office", "remote", "hybrid"] },
+        "workplace_address": { "type": "string", "description": "Canonical workplace address" },
+        "workplace": { "type": "string", "description": "Alias for employment.workplace_address" },
+        "start_date": { "type": "string", "format": "date" },
+        "term_type": { "type": "string", "enum": ["indefinite", "fixed"] },
+        "is_fixed_term": { "type": "boolean" },
+        "end_date": { "type": "string", "format": "date" },
+        "fixed_term_reason": { "type": "string" },
+        "probation_enabled": { "type": "boolean" },
+        "probation_months": { "type": "string" },
+        "work_hours_per_week": { "type": "string", "description": "Canonical weekly work hours" },
+        "working_hours": { "type": "string", "description": "Alias for employment.work_hours_per_week" },
+        "work_days_per_week": { "type": "string" },
+        "work_hours_daily": { "type": "string" },
+        "break_duration": { "type": "string" },
+        "rest_days": { "type": "string" },
         "salary": { "type": "string", "description": "Canonical employment salary" },
-        "salary_amount": { "type": "string", "description": "Alias for employment salary" },
-        "salary_currency": { "type": "string" },
-        "currency": { "type": "string" },
-        "working_hours": { "type": "string" }
+        "salary_amount": { "type": "string", "description": "Alias for employment.salary" },
+        "currency": { "type": "string", "enum": ["GEL", "USD", "EUR"] },
+        "salary_type": { "type": "string", "enum": ["gross", "net"] },
+        "salary_pay_day": { "type": "string" },
+        "bonus_enabled": { "type": "boolean" },
+        "bonus_conditions": { "type": "string" },
+        "paid_vacation_days": { "type": "string" },
+        "unpaid_vacation_days": { "type": "string" },
+        "confidentiality_duration": { "type": "string" },
+        "job_duties": { "type": "string" }
       }
     },
-    "signatures": {
-      "type": "object",
-      "description": "Electronic signature pad base64 data URLs",
-      "properties": {
-        "landlord": { "type": "string" },
-        "tenant": { "type": "string" },
-        "seller": { "type": "string" },
-        "buyer": { "type": "string" },
-        "employer": { "type": "string" },
-        "employee": { "type": "string" }
+    "employment_equipment": {
+      "type": "array",
+      "description": "Employer-issued equipment items (Employment Annex 2)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "serial_no": { "type": "string" },
+          "condition": { "type": "string" },
+          "note": { "type": "string" }
+        }
       }
     }
   }

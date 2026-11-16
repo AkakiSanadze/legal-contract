@@ -232,12 +232,6 @@ body {
   gap: 0.5rem;
 }
 
-.drawer-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-}
-
 .drawer-grid-doc-langs {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -266,15 +260,8 @@ body {
 
 .drawer-btn-theme.active, .drawer-btn-lang.active, .drawer-btn-doc-lang.active {
   border-color: var(--accent-blue);
-  background-color: #eff6ff;
-  color: var(--accent-blue);
-}
-
-[data-theme="dark"] .drawer-btn-theme.active,
-[data-theme="dark"] .drawer-btn-lang.active,
-[data-theme="dark"] .drawer-btn-doc-lang.active {
-  background-color: rgba(37, 99, 235, 0.25);
-  color: #60a5fa;
+  background-color: var(--drawer-active-bg);
+  color: var(--drawer-active-color);
 }
 
 .drawer-action-btn {
@@ -302,13 +289,8 @@ body {
 
 .drawer-action-btn.btn-danger-action {
   color: var(--accent-danger);
-  background-color: #fef2f2;
-  border-color: #fecaca;
-}
-
-[data-theme="dark"] .drawer-action-btn.btn-danger-action {
-  background-color: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.3);
+  background-color: var(--drawer-danger-bg);
+  border-color: var(--drawer-danger-border);
 }
 
 /* ==========================================================================
@@ -336,93 +318,6 @@ body {
 
   .preview-viewport {
     height: 840px;
-  }
-}
-
-@media (max-width: 768px) {
-  html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    box-sizing: border-box;
-  }
-
-  /* Prevent iOS Safari input auto-zoom across all mobile devices */
-  input[type="text"],
-  input[type="number"],
-  input[type="tel"],
-  input[type="email"],
-  input[type="date"],
-  .form-grid select,
-  .accordion-body select,
-  textarea {
-    font-size: 16px !important;
-  }
-
-  .workspace-wrapper {
-    grid-template-columns: 100%;
-    gap: 1rem;
-    padding: 0 0.5rem;
-    margin: 0.5rem auto 5rem auto;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-
-  .mobile-tabs-nav {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .form-column, .preview-column {
-    display: none;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-
-  .form-column.active-tab {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-
-  .preview-column.active-tab {
-    display: block;
-    position: static;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-
-  .floating-preview-fab {
-    display: inline-flex;
-  }
-
-  .preview-column.active-tab ~ .floating-preview-fab,
-  .form-column:not(.active-tab) ~ .floating-preview-fab {
-    display: none;
-  }
-
-  .mobile-preview-dock {
-    display: flex;
-  }
-
-  .preview-viewport {
-    height: auto;
-    min-height: calc(100vh - 12rem);
-    padding: 0.75rem 0.25rem calc(6.5rem + var(--safe-bottom)) 0.25rem;
-    touch-action: pan-x pan-y pinch-zoom;
-    width: 100%;
-    box-sizing: border-box;
-    overflow-x: auto !important;
   }
 }
 
@@ -472,6 +367,99 @@ body {
 }
 
 @media (max-width: 768px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Prevent iOS Safari input auto-zoom across all mobile devices */
+  input[type="text"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="date"],
+  .form-grid select,
+  .accordion-body select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .workspace-wrapper {
+    grid-template-columns: 100%;
+    gap: 1rem;
+    padding: 0 0.5rem;
+    margin: 0.5rem auto 5rem auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .mobile-tabs-nav {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.3rem 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .mobile-tab-btn {
+    min-height: 38px;
+    height: 38px;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .form-column, .preview-column {
+    display: none;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .form-column.active-tab {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .preview-column.active-tab {
+    display: block;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .floating-preview-fab {
+    display: inline-flex;
+  }
+
+  .form-column:not(.active-tab) .floating-preview-fab {
+    display: none;
+  }
+
+  .mobile-preview-dock {
+    display: flex;
+  }
+
+  .preview-viewport {
+    height: auto;
+    min-height: calc(100vh - 12rem);
+    padding: 0.75rem 0.25rem calc(6.5rem + var(--safe-bottom)) 0.25rem;
+    touch-action: pan-x pan-y pinch-zoom;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto !important;
+  }
+
   .desktop-only-actions {
     display: none !important;
   }
@@ -502,7 +490,7 @@ body {
     height: 28px;
   }
 
-  .brand-title-row h1 {
+  .brand-text h1 {
     font-size: 0.95rem;
     letter-spacing: -0.01em;
   }
@@ -565,10 +553,13 @@ body {
     gap: 0.35rem;
     width: 100%;
     box-sizing: border-box;
+    scrollbar-width: none;
   }
 
-  .presets-banner::-webkit-scrollbar {
-    display: none;
+  @supports not (scrollbar-width: none) {
+    .presets-banner::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .btn-preset {
@@ -577,20 +568,6 @@ body {
     font-size: 0.74rem;
     min-height: 28px;
     border-radius: var(--radius-pill);
-  }
-
-  .mobile-tabs-nav {
-    padding: 0.3rem 0.6rem;
-    gap: 0.4rem;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .mobile-tab-btn {
-    min-height: 38px;
-    height: 38px;
-    padding: 0.35rem 0.5rem;
-    font-size: 0.82rem;
   }
 }
 
@@ -617,7 +594,7 @@ body {
     box-sizing: border-box;
     width: 100%;
   }
-  /* Prevent iOS Safari input auto-zoom by enforcing 16px minimum font size */
+  /* Enforce minimum touch target height on mobile inputs */
   input[type="text"],
   input[type="number"],
   input[type="tel"],
@@ -625,7 +602,6 @@ body {
   input[type="date"],
   select,
   textarea {
-    font-size: 16px !important;
     height: 42px;
   }
 
@@ -703,8 +679,7 @@ body {
   .inventory-admin-table thead,
   .inventory-admin-table tbody,
   .inventory-admin-table th,
-  .inventory-admin-table td,
-  .inventory-admin-table tr {
+  .inventory-admin-table td {
     display: block;
   }
 
@@ -713,6 +688,7 @@ body {
   }
 
   .inventory-admin-table tr {
+    display: block;
     background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
@@ -886,31 +862,5 @@ body {
 
   .footer-badge-col {
     justify-content: center;
-  }
-}
-
-/* Ensure mobile dock, drawer, and app footer are never visible in print */
-@media print {
-  .mobile-preview-dock,
-  #mobile-preview-dock,
-  .mobile-dock-btn,
-  .mobile-drawer-backdrop,
-  #mobile-menu-drawer,
-  .mobile-drawer-content,
-  .floating-preview-fab,
-  .app-footer,
-  footer.app-footer,
-  .mobile-tabs-nav,
-  #mobile-tabs-nav {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    height: 0 !important;
-    width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    position: absolute !important;
-    left: -9999px !important;
-    top: -9999px !important;
   }
 }

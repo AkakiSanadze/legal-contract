@@ -17,16 +17,34 @@ function writeSetting(key, value) {
 }
 
 // Theme Management
+function applyStandaloneTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  if (metaScheme) {
+    metaScheme.setAttribute('content', theme === 'light' ? 'light' : (theme === 'dark' ? 'dark' : 'light dark'));
+  }
+}
+
 const themeSelect = document.getElementById('standalone-theme-select');
 const savedTheme = readSetting('legal_contract_theme', 'system');
-document.documentElement.setAttribute('data-theme', savedTheme);
+applyStandaloneTheme(savedTheme);
 if (themeSelect) {
   themeSelect.value = savedTheme;
   themeSelect.addEventListener('change', (e) => {
     const theme = e.target.value;
-    document.documentElement.setAttribute('data-theme', theme);
+    applyStandaloneTheme(theme);
     writeSetting('legal_contract_theme', theme);
   });
+}
+
+try {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (readSetting('legal_contract_theme', 'system') === 'system') {
+      applyStandaloneTheme('system');
+    }
+  });
+} catch {
+  // matchMedia may be unavailable in legacy environments.
 }
 
 // Language Management

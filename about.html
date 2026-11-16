@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>LegalTech — პროექტის შესახებ და FAQ</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
@@ -41,9 +42,9 @@
       <div class="header-actions">
         <!-- Theme Selector -->
         <select id="standalone-theme-select" class="header-select theme-select" aria-label="თემა">
-          <option value="system">💻 სისტემური</option>
-          <option value="light">☀️ ღია</option>
-          <option value="dark">🌙 მუქი</option>
+          <option value="system" data-i18n="theme.system">💻 სისტემური</option>
+          <option value="light" data-i18n="theme.light">☀️ ღია</option>
+          <option value="dark" data-i18n="theme.dark">🌙 მუქი</option>
         </select>
 
         <!-- UI Language Selector -->
@@ -161,7 +162,7 @@
     <section class="standalone-faq-section">
       <div>
         <h2 class="about-section-heading" data-i18n="about.tab_faq">❓ ხშირად დასმული კითხვები (FAQ)</h2>
-        <p class="standalone-faq-sub">პასუხები ყველაზე მნიშვნელოვან იურიდიულ, ფინანსურ და ტექნიკურ კითხვებზე</p>
+        <p class="standalone-faq-sub" data-i18n="about.faq_subtitle">პასუხები ყველაზე მნიშვნელოვან იურიდიულ, ფინანსურ და ტექნიკურ კითხვებზე</p>
       </div>
 
       <!-- FAQ Search & Filter -->
@@ -442,14 +443,14 @@
           <div class="faq-accordion-header">
             <div class="faq-header-title">
               <span>🔄</span>
-              <span data-i18n="faq.q17_title">როგორ ხდება საცხოვრებელ და კომერციულ ხელშეკრულებებს შორის გადართვა?</span>
+              <span data-i18n="faq.q17_title">როგორ ხდება ხელშეკრულების ტიპებს შორის გადართვა (ქირავნობა, იჯარა, ავტო, შრომითი, უძრავი ქონება)?</span>
             </div>
             <span class="faq-arrow">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
           </div>
           <div class="faq-accordion-body" data-i18n="faq.q17_ans">
-            ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი ბინა“ / „🏢 კომერციული ფართი“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, შესაბამის სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.
+            ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი“, „🏢 კომერციული“, „🚗 ავტომობილი“, „👔 შრომითი“, „🏡 უძრავი ქონება“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.
           </div>
         </div>
 
@@ -468,18 +469,66 @@
             კომერციული ფართის გაქირავების საგადასახადო შედეგები დამოკიდებულია მხარეთა სტატუსზე, საქმიანობასა და გარიგების პირობებზე. გადაამოწმეთ მიმდინარე მოთხოვნები შემოსავლების სამსახურთან ან საგადასახადო სპეციალისტთან. გენერატორი საგადასახადო ვალდებულებებს არ ითვლის; ხელშეკრულების ველში შეგიძლიათ მიუთითოთ მხარეებს შორის შეთანხმებული თანხისა და დღგ-ის ფორმულირება.
           </div>
         </div>
+
+        <!-- Q19 -->
+        <div class="faq-accordion-item" data-faq-category="legal">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>🚗</span>
+              <span data-i18n="faq.q19_title">როგორ იცავს ავტონასყიდობის ხელშეკრულება მყიდველსა და გამყიდველს?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q19_ans">
+            ხელშეკრულების პროექტი შეიცავს ავტომობილის მონაცემების, ანგარიშსწორების, გადაცემისა და დანართების ველებს. შაბლონი არ ამოწმებს საკუთრების უფლებას, ჯარიმებს ან მომსახურების სააგენტოს მოთხოვნებს; გადაამოწმეთ მონაცემები და პირობები იურისტთან და შესაბამის უწყებასთან.
+          </div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="faq-accordion-item" data-faq-category="legal">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>👔</span>
+              <span data-i18n="faq.q20_title">რა პირობებს მოიცავს შრომითი ხელშეკრულება და NDA დანართები?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q20_ans">
+            შრომითი ხელშეკრულება მოიცავს პოზიციას, გამოსაცდელ ვადას, ანაზღაურებას (Gross/Net), სამუშაო გრაფიკს, შვებულებას და 3 დანართს: №1 (თანამდებობრივი ინსტრუქცია), №2 (გადაცემული ტექნიკა) და №3 (კონფიდენციალურობა/NDA).
+          </div>
+        </div>
+
+        <!-- Q21 -->
+        <div class="faq-accordion-item" data-faq-category="finance">
+          <div class="faq-accordion-header">
+            <div class="faq-header-title">
+              <span>🏡</span>
+              <span data-i18n="faq.q21_title">როგორ მუშაობს უძრავი ქონების ნასყიდობის ხელშეკრულება (ავანსი, ბე, იპოთეკა, განვადება)?</span>
+            </div>
+            <span class="faq-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <div class="faq-accordion-body" data-i18n="faq.q21_ans">
+            უძრავი ქონების მოდული ფარავს საკადასტრო მონაცემებს, სრული/ავანსი+ბე/იპოთეკა/განვადების მოდელებს, მოქმედი იპოთეკის გათავისუფლებას, წინასწარ რეგისტრაციას საჯარო რეესტრში და 3 დანართს (მიღება-ჩაბარება, ინვენტარი, გადახდის გრაფიკი).
+          </div>
+        </div>
       </div>
 
-      <div id="standalone-faq-empty" class="faq-empty-state">
+      <div id="standalone-faq-empty" class="faq-empty-state" data-i18n="faq.empty_state">
         🔍 კითხვა მითითებული პარამეტრით ვერ მოიძებნა.
       </div>
     </section>
 
     <!-- Standalone Footer -->
     <footer class="standalone-footer">
-      <p class="standalone-footer-p">LegalTech 2.5 Pro — საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების გენერატორი & იურიდიული ხელსაწყო</p>
+      <p class="standalone-footer-p" data-i18n="about.footer_text">LegalTech 2.5 Pro — იურიდიული ხელშეკრულებების გენერატორი &amp; დოკუმენტაცია</p>
       <a href="index.html" class="btn-primary standalone-footer-btn">
-        <span>ხელშეკრულების შექმნის დაწყება</span>
+        <span data-i18n="about.footer_cta">ხელშეკრულების შექმნის დაწყება</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
     </footer>

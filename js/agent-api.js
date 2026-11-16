@@ -9,7 +9,7 @@
  * 4. Contract validation, headless document inspection & export triggers
  */
 
-import { PRESET_ALIASES, getPresetDocType, PresetsManager, StorageManager } from './storage.js';
+import { PRESET_ALIASES, getPresetDocType, StorageManager } from './storage.js';
 import { PDFExporter } from './pdf.js';
 
 // Bidirectional Path Aliases mapping agent-friendly / snake_case names to internal DOM data-paths
@@ -47,6 +47,12 @@ export const PATH_ALIASES = {
   'employee.personalId': 'employee.id',
   'employee.id': 'employee.personalId',
 
+  // Specifications — Commercial
+  'commercial.insurance_days': 'commercial.insurance_proof_days',
+  'commercial.insurance_proof_days': 'commercial.insurance_days',
+  'commercial.insurance_liability_limit': 'commercial.liability_insurance_amount',
+  'commercial.liability_insurance_amount': 'commercial.insurance_liability_limit',
+
   // Specifications — Real Estate
   'real_estate.price_amount': 'real_estate.price',
   'real_estate.price': 'real_estate.price_amount',
@@ -60,8 +66,20 @@ export const PATH_ALIASES = {
   'real_estate.advance_amount': 'real_estate.earnest_amount',
   'real_estate.has_mortgage': 'real_estate.has_existing_mortgage',
   'real_estate.has_existing_mortgage': 'real_estate.has_mortgage',
-  'real_estate.mortgage_relief_days': 'real_estate.existing_mortgage_days',
-  'real_estate.existing_mortgage_days': 'real_estate.mortgage_relief_days',
+  'real_estate.mortgage_relief_days': 'real_estate.existing_mortgage_release_days',
+  'real_estate.existing_mortgage_release_days': 'real_estate.mortgage_relief_days',
+  'real_estate.keys_count': 'real_estate.keys_main_count',
+  'real_estate.keys_main_count': 'real_estate.keys_count',
+  'real_estate.co_sellers_details': 'real_estate.co_sellers_info',
+  'real_estate.co_sellers_info': 'real_estate.co_sellers_details',
+  'real_estate.co_buyers_details': 'real_estate.co_buyers_info',
+  'real_estate.co_buyers_info': 'real_estate.co_buyers_details',
+  'real_estate.remainder_payment_date': 'real_estate.remainder_date',
+  'real_estate.remainder_date': 'real_estate.remainder_payment_date',
+  'real_estate.own_equity_amount': 'real_estate.mortgage_own_funds',
+  'real_estate.mortgage_own_funds': 'real_estate.own_equity_amount',
+  'real_estate.mortgage_approval_deadline_days': 'real_estate.mortgage_disbursement_days',
+  'real_estate.mortgage_disbursement_days': 'real_estate.mortgage_approval_deadline_days',
   'real_estate.registration_bearer': 'real_estate.registration_fee_payer',
   'real_estate.registration_fee_payer': 'real_estate.registration_bearer',
   'real_estate.payment_model': 'real_estate.payment_plan',
@@ -239,7 +257,7 @@ export class LegalTechAPI {
 
   getState() {
     if (!window.app || !window.app.state) return null;
-    return JSON.parse(JSON.stringify(window.app.state));
+    return structuredClone(window.app.state);
   }
 
   getData() {
@@ -270,7 +288,7 @@ export class LegalTechAPI {
     }
 
     // 3. Merge into the current model, then constrain it to the supported schema.
-    const nextState = JSON.parse(JSON.stringify(window.app.state));
+    const nextState = structuredClone(window.app.state);
     this.deepMergeInto(nextState, normalizedData);
     window.app.state = StorageManager.sanitizeData(nextState);
 
@@ -292,6 +310,8 @@ export class LegalTechAPI {
       formCtrl.state = window.app.state;
       formCtrl.updateAllFieldsFromState();
       formCtrl.updateDocTypeVisibility();
+      if (typeof formCtrl.validateForm === 'function') formCtrl.validateForm();
+      if (typeof formCtrl.updateFormProgress === 'function') formCtrl.updateFormProgress();
     }
     if (typeof window.app.updateDocTypeUI === 'function') {
       window.app.updateDocTypeUI(this.getCurrentDocType());
@@ -355,7 +375,8 @@ export class LegalTechAPI {
 
     // 4. Update all matching DOM elements for canonical, alias, and related paths
     pathsToUpdate.forEach(p => {
-      const elements = document.querySelectorAll(`[data-path="${p}"]`);
+      const escP = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(p) : p.replace(/["\\]/g, '\\$&');
+      const elements = document.querySelectorAll(`[data-path="${escP}"]`);
       elements.forEach(el => {
         if (el.type === 'checkbox') {
           el.checked = Boolean(safeValue);
@@ -367,20 +388,40 @@ export class LegalTechAPI {
       });
     });
 
-    // 5. Update form visibility / dynamic tenant cards / signature boxes
+    // 5. Update form visibility, date sync, dynamic lists, validation & signature boxes
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
       formCtrl.state = window.app.state;
       if (pathsToUpdate.some(p => p.startsWith('tenants.')) && typeof formCtrl.renderDynamicTenants === 'function') {
         formCtrl.renderDynamicTenants();
       }
-      if (formCtrl.updateRealEstateVisibility) {
-        formCtrl.updateRealEstateVisibility();
+      if (pathsToUpdate.some(p => p.startsWith('occupants')) && typeof formCtrl.renderDynamicOccupants === 'function') {
+        formCtrl.renderDynamicOccupants();
       }
-      if (formCtrl.updateVisibility) {
-        formCtrl.updateVisibility();
+      if (pathsToUpdate.some(p => p.startsWith('inventory')) && typeof formCtrl.renderDynamicInventory === 'function') {
+        formCtrl.renderDynamicInventory();
       }
-      if (formCtrl.updateFormProgress) {
+      if (pathsToUpdate.some(p => p.startsWith('handover.defects')) && typeof formCtrl.renderDynamicDefects === 'function') {
+        formCtrl.renderDynamicDefects();
+      }
+      if (pathsToUpdate.some(p => p.includes('equipment')) && typeof formCtrl.renderDynamicEquipment === 'function') {
+        formCtrl.renderDynamicEquipment();
+        if (typeof formCtrl.renderEmploymentEquipment === 'function') formCtrl.renderEmploymentEquipment();
+      }
+      if (pathsToUpdate.some(p => p.startsWith('installments')) && typeof formCtrl.renderDynamicInstallments === 'function') {
+        formCtrl.renderDynamicInstallments();
+      }
+      if (pathsToUpdate.some(p => p.startsWith('term.')) && typeof formCtrl.calculateDatesAndDuration === 'function') {
+        const src = pathsToUpdate.includes('term.end_date') ? 'end' : (pathsToUpdate.includes('term.start_date') ? 'start' : (pathsToUpdate.includes('term.duration_months') ? 'duration' : 'auto'));
+        formCtrl.calculateDatesAndDuration(src);
+      }
+      if (typeof formCtrl.updateDocTypeVisibility === 'function') {
+        formCtrl.updateDocTypeVisibility();
+      }
+      if (typeof formCtrl.validateForm === 'function') {
+        formCtrl.validateForm();
+      }
+      if (typeof formCtrl.updateFormProgress === 'function') {
         formCtrl.updateFormProgress();
       }
     }
@@ -734,9 +775,10 @@ export class LegalTechAPI {
       if (raw.startsWith('%') || raw.startsWith('{')) {
         return JSON.parse(decodeURIComponent(raw));
       }
-      // Try Base64 UTF-8 decode
+      // Base64 UTF-8 decode using standard TextDecoder
       const bin = atob(raw);
-      const decoded = decodeURIComponent(escape(bin));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      const decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
       return JSON.parse(decoded);
     } catch (e) {
       try {
@@ -887,7 +929,7 @@ export class LegalTechAPI {
 
   normalizeAliases(source) {
     if (!source || typeof source !== 'object') return source;
-    const cloned = JSON.parse(JSON.stringify(source));
+    const cloned = structuredClone(source);
 
     // Handle party aliases
     const partyTypes = ['seller', 'buyer', 'landlord', 'tenant', 'employee', 'employer'];
@@ -909,6 +951,14 @@ export class LegalTechAPI {
       if (cloned.employer.address && !cloned.employer.legal_address) cloned.employer.legal_address = cloned.employer.address;
     }
 
+    if (cloned.commercial && typeof cloned.commercial === 'object') {
+      const comm = cloned.commercial;
+      if (comm.insurance_days && !comm.insurance_proof_days) comm.insurance_proof_days = comm.insurance_days;
+      if (comm.insurance_proof_days && !comm.insurance_days) comm.insurance_days = comm.insurance_proof_days;
+      if (comm.insurance_liability_limit && !comm.liability_insurance_amount) comm.liability_insurance_amount = comm.insurance_liability_limit;
+      if (comm.liability_insurance_amount && !comm.insurance_liability_limit) comm.insurance_liability_limit = comm.liability_insurance_amount;
+    }
+
     if (cloned.real_estate && typeof cloned.real_estate === 'object') {
       const re = cloned.real_estate;
       if (re.price_amount && !re.price) re.price = re.price_amount;
@@ -922,7 +972,20 @@ export class LegalTechAPI {
       if (re.earnest_amount && !re.advance_amount) re.advance_amount = re.earnest_amount;
       if (re.advance_amount && !re.earnest_amount) re.earnest_amount = re.advance_amount;
       if (re.has_mortgage !== undefined && re.has_existing_mortgage === undefined) re.has_existing_mortgage = re.has_mortgage;
-      if (re.mortgage_relief_days && !re.existing_mortgage_days) re.existing_mortgage_days = re.mortgage_relief_days;
+      if (re.mortgage_relief_days && !re.existing_mortgage_release_days) re.existing_mortgage_release_days = re.mortgage_relief_days;
+      if (re.existing_mortgage_release_days && !re.mortgage_relief_days) re.mortgage_relief_days = re.existing_mortgage_release_days;
+      if (re.keys_count && !re.keys_main_count) re.keys_main_count = re.keys_count;
+      if (re.keys_main_count && !re.keys_count) re.keys_count = re.keys_main_count;
+      if (re.co_sellers_details && !re.co_sellers_info) re.co_sellers_info = re.co_sellers_details;
+      if (re.co_sellers_info && !re.co_sellers_details) re.co_sellers_details = re.co_sellers_info;
+      if (re.co_buyers_details && !re.co_buyers_info) re.co_buyers_info = re.co_buyers_details;
+      if (re.co_buyers_info && !re.co_buyers_details) re.co_buyers_details = re.co_buyers_info;
+      if (re.remainder_payment_date && !re.remainder_date) re.remainder_date = re.remainder_payment_date;
+      if (re.remainder_date && !re.remainder_payment_date) re.remainder_payment_date = re.remainder_date;
+      if (re.own_equity_amount && !re.mortgage_own_funds) re.mortgage_own_funds = re.own_equity_amount;
+      if (re.mortgage_own_funds && !re.own_equity_amount) re.own_equity_amount = re.mortgage_own_funds;
+      if (re.mortgage_approval_deadline_days && !re.mortgage_disbursement_days) re.mortgage_disbursement_days = re.mortgage_approval_deadline_days;
+      if (re.mortgage_disbursement_days && !re.mortgage_approval_deadline_days) re.mortgage_approval_deadline_days = re.mortgage_disbursement_days;
       if (re.registration_bearer && !re.registration_fee_payer) re.registration_fee_payer = re.registration_bearer;
       if (re.payment_model && !re.payment_plan) re.payment_plan = re.payment_model;
     }
@@ -1089,8 +1152,5 @@ export class LegalTechAPI {
   }
 }
 
-// Instantiate and expose globally
+// Instantiate and expose globally via init()
 export const agentAPI = new LegalTechAPI();
-if (typeof window !== 'undefined') {
-  window.LegalTechAPI = agentAPI;
-}

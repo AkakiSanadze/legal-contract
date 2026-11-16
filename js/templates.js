@@ -211,7 +211,7 @@ export const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "თუ არცერთი მხარე ვადის ამოწურვამდე არანაკლებ 30 (ოცდაათი) კალენდარული დღით ადრე არ აცნობებს მეორე მხარეს ხელშეკრულების არგაგრძელების შესახებ, ხელშეკრულება გრძელდება განუსაზღვრელი ვადით, თვე-თვეზე, იმავე პირობებით. ასეთ შემთხვევაში ნებისმიერ მხარეს უფლება აქვს ხელშეკრულება შეწყვიტოს მეორე მხარისათვის 30 (ოცდაათი) კალენდარული დღით ადრე გაგზავნილი წერილობითი შეტყობინებით."
+          "text": "თუ არცერთი მხარე ვადის ამოწურვამდე არანაკლებ {{term.notice_period_days}} კალენდარული დღით ადრე არ აცნობებს მეორე მხარეს ხელშეკრულების არგაგრძელების შესახებ, ხელშეკრულება გრძელდება განუსაზღვრელი ვადით, თვე-თვეზე, იმავე პირობებით. ასეთ შემთხვევაში ნებისმიერ მხარეს უფლება აქვს ხელშეკრულება შეწყვიტოს მეორე მხარისათვის {{term.notice_period_days}} კალენდარული დღით ადრე გაგზავნილი წერილობითი შეტყობინებით."
         }
       ]
     },
@@ -222,11 +222,11 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "8.1",
-          "text": "გამქირავებელი უფლებამოსილია ხელშეკრულება დაუყოვნებლივ, წერილობითი შეტყობინებით შეწყვიტოს, თუ დამქირავებელი: ა) ქირას ან ამ ხელშეკრულებით გათვალისწინებულ სხვა არსებით გადასახდელს არ იხდის 10 (ათი) კალენდარულ დღეზე მეტი ვადით; ბ) ბინას იყენებს არასაცხოვრებელი მიზნით; გ) არღვევს 5.1 პუნქტს (ქვექირავნობა / მოკლევადიანი გაქირავება); დ) ბინაში დააბინავებს პირს 1.6 პუნქტის დარღვევით; ე) ბინაში ახორციელებს უკანონო საქმიანობას."
+          "text": "გამქირავებელი უფლებამოსილია ხელშეკრულება დაუყოვნებლივ, წერილობითი შეტყობინებით შეწყვიტოს, თუ დამქირავებელი: ა) ქირას ან ამ ხელშეკრულებით გათვალისწინებულ სხვა არსებით გადასახდელს არ იხდის 10 (ათი) კალენდარულ დღეზე მეტი ვადით; ბ) ბინას იყენებს არასაცხოვრებელი მიზნით; გ) არღვევს {{ref:5.1}} პუნქტს (ქვექირავნობა / მოკლევადიანი გაქირავება); დ) ბინაში დააბინავებს პირს {{ref:1.6}} პუნქტის დარღვევით; ე) ბინაში ახორციელებს უკანონო საქმიანობას."
         },
         {
           "id": "8.2",
-          "text": "გამქირავებელი უფლებამოსილია ხელშეკრულება შეწყვიტოს წერილობითი გაფრთხილებისა და გამოსასწორებლად მიცემული 5 (ხუთი) კალენდარული დღის უშედეგოდ გასვლის შემდეგ, თუ დამქირავებელი: ა) აყენებს ბინას ან კორპუსს მატერიალურ ზიანს; ბ) განმეორებით არღვევს მეზობლების მშვიდობას; გ) არღვევს 5.2 ან 5.3 პუნქტს."
+          "text": "გამქირავებელი უფლებამოსილია ხელშეკრულება შეწყვიტოს წერილობითი გაფრთხილებისა და გამოსასწორებლად მიცემული 5 (ხუთი) კალენდარული დღის უშედეგოდ გასვლის შემდეგ, თუ დამქირავებელი: ა) აყენებს ბინას ან კორპუსს მატერიალურ ზიანს; ბ) განმეორებით არღვევს მეზობლების მშვიდობას; გ) არღვევს {{ref:5.2}} ან {{ref:5.3}} პუნქტს."
         },
         {
           "id": "8.3",
@@ -234,7 +234,7 @@ export const TEMPLATES = {
         },
         {
           "id": "8.4",
-          "text": "8.1 და 8.2 პუნქტებით შეწყვეტისას დამქირავებელი ვალდებულია ბინა გაათავისუფლოს შეტყობინებიდან 5 (ხუთი) კალენდარული დღის ვადაში, გადაიხადოს სარგებლობის ფაქტობრივი პერიოდის ქირა და კომუნალური გადასახადები და დააბრუნოს გასაღებები."
+          "text": "{{ref:8.1}} და {{ref:8.2}} პუნქტებით შეწყვეტისას დამქირავებელი ვალდებულია ბინა გაათავისუფლოს შეტყობინებიდან 5 (ხუთი) კალენდარული დღის ვადაში, გადაიხადოს სარგებლობის ფაქტობრივი პერიოდის ქირა და კომუნალური გადასახადები და დააბრუნოს გასაღებები."
         },
         {
           "id": "8.5",
@@ -284,7 +284,7 @@ export const TEMPLATES = {
         },
         {
           "id": "10.3",
-          "text": "თუ დაუძლეველი ძალის გარემოება გრძელდება 60 (სამოცი) კალენდარულ დღეზე მეტ ხანს, ნებისმიერ მხარეს უფლება აქვს ხელშეკრულება შეწყვიტოს წერილობითი შეტყობინებით. ასეთ შემთხვევაში ხდება ფაქტობრივი სარგებლობის პერიოდის ანგარიშსწორება, ხოლო დეპოზიტი უბრუნდება ამ ხელშეკრულების 2.6–2.8 პუნქტების შესაბამისად."
+          "text": "თუ დაუძლეველი ძალის გარემოება გრძელდება 60 (სამოცი) კალენდარულ დღეზე მეტ ხანს, ნებისმიერ მხარეს უფლება აქვს ხელშეკრულება შეწყვიტოს წერილობითი შეტყობინებით. ასეთ შემთხვევაში ხდება ფაქტობრივი სარგებლობის პერიოდის ანგარიშსწორება, ხოლო დეპოზიტი უბრუნდება ამ ხელშეკრულების {{ref:2.6}}–{{ref:2.8}} პუნქტების შესაბამისად."
         }
       ]
     },
@@ -556,7 +556,7 @@ export const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "If neither party notifies the other of non-renewal at least 30 (thirty) calendar days before expiration, the Agreement automatically rolls over to a month-to-month basis on the same terms. In such case, either party may terminate with a 30 (thirty) calendar days prior written notice."
+          "text": "If neither party notifies the other of non-renewal at least {{term.notice_period_days}} calendar days before expiration, the Agreement automatically rolls over to a month-to-month basis on the same terms. In such case, either party may terminate with a {{term.notice_period_days}} calendar days prior written notice."
         }
       ]
     },
@@ -567,11 +567,11 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "8.1",
-          "text": "The Landlord may terminate this Agreement immediately with written notice if the Tenant: a) Fails to pay rent or essential charges for more than 10 (ten) calendar days; b) Uses the Apartment for non-residential purposes; c) Violates clause 5.1 (unauthorized sublease/Airbnb); d) Accommodates unauthorized persons in breach of clause 1.6; e) Conducts unlawful or illicit activities."
+          "text": "The Landlord may terminate this Agreement immediately with written notice if the Tenant: a) Fails to pay rent or essential charges for more than 10 (ten) calendar days; b) Uses the Apartment for non-residential purposes; c) Violates clause {{ref:5.1}} (unauthorized sublease/Airbnb); d) Accommodates unauthorized persons in breach of clause {{ref:1.6}}; e) Conducts unlawful or illicit activities."
         },
         {
           "id": "8.2",
-          "text": "The Landlord may terminate upon written warning and failure to cure within 5 (five) calendar days if the Tenant: a) Causes physical damage to the property or building; b) Repeatedly disturbs neighbors' peace; c) Breaches clause 5.2 (pets) or 5.3 (smoking)."
+          "text": "The Landlord may terminate upon written warning and failure to cure within 5 (five) calendar days if the Tenant: a) Causes physical damage to the property or building; b) Repeatedly disturbs neighbors' peace; c) Breaches clause {{ref:5.2}} (pets) or {{ref:5.3}} (smoking)."
         },
         {
           "id": "8.3",
@@ -579,7 +579,7 @@ export const TEMPLATES = {
         },
         {
           "id": "8.4",
-          "text": "Upon termination under clauses 8.1 or 8.2, the Tenant shall vacate the Apartment within 5 (five) calendar days, pay rent for actual occupancy and all utilities, and return keys."
+          "text": "Upon termination under clauses {{ref:8.1}} or {{ref:8.2}}, the Tenant shall vacate the Apartment within 5 (five) calendar days, pay rent for actual occupancy and all utilities, and return keys."
         },
         {
           "id": "8.5",
@@ -629,7 +629,7 @@ export const TEMPLATES = {
         },
         {
           "id": "10.3",
-          "text": "If Force Majeure persists for more than 60 (sixty) calendar days, either party may terminate upon written notice. Accounts for actual occupancy will be settled and the deposit refunded pursuant to clauses 2.6–2.8."
+          "text": "If Force Majeure persists for more than 60 (sixty) calendar days, either party may terminate upon written notice. Accounts for actual occupancy will be settled and the deposit refunded pursuant to clauses {{ref:2.6}}–{{ref:2.8}}."
         }
       ]
     },
@@ -901,7 +901,7 @@ export const TEMPLATES = {
         },
         {
           "id": "7.3",
-          "text": "Если ни одна из сторон не уведомит о непродлении не менее чем за 30 (тридцать) дней до окончания срока, договор автоматически продлевается на неопределенный срок помесячно на тех же условиях. В этом случае расторжение допускается с письменным уведомлением за 30 (тридцать) дней."
+          "text": "Если ни одна из сторон не уведомит о непродлении не менее чем за {{term.notice_period_days}} календарных дней до окончания срока, договор автоматически продлевается на неопределенный срок помесячно на тех же условиях. В этом случае расторжение допускается с письменным уведомлением за {{term.notice_period_days}} календарных дней."
         }
       ]
     },
@@ -912,11 +912,11 @@ export const TEMPLATES = {
       "clauses": [
         {
           "id": "8.1",
-          "text": "Арендодатель вправе расторгнуть договор немедленно с письменным уведомлением, если Арендатор: а) задерживает оплату аренды более чем на 10 календарных дней; б) использует Квартиру не по назначению; в) нарушает п. 5.1 (субаренда); г) вселяет посторонних лиц в нарушение п. 1.6; д) ведет незаконную деятельность."
+          "text": "Арендодатель вправе расторгнуть договор немедленно с письменным уведомлением, если Арендатор: а) задерживает оплату аренды более чем на 10 календарных дней; б) использует Квартиру не по назначению; в) нарушает п. {{ref:5.1}} (субаренда); г) вселяет посторонних лиц в нарушение п. {{ref:1.6}}; д) ведет незаконную деятельность."
         },
         {
           "id": "8.2",
-          "text": "Арендодатель вправе расторгнуть договор после предупреждения и 5 дней на исправление, если Арендатор: а) причиняет ущерб имуществу; б) регулярно нарушает покой соседей; в) нарушает правила о животных или курении."
+          "text": "Арендодатель вправе расторгнуть договор после предупреждения и 5 дней на исправление, если Арендатор: а) причиняет ущерб имуществу; б) регулярно нарушает покой соседей; в) нарушает правила о животных или курении (п. {{ref:5.2}}, {{ref:5.3}})."
         },
         {
           "id": "8.3",
@@ -924,11 +924,11 @@ export const TEMPLATES = {
         },
         {
           "id": "8.4",
-          "text": "При расторжении по п. 8.1 или 8.2 Арендатор обязан освободить помещение в течение 5 дней, погасить все долги и вернуть ключи."
+          "text": "При расторжении по п. {{ref:8.1}} или {{ref:8.2}} Арендатор обязан освободить помещение в течение 5 дней, погасить все долги и вернуть ключи."
         },
         {
           "id": "8.5",
-          "text": "При досрочном самовольном выезде Арендатора без установленных оснований и без соблюдения сроков уведомления Арендодатель вправе удержать депозит в качестве штрафа."
+          "text": "При досрочном самовольном выезде Арендатора без установленных оснований и без соблюдения сроков уведомления Арендатель вправе удержать депозит в качестве штрафа."
         },
         {
           "id": "8.6",
@@ -974,7 +974,7 @@ export const TEMPLATES = {
         },
         {
           "id": "10.3",
-          "text": "При длительности форс-мажора свыше 60 дней любая сторона вправе расторгнуть договор с возвратом депозита по п. 2.6–2.8."
+          "text": "При длительности форс-мажора свыше 60 дней любая сторона вправе расторгнуть договор с возвратом депозита по п. {{ref:2.6}}–{{ref:2.8}}."
         }
       ]
     },
@@ -1082,7 +1082,7 @@ export const COMMERCIAL_TEMPLATES = {
           },
           {
             "id": "1.5",
-            "text": "მეიჯარე ადასტურებს, რომ: ა) არის ფართის მესაკუთრე ან მისი იჯარით გადაცემის კანონიერად უფლებამოსილი პირი; ბ) ხელშეკრულების დადების მომენტისთვის არ არსებობს ისეთი სამართლებრივი დაბრკოლება, იპოთეკა, ყადაღა, სერვიტუტი ან მესამე პირის უფლება, რომელიც მოიჯარეს შეუძლებელს გაუხდიდა ფართით შეთანხმებული მიზნით სარგებლობას, გარდა ამ ხელშეკრულებაში პირდაპირ მითითებულისა; გ) ფართის საკადასტრო/ფუნქციური დანიშნულება იძლევა 2.1 პუნქტში მითითებული საქმიანობის განხორციელების შესაძლებლობას, ხოლო კონკრეტული საქმიანობის ლიცენზია/ნებართვა მოიჯარის ვალდებულებაა."
+            "text": "მეიჯარე ადასტურებს, რომ: ა) არის ფართის მესაკუთრე ან მისი იჯარით გადაცემის კანონიერად უფლებამოსილი პირი; ბ) ხელშეკრულების დადების მომენტისთვის არ არსებობს ისეთი სამართლებრივი დაბრკოლება, იპოთეკა, ყადაღა, სერვიტუტი ან მესამე პირის უფლება, რომელიც მოიჯარეს შეუძლებელს გაუხდიდა ფართით შეთანხმებული მიზნით სარგებლობას, გარდა ამ ხელშეკრულებაში პირდაპირ მითითებულისა; გ) ფართის საკადასტრო/ფუნქციური დანიშნულება იძლევა {{ref:2.1}} პუნქტში მითითებული საქმიანობის განხორციელების შესაძლებლობას, ხოლო კონკრეტული საქმიანობის ლიცენზია/ნებართვა მოიჯარის ვალდებულებაა."
           },
           {
             "id": "1.6",
@@ -1097,11 +1097,11 @@ export const COMMERCIAL_TEMPLATES = {
         "clauses": [
           {
             "id": "2.1",
-            "text": "ფართი გამოიყენება მხოლოდ კომერციული/სამეწარმეო საქმიანობისთვის, კერძოდ: {{commercial.business_purpose}}. სხვა მიზნით, მათ შორის საცხოვრებლად ან 2.1 პუნქტში არმითითებული საქმიანობისთვის გამოყენება დაუშვებელია მეიჯარის წინასწარი წერილობითი თანხმობის გარეშე."
+            "text": "ფართი გამოიყენება მხოლოდ კომერციული/სამეწარმეო საქმიანობისთვის, კერძოდ: {{commercial.business_purpose}}. სხვა მიზნით, მათ შორის საცხოვრებლად ან {{ref:2.1}} პუნქტში არმითითებული საქმიანობისთვის გამოყენება დაუშვებელია მეიჯარის წინასწარი წერილობითი თანხმობის გარეშე."
           },
           {
             "id": "2.2",
-            "text": "მოიჯარე საკუთარი ხარჯით და პასუხისმგებლობით იღებს ყველა ლიცენზიას, ნებართვას, სანიტარულ, ხანძარსაწინააღმდეგო, გარემოსდაცვით და მუნიციპალურ თანხმობას, რომელიც საჭიროა 2.1 პუნქტში მითითებული საქმიანობისთვის. მეიჯარე არ აგებს პასუხს მოიჯარის საქმიანობის ლიცენზირებაზე, თუ კანონით პირდაპირ სხვა რამე არ არის დადგენილი."
+            "text": "მოიჯარე საკუთარი ხარჯით და პასუხისმგებლობით იღებს ყველა ლიცენზიას, ნებართვას, სანიტარულ, ხანძარსაწინააღმდეგო, გარემოსდაცვით და მუნიციპალურ თანხმობას, რომელიც საჭიროა {{ref:2.1}} პუნქტში მითითებული საქმიანობისთვის. მეიჯარე არ აგებს პასუხს მოიჯარის საქმიანობის ლიცენზირებაზე, თუ კანონით პირდაპირ სხვა რამე არ არის დადგენილი."
           },
           {
             "id": "2.3",
@@ -1132,7 +1132,7 @@ export const COMMERCIAL_TEMPLATES = {
           },
           {
             "id": "3.2",
-            "text": "3.1 პუნქტში მითითებული თანხა {{commercial.tax_condition}}. მეიჯარე თავად აგებს პასუხს ქირიდან მიღებული შემოსავლის დაბეგვრაზე. უძრავი ქონების გადასახადი ეკისრება მეიჯარეს, თუ მხარეები წერილობით სხვა რამეზე არ შეთანხმდებიან."
+            "text": "{{ref:3.1}} პუნქტში მითითებული თანხა {{commercial.tax_condition}}. მეიჯარე თავად აგებს პასუხს ქირიდან მიღებული შემოსავლის დაბეგვრაზე. უძრავი ქონების გადასახადი ეკისრება მეიჯარეს, თუ მხარეები წერილობით სხვა რამეზე არ შეთანხმდებიან."
           },
           {
             "id": "3.3",
@@ -1148,7 +1148,7 @@ export const COMMERCIAL_TEMPLATES = {
           },
           {
             "id": "3.6",
-            "text": "ხელშეკრულების ხელმოწერისას/ფართის მიღებისას მოიჯარე იხდის: ა) პირველი თვის საიჯარო ქირას — {{first_month_rent}} {{currency}}; ბ) საგარანტიო დეპოზიტს 4.1 პუნქტის მიხედვით{{commercial_last_month_clause}}."
+            "text": "ხელშეკრულების ხელმოწერისას/ფართის მიღებისას მოიჯარე იხდის: ა) პირველი თვის საიჯარო ქირას — {{first_month_rent}} {{currency}}; ბ) საგარანტიო დეპოზიტს {{ref:4.1}} პუნქტის მიხედვით{{commercial_last_month_clause}}."
           },
           {
             "id": "3.7",
@@ -1228,7 +1228,7 @@ export const COMMERCIAL_TEMPLATES = {
           },
           {
             "id": "6.2",
-            "text": "მოიჯარე ვალდებულია: ა) გამოიყენოს ფართი მხოლოდ 2.1 პუნქტის მიზნით; ბ) დაიცვას სანიტარული, უსაფრთხოების, ხანძარსაწინააღმდეგო ნორმები და შენობის შინაგანაწესი; გ) გაუფრთხილდეს ფართსა და ინვენტარს, არ დაუშვას მათი გაუარესება ბუნებრივი ცვეთის გარდა; დ) დროულად გადაიხადოს ქირა, დეპოზიტი, კომუნალური და სხვა ამ ხელშეკრულებით დაკისრებული გადასახდელები; ე) დაუყოვნებლივ შეატყობინოს მეიჯარეს ავარიის, არსებითი გაუმართაობის ან მესამე პირის მიერ უფლების წაყენების შესახებ; ვ) არ დააზიანოს მეზობელი ფართები; სრულად აგებს პასუხს საკუთარი ბრალით გამოწვეულ ზიანზე, მათ შორის გაჟონვაზე, ხანძარზე და მესამე პირთა მოთხოვნებზე; ზ) ხელშეკრულების ვადის გასვლის ან შეწყვეტისას დააბრუნოს ფართი სუფთა, გამოსაყენებლად ვარგის მდგომარეობაში, გასაღებების სრული რაოდენობით, ბუნებრივი ცვეთის გათვალისწინებით, თუ 7.4 პუნქტით სხვა რამე არ არის გათვალისწინებული; თ) არ შეცვალოს საკეტი და არ დაამზადოს გასაღების დამატებითი ასლი მეიჯარის წინასწარი წერილობითი თანხმობის გარეშე; ნებადართული გამოცვლისას ახალი გასაღების ასლი გადაეცემა მეიჯარესაც."
+            "text": "მოიჯარე ვალდებულია: ა) გამოიყენოს ფართი მხოლოდ {{ref:2.1}} პუნქტის მიზნით; ბ) დაიცვას სანიტარული, უსაფრთხოების, ხანძარსაწინააღმდეგო ნორმები და შენობის შინაგანაწესი; გ) გაუფრთხილდეს ფართსა და ინვენტარს, არ დაუშვას მათი გაუარესება ბუნებრივი ცვეთის გარდა; დ) დროულად გადაიხადოს ქირა, დეპოზიტი, კომუნალური და სხვა ამ ხელშეკრულებით დაკისრებული გადასახდელები; ე) დაუყოვნებლივ შეატყობინოს მეიჯარეს ავარიის, არსებითი გაუმართაობის ან მესამე პირის მიერ უფლების წაყენების შესახებ; ვ) არ დააზიანოს მეზობელი ფართები; სრულად აგებს პასუხს საკუთარი ბრალით გამოწვეულ ზიანზე, მათ შორის გაჟონვაზე, ხანძარზე და მესამე პირთა მოთხოვნებზე; ზ) ხელშეკრულების ვადის გასვლის ან შეწყვეტისას დააბრუნოს ფართი სუფთა, გამოსაყენებლად ვარგის მდგომარეობაში, გასაღებების სრული რაოდენობით, ბუნებრივი ცვეთის გათვალისწინებით, თუ {{ref:7.4}} პუნქტით სხვა რამე არ არის გათვალისწინებული; თ) არ შეცვალოს საკეტი და არ დაამზადოს გასაღების დამატებითი ასლი მეიჯარის წინასწარი წერილობითი თანხმობის გარეშე; ნებადართული გამოცვლისას ახალი გასაღების ასლი გადაეცემა მეიჯარესაც."
           },
           {
             "id": "6.3",
@@ -1271,7 +1271,7 @@ export const COMMERCIAL_TEMPLATES = {
           },
           {
             "id": "8.2",
-            "text": "მოიჯარე ვალდებულია იჯარის მთელი ვადის განმავლობაში ჰქონდეს მოქმედი სამოქალაქო პასუხისმგებლობის დაზღვევა არანაკლებ {{commercial.liability_insurance_amount}} {{currency}} ლიმიტით და, თუ საქმიანობა ამას მოითხოვს, ქონების/საქონლის დაზღვევა. მეიჯარის მოთხოვნისას მოიჯარე წარადგენს პოლისის ასლს {{commercial.insurance_proof_days}} სამუშაო დღეში."
+            "condition": "commercial.insurance_required", "text": "მოიჯარე ვალდებულია იჯარის მთელი ვადის განმავლობაში ჰქონდეს მოქმედი სამოქალაქო პასუხისმგებლობის დაზღვევა არანაკლებ {{commercial.liability_insurance_amount}} {{currency}} ლიმიტით და, თუ საქმიანობა ამას მოითხოვს, ქონების/საქონლის დაზღვევა. მეიჯარის მოთხოვნისას მოიჯარე წარადგენს პოლისის ასლს {{commercial.insurance_proof_days}} სამუშაო დღეში."
           },
           {
             "id": "8.3",
@@ -1337,11 +1337,11 @@ export const COMMERCIAL_TEMPLATES = {
         "clauses": [
           {
             "id": "11.1",
-            "text": "მეიჯარე უფლებამოსილია ხელშეკრულება დაუყოვნებლივ, წერილობითი შეტყობინებით შეწყვიტოს, თუ მოიჯარე: ა) ქირას ან სხვა არსებით გადასახდელს არ იხდის {{commercial.nonpayment_days}} კალენდარულ დღეზე მეტი ვადით; ბ) ფართს იყენებს არამიზნობრივად ან 2.1 პუნქტის დარღვევით; გ) არღვევს 2.5 პუნქტს (ქვეიჯარა/დათმობა); დ) ფართში ახორციელებს უკანონო საქმიანობას; ე) არსებითად აზიანებს ფართს ან უარს ამბობს ზიანის აღმოფხვრაზე."
+            "text": "მეიჯარე უფლებამოსილია ხელშეკრულება დაუყოვნებლივ, წერილობითი შეტყობინებით შეწყვიტოს, თუ მოიჯარე: ა) ქირას ან სხვა არსებით გადასახდელს არ იხდის {{commercial.nonpayment_days}} კალენდარულ დღეზე მეტი ვადით; ბ) ფართს იყენებს არამიზნობრივად ან {{ref:2.1}} პუნქტის დარღვევით; გ) არღვევს {{ref:2.5}} პუნქტს (ქვეიჯარა/დათმობა); დ) ფართში ახორციელებს უკანონო საქმიანობას; ე) არსებითად აზიანებს ფართს ან უარს ამბობს ზიანის აღმოფხვრაზე."
           },
           {
             "id": "11.2",
-            "text": "მეიჯარე უფლებამოსილია ხელშეკრულება შეწყვიტოს წერილობითი გაფრთხილებისა და გამოსასწორებლად მიცემული {{commercial.cure_days}} კალენდარული დღის უშედეგოდ გასვლის შემდეგ, თუ მოიჯარე: ა) არღვევს შინაგანაწესს, სანიტარულ ან ხანძარსაწინააღმდეგო ნორმებს; ბ) არ წარადგენს 8.2 პუნქტით გათვალისწინებულ დაზღვევას; გ) სხვაგვარად არსებითად არღვევს ხელშეკრულებას."
+            "text": "მეიჯარე უფლებამოსილია ხელშეკრულება შეწყვიტოს წერილობითი გაფრთხილებისა და გამოსასწორებლად მიცემული {{commercial.cure_days}} კალენდარული დღის უშედეგოდ გასვლის შემდეგ, თუ მოიჯარე: ა) არღვევს შინაგანაწესს, სანიტარულ ან ხანძარსაწინააღმდეგო ნორმებს; ბ) არ წარადგენს {{ref:8.2}} პუნქტით გათვალისწინებულ დაზღვევას; გ) სხვაგვარად არსებითად არღვევს ხელშეკრულებას."
           },
           {
             "id": "11.3",
@@ -1349,7 +1349,7 @@ export const COMMERCIAL_TEMPLATES = {
           },
           {
             "id": "11.4",
-            "text": "11.1 და 11.2 პუნქტებით შეწყვეტისას მოიჯარე ვალდებულია ფართი გაათავისუფლოს შეტყობინებიდან {{commercial.vacate_days}} კალენდარული დღის ვადაში, გადაიხადოს ფაქტობრივი სარგებლობის ქირა და კომუნალური გადასახადები და დააბრუნოს გასაღებები."
+            "text": "{{ref:11.1}} და {{ref:11.2}} პუნქტებით შეწყვეტისას მოიჯარე ვალდებულია ფართი გაათავისუფლოს შეტყობინებიდან {{commercial.vacate_days}} კალენდარული დღის ვადაში, გადაიხადოს ფაქტობრივი სარგებლობის ქირა და კომუნალური გადასახადები და დააბრუნოს გასაღებები."
           },
           {
             "id": "11.5",
@@ -1480,7 +1480,7 @@ en: {
           { "id": "1.2", "text": "The total area of the Premises is {{area}} sq.m. It is located on floor {{floor}}. {{commercial_additional_area_clause}}" },
           { "id": "1.3", "text": "Within the scope of using the Premises, the Lessee is entitled to use the common areas and engineering networks of the building/complex for their ordinary purpose, in compliance with the internal regulations: {{commercial.common_areas}}." },
           { "id": "1.4", "text": "Together with the Premises, the equipment, furniture, and inventory specified in the Handover Act (Annex No. 1) and the Inventory List (Annex No. 2) are transferred to the Lessee for use." },
-          { "id": "1.5", "text": "The Lessor confirms that: a) they are the lawful owner of the Premises or duly authorized to lease it; b) at the time of entering into this Agreement, there is no legal impediment, mortgage, seizure, easement, or third-party right that would prevent the Lessee from using the Premises for the agreed purpose, except as expressly stated herein; c) the cadastral/functional designation of the Premises permits the business activity specified in Clause 2.1, while obtaining specific operational licenses/permits is the Lessee’s responsibility." },
+          { "id": "1.5", "text": "The Lessor confirms that: a) they are the lawful owner of the Premises or duly authorized to lease it; b) at the time of entering into this Agreement, there is no legal impediment, mortgage, seizure, easement, or third-party right that would prevent the Lessee from using the Premises for the agreed purpose, except as expressly stated herein; c) the cadastral/functional designation of the Premises permits the business activity specified in Clause {{ref:2.1}}, while obtaining specific operational licenses/permits is the Lessee’s responsibility." },
           { "id": "1.6", "text": "The Premises are handed over in the condition recorded in the Handover Act. The Lessee has inspected the Premises, is aware of its actual condition, and waives any claims regarding defects that were apparent upon inspection or described in the Act." }
         ]
       },
@@ -1489,8 +1489,8 @@ en: {
         "type": "section",
         "title": "2. Purpose of Lease and Terms of Use",
         "clauses": [
-          { "id": "2.1", "text": "The Premises shall be used exclusively for commercial/business activities, specifically: {{commercial.business_purpose}}. Use for any other purpose, including residential use or activities not specified in Clause 2.1, is prohibited without the Lessor’s prior written consent." },
-          { "id": "2.2", "text": "The Lessee shall, at its own expense and responsibility, obtain all licenses, permits, sanitary, fire safety, environmental, and municipal approvals required for the activity specified in Clause 2.1. The Lessor shall not be liable for licensing the Lessee’s business unless expressly required by law." },
+          { "id": "2.1", "text": "The Premises shall be used exclusively for commercial/business activities, specifically: {{commercial.business_purpose}}. Use for any other purpose, including residential use or activities not specified in Clause {{ref:2.1}}, is prohibited without the Lessor’s prior written consent." },
+          { "id": "2.2", "text": "The Lessee shall, at its own expense and responsibility, obtain all licenses, permits, sanitary, fire safety, environmental, and municipal approvals required for the activity specified in Clause {{ref:2.1}}. The Lessor shall not be liable for licensing the Lessee’s business unless expressly required by law." },
           { "id": "2.3", "text": "The Lessee may install an advertising sign/banner on the exterior of the Premises only: a) with permits required by law and municipal regulations; b) with the Lessor’s prior written consent; c) in compliance with the building/complex internal rules. Installation, maintenance, removal, and any related fines shall be borne by the Lessee." },
           { "id": "2.4", "text": "Operating hours of the Premises: {{commercial.operating_hours}}. The Lessee shall comply with the building/complex internal rules, security, and access procedures." },
           { "id": "2.5", "text": "Without the Lessor’s prior written consent, the Lessee shall not: a) sublease the Premises or any part thereof to a third party; b) assign/transfer rights under this Agreement to a third party; c) host another person’s business in the Premises. Even if consent is granted, the Lessee remains fully and jointly liable to the Lessor." },
@@ -1503,11 +1503,11 @@ en: {
         "title": "3. Lease Rent and Settlement",
         "clauses": [
           { "id": "3.1", "text": "The monthly lease rent for 1 (one) calendar month is {{rent_amount}} {{currency}} (in words: {{rent_amount_words}})." },
-          { "id": "3.2", "text": "The amount specified in Clause 3.1 is stated {{commercial.tax_condition}}. The Lessor is responsible for taxation of rental income. Property tax shall be borne by the Lessor unless the Parties agree otherwise in writing." },
+          { "id": "3.2", "text": "The amount specified in Clause {{ref:3.1}} is stated {{commercial.tax_condition}}. The Lessor is responsible for taxation of rental income. Property tax shall be borne by the Lessor unless the Parties agree otherwise in writing." },
           { "id": "3.3", "text": "{{commercial_currency_exchange_clause}}" },
           { "id": "3.4", "text": "Rent shall be paid monthly, no later than day {{payment_day}} of each billing month, by bank transfer to the Lessor’s account: Bank — {{bank_name}}; Account/IBAN — {{iban}}; Beneficiary — {{beneficiary}}." },
           { "id": "3.5", "text": "The payment obligation is deemed fulfilled upon crediting of funds to the Lessor’s bank account. Bank transfer fees, if any, shall be borne by the Lessee." },
-          { "id": "3.6", "text": "Upon signing the Agreement / accepting the Premises, the Lessee pays: a) the first month’s rent — {{first_month_rent}} {{currency}}; b) the security deposit under Clause 4.1{{commercial_last_month_clause}}." },
+          { "id": "3.6", "text": "Upon signing the Agreement / accepting the Premises, the Lessee pays: a) the first month’s rent — {{first_month_rent}} {{currency}}; b) the security deposit under Clause {{ref:4.1}}{{commercial_last_month_clause}}." },
           { "id": "3.7", "condition": "commercial.fitout_enabled", "text": "The Lessee is granted {{commercial.fitout_days}} calendar days to fit out the Premises (rent-free/fit-out period). During this period, rent {{commercial.fitout_rent_condition}}. Utility charges during this period shall still be borne by the Lessee based on actual consumption." },
           { "id": "3.8", "condition": "commercial.indexation_enabled", "text": "Every {{commercial.indexation_period}} months, the rent shall be indexed/increased by: {{commercial.indexation_method}}. Indexation does not require a separate addendum; the Lessor shall notify the Lessee in writing at least 10 calendar days in advance." },
           { "id": "3.9", "text": "In case of late payment of rent or other monetary obligations, the Lessee shall pay a late penalty of 0.1% of the overdue amount for each calendar day of delay, capped at 20% of the respective overdue amount. Payment of the penalty does not release the Lessee from the principal obligation." }
@@ -1542,7 +1542,7 @@ en: {
         "title": "6. Rights and Obligations of the Parties",
         "clauses": [
           { "id": "6.1", "text": "The Lessor is obligated to: a) hand over the Premises fit for use in the condition recorded in the Handover Act; b) ensure quiet and uninterrupted use for the agreed purpose; c) perform capital repairs and remedy structural or major utility failures not caused by the Lessee at its own expense; d) enter the Premises only with at least 24 hours’ prior notice during reasonable business hours, except in emergencies (fire, flood, gas leak); e) not grant use of the same Premises to another person during the term of this Agreement." },
-          { "id": "6.2", "text": "The Lessee is obligated to: a) use the Premises solely for the purpose in Clause 2.1; b) comply with sanitary, safety, fire regulations, and building rules; c) take good care of the Premises and inventory beyond normal wear and tear; d) timely pay rent, deposit, utilities, and other charges; e) immediately notify the Lessor of emergencies, major defects, or third-party claims; f) not damage neighboring premises and bear full liability for fault-based damage; g) upon expiration or termination, return the Premises clean and fit for use with all keys; h) not replace locks or duplicate keys without prior written consent, and provide the Lessor with a copy of any permitted new key." },
+          { "id": "6.2", "text": "The Lessee is obligated to: a) use the Premises solely for the purpose in Clause {{ref:2.1}}; b) comply with sanitary, safety, fire regulations, and building rules; c) take good care of the Premises and inventory beyond normal wear and tear; d) timely pay rent, deposit, utilities, and other charges; e) immediately notify the Lessor of emergencies, major defects, or third-party claims; f) not damage neighboring premises and bear full liability for fault-based damage; g) upon expiration or termination, return the Premises clean and fit for use with all keys; h) not replace locks or duplicate keys without prior written consent, and provide the Lessor with a copy of any permitted new key." },
           { "id": "6.3", "condition": "commercial.guarantor_enabled", "text": "{{commercial.guarantor_name}} (ID/Tax No.: {{commercial.guarantor_id}}) jointly and severally guarantees all monetary obligations of the Lessee under this Agreement pursuant to the Suretyship Agreement (Annex No. 3)." }
         ]
       },
@@ -1563,7 +1563,7 @@ en: {
         "title": "8. Insurance and Liability",
         "clauses": [
           { "id": "8.1", "text": "The Lessor insures the structural risks of the Premises as real estate at its own expense unless agreed otherwise." },
-          { "id": "8.2", "text": "Throughout the lease term, the Lessee shall maintain valid civil liability insurance with a limit of at least {{commercial.liability_insurance_amount}} {{currency}} and, where applicable, property/inventory insurance, providing a copy of the policy within {{commercial.insurance_proof_days}} business days upon the Lessor’s request." },
+          { "id": "8.2", "condition": "commercial.insurance_required", "text": "Throughout the lease term, the Lessee shall maintain valid civil liability insurance with a limit of at least {{commercial.liability_insurance_amount}} {{currency}} and, where applicable, property/inventory insurance, providing a copy of the policy within {{commercial.insurance_proof_days}} business days upon the Lessor’s request." },
           { "id": "8.3", "text": "The Lessee is fully liable for any damage caused to the Premises, the building, the Lessor, or third parties through the fault of the Lessee, its employees, suppliers, customers, or sublessees." },
           { "id": "8.4", "text": "The Lessor is not liable for the Lessee’s commercial performance, lost profits, or business interruption unless caused by the Lessor’s willful misconduct or gross negligence." }
         ]
@@ -1595,10 +1595,10 @@ en: {
         "type": "section",
         "title": "11. Termination of the Agreement",
         "clauses": [
-          { "id": "11.1", "text": "The Lessor may terminate this Agreement immediately by written notice if the Lessee: a) fails to pay rent or other material charges for more than {{commercial.nonpayment_days}} calendar days; b) uses the Premises contrary to Clause 2.1; c) breaches Clause 2.5 (sublease/assignment); d) conducts unlawful activities; e) materially damages the Premises or refuses to remedy damage." },
-          { "id": "11.2", "text": "The Lessor may terminate this Agreement after written warning and expiration of a {{commercial.cure_days}}-calendar-day cure period if the Lessee: a) violates internal, sanitary, or fire safety rules; b) fails to provide insurance under Clause 8.2; c) otherwise materially breaches the Agreement." },
+          { "id": "11.1", "text": "The Lessor may terminate this Agreement immediately by written notice if the Lessee: a) fails to pay rent or other material charges for more than {{commercial.nonpayment_days}} calendar days; b) uses the Premises contrary to Clause {{ref:2.1}}; c) breaches Clause {{ref:2.5}} (sublease/assignment); d) conducts unlawful activities; e) materially damages the Premises or refuses to remedy damage." },
+          { "id": "11.2", "text": "The Lessor may terminate this Agreement after written warning and expiration of a {{commercial.cure_days}}-calendar-day cure period if the Lessee: a) violates internal, sanitary, or fire safety rules; b) fails to provide insurance under Clause {{ref:8.2}}; c) otherwise materially breaches the Agreement." },
           { "id": "11.3", "text": "The Lessee may terminate this Agreement by written notice if: a) the Premises become unfit for the agreed use through the Lessor’s fault or a cause not attributable to the Lessee; b) the Lessor materially restricts use of the Premises; c) the Lessor fails to remedy a critical failure within a reasonable time after written notice." },
-          { "id": "11.4", "text": "Upon termination under Clauses 11.1 or 11.2, the Lessee shall vacate the Premises within {{commercial.vacate_days}} calendar days of notice, pay rent and utilities for actual use, and return all keys." },
+          { "id": "11.4", "text": "Upon termination under Clauses {{ref:11.1}} or {{ref:11.2}}, the Lessee shall vacate the Premises within {{commercial.vacate_days}} calendar days of notice, pay rent and utilities for actual use, and return all keys." },
           { "id": "11.5", "text": "If the Lessee fails to vacate the Premises upon expiration or termination, the Lessee shall pay double the daily rent (monthly rent ÷ 30 × 2) for each day of holdover plus utilities, without implying renewal." },
           { "id": "11.6", "text": "Termination does not release the Parties from obligations accrued prior to termination, including unpaid rent, utilities, and penalties." }
         ]
@@ -1671,7 +1671,7 @@ en: {
           { "id": "1.2", "text": "Общая площадь Помещения составляет {{area}} кв.м. Оно расположено на {{floor}} этаже. {{commercial_additional_area_clause}}" },
           { "id": "1.3", "text": "Арендатор вправе пользоваться местами общего пользования и коммуникациями здания/комплекса по их обычному назначению с соблюдением внутреннего распорядка: {{commercial.common_areas}}." },
           { "id": "1.4", "text": "Вместе с Помещением Арендатору передаются в пользование оборудование, мебель и инвентарь, указанные в Акте приёма-передачи (Приложение №1) и Описи инвентаря (Приложение №2)." },
-          { "id": "1.5", "text": "Арендодатель подтверждает, что: а) является собственником Помещения или лицом, законно уполномоченным на передачу его в аренду; б) на момент заключения договора отсутствуют правовые препятствия, ипотека, арест, сервитут или права третьих лиц, препятствующие использованию Помещения по назначению; в) функциональное назначение Помещения допускает деятельность по п. 2.1, а получение специальных лицензий/разрешений лежит на Арендаторе." },
+          { "id": "1.5", "text": "Арендодатель подтверждает, что: а) является собственником Помещения или лицом, законно уполномоченным на передачу его в аренду; б) на момент заключения договора отсутствуют правовые препятствия, ипотека, арест, сервитут или права третьих лиц, препятствующие использованию Помещения по назначению; в) функциональное назначение Помещения допускает деятельность по п. {{ref:2.1}}, а получение специальных лицензий/разрешений лежит на Арендаторе." },
           { "id": "1.6", "text": "Помещение передается в состоянии, зафиксированном в Акте приёма-передачи. Арендатор осмотрел Помещение, знает его фактическое состояние и отказывается от претензий по недостаткам, которые были явными при осмотре или описаны в Акте." }
         ]
       },
@@ -1681,7 +1681,7 @@ en: {
         "title": "2. Цель аренды и условия пользования",
         "clauses": [
           { "id": "2.1", "text": "Помещение используется исключительно для коммерческой/предпринимательской деятельности, а именно: {{commercial.business_purpose}}. Использование в иных целях, включая проживание, без предварительного письменного согласия Арендодателя запрещено." },
-          { "id": "2.2", "text": "Арендатор за свой счет и под свою ответственность получает все лицензии, разрешения, санитарные, противопожарные и муниципальные согласования, необходимые для деятельности по п. 2.1." },
+          { "id": "2.2", "text": "Арендатор за свой счет и под свою ответственность получает все лицензии, разрешения, санитарные, противопожарные и муниципальные согласования, необходимые для деятельности по п. {{ref:2.1}}." },
           { "id": "2.3", "text": "Арендатор вправе разместить рекламную вывеску/баннер на фасаде Помещения только: а) при наличии установленных законом и муниципалитетом разрешений; б) с предварительного письменного согласия Арендодателя; в) с соблюдением правил здания. Монтаж, обслуживание, демонтаж и возможные штрафы возлагаются на Арендатора." },
           { "id": "2.4", "text": "Часы работы Помещения: {{commercial.operating_hours}}. Арендатор обязан соблюдать внутренний распорядок здания/комплекса и правила безопасности." },
           { "id": "2.5", "text": "Арендатор не вправе без предварительного письменного согласия Арендодателя: а) передавать Помещение или его часть в субаренду; б) уступать права по договору третьим лицам; в) размещать в Помещении бизнес третьих лиц. Даже при наличии согласия Арендатор несет полную солидарную ответственность перед Арендодателем." },
@@ -1694,11 +1694,11 @@ en: {
         "title": "3. Арендная плата и расчеты",
         "clauses": [
           { "id": "3.1", "text": "Арендная плата за 1 (один) календарный месяц составляет {{rent_amount}} {{currency}} (прописью: {{rent_amount_words}})." },
-          { "id": "3.2", "text": "Сумма, указанная в п. 3.1, определена {{commercial.tax_condition}}. Арендодатель самостоятельно несет ответственность за налогообложение дохода от аренды. Налог на недвижимое имущество несет Арендодатель, если стороны письменно не договорились об ином." },
+          { "id": "3.2", "text": "Сумма, указанная в п. {{ref:3.1}}, определена {{commercial.tax_condition}}. Арендодатель самостоятельно несет ответственность за налогообложение дохода от аренды. Налог на недвижимое имущество несет Арендодатель, если стороны письменно не договорились об ином." },
           { "id": "3.3", "text": "{{commercial_currency_exchange_clause}}" },
           { "id": "3.4", "text": "Арендная плата вносится ежемесячно не позднее {{payment_day}} числа каждого расчетного месяца безналичным переводом на счет Арендодателя: Банк — {{bank_name}}; Счет/IBAN — {{iban}}; Получатель — {{beneficiary}}." },
           { "id": "3.5", "text": "Обязательство считается исполненным с момента зачисления средств на счет Арендодателя. Комиссия за перевод возлагается на Арендатора." },
-          { "id": "3.6", "text": "При подписании договора / приёме Помещения Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}}; б) гарантийный депозит согласно п. 4.1{{commercial_last_month_clause}}." },
+          { "id": "3.6", "text": "При подписании договора / приёме Помещения Арендатор оплачивает: а) арендную плату за первый месяц — {{first_month_rent}} {{currency}}; б) гарантийный депозит согласно п. {{ref:4.1}}{{commercial_last_month_clause}}." },
           { "id": "3.7", "condition": "commercial.fitout_enabled", "text": "Арендатору предоставляется {{commercial.fitout_days}} календарных дней для обустройства Помещения (арендные каникулы / фит-аут). В этот период арендная плата {{commercial.fitout_rent_condition}}. Коммунальные платежи в этот период оплачиваются Арендатором по факту потребления." },
           { "id": "3.8", "condition": "commercial.indexation_enabled", "text": "Каждые {{commercial.indexation_period}} месяцев арендная плата индексируется/увеличивается: {{commercial.indexation_method}}. Индексация не требует отдельного соглашения; Арендодатель письменно уведомляет о новом размере минимум за 10 календарных дней." },
           { "id": "3.9", "text": "При просрочке оплаты аренды или иных платежей Арендатор уплачивает пеню в размере 0,1% от суммы задолженности за каждый календарный день просрочки, но не более 20% от суммы долга." }
@@ -1733,7 +1733,7 @@ en: {
         "title": "6. Права и обязанности сторон",
         "clauses": [
           { "id": "6.1", "text": "Арендодатель обязан: а) передать пригодное к использованию Помещение по Акту приёма-передачи; б) обеспечить спокойное пользование по назначению; в) за свой счет производить капитальный ремонт и устранять существенные неисправности конструкций и основных сетей не по вине Арендатора; г) посещать Помещение с уведомлением минимум за 24 часа в рабочее время, кроме аварийных ситуаций; д) не передавать Помещение третьим лицам в период действия договора." },
-          { "id": "6.2", "text": "Арендатор обязан: а) использовать Помещение только по назначению п. 2.1; b) соблюдать санитарные, противопожарные нормы и правила здания; в) беречь Помещение и инвентарь; г) своевременно оплачивать аренду, депозит и коммунальные услуги; д) незамедлительно сообщать об авариях и претензиях третьих лиц; е) возмещать причиненный по своей вине ущерб; ж) по окончании договора вернуть Помещение чистым и исправным со всеми ключами; з) не менять замки без письменного согласия Арендодателя." },
+          { "id": "6.2", "text": "Арендатор обязан: а) использовать Помещение только по назначению п. {{ref:2.1}}; b) соблюдать санитарные, противопожарные нормы и правила здания; в) беречь Помещение и инвентарь; г) своевременно оплачивать аренду, депозит и коммунальные услуги; д) незамедлительно сообщать об авариях и претензиях третьих лиц; е) возмещать причиненный по своей вине ущерб; ж) по окончании договора вернуть Помещение чистым и исправным со всеми ключами; з) не менять замки без письменного согласия Арендодателя." },
           { "id": "6.3", "condition": "commercial.guarantor_enabled", "text": "{{commercial.guarantor_name}} (л/н или и/к: {{commercial.guarantor_id}}) солидарно обеспечивает все денежные обязательства Арендатора по настоящему договору на условиях Договора поручительства (Приложение №3)." }
         ]
       },
@@ -1754,7 +1754,7 @@ en: {
         "title": "8. Страхование и ответственность",
         "clauses": [
           { "id": "8.1", "text": "Арендодатель за свой счет страхует конструктивные риски Помещения как недвижимости, если стороны не договорились об ином." },
-          { "id": "8.2", "text": "Арендатор обязан в течение всего срока аренды иметь действующее страхование гражданской ответственности с лимитом не менее {{commercial.liability_insurance_amount}} {{currency}} и предоставить копию полиса в течение {{commercial.insurance_proof_days}} рабочих дней по запросу Арендодателя." },
+          { "id": "8.2", "condition": "commercial.insurance_required", "text": "Арендатор обязан в течение всего срока аренды иметь действующее страхование гражданской ответственности с лимитом не менее {{commercial.liability_insurance_amount}} {{currency}} и предоставить копию полиса в течение {{commercial.insurance_proof_days}} рабочих дней по запросу Арендодателя." },
           { "id": "8.3", "text": "Арендатор несет полную ответственность за ущерб, причиненный Помещению, зданию, Арендодателю или третьим лицам по вине Арендатора, его сотрудников, поставщиков, клиентов или субарендаторов." },
           { "id": "8.4", "text": "Арендодатель не отвечает за коммерческие результаты Арендатора и упущенную выгоду, кроме случаев умысла или грубой неосторожности Арендодателя." }
         ]
@@ -1786,10 +1786,10 @@ en: {
         "type": "section",
         "title": "11. Прекращение договора",
         "clauses": [
-          { "id": "11.1", "text": "Арендодатель вправе немедленно расторгнуть договор письменным уведомлением, если Арендатор: а) задерживает оплату аренды или иных существенных платежей более чем на {{commercial.nonpayment_days}} календарных дней; б) использует Помещение не по назначению п. 2.1; в) нарушает п. 2.5 (субаренда/уступка); г) ведет незаконную деятельность; д) существенно повреждает Помещение." },
-          { "id": "11.2", "text": "Арендодатель вправе расторгнуть договор после письменного предупреждения и истечения {{commercial.cure_days}} календарных дней на исправление, если Арендатор: а) нарушает внутренний распорядок, санитарные или пожарные нормы; б) не предоставляет страховку по п. 8.2; в) иным образом существенно нарушает договор." },
+          { "id": "11.1", "text": "Арендодатель вправе немедленно расторгнуть договор письменным уведомлением, если Арендатор: а) задерживает оплату аренды или иных существенных платежей более чем на {{commercial.nonpayment_days}} календарных дней; б) использует Помещение не по назначению п. {{ref:2.1}}; в) нарушает п. {{ref:2.5}} (субаренда/уступка); г) ведет незаконную деятельность; д) существенно повреждает Помещение." },
+          { "id": "11.2", "text": "Арендодатель вправе расторгнуть договор после письменного предупреждения и истечения {{commercial.cure_days}} календарных дней на исправление, если Арендатор: а) нарушает внутренний распорядок, санитарные или пожарные нормы; б) не предоставляет страховку по п. {{ref:8.2}}; в) иным образом существенно нарушает договор." },
           { "id": "11.3", "text": "Арендатор вправе расторгнуть договор письменным уведомлением, если: а) Помещение стало непригодным для использования не по вине Арендатора; б) Арендодатель существенно препятствует пользованию; в) Арендодатель в разумный срок не устраняет критическую аварию." },
-          { "id": "11.4", "text": "При расторжении по п. 11.1 и 11.2 Арендатор обязан освободить Помещение в течение {{commercial.vacate_days}} календарных дней, оплатить фактическое пользование и вернуть ключи." },
+          { "id": "11.4", "text": "При расторжении по п. {{ref:11.1}} и {{ref:11.2}} Арендатор обязан освободить Помещение в течение {{commercial.vacate_days}} календарных дней, оплатить фактическое пользование и вернуть ключи." },
           { "id": "11.5", "text": "При несвоевременном освобождении Помещения Арендатор уплачивает двойную суточную арендную плату (месячная аренда ÷ 30 × 2) за каждый день просрочки плюс коммунальные платежи." },
           { "id": "11.6", "text": "Расторжение не освобождает стороны от обязательств, возникших до расторжения." }
         ]
@@ -1897,7 +1897,7 @@ export const VEHICLE_TEMPLATES = {
           },
           {
             "id": "2.2",
-            "text": "2.1 პუნქტში მითითებული თანხა {{tax_condition}}. თითოეული მხარე თავად აგებს პასუხს საკუთარ საგადასახადო ვალდებულებაზე საქართველოს საგადასახადო კოდექსის შესაბამისად."
+            "text": "{{ref:2.1}} პუნქტში მითითებული თანხა {{tax_condition}}. თითოეული მხარე თავად აგებს პასუხს საკუთარ საგადასახადო ვალდებულებაზე საქართველოს საგადასახადო კოდექსის შესაბამისად."
           },
           {
             "id": "2.3",
@@ -1911,12 +1911,12 @@ export const VEHICLE_TEMPLATES = {
           {
             "id": "2.5",
             "condition": "vehicle.payment_full",
-            "text": "მყიდველი 2.1 პუნქტის თანხას სრულად იხდის ხელშეკრულების ხელმოწერისას / ავტომობილის მიღება-ჩაბარებამდე."
+            "text": "მყიდველი {{ref:2.1}} პუნქტის თანხას სრულად იხდის ხელშეკრულების ხელმოწერისას / ავტომობილის მიღება-ჩაბარებამდე."
           },
           {
             "id": "2.6",
             "condition": "vehicle.payment_advance",
-            "text": "მყიდველი ხელმოწერისას იხდის ავანსს {{advance_amount}} {{currency}} ოდენობით. ნაშთი {{remainder_amount}} {{currency}} იხდება არაუგვიანეს {{remainder_date}}-ისა, ავტომობილის ფაქტობრივ გადაცემამდე ან მხარეთა შეთანხმებით — მომსახურების სააგენტოში რეგისტრაციისას. ავანსი ითვლება ფასის ნაწილად. თუ ნასყიდობა არ შედგა მყიდველის ბრალით, გამყიდველს უფლება აქვს ავანსი დაიტოვოს პირგასამტეხლოს სახით 8.3 პუნქტის ჭერის ფარგლებში. თუ ნასყიდობა არ შედგა გამყიდველის ბრალით, გამყიდველი ავანსს აბრუნებს სრულად 3 (სამი) სამუშაო დღეში და დამატებით იხდის იმავე ოდენობის პირგასამტეხლოს, თუ მხარეები წერილობით სხვა რამეზე არ შეთანხმდნენ."
+            "text": "მყიდველი ხელმოწერისას იხდის ავანსს {{advance_amount}} {{currency}} ოდენობით. ნაშთი {{remainder_amount}} {{currency}} იხდება არაუგვიანეს {{remainder_date}}-ისა, ავტომობილის ფაქტობრივ გადაცემამდე ან მხარეთა შეთანხმებით — მომსახურების სააგენტოში რეგისტრაციისას. ავანსი ითვლება ფასის ნაწილად. თუ ნასყიდობა არ შედგა მყიდველის ბრალით, გამყიდველს უფლება აქვს ავანსი დაიტოვოს პირგასამტეხლოს სახით {{ref:8.3}} პუნქტის ჭერის ფარგლებში. თუ ნასყიდობა არ შედგა გამყიდველის ბრალით, გამყიდველი ავანსს აბრუნებს სრულად 3 (სამი) სამუშაო დღეში და დამატებით იხდის იმავე ოდენობის პირგასამტეხლოს, თუ მხარეები წერილობით სხვა რამეზე არ შეთანხმდნენ."
           },
           {
             "id": "2.7",
@@ -1953,7 +1953,7 @@ export const VEHICLE_TEMPLATES = {
           {
             "id": "3.5",
             "condition": "vehicle.warranty_as_is",
-            "text": "ავტომობილი იყიდება არსებული მდგომარეობით („როგორც არის“). გამყიდველი არ იძლევა დამატებით გარანტიას რესურსზე, მომავალ შეკეთებაზე ან კომერციულ ვარგისიანობაზე. ეს პუნქტი არ ათავისუფლებს გამყიდველს პასუხისმგებლობისაგან განზრახ დამალულ ნაკლზე, გარბენის გაყალბებაზე, სამართლებრივ ტვირთზე და 4.1 პუნქტის გარანტიების დარღვევაზე."
+            "text": "ავტომობილი იყიდება არსებული მდგომარეობით („როგორც არის“). გამყიდველი არ იძლევა დამატებით გარანტიას რესურსზე, მომავალ შეკეთებაზე ან კომერციულ ვარგისიანობაზე. ეს პუნქტი არ ათავისუფლებს გამყიდველს პასუხისმგებლობისაგან განზრახ დამალულ ნაკლზე, გარბენის გაყალბებაზე, სამართლებრივ ტვირთზე და {{ref:4.1}} პუნქტის გარანტიების დარღვევაზე."
           },
           {
             "id": "3.6",
@@ -1977,7 +1977,7 @@ export const VEHICLE_TEMPLATES = {
           },
           {
             "id": "4.2",
-            "text": "თუ 4.1 პუნქტი არასწორი აღმოჩნდება, მყიდველს უფლება აქვს მოსთხოვოს ხელშეკრულების მოშლა და გადახდილი თანხის სრული დაბრუნება, ან ფასის შემცირება, ან ტვირთის/ნაკლის აღმოფხვრა გამყიდველის ხარჯით, აგრეთვე მიყენებული ზიანის ანაზღაურება."
+            "text": "თუ {{ref:4.1}} პუნქტი არასწორი აღმოჩნდება, მყიდველს უფლება აქვს მოსთხოვოს ხელშეკრულების მოშლა და გადახდილი თანხის სრული დაბრუნება, ან ფასის შემცირება, ან ტვირთის/ნაკლის აღმოფხვრა გამყიდველის ხარჯით, აგრეთვე მიყენებული ზიანის ანაზღაურება."
           },
           {
             "id": "4.3",
@@ -2032,15 +2032,15 @@ export const VEHICLE_TEMPLATES = {
           {
             "id": "6.4",
             "condition": "vehicle.poa_enabled",
-            "text": "თუ გამყიდველი რეგისტრაციაზე პირადად ვერ გამოცხადდება, იგი გასცემს წერილობით მინდობილობას (დანართი №3) მხოლოდ რეგისტრაციის მოქმედებისთვის. მინდობილობა არ ანიჭებს მყიდველს ავტომობილის ხელახალი გასხვისების უფლებას, სანამ საკუთრება 5.3 პუნქტით არ გადავა."
+            "text": "თუ გამყიდველი რეგისტრაციაზე პირადად ვერ გამოცხადდება, იგი გასცემს წერილობით მინდობილობას (დანართი №3) მხოლოდ რეგისტრაციის მოქმედებისთვის. მინდობილობა არ ანიჭებს მყიდველს ავტომობილის ხელახალი გასხვისების უფლებას, სანამ საკუთრება {{ref:5.3}} პუნქტით არ გადავა."
           },
           {
             "id": "6.5",
-            "text": "რეგისტრაციის შეუძლებლობა გამყიდველის სფეროს გარემოებით (ყადაღა, გირავნობა, მონაცემთა შეუსაბამობა, ძებნა) ითვლება 4.1 პუნქტის დარღვევად და მყიდველს 4.2 პუნქტის უფლებებს ანიჭებს."
+            "text": "რეგისტრაციის შეუძლებლობა გამყიდველის სფეროს გარემოებით (ყადაღა, გირავნობა, მონაცემთა შეუსაბამობა, ძებნა) ითვლება {{ref:4.1}} პუნქტის დარღვევად და მყიდველს {{ref:4.2}} პუნქტის უფლებებს ანიჭებს."
           },
           {
             "id": "6.6",
-            "text": "მყიდველის მიერ 6.1 პუნქტის ვადის დარღვევა, თუ გამყიდველმა თავისი ვალდებულება შეასრულა, არ აბრუნებს საკუთრებას გამყიდველზე და არ აჩერებს ფასის გადახდის ვალდებულებას, მაგრამ მყიდველი იხდის პირგასამტეხლოს 8.3 პუნქტით."
+            "text": "მყიდველის მიერ {{ref:6.1}} პუნქტის ვადის დარღვევა, თუ გამყიდველმა თავისი ვალდებულება შეასრულა, არ აბრუნებს საკუთრებას გამყიდველზე და არ აჩერებს ფასის გადახდის ვალდებულებას, მაგრამ მყიდველი იხდის პირგასამტეხლოს {{ref:8.3}} პუნქტით."
           }
         ]
       },
@@ -2051,11 +2051,11 @@ export const VEHICLE_TEMPLATES = {
         "clauses": [
           {
             "id": "7.1",
-            "text": "გამყიდველი ვალდებულია: ა) გადასცეს ავტომობილი 1.1 პუნქტით იდენტიფიცირებული, 3.3–3.7 და 4.1 პუნქტების შესაბამისად; ბ) გადასცეს რეგისტრაციის მოწმობის დედანი, ყველა გასაღები/პულტი და დანართი №2-ის კომპლექტაცია; გ) თანამშრომლობდეს რეგისტრაციაზე და აღმოფხვრას საკუთარი სფეროს დაბრკოლება; დ) გადაცემამდე წარმოშობილი ჯარიმები და დავალიანება თავად დაფაროს ან მყიდველს აუნაზღაუროს; ე) არ გამოიყენოს ავტომობილის დუბლიკატი გასაღები, სიგნალიზაცია ან თვალთვალი გადაცემის შემდეგ 5.5 პუნქტის საწინააღმდეგოდ."
+            "text": "გამყიდველი ვალდებულია: ა) გადასცეს ავტომობილი {{ref:1.1}} პუნქტით იდენტიფიცირებული, {{ref:3.3}}–{{ref:3.7}} და {{ref:4.1}} პუნქტების შესაბამისად; ბ) გადასცეს რეგისტრაციის მოწმობის დედანი, ყველა გასაღები/პულტი და დანართი №2-ის კომპლექტაცია; გ) თანამშრომლობდეს რეგისტრაციაზე და აღმოფხვრას საკუთარი სფეროს დაბრკოლება; დ) გადაცემამდე წარმოშობილი ჯარიმები და დავალიანება თავად დაფაროს ან მყიდველს აუნაზღაუროს; ე) არ გამოიყენოს ავტომობილის დუბლიკატი გასაღები, სიგნალიზაცია ან თვალთვალი გადაცემის შემდეგ {{ref:5.5}} პუნქტის საწინააღმდეგოდ."
           },
           {
             "id": "7.2",
-            "text": "მყიდველი ვალდებულია: ა) გადაიხადოს ფასი მე-2 მუხლის შესაბამისად; ბ) მიიღოს ავტომობილი შეთანხმებულ დროსა და ადგილზე; გ) დაარეგისტრიროს ავტომობილი 6.1 პუნქტის ვადაში; დ) გადაცემის შემდეგ წარმოშობილი ჯარიმები, დაზღვევა, ინსპექტირება და ექსპლუატაციის ხარჯი თავად დაფაროს; ე) განვადებისას ავტომობილი გაუფრთხილდეს, არ გაასხვისოს და გამყიდველს მოთხოვნისას მისცეს დათვალიერების შესაძლებლობა გონივრულ დროს."
+            "text": "მყიდველი ვალდებულია: ა) გადაიხადოს ფასი მე-2 მუხლის შესაბამისად; ბ) მიიღოს ავტომობილი შეთანხმებულ დროსა და ადგილზე; გ) დაარეგისტრიროს ავტომობილი {{ref:6.1}} პუნქტის ვადაში; დ) გადაცემის შემდეგ წარმოშობილი ჯარიმები, დაზღვევა, ინსპექტირება და ექსპლუატაციის ხარჯი თავად დაფაროს; ე) განვადებისას ავტომობილი გაუფრთხილდეს, არ გაასხვისოს და გამყიდველს მოთხოვნისას მისცეს დათვალიერების შესაძლებლობა გონივრულ დროს."
           },
           {
             "id": "7.3",
@@ -2088,7 +2088,7 @@ export const VEHICLE_TEMPLATES = {
           },
           {
             "id": "8.4",
-            "text": "თუ გადაცემის შემდეგ აღმოჩნდება, რომ გარბენი გაყალბებულია ან საიდენტიფიკაციო ნომერი/ძრავის ნომერი არ ემთხვევა დოკუმენტებს, ეს არსებით დარღვევად ითვლება და მყიდველს 4.2 პუნქტის უფლებები აქვს დამატებითი მტკიცების ტვირთის გარეშე, გარდა გამყიდველის მიერ საწინააღმდეგოს დამტკიცებისა."
+            "text": "თუ გადაცემის შემდეგ აღმოჩნდება, რომ გარბენი გაყალბებულია ან საიდენტიფიკაციო ნომერი/ძრავის ნომერი არ ემთხვევა დოკუმენტებს, ეს არსებით დარღვევად ითვლება და მყიდველს {{ref:4.2}} პუნქტის უფლებები აქვს დამატებითი მტკიცების ტვირთის გარეშე, გარდა გამყიდველის მიერ საწინააღმდეგოს დამტკიცებისა."
           }
         ]
       },
@@ -2099,11 +2099,11 @@ export const VEHICLE_TEMPLATES = {
         "clauses": [
           {
             "id": "9.1",
-            "text": "მყიდველს უფლება აქვს ხელშეკრულება წერილობით მოშალოს, თუ: ა) გამყიდველი არ გადასცემს ავტომობილს 5 (ხუთ) კალენდარულ დღეზე მეტი ვადით; ბ) რეგისტრაცია შეუძლებელია 4.1 პუნქტის დარღვევის გამო; გ) გამოვლინდა განზრახ დამალული არსებითი ნაკლი, გარბენის გაყალბება ან სამართლებრივი ტვირთი; დ) ავტომობილი არსებითად განსხვავდება 1.1 პუნქტის იდენტიფიკაციისგან."
+            "text": "მყიდველს უფლება აქვს ხელშეკრულება წერილობით მოშალოს, თუ: ა) გამყიდველი არ გადასცემს ავტომობილს 5 (ხუთ) კალენდარულ დღეზე მეტი ვადით; ბ) რეგისტრაცია შეუძლებელია {{ref:4.1}} პუნქტის დარღვევის გამო; გ) გამოვლინდა განზრახ დამალული არსებითი ნაკლი, გარბენის გაყალბება ან სამართლებრივი ტვირთი; დ) ავტომობილი არსებითად განსხვავდება {{ref:1.1}} პუნქტის იდენტიფიკაციისგან."
           },
           {
             "id": "9.2",
-            "text": "გამყიდველს უფლება აქვს ხელშეკრულება წერილობით მოშალოს, თუ: ა) მყიდველი არ იხდის ფასს ან ნაშთს 5 (ხუთ) კალენდარულ დღეზე მეტი ვადით; ბ) მყიდველი უარს ამბობს მიღებაზე საპატიო მიზეზის გარეშე; გ) ირღვევა 2.7 პუნქტი (განვადება)."
+            "text": "გამყიდველს უფლება აქვს ხელშეკრულება წერილობით მოშალოს, თუ: ა) მყიდველი არ იხდის ფასს ან ნაშთს 5 (ხუთ) კალენდარულ დღეზე მეტი ვადით; ბ) მყიდველი უარს ამბობს მიღებაზე საპატიო მიზეზის გარეშე; გ) ირღვევა {{ref:2.7}} პუნქტი (განვადება)."
           },
           {
             "id": "9.3",
@@ -2234,11 +2234,11 @@ en: {
         "title": "2. Purchase Price and Settlement",
         "clauses": [
           { "id": "2.1", "text": "The purchase price of the Vehicle is {{price}} {{currency}} (in words: {{price_words}})." },
-          { "id": "2.2", "text": "The amount specified in Clause 2.1 is stated {{tax_condition}}. Each Party bears sole responsibility for its own tax obligations in accordance with the Tax Code of Georgia." },
+          { "id": "2.2", "text": "The amount specified in Clause {{ref:2.1}} is stated {{tax_condition}}. Each Party bears sole responsibility for its own tax obligations in accordance with the Tax Code of Georgia." },
           { "id": "2.3", "condition": "vehicle.is_foreign_currency", "text": "Settlement shall be executed in the national currency (GEL) at the official exchange rate of the National Bank of Georgia on the date of payment. The obligation is denominated in {{currency}}, while payment is executed in GEL." },
           { "id": "2.4", "text": "Method of Settlement: {{payment_method_desc}}." },
-          { "id": "2.5", "condition": "vehicle.payment_full", "text": "The Buyer pays the amount in Clause 2.1 in full upon signing this Agreement / prior to handover of the Vehicle." },
-          { "id": "2.6", "condition": "vehicle.payment_advance", "text": "Upon signing, the Buyer pays an advance/deposit of {{advance_amount}} {{currency}}. The remaining balance of {{remainder_amount}} {{currency}} shall be paid no later than {{remainder_date}}, prior to physical handover or upon registration at the Service Agency. If the sale fails due to the Buyer’s fault, the Seller may retain the advance as a penalty within the cap of Clause 8.3. If the sale fails due to the Seller’s fault, the Seller shall refund the advance in full within 3 (three) business days and pay an equal amount as a penalty unless agreed otherwise in writing." },
+          { "id": "2.5", "condition": "vehicle.payment_full", "text": "The Buyer pays the amount in Clause {{ref:2.1}} in full upon signing this Agreement / prior to handover of the Vehicle." },
+          { "id": "2.6", "condition": "vehicle.payment_advance", "text": "Upon signing, the Buyer pays an advance/deposit of {{advance_amount}} {{currency}}. The remaining balance of {{remainder_amount}} {{currency}} shall be paid no later than {{remainder_date}}, prior to physical handover or upon registration at the Service Agency. If the sale fails due to the Buyer’s fault, the Seller may retain the advance as a penalty within the cap of Clause {{ref:8.3}}. If the sale fails due to the Seller’s fault, the Seller shall refund the advance in full within 3 (three) business days and pay an equal amount as a penalty unless agreed otherwise in writing." },
           { "id": "2.7", "condition": "vehicle.payment_installment", "text": "The price shall be paid according to the schedule in Annex No. 3. Until full payment, ownership title remains with the Seller (retention of title), even if the Vehicle is handed over to the Buyer for use. The Buyer shall not alienate, pledge, or encumber the Vehicle prior to full payment. If any installment is overdue by more than {{installment_grace_days}} calendar days, the Seller may terminate the Agreement, demand return of the Vehicle, deduct wear and tear, damages, and penalties from paid installments, and refund any balance to the Buyer with a written calculation." },
           { "id": "2.8", "text": "The Seller shall notify the Buyer of any change in bank details at least 3 (three) business days in advance; otherwise, payment to the prior account constitutes due performance." }
         ]
@@ -2252,7 +2252,7 @@ en: {
           { "id": "3.2", "text": "Prior to signing, the Buyer inspected the Vehicle, registration certificate, VIN, mileage, and equipment. Test drive: {{test_drive_desc}}. Independent technical inspection: {{inspection_desc}}." },
           { "id": "3.3", "text": "The Seller discloses to the Buyer: a) Known accidents/damage: {{accident_disclosure}}; b) Body/paint repairs: {{body_repair}}; c) Gas (LPG/CNG) system or other modifications: {{modifications}}; d) Use as taxi or commercial vehicle: {{commercial_use}}; e) Active dashboard warning lights: {{warning_lights}}; f) Periodic technical inspection valid until: {{tech_until}}; g) Active insurance: {{insurance_info}}." },
           { "id": "3.4", "text": "Visible defects that were apparent upon inspection or recorded in Annex No. 1 are known to the Buyer and are not subject to claims." },
-          { "id": "3.5", "condition": "vehicle.warranty_as_is", "text": "The Vehicle is sold in its current condition (“as is”). The Seller provides no additional warranty regarding service life, future repairs, or commercial fitness. This clause does not release the Seller from liability for fraudulently concealed defects, odometer tampering, legal encumbrances, or breach of warranties under Clause 4.1." },
+          { "id": "3.5", "condition": "vehicle.warranty_as_is", "text": "The Vehicle is sold in its current condition (“as is”). The Seller provides no additional warranty regarding service life, future repairs, or commercial fitness. This clause does not release the Seller from liability for fraudulently concealed defects, odometer tampering, legal encumbrances, or breach of warranties under Clause {{ref:4.1}}." },
           { "id": "3.6", "condition": "vehicle.warranty_limited", "text": "For {{warranty_days}} calendar days or {{warranty_km}} km (whichever occurs first), the Seller is liable for hidden material defects in the engine, transmission, and {{warranty_units}} that existed at handover and could not be discovered upon reasonable inspection. This warranty excludes consumables, improper operation, post-handover accidents, and unauthorized modifications by the Buyer." },
           { "id": "3.7", "text": "The Seller confirms that the mileage of {{mileage}} km is genuine, the odometer has not been tampered with, and the Seller has not rolled back the mileage." }
         ]
@@ -2263,7 +2263,7 @@ en: {
         "title": "4. Ownership Title, Encumbrances, and Seller’s Warranties",
         "clauses": [
           { "id": "4.1", "text": "The Seller represents and warrants that at the time of signing and handover: a) the Vehicle is not stolen, lost, or wanted; b) there is no pledge, lien, seizure, leasing, court prohibition, or other legal encumbrance except as expressly stated herein: {{encumbrances}}; c) no third-party right prevents the Buyer from acquiring or registering ownership; d) the VIN, engine number, and chassis have not been altered/forged; e) customs clearance and mandatory import duties are fully paid; f) all traffic fines, parking fees, and administrative debts accrued prior to handover are borne by the Seller." },
-          { "id": "4.2", "text": "If Clause 4.1 proves untrue, the Buyer may demand rescission of the Agreement and a full refund, or price reduction, or removal of the encumbrance/defect at the Seller’s expense, together with compensation for damages." },
+          { "id": "4.2", "text": "If Clause {{ref:4.1}} proves untrue, the Buyer may demand rescission of the Agreement and a full refund, or price reduction, or removal of the encumbrance/defect at the Seller’s expense, together with compensation for damages." },
           { "id": "4.3", "text": "Prior to full settlement and registration, the Seller shall not encumber the Vehicle with new rights, transfer it to another person, or alter registration data to the Buyer’s detriment." }
         ]
       },
@@ -2288,8 +2288,8 @@ en: {
           { "id": "6.2", "text": "State registration fees and related charges shall be borne by: {{registration_fee_payer_desc}}. License plate retention/replacement: {{plates_rule_desc}}." },
           { "id": "6.3", "text": "The Seller shall appear for registration, present the original registration certificate and ID, and sign the required forms; the Buyer shall present their documents and pay applicable charges." },
           { "id": "6.4", "condition": "vehicle.poa_enabled", "text": "If the Seller cannot appear in person for registration, the Seller issues a written Power of Attorney (Annex No. 3) solely for completing registration." },
-          { "id": "6.5", "text": "Inability to register due to circumstances attributable to the Seller (seizure, lien, data mismatch, wanted status) constitutes a breach of Clause 4.1 entitling the Buyer to remedies under Clause 4.2." },
-          { "id": "6.6", "text": "If the Buyer delays registration beyond Clause 6.1 while the Seller has fulfilled their obligations, ownership does not revert to the Seller nor is payment suspended, and the Buyer pays a penalty under Clause 8.3." }
+          { "id": "6.5", "text": "Inability to register due to circumstances attributable to the Seller (seizure, lien, data mismatch, wanted status) constitutes a breach of Clause {{ref:4.1}} entitling the Buyer to remedies under Clause {{ref:4.2}}." },
+          { "id": "6.6", "text": "If the Buyer delays registration beyond Clause {{ref:6.1}} while the Seller has fulfilled their obligations, ownership does not revert to the Seller nor is payment suspended, and the Buyer pays a penalty under Clause {{ref:8.3}}." }
         ]
       },
       {
@@ -2297,8 +2297,8 @@ en: {
         "type": "section",
         "title": "7. Rights and Obligations of the Parties",
         "clauses": [
-          { "id": "7.1", "text": "The Seller is obligated to: a) deliver the Vehicle identified in Clause 1.1 in compliance with Clauses 3.3–3.7 and 4.1; b) hand over the original registration certificate, all keys/remotes, and Annex No. 2 items; c) cooperate in registration and remove any Seller-side obstacles; d) pay or reimburse any fines and debts accrued prior to handover; e) not use duplicate keys, alarms, or trackers after handover." },
-          { "id": "7.2", "text": "The Buyer is obligated to: a) pay the price in accordance with Article 2; b) accept the Vehicle at the agreed time and place; c) register the Vehicle within the deadline in Clause 6.1; d) bear all fines, insurance, inspection, and operating costs incurred after handover; e) in case of installment sale, maintain the Vehicle, not alienate it, and allow the Seller reasonable inspection upon request." },
+          { "id": "7.1", "text": "The Seller is obligated to: a) deliver the Vehicle identified in Clause {{ref:1.1}} in compliance with Clauses {{ref:3.3}}–{{ref:3.7}} and {{ref:4.1}}; b) hand over the original registration certificate, all keys/remotes, and Annex No. 2 items; c) cooperate in registration and remove any Seller-side obstacles; d) pay or reimburse any fines and debts accrued prior to handover; e) not use duplicate keys, alarms, or trackers after handover." },
+          { "id": "7.2", "text": "The Buyer is obligated to: a) pay the price in accordance with Article 2; b) accept the Vehicle at the agreed time and place; c) register the Vehicle within the deadline in Clause {{ref:6.1}}; d) bear all fines, insurance, inspection, and operating costs incurred after handover; e) in case of installment sale, maintain the Vehicle, not alienate it, and allow the Seller reasonable inspection upon request." },
           { "id": "7.3", "condition": "vehicle.multiple_buyers", "text": "If the Buyer consists of more than one person, they are jointly and severally liable to the Seller for all obligations under this Agreement." },
           { "id": "7.4", "condition": "vehicle.guarantor_enabled", "text": "{{guarantor_name}} (ID/Tax No.: {{guarantor_id}}) jointly and severally guarantees the Buyer’s monetary obligations under the terms of Annex No. 3." }
         ]
@@ -2311,7 +2311,7 @@ en: {
           { "id": "8.1", "text": "Each Party is fully liable for damages caused by breach of this Agreement." },
           { "id": "8.2", "text": "In case of delay in handing over the Vehicle, the defaulting Party shall pay a penalty of 0.1% of the price for each day of delay." },
           { "id": "8.3", "text": "In case of late payment of any monetary obligation, the debtor shall pay a penalty of 0.1% of the overdue amount for each calendar day of delay, capped at 20% of the overdue amount." },
-          { "id": "8.4", "text": "If after handover it is discovered that the mileage was falsified or the VIN/engine number does not match the documents, this constitutes a material breach entitling the Buyer to remedies under Clause 4.2." }
+          { "id": "8.4", "text": "If after handover it is discovered that the mileage was falsified or the VIN/engine number does not match the documents, this constitutes a material breach entitling the Buyer to remedies under Clause {{ref:4.2}}." }
         ]
       },
       {
@@ -2319,8 +2319,8 @@ en: {
         "type": "section",
         "title": "9. Rescission of the Agreement",
         "clauses": [
-          { "id": "9.1", "text": "The Buyer may rescind this Agreement in writing if: a) the Seller delays handover by more than 5 (five) calendar days; b) registration is impossible due to breach of Clause 4.1; c) a fraudulently concealed material defect, odometer tampering, or legal encumbrance is discovered; d) the Vehicle materially differs from Clause 1.1." },
-          { "id": "9.2", "text": "The Seller may rescind this Agreement in writing if: a) the Buyer fails to pay the price or balance for more than 5 (five) calendar days; b) the Buyer refuses acceptance without valid cause; c) Clause 2.7 (installments) is breached." },
+          { "id": "9.1", "text": "The Buyer may rescind this Agreement in writing if: a) the Seller delays handover by more than 5 (five) calendar days; b) registration is impossible due to breach of Clause {{ref:4.1}}; c) a fraudulently concealed material defect, odometer tampering, or legal encumbrance is discovered; d) the Vehicle materially differs from Clause {{ref:1.1}}." },
+          { "id": "9.2", "text": "The Seller may rescind this Agreement in writing if: a) the Buyer fails to pay the price or balance for more than 5 (five) calendar days; b) the Buyer refuses acceptance without valid cause; c) Clause {{ref:2.7}} (installments) is breached." },
           { "id": "9.3", "text": "Upon rescission, the Parties shall return what they received within 3 (three) business days: the Buyer returns the Vehicle, keys, and documents in the same condition (allowing for normal wear), and the Seller refunds the paid amount less permitted penalties and proven damages." },
           { "id": "9.4", "text": "Rescission does not release the Parties from obligations accrued prior to rescission." }
         ]
@@ -2399,11 +2399,11 @@ en: {
         "title": "2. Цена и порядок расчетов",
         "clauses": [
           { "id": "2.1", "text": "Цена купли-продажи Автомобиля составляет {{price}} {{currency}} (прописью: {{price_words}})." },
-          { "id": "2.2", "text": "Сумма, указанная в п. 2.1, определена {{tax_condition}}. Каждая сторона самостоятельно несет ответственность за свои налоговые обязательства согласно Налоговому кодексу Грузии." },
+          { "id": "2.2", "text": "Сумма, указанная в п. {{ref:2.1}}, определена {{tax_condition}}. Каждая сторона самостоятельно несет ответственность за свои налоговые обязательства согласно Налоговому кодексу Грузии." },
           { "id": "2.3", "condition": "vehicle.is_foreign_currency", "text": "Расчеты производятся в национальной валюте (лари) по официальному обменному курсу Национального банка Грузии на день оплаты. Размер обязательства определяется в {{currency}}, а перечисление осуществляется в лари." },
           { "id": "2.4", "text": "Форма расчетов: {{payment_method_desc}}." },
-          { "id": "2.5", "condition": "vehicle.payment_full", "text": "Покупатель полностью оплачивает сумму п. 2.1 при подписании договора / до приёма-передачи Автомобиля." },
-          { "id": "2.6", "condition": "vehicle.payment_advance", "text": "При подписании Покупатель уплачивает аванс/задаток в размере {{advance_amount}} {{currency}}. Остаток {{remainder_amount}} {{currency}} оплачивается не позднее {{remainder_date}} до фактической передачи Автомобиля или при регистрации в Агентстве обслуживания. Если сделка не состоялась по вине Покупателя, Продавец вправе удержать аванс в качестве неустойки в пределах п. 8.3. Если сделка не состоялась по вине Продавца, Продавец возвращает аванс полностью в течение 3 (трех) рабочих дней и дополнительно уплачивает неустойку в том же размере, если стороны письменно не договорились об ином." },
+          { "id": "2.5", "condition": "vehicle.payment_full", "text": "Покупатель полностью оплачивает сумму п. {{ref:2.1}} при подписании договора / до приёма-передачи Автомобиля." },
+          { "id": "2.6", "condition": "vehicle.payment_advance", "text": "При подписании Покупатель уплачивает аванс/задаток в размере {{advance_amount}} {{currency}}. Остаток {{remainder_amount}} {{currency}} оплачивается не позднее {{remainder_date}} до фактической передачи Автомобиля или при регистрации в Агентстве обслуживания. Если сделка не состоялась по вине Покупателя, Продавец вправе удержать аванс в качестве неустойки в пределах п. {{ref:8.3}}. Если сделка не состоялась по вине Продавца, Продавец возвращает аванс полностью в течение 3 (трех) рабочих дней и дополнительно уплачивает неустойку в том же размере, если стороны письменно не договорились об ином." },
           { "id": "2.7", "condition": "vehicle.payment_installment", "text": "Цена выплачивается по графику Приложения №3. До полной оплаты право собственности сохраняется за Продавцом (оговорка о сохранении права собственности), даже если Автомобиль передан Покупателю в пользование. Покупатель не вправе отчуждать, закладывать или обременять Автомобиль до полной оплаты. При просрочке взноса более чем на {{installment_grace_days}} календарных дней Продавец вправе расторгнуть договор, потребовать возврата Автомобиля и удержать из внесенных платежей износ, ущерб и неустойку, вернув остаток Покупателю с письменным расчетом." },
           { "id": "2.8", "text": "Продавец обязан уведомить Покупателя об изменении банковских реквизитов не менее чем за 3 (три) рабочих дня; при неуведомлении перевод на прежний счет считается надлежащим исполнением." }
         ]
@@ -2417,7 +2417,7 @@ en: {
           { "id": "3.2", "text": "До заключения договора Покупатель осмотрел Автомобиль, ознакомился со свидетельством о регистрации, VIN, пробегом и комплектацией. Тест-драйв: {{test_drive_desc}}. Независимая техническая проверка: {{inspection_desc}}." },
           { "id": "3.3", "text": "Продавец сообщает Покупателю следующее: а) Известные ДТП/повреждения: {{accident_disclosure}}; б) Ремонт кузова/окраска: {{body_repair}}; в) Газобаллонное оборудование или иные модификации: {{modifications}}; г) Использование в качестве такси или в коммерческих целях: {{commercial_use}}; д) Горящие индикаторы неисправностей на панели: {{warning_lights}}; е) Срок действия техосмотра: {{tech_until}}; ж) Действующая страховка: {{insurance_info}}." },
           { "id": "3.4", "text": "Явные недостатки, очевидные при осмотре или зафиксированные в Приложении №1, известны Покупателю и претензии по ним не предъявляются." },
-          { "id": "3.5", "condition": "vehicle.warranty_as_is", "text": "Автомобиль продается в существующем состоянии («как есть»). Продавец не дает дополнительных гарантий на ресурс или будущий ремонт. Данный пункт не освобождает Продавца от ответственности за умышленно скрытые недостатки, скрученный пробег, правовые обременения и нарушение гарантий п. 4.1." },
+          { "id": "3.5", "condition": "vehicle.warranty_as_is", "text": "Автомобиль продается в существующем состоянии («как есть»). Продавец не дает дополнительных гарантий на ресурс или будущий ремонт. Данный пункт не освобождает Продавца от ответственности за умышленно скрытые недостатки, скрученный пробег, правовые обременения и нарушение гарантий п. {{ref:4.1}}." },
           { "id": "3.6", "condition": "vehicle.warranty_limited", "text": "Продавец в течение {{warranty_days}} календарных дней или {{warranty_km}} км пробега (в зависимости от того, что наступит раньше) несет ответственность за скрытые существенные недостатки двигателя, коробки передач и {{warranty_units}}, существовавшие при передаче и не выявленные при разумном осмотре." },
           { "id": "3.7", "text": "Продавец подтверждает, что пробег {{mileage}} км является подлинным, одометр не подвергался вмешательству и Продавец не прибегал к корректировке пробега." }
         ]
@@ -2428,7 +2428,7 @@ en: {
         "title": "4. Право собственности, обременения и гарантии Продавца",
         "clauses": [
           { "id": "4.1", "text": "Продавец подтверждает и гарантирует, что на момент заключения договора и передачи: а) Автомобиль не числится в угоне или розыске; б) отсутствуют залог, арест, лизинг, судебный запрет или иные обременения, кроме прямо указанных в договоре: {{encumbrances}}; в) отсутствуют права третьих лиц, препятствующие приобретению или регистрации собственности Покупателем; г) VIN, номер двигателя и кузов не изменены/не подделаны; д) растаможка и обязательные импортные платежи полностью исполнены; е) штрафы, плата за парковку и административные долги, возникшие до момента передачи, лежат на Продавце." },
-          { "id": "4.2", "text": "Если гарантии п. 4.1 окажутся недостоверными, Покупатель вправе потребовать расторжения договора и полного возврата уплаченной суммы, либо соразмерного уменьшения цены, либо устранения обременения за счет Продавца, а также возмещения убытков." },
+          { "id": "4.2", "text": "Если гарантии п. {{ref:4.1}} окажутся недостоверными, Покупатель вправе потребовать расторжения договора и полного возврата уплаченной суммы, либо соразмерного уменьшения цены, либо устранения обременения за счет Продавца, а также возмещения убытков." },
           { "id": "4.3", "text": "Продавец обязуется до полного расчета и регистрации не обременять Автомобиль новыми правами, не отчуждать его третьим лицам и не изменять регистрационные данные во вред Покупателю." }
         ]
       },
@@ -2453,8 +2453,8 @@ en: {
           { "id": "6.2", "text": "Государственную пошлину за регистрацию и сопутствующие расходы оплачивает: {{registration_fee_payer_desc}}. Сохранение/замена номерного знака: {{plates_rule_desc}}." },
           { "id": "6.3", "text": "Продавец является на регистрацию, предъявляет оригинал свидетельства о регистрации, удостоверение личности и подписывает необходимые формы; Покупатель предъявляет свои документы и оплачивает возложенные на него расходы." },
           { "id": "6.4", "condition": "vehicle.poa_enabled", "text": "Если Продавец не может лично явиться на регистрацию, он выдает письменную доверенность (Приложение №3) исключительно для совершения регистрационных действий." },
-          { "id": "6.5", "text": "Невозможность регистрации по обстоятельствам Продавца (арест, залог, несовпадение данных, розыск) считается нарушением п. 4.1 и предоставляет Покупателю права по п. 4.2." },
-          { "id": "6.6", "text": "Нарушение Покупателем срока п. 6.1 при исполнении Продавцом своих обязательств не возвращает собственность Продавцу и не приостанавливает оплату, но Покупатель уплачивает пеню по п. 8.3." }
+          { "id": "6.5", "text": "Невозможность регистрации по обстоятельствам Продавца (арест, залог, несовпадение данных, розыск) считается нарушением п. {{ref:4.1}} и предоставляет Покупателю права по п. {{ref:4.2}}." },
+          { "id": "6.6", "text": "Нарушение Покупателем срока п. {{ref:6.1}} при исполнении Продавцом своих обязательств не возвращает собственность Продавцу и не приостанавливает оплату, но Покупатель уплачивает пеню по п. {{ref:8.3}}." }
         ]
       },
       {
@@ -2462,8 +2462,8 @@ en: {
         "type": "section",
         "title": "7. Права и обязанности сторон",
         "clauses": [
-          { "id": "7.1", "text": "Продавец обязан: а) передать Автомобиль согласно п. 1.1, 3.3–3.7 и 4.1; б) передать оригинал техпаспорта, все ключи/пульты и комплектацию Приложения №2; в) содействовать при регистрации; г) погасить или возместить Покупателю штрафы и долги, возникшие до передачи; д) не использовать дубликаты ключей, сигнализацию или трекеры после передачи." },
-          { "id": "7.2", "text": "Покупатель обязан: а) уплатить цену согласно ст. 2; б) принять Автомобиль в согласованные время и месте; в) зарегистрировать Автомобиль в срок п. 6.1; г) нести все штрафы, расходы на страховку, техосмотр и эксплуатацию после передачи; д) при рассрочке бережно хранить Автомобиль, не отчуждать его и предоставлять Продавцу возможность осмотра." },
+          { "id": "7.1", "text": "Продавец обязан: а) передать Автомобиль согласно п. {{ref:1.1}}, {{ref:3.3}}–{{ref:3.7}} и {{ref:4.1}}; б) передать оригинал техпаспорта, все ключи/пульты и комплектацию Приложения №2; в) содействовать при регистрации; г) погасить или возместить Покупателю штрафы и долги, возникшие до передачи; д) не использовать дубликаты ключей, сигнализацию или трекеры после передачи." },
+          { "id": "7.2", "text": "Покупатель обязан: а) уплатить цену согласно ст. 2; б) принять Автомобиль в согласованные время и месте; в) зарегистрировать Автомобиль в срок п. {{ref:6.1}}; г) нести все штрафы, расходы на страховку, техосмотр и эксплуатацию после передачи; д) при рассрочке бережно хранить Автомобиль, не отчуждать его и предоставлять Продавцу возможность осмотра." },
           { "id": "7.3", "condition": "vehicle.multiple_buyers", "text": "Если на стороне Покупателя выступают несколько лиц, они несут солидарную ответственность перед Продавцом по всем обязательствам договора." },
           { "id": "7.4", "condition": "vehicle.guarantor_enabled", "text": "{{guarantor_name}} (л/н или и/к: {{guarantor_id}}) солидарно обеспечивает денежные обязательства Покупателя на условиях Приложения №3." }
         ]
@@ -2476,7 +2476,7 @@ en: {
           { "id": "8.1", "text": "Сторона несет полную ответственность за убытки, причиненные нарушением настоящего договора." },
           { "id": "8.2", "text": "При просрочке передачи Автомобиля виновная сторона уплачивает пеню в размере 0,1% от цены за каждый день просрочки." },
           { "id": "8.3", "text": "При просрочке исполнения денежного обязательства должник уплачивает пеню в размере 0,1% от суммы задолженности за каждый календарный день просрочки, но не более 20% от суммы долга." },
-          { "id": "8.4", "text": "Если после передачи обнаружится фальсификация пробега или несовпадение VIN/номера двигателя с документами, это считается существенным нарушением и дает Покупателю права по п. 4.2." }
+          { "id": "8.4", "text": "Если после передачи обнаружится фальсификация пробега или несовпадение VIN/номера двигателя с документами, это считается существенным нарушением и дает Покупателю права по п. {{ref:4.2}}." }
         ]
       },
       {
@@ -2484,8 +2484,8 @@ en: {
         "type": "section",
         "title": "9. Расторжение договора",
         "clauses": [
-          { "id": "9.1", "text": "Покупатель вправе письменно расторгнуть договор, если: а) Продавец задерживает передачу Автомобиля более чем на 5 календарных дней; б) регистрация невозможна из-за нарушения п. 4.1; в) выявлен умышленно скрытый существенный недостаток, скрученный пробег или правовое обременение; г) Автомобиль существенно отличается от описания п. 1.1." },
-          { "id": "9.2", "text": "Продавец вправе письменно расторгнуть договор, если: а) Покупатель задерживает оплату цены или остатка более чем на 5 календарных дней; б) Покупатель отказывается от приёма без уважительной причины; в) нарушен п. 2.7 (рассрочка)." },
+          { "id": "9.1", "text": "Покупатель вправе письменно расторгнуть договор, если: а) Продавец задерживает передачу Автомобиля более чем на 5 календарных дней; б) регистрация невозможна из-за нарушения п. {{ref:4.1}}; в) выявлен умышленно скрытый существенный недостаток, скрученный пробег или правовое обременение; г) Автомобиль существенно отличается от описания п. {{ref:1.1}}." },
+          { "id": "9.2", "text": "Продавец вправе письменно расторгнуть договор, если: а) Покупатель задерживает оплату цены или остатка более чем на 5 календарных дней; б) Покупатель отказывается от приёма без уважительной причины; в) нарушен п. {{ref:2.7}} (рассрочка)." },
           { "id": "9.3", "text": "При расторжении стороны в течение 3 (трех) рабочих дней возвращают полученное: Покупатель — Автомобиль, ключи и документы в том же состоянии с учетом естественного износа; Продавец — уплаченную сумму за вычетом предусмотренной неустойки и доказанного ущерба." },
           { "id": "9.4", "text": "Расторжение не освобождает стороны от обязательств, возникших до расторжения." }
         ]
@@ -2898,7 +2898,7 @@ export const EMPLOYMENT_TEMPLATES = {
           {
             "id": "4.3",
             "condition": "employment.is_foreign_currency",
-            "text": "Payments shall be made in national currency (GEL) at the official NBG exchange rate on payment date."
+            "text": "Payments shall be made in national currency (GEL) at the official NBG exchange rate on the payment date. The obligation amount is fixed in {{currency}}, while settlement is executed in GEL."
           },
           {
             "id": "4.4",
@@ -3153,7 +3153,7 @@ export const EMPLOYMENT_TEMPLATES = {
           {
             "id": "4.3",
             "condition": "employment.is_foreign_currency",
-            "text": "Расчеты производятся в национальной валюте (лари) по официальному курсу Национального банка Грузии на день выплаты."
+            "text": "Расчеты производятся в национальной валюте (лари) по официальному курсу Национального банка Грузии на день выплаты. Размер обязательства определяется в {{currency}}, а перечисление осуществляется в лари."
           },
           {
             "id": "4.4",
@@ -3375,7 +3375,7 @@ export const REAL_ESTATE_TEMPLATES = {
           },
           {
             "id": "2.2",
-            "text": "2.1 პუნქტში მითითებული თანხა განსაზღვრულია {{re_tax_condition}}. გამყიდველი ადასტურებს და იძლევა გარანტიას, რომ უძრავი ქონება არ წარმოადგენს სამეწარმეო საქმიანობის აქტივს და გარიგება არ ექვემდებარება დღგ-ით დაბეგვრას (გარდა მხარეთა მიერ წერილობით შეთანხმებული შემთხვევისა). საქართველოს საგადასახადო კოდექსით გათვალისწინებული ქონების რეალიზაციით წარმოშობილი საშემოსავლო ან მოგების გადასახადის დეკლარირებასა და გადახდაზე სრულად პასუხისმგებელია გამყიდველი. გამყიდველის საგადასახადო ვალდებულების შეუსრულებლობით ქონებაზე საგადასახადო გირავნობის/იპოთეკის წარმოშობის შემთხვევაში, მყიდველი უფლებამოსილია შესაბამისი თანხა დააკავოს გადასახდელი ნაშთიდან."
+            "text": "{{ref:2.1}} პუნქტში მითითებული თანხა განსაზღვრულია {{re_tax_condition}}. გამყიდველი ადასტურებს და იძლევა გარანტიას, რომ უძრავი ქონება არ წარმოადგენს სამეწარმეო საქმიანობის აქტივს და გარიგება არ ექვემდებარება დღგ-ით დაბეგვრას (გარდა მხარეთა მიერ წერილობით შეთანხმებული შემთხვევისა). საქართველოს საგადასახადო კოდექსით გათვალისწინებული ქონების რეალიზაციით წარმოშობილი საშემოსავლო ან მოგების გადასახადის დეკლარირებასა და გადახდაზე სრულად პასუხისმგებელია გამყიდველი. გამყიდველის საგადასახადო ვალდებულების შეუსრულებლობით ქონებაზე საგადასახადო გირავნობის/იპოთეკის წარმოშობის შემთხვევაში, მყიდველი უფლებამოსილია შესაბამისი თანხა დააკავოს გადასახდელი ნაშთიდან."
           },
           {
             "id": "2.3",
@@ -3394,7 +3394,7 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "2.6",
             "condition": "real_estate.payment_advance",
-            "text": "ანგარიშსწორება წინასწარი თანხით ({{re_advance_type}}): ა) ხელშეკრულების ხელმოწერისას მყიდველი გამყიდველს უხდის {{re_advance_amount}} {{re_currency}}-ს (სიტყვიერად: {{re_advance_amount_words}}), რომელიც ითვლება ნასყიდობის ფასის ანგარიშში; ბ) დარჩენილ ნაშთს — {{re_remainder_amount}} {{re_currency}}-ს მყიდველი იხდის არაუგვიანეს {{re_remainder_date}}-ისა, საჯარო რეესტრში მყიდველის სახელზე უძრავ ქონებაზე უფლებრივად უნაკლო საკუთრების უფლების რეგისტრაციის დამადასტურებელი ამონაწერის მიღებისთანავე (ან საბანკო ესქრო დეპონირებით); გ) საქართველოს სამოქალაქო კოდექსის 421–423-ე მუხლების შესაბამისად, თუ წინასწარი თანხა გადახდილია „ბეს“ სახით და ვალდებულების შეუსრულებლობა გამოწვეულია მყიდველის ბრალით, ბე რჩება გამყიდველს; ხოლო თუ ვალდებულების შეუსრულებლობა გამოწვეულია გამყიდველის ბრალით, გამყიდველი ვალდებულია მყიდველს დაუბრუნოს ბე ორმაგი ოდენობით 5 (ხუთი) სამუშაო დღის ვადაში. თუ თანხა გადახდილია „ავანსის“ სახით, გარიგების ჩაშლისას იგი უბრუნდება მყიდველს დამატებით მე-8 მუხლით გათვალისწინებული პირგასამტეხლოს დარიცხვით ბრალეულ მხარეზე."
+            "text": "ანგარიშსწორება წინასწარი თანხით ({{re_advance_type}}): ა) ხელშეკრულების ხელმოწერისას მყიდველი გამყიდველს უხდის {{re_advance_amount}} {{re_currency}}-ს (სიტყვიერად: {{re_advance_amount_words}}), რომელიც ითვლება ნასყიდობის ფასის ანგარიშში; ბ) დარჩენილ ნაშთს — {{re_remainder_amount}} {{re_currency}}-ს მყიდველი იხდის არაუგვიანეს {{re_remainder_date}}-ისა, საჯარო რეესტრში მყიდველის სახელზე უძრავ ქონებაზე უფლებრივად უნაკლო საკუთრების უფლების რეგისტრაციის დამადასტურებელი ამონაწერის მიღებისთანავე (ან საბანკო ესქრო დეპონირებით); გ) საქართველოს სამოქალაქო კოდექსის 421–423-ე მუხლების შესაბამისად, თუ წინასწარი თანხა გადახდილია „ბეს“ სახით და ვალდებულების შეუსრულებლობა გამოწვეულია მყიდველის ბრალით, ბე რჩება გამყიდველს; ხოლო თუ ვალდებულების შეუსრულებლობა გამოწვეულია გამყიდველის ბრალით, გამყიდველი ვალდებულია მყიდველს დაუბრუნოს ბე ორმაგი ოდენობით 5 (ხუთი) სამუშაო დღის ვადაში. თუ თანხა გადახდილია „ავანსის“ სახით, გარიგების ჩაშლისას იგი უბრუნდება მყიდველს დამატებით {{ref:8.3}} პუნქტით გათვალისწინებული პირგასამტეხლოს დარიცხვით ბრალეულ მხარეზე."
           },
           {
             "id": "2.7",
@@ -3428,6 +3428,11 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "3.4",
             "text": "თუ საჯარო რეესტრის ეროვნული სააგენტო შეაჩერებს სარეგისტრაციო წარმოებას ტექნიკური ან დოკუმენტური ხარვეზის გამო, მხარეები ვალდებულნი არიან კეთილსინდისიერად ითანამშრომლონ და სარეგისტრაციო წარმოების შეჩერების ვადის ამოწურვამდე (არაუგვიანეს 5 სამუშაო დღისა) წარადგინონ ყველა საჭირო დამატებითი დოკუმენტი ან თანხმობა."
+          },
+          {
+            "id": "3.5",
+            "condition": "real_estate.preliminary_registration",
+            "text": "წინასწარი რეგისტრაცია: მხარეთა შეთანხმებით, მყიდველის საკუთრების უფლების ან მოთხოვნის უზრუნველყოფის უპირატესი უფლების დასაცავად, საჯარო რეესტრში შეიძლება განხორციელდეს მყიდველის უფლების წინასწარი რეგისტრაცია საქართველოს კანონმდებლობით დადგენილი წესით, რის შემდეგაც გამყიდველს ეკრძალება ქონების გასხვისება ან დატვირთვა მყიდველის წერილობითი თანხმობის გარეშე."
           }
         ]
       },
@@ -3438,7 +3443,7 @@ export const REAL_ESTATE_TEMPLATES = {
         "clauses": [
           {
             "id": "4.1",
-            "text": "საქართველოს სამოქალაქო კოდექსის 487-ე და 489-ე მუხლების შესაბამისად, გამყიდველი ვალდებულია მყიდველს გადასცეს ნივთობრივი და უფლებრივი ნაკლისაგან თავისუფალი უძრავი ქონება. გამყიდველი აცხადებს და იძლევა უპირობო გარანტიას, რომ ხელშეკრულების დადებისა და რეგისტრაციის მომენტისთვის: ა) იგი არის ქონების ერთადერთი კანონიერი მესაკუთრე (ან თანამესაკუთრე 1.5 პუნქტის შესაბამისად) და სრულად უფლებამოსილია გაასხვისოს ქონება; ბ) {{re_spousal_consent_status}}; გ) ქონების სამართლებრივი მდგომარეობაა: {{re_encumbrances_note}}; დ) ქონებასთან დაკავშირებით არ მიმდინარეობს სასამართლო, საარბიტრაჟო, სააღსრულებო ან ადმინისტრაციული დავა და არ არსებობს უნებართვო მშენებლობის/რეკონსტრუქციის გამო დაკისრებული ჯარიმა ან დემონტაჟის/პირვანდელ მდგომარეობაში მოყვანის ადმინისტრაციული მიწერილობა ან ზედამხედველობის ორგანოს სამართალდარღვევის ოქმი."
+            "text": "საქართველოს სამოქალაქო კოდექსის 487-ე და 489-ე მუხლების შესაბამისად, გამყიდველი ვალდებულია მყიდველს გადასცეს ნივთობრივი და უფლებრივი ნაკლისაგან თავისუფალი უძრავი ქონება. გამყიდველი აცხადებს და იძლევა უპირობო გარანტიას, რომ ხელშეკრულების დადებისა და რეგისტრაციის მომენტისთვის: ა) იგი არის ქონების ერთადერთი კანონიერი მესაკუთრე (ან თანამესაკუთრე {{ref:1.5}} პუნქტის შესაბამისად) და სრულად უფლებამოსილია გაასხვისოს ქონება; ბ) {{re_spousal_consent_status}}; გ) ქონების სამართლებრივი მდგომარეობაა: {{re_encumbrances_note}}; დ) ქონებასთან დაკავშირებით არ მიმდინარეობს სასამართლო, საარბიტრაჟო, სააღსრულებო ან ადმინისტრაციული დავა და არ არსებობს უნებართვო მშენებლობის/რეკონსტრუქციის გამო დაკისრებული ჯარიმა ან დემონტაჟის/პირვანდელ მდგომარეობაში მოყვანის ადმინისტრაციული მიწერილობა ან ზედამხედველობის ორგანოს სამართალდარღვევის ოქმი."
           },
           {
             "id": "4.2",
@@ -3524,11 +3529,11 @@ export const REAL_ESTATE_TEMPLATES = {
           },
           {
             "id": "8.2",
-            "text": "თუ გამყიდველი დაარღვევს 5.1 პუნქტით დადგენილ უძრავი ქონების გამოთავისუფლებისა და ფაქტობრივი გადაცემის ვადას, იგი ვალდებულია მყიდველს გადაუხადოს პირგასამტეხლო ყოველ ვადაგადაცილებულ კალენდარულ დღეზე {{re_vacate_penalty_per_day}} {{re_currency}}-ის ოდენობით, აგრეთვე აუნაზღაუროს აღნიშნულ პერიოდში დარიცხული კომუნალური ხარჯები. პირგასამტეხლოს გადახდა არ ათავისუფლებს გამყიდველს ქონების დაუყოვნებლივ გამოთავისუფლების ვალდებულებისაგან."
+            "text": "თუ გამყიდველი დაარღვევს {{ref:5.1}} პუნქტით დადგენილ უძრავი ქონების გამოთავისუფლებისა და ფაქტობრივი გადაცემის ვადას, იგი ვალდებულია მყიდველს გადაუხადოს პირგასამტეხლო ყოველ ვადაგადაცილებულ კალენდარულ დღეზე {{re_vacate_penalty_per_day}} {{re_currency}}-ის ოდენობით, აგრეთვე აუნაზღაუროს აღნიშნულ პერიოდში დარიცხული კომუნალური ხარჯები. პირგასამტეხლოს გადახდა არ ათავისუფლებს გამყიდველს ქონების დაუყოვნებლივ გამოთავისუფლების ვალდებულებისაგან."
           },
           {
             "id": "8.3",
-            "text": "ნასყიდობის ფასის (ან მისი ნაწილის) დადგენილ ვადაში გადაუხდელობის ან საჯარო რეესტრში გამოცხადების უსაფუძვლოდ დაყოვნების შემთხვევაში, ვადაგადაცილებული მხარე მეორე მხარეს უხდის პირგასამტეხლოს ვადაგადაცილებული ვალდებულების ღირებულების 0,1% (ნული მთელი ერთი მეათედი პროცენტი) ოდენობით ყოველ ვადაგადაცილებულ კალენდარულ დღეზე, მაგრამ ჯამურად არაუმეტეს ნასყიდობის ფასის 15%-ისა."
+            "text": "ნასყიდობის ფასის (ან მისი ნაწილის) დადგენილ ვადაში გადაუხდელობის ან საჯარო რეესტრში გამოცხადების უსაფუძვლოდ დაყოვნების შემთხვევაში, ვადაგადაცილებული მხარე მეორე მხარეს უხდის პირგასამტეხლოს ვადაგადაცილებული ვალდებულების ღირებულების {{re_penalty_per_day_percent}} ოდენობით ყოველ ვადაგადაცილებულ კალენდარულ დღეზე, მაგრამ ჯამურად არაუმეტეს ნასყიდობის ფასის 15%-ისა."
           },
           {
             "id": "8.4",
@@ -3652,7 +3657,7 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "1.2",
             "condition": "real_estate.parking_or_storage",
-            "text": "Together with the primary Real Estate, the subject matter of the sale and an integral part thereof includes the following auxiliary immovable unit(s), the price of which is fully included in the Purchase Price set forth in Clause 2.1: {{re_parking_storage_desc}}."
+            "text": "Together with the primary Real Estate, the subject matter of the sale and an integral part thereof includes the following auxiliary immovable unit(s), the price of which is fully included in the Purchase Price set forth in Clause {{ref:2.1}}: {{re_parking_storage_desc}}."
           },
           {
             "id": "1.3",
@@ -3686,11 +3691,11 @@ export const REAL_ESTATE_TEMPLATES = {
         "clauses": [
           {
             "id": "2.1",
-            "text": "By agreement of the Parties, the total Purchase Price of the Real Estate (including the auxiliary units and inventory specified in Clauses 1.2 and 1.4) is {{re_price}} {{re_currency}} (in words: {{re_price_words}}), which equals {{re_price_per_sqm}} {{re_currency}} per sq.m."
+            "text": "By agreement of the Parties, the total Purchase Price of the Real Estate (including the auxiliary units and inventory specified in Clauses {{ref:1.2}} and {{ref:1.4}}) is {{re_price}} {{re_currency}} (in words: {{re_price_words}}). The indicative price per 1 sq.m calculated on the total area ({{re_total_area}} sq.m) is {{re_price_per_sqm}} {{re_currency}}."
           },
           {
             "id": "2.2",
-            "text": "The amount specified in Clause 2.1 is stated {{re_tax_condition}}. The Seller bears sole responsibility for declaring and paying any personal income tax or corporate profit tax arising from the sale of the Property under the Tax Code of Georgia (if applicable)."
+            "text": "The amount specified in Clause {{ref:2.1}} is stated {{re_tax_condition}}. The Seller bears sole responsibility for declaring and paying any personal income tax or corporate profit tax arising from the sale of the Property under the Tax Code of Georgia (if applicable)."
           },
           {
             "id": "2.3",
@@ -3709,7 +3714,7 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "2.6",
             "condition": "real_estate.payment_advance",
-            "text": "Settlement with Upfront Payment ({{re_advance_type}}): a) Upon signing this Agreement, the Buyer pays the Seller {{re_advance_amount}} {{re_currency}} (in words: {{re_advance_amount_words}}), which is credited toward the Purchase Price; b) The remaining balance of {{re_remainder_amount}} {{re_currency}} shall be paid by the Buyer no later than {{re_remainder_date}}, simultaneously with submitting the application for registration of the Buyer’s title in the Public Registry; c) Pursuant to Articles 421–423 of the Civil Code of Georgia, if the upfront payment is designated as Earnest Money (“Be”) and non-performance is caused by the Buyer’s fault, the Earnest Money shall be retained by the Seller; if non-performance is caused by the Seller’s fault, the Seller shall return double the Earnest Money to the Buyer within 5 (five) business days. If designated as an Advance Payment, upon termination it shall be refunded to the Buyer together with the penalty accrued under Clause 8.3 against the defaulting Party."
+            "text": "Settlement with Upfront Payment ({{re_advance_type}}): a) Upon signing this Agreement, the Buyer pays the Seller {{re_advance_amount}} {{re_currency}} (in words: {{re_advance_amount_words}}), which is credited toward the Purchase Price; b) The remaining balance of {{re_remainder_amount}} {{re_currency}} shall be paid by the Buyer no later than {{re_remainder_date}}, simultaneously with submitting the application for registration of the Buyer’s title in the Public Registry; c) Pursuant to Articles 421–423 of the Civil Code of Georgia, if the upfront payment is designated as Earnest Money (“Be”) and non-performance is caused by the Buyer’s fault, the Earnest Money shall be retained by the Seller; if non-performance is caused by the Seller’s fault, the Seller shall return double the Earnest Money to the Buyer within 5 (five) business days. If designated as an Advance Payment, upon termination it shall be refunded to the Buyer together with the penalty accrued under Clause {{ref:8.3}} against the defaulting Party."
           },
           {
             "id": "2.7",
@@ -3743,6 +3748,11 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "3.4",
             "text": "If the National Agency of Public Registry suspends the registration proceedings due to a technical or documentary deficiency, the Parties shall cooperate in good faith and submit all required additional documents or consents prior to the expiration of the suspension period (within no more than 5 business days)."
+          },
+          {
+            "id": "3.5",
+            "condition": "real_estate.preliminary_registration",
+            "text": "Preliminary Registration: By agreement of the Parties, to secure priority of the Buyer’s ownership right or claim, preliminary registration of the Buyer’s right may be recorded in the Public Registry pursuant to Georgian legislation, after which the Seller is prohibited from alienating or encumbering the Property without the Buyer’s written consent."
           }
         ]
       },
@@ -3753,7 +3763,7 @@ export const REAL_ESTATE_TEMPLATES = {
         "clauses": [
           {
             "id": "4.1",
-            "text": "Pursuant to Articles 487 and 489 of the Civil Code of Georgia, the Seller is obligated to transfer the Real Estate to the Buyer free from physical and legal defects. The Seller represents and unconditionally warrants that as of the date of signing and registration: a) The Seller is the sole lawful owner (or co-owner per Clause 1.5) of the Property and has full authority to alienate it; b) {{re_spousal_consent_status}}; c) Legal status regarding encumbrances: {{re_encumbrances_note}}; d) There are no pending judicial, arbitral, enforcement, or administrative proceedings concerning the Property, nor any fines or demolition/restoration orders issued for unauthorized construction or reconstruction."
+            "text": "Pursuant to Articles 487 and 489 of the Civil Code of Georgia, the Seller is obligated to transfer the Real Estate to the Buyer free from physical and legal defects. The Seller represents and unconditionally warrants that as of the date of signing and registration: a) The Seller is the sole lawful owner (or co-owner per Clause {{ref:1.5}}) of the Property and has full authority to alienate it; b) {{re_spousal_consent_status}}; c) Legal status regarding encumbrances: {{re_encumbrances_note}}; d) There are no pending judicial, arbitral, enforcement, or administrative proceedings concerning the Property, nor any fines or demolition/restoration orders issued for unauthorized construction or reconstruction."
           },
           {
             "id": "4.2",
@@ -3839,11 +3849,11 @@ export const REAL_ESTATE_TEMPLATES = {
           },
           {
             "id": "8.2",
-            "text": "If the Seller breaches the deadline for vacating and physically handing over the Real Estate set forth in Clause 5.1, the Seller shall pay the Buyer a daily penalty of {{re_vacate_penalty_per_day}} {{re_currency}} for each calendar day of delay and reimburse all utility charges accrued during such period. Payment of the penalty does not release the Seller from the obligation to vacate the Property immediately."
+            "text": "If the Seller breaches the deadline for vacating and physically handing over the Real Estate set forth in Clause {{ref:5.1}}, the Seller shall pay the Buyer a daily penalty of {{re_vacate_penalty_per_day}} {{re_currency}} for each calendar day of delay and reimburse all utility charges accrued during such period. Payment of the penalty does not release the Seller from the obligation to vacate the Property immediately."
           },
           {
             "id": "8.3",
-            "text": "In the event of late payment of the Purchase Price (or any part thereof) or unjustified delay in appearing at the Public Registry, the defaulting Party shall pay the other Party a penalty of 0.1% (zero point one percent) of the overdue obligation for each calendar day of delay, capped at 15% of the total Purchase Price."
+            "text": "In the event of late payment of the Purchase Price (or any part thereof) or unjustified delay in appearing at the Public Registry, the defaulting Party shall pay the other Party a penalty of {{re_penalty_per_day_percent}} of the overdue obligation for each calendar day of delay, capped at 15% of the total Purchase Price."
           },
           {
             "id": "8.4",
@@ -3967,7 +3977,7 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "1.2",
             "condition": "real_estate.parking_or_storage",
-            "text": "Вместе с основным Недвижимым имуществом предметом купли-продажи и его неотъемлемой частью является вспомогательный объект недвижимости, стоимость которого полностью включена в Цену купли-продажи, указанную в пункте 2.1: {{re_parking_storage_desc}}."
+            "text": "Вместе с основным Недвижимым имуществом предметом купли-продажи и его неотъемлемой частью является вспомогательный объект недвижимости, стоимость которого полностью включена в Цену купли-продажи, указанную в пункте {{ref:2.1}}: {{re_parking_storage_desc}}."
           },
           {
             "id": "1.3",
@@ -4001,11 +4011,11 @@ export const REAL_ESTATE_TEMPLATES = {
         "clauses": [
           {
             "id": "2.1",
-            "text": "По соглашению Сторон полная Цена купли-продажи Недвижимого имущества (включая имущество и инвентарь, предусмотренные пунктами 1.2 и 1.4) составляет {{re_price}} {{re_currency}} (прописью: {{re_price_words}}), что составляет {{re_price_per_sqm}} {{re_currency}} за 1 кв.м."
+            "text": "По соглашению Сторон полная Цена купли-продажи Недвижимого имущества (включая имущество и инвентарь, предусмотренные пунктами {{ref:1.2}} и {{ref:1.4}}) составляет {{re_price}} {{re_currency}} (прописью: {{re_price_words}}). Ориентировочная стоимость 1 кв.м, рассчитанная от общей площади ({{re_total_area}} кв.м), составляет {{re_price_per_sqm}} {{re_currency}}."
           },
           {
             "id": "2.2",
-            "text": "Сумма, указанная в пункте 2.1, определена {{re_tax_condition}}. Ответственность за декларирование и уплату подоходного налога или налога на прибыль от реализации имущества согласно Налоговому кодексу Грузии (в случае возникновения такового) полностью несет Продавец."
+            "text": "Сумма, указанная в пункте {{ref:2.1}}, определена {{re_tax_condition}}. Ответственность за декларирование и уплату подоходного налога или налога на прибыль от реализации имущества согласно Налоговому кодексу Грузии (в случае возникновения такового) полностью несет Продавец."
           },
           {
             "id": "2.3",
@@ -4024,7 +4034,7 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "2.6",
             "condition": "real_estate.payment_advance",
-            "text": "Расчет с предварительным платежом ({{re_advance_type}}): а) При подписании Договора Покупатель уплачивает Продавцу {{re_advance_amount}} {{re_currency}} (прописью: {{re_advance_amount_words}}), которые засчитываются в счет Цены купли-продажи; б) Оставшуюся сумму — {{re_remainder_amount}} {{re_currency}} Покупатель оплачивает не позднее {{re_remainder_date}} одновременно с подачей документов на регистрацию права собственности Покупателя в Публичном реестре; в) Согласно статьям 421–423 Гражданского кодекса Грузии, если предварительная сумма внесена в качестве «задатка» (ბე) и неисполнение обязательства произошло по вине Покупателя, задаток остается у Продавца; если же неисполнение произошло по вине Продавца, Продавец обязан вернуть Покупателю задаток в двойном размере в течение 5 (пяти) рабочих дней. Если сумма внесена в качестве «аванса», при срыве сделки она подлежит возврату Покупателю с начислением неустойки по пункту 8.3 на виновную Сторону."
+            "text": "Расчет с предварительным платежом ({{re_advance_type}}): а) При подписании Договора Покупатель уплачивает Продавцу {{re_advance_amount}} {{re_currency}} (прописью: {{re_advance_amount_words}}), которые засчитываются в счет Цены купли-продажи; б) Оставшуюся сумму — {{re_remainder_amount}} {{re_currency}} Покупатель оплачивает не позднее {{re_remainder_date}} одновременно с подачей документов на регистрацию права собственности Покупателя в Публичном реестре; в) Согласно статьям 421–423 Гражданского кодекса Грузии, если предварительная сумма внесена в качестве «задатка» и неисполнение обязательства произошло по вине Покупателя, задаток остается у Продавца; если же неисполнение произошло по вине Продавца, Продавец обязан вернуть Покупателю задаток в двойном размере в течение 5 (пяти) рабочих дней. Если сумма внесена в качестве «аванса», при срыве сделки она подлежит возврату Покупателю с начислением неустойки по пункту {{ref:8.3}} на виновную Сторону."
           },
           {
             "id": "2.7",
@@ -4058,6 +4068,11 @@ export const REAL_ESTATE_TEMPLATES = {
           {
             "id": "3.4",
             "text": "В случае приостановления Национальным агентством публичного реестра регистрационного производства по причине технического или документального недостатка Стороны обязаны добросовестно сотрудничать и до истечения срока приостановления (не позднее 5 рабочих дней) представить все необходимые дополнительные документы или согласия."
+          },
+          {
+            "id": "3.5",
+            "condition": "real_estate.preliminary_registration",
+            "text": "Предварительная регистрация: По соглашению Сторон для обеспечения приоритетного права собственности или требования Покупателя в Публичном реестре может быть осуществлена предварительная регистрация права Покупателя в порядке, установленном законодательством Грузии, после чего Продавцу запрещается отчуждать или обременять Имущество без письменного согласия Покупателя."
           }
         ]
       },
@@ -4068,7 +4083,7 @@ export const REAL_ESTATE_TEMPLATES = {
         "clauses": [
           {
             "id": "4.1",
-            "text": "В соответствии со статьями 487 и 489 Гражданского кодекса Грузии Продавец обязан передать Покупателю Недвижимое имущество, свободное от вещных и правовых недостатков. Продавец заявляет и безоговорочно гарантирует, что на момент заключения Договора и регистрации: а) он является единственным законным собственником Имущества (или сособственником согласно п. 1.5) и обладает всеми полномочиями на его отчуждение; б) {{re_spousal_consent_status}}; в) правовое состояние Имущества: {{re_encumbrances_note}}; г) в отношении Имущества не ведется судебных, арбитражных, исполнительных или административных споров и не имеется штрафов либо предписаний о сносе/приведении в первоначальное состояние из-за самовольного строительства или реконструкции."
+            "text": "В соответствии со статьями 487 и 489 Гражданского кодекса Грузии Продавец обязан передать Покупателю Недвижимое имущество, свободное от вещных и правовых недостатков. Продавец заявляет и безоговорочно гарантирует, что на момент заключения Договора и регистрации: а) он является единственным законным собственником Имущества (или сособственником согласно п. {{ref:1.5}}) и обладает всеми полномочиями на его отчуждение; б) {{re_spousal_consent_status}}; в) правовое состояние Имущества: {{re_encumbrances_note}}; г) в отношении Имущества не ведется судебных, арбитражных, исполнительных или административных споров и не имеется штрафов либо предписаний о сносе/приведении в первоначальное состояние из-за самовольного строительства или реконструкции."
           },
           {
             "id": "4.2",
@@ -4154,11 +4169,11 @@ export const REAL_ESTATE_TEMPLATES = {
           },
           {
             "id": "8.2",
-            "text": "Если Продавец нарушит установленный пунктом 5.1 срок освобождения и фактической передачи Недвижимого имущества, он обязан уплатить Покупателю неустойку (пеню) за каждый календарный день просрочки в размере {{re_vacate_penalty_per_day}} {{re_currency}}, а также возместить начисленные за этот период коммунальные расходы. Уплата неустойки не освобождает Продавца от обязанности незамедлительно освободить Имущество."
+            "text": "Если Продавец нарушит установленный пунктом {{ref:5.1}} срок освобождения и фактической передачи Недвижимого имущества, он обязан уплатить Покупателю неустойку (пеню) за каждый календарный день просрочки в размере {{re_vacate_penalty_per_day}} {{re_currency}}, а также возместить начисленные за этот период коммунальные расходы. Уплата неустойки не освобождает Продавца от обязанности незамедлительно освободить Имущество."
           },
           {
             "id": "8.3",
-            "text": "В случае просрочки оплаты Цены купли-продажи (или ее части) либо необоснованного уклонения от явки в Публичный реестр просрочившая Сторона уплачивает другой Стороне неустойку в размере 0,1% (ноль целых одна десятая процента) от суммы просроченного обязательства за каждый календарный день просрочки, но суммарно не более 15% от Цены купли-продажи."
+            "text": "В случае просрочки оплаты Цены купли-продажи (или ее части) либо необоснованного уклонения от явки в Публичный реестр просрочившая Сторона уплачивает другой Стороне неустойку в размере {{re_penalty_per_day_percent}} от суммы просроченного обязательства за каждый календарный день просрочки, но суммарно не более 15% от Цены купли-продажи."
           },
           {
             "id": "8.4",

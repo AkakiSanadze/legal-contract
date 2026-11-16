@@ -34,13 +34,11 @@ Then open `http://localhost:8080` in a modern browser. The service worker and of
 ```text
 index.html          Main application
 about.html          About and FAQ page
-marketing.html      Marketing and social-media materials
 css/                Application styles
 js/app.js           Application entry point
 js/about.js         Standalone FAQ page behavior
 js/                 Active ES modules for forms, templates, preview, storage, export, and API
-templates/          Legacy rental JSON files; not loaded by the current application
-assets/             Icons and marketing images
+assets/             Application icons
 sw.js               Service worker and offline asset cache
 manifest.json       PWA metadata
 ```

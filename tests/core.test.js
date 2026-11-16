@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-import { DRAFTS_KEY, DraftsManager, StorageManager, STORAGE_KEY, deepMerge } from '../js/storage.js';
+import {
+  DRAFTS_KEY,
+  DraftsManager,
+  PRESET_ALIASES,
+  PresetsManager,
+  StorageManager,
+  STORAGE_KEY,
+  addMonthsIsoDate,
+  deepMerge,
+  getStarterModelForDocType
+} from '../js/storage.js';
 import { LegalTechAPI } from '../js/agent-api.js';
 import { escapeHTML, safeImageDataUrl } from '../js/security.js';
+import { formatDate, resolveTextForLang } from '../js/i18n.js';
+import { isValidGeorgianIBAN } from '../js/form.js';
 
 test('deepMerge ignores prototype mutation keys', () => {
   const payload = JSON.parse('{"__proto__":{"polluted":true},"constructor":{"prototype":{"polluted":true}},"meta":{"uiLanguage":"en"}}');
@@ -190,4 +203,141 @@ test('corrupt saved draft entries are discarded or normalized', () => {
     assert.equal(drafts[0].docType, 'vehicle_sale');
     assert.equal(drafts[0].data.seller.name, 'Vehicle seller');
   });
+});
+
+test('resolveTextForLang preserves non-bilingual slashes and splits bilingual strings', () => {
+  for (const lang of ['ka', 'en', 'ru']) {
+    assert.equal(resolveTextForLang('№ RES-01/2026', lang), '№ RES-01/2026');
+    assert.equal(resolveTextForLang('4 / 8', lang), '4 / 8');
+  }
+  assert.equal(resolveTextForLang('1/2 ავზი', 'ka'), '1/2 ავზი');
+  assert.equal(resolveTextForLang('1/2 ავზი', 'en'), '1/2 Avzi');
+  assert.equal(resolveTextForLang('1/2 ავზი', 'ru'), '1/2 Авзи');
+  assert.equal(resolveTextForLang('ავეჯი/ტექნიკა', 'ka'), 'ავეჯი/ტექნიკა');
+  assert.equal(resolveTextForLang('ავეჯი/ტექნიკა', 'en'), 'Aveji/Teknika');
+  assert.equal(resolveTextForLang('ავეჯი/ტექნიკა', 'ru'), 'Аведжи/Текника');
+  assert.equal(resolveTextForLang('ბინა / Apartment / Квартира', 'ka'), 'ბინა');
+  assert.equal(resolveTextForLang('ბინა / Apartment / Квартира', 'en'), 'Apartment');
+  assert.equal(resolveTextForLang('ბინა / Apartment / Квартира', 'ru'), 'Квартира');
+});
+
+test('formatDate formats ISO dates deterministically in UTC across ka, en, and ru', () => {
+  assert.equal(formatDate('2026-05-01', 'ka'), '1 მაისი, 2026 წ.');
+  assert.equal(formatDate('2026-05-01', 'en'), 'May 1, 2026');
+  assert.equal(formatDate('2026-05-01', 'ru'), '1 мая 2026 г.');
+  assert.equal(formatDate('2026-01-01', 'en'), 'January 1, 2026');
+  assert.equal(formatDate('2026-12-31', 'en'), 'December 31, 2026');
+});
+
+test('short_term preset and getStarterModelForDocType real_estate_sale match expectations', () => {
+  const shortTerm = PresetsManager.getPreset('short_term');
+  assert.equal(shortTerm.term.duration_months, '6');
+  assert.equal(shortTerm.term.end_date, addMonthsIsoDate(shortTerm.term.start_date, 6));
+
+  const reStarter = getStarterModelForDocType('real_estate_sale');
+  assert.equal(reStarter.meta?.docType, 'real_estate_sale');
+});
+
+test('all PresetsManager presets use valid Georgian IBANs and ISO dates', () => {
+  const presetNames = [...new Set([
+    'standard', 'short_term', 'pet_friendly', 'premium_residential',
+    'commercial_office', 'commercial_retail', 'commercial_premium',
+    'vehicle_standard', 'vehicle_advance', 'vehicle_installment', 'vehicle_dealer', 'vehicle_imported',
+    'employment_tech', 'employment_sales', 'employment_fixed',
+    'real_estate_apartment', 'real_estate_advance', 'real_estate_mortgage', 'real_estate_land', 'real_estate_commercial',
+    ...Object.values(PRESET_ALIASES)
+  ])];
+
+  for (const name of presetNames) {
+    const preset = PresetsManager.getPreset(name);
+    assert.ok(preset, `preset ${name} exists`);
+    for (const [section, field] of [['rent', 'iban'], ['vehicle', 'iban'], ['employee', 'iban'], ['real_estate', 'iban']]) {
+      const val = preset[section]?.[field];
+      if (val) {
+        assert.equal(isValidGeorgianIBAN(val), true, `${name}.${section}.${field} valid IBAN: ${val}`);
+      }
+    }
+    for (const [section, field] of [
+      ['meta', 'agreement_date'],
+      ['term', 'start_date'],
+      ['term', 'end_date'],
+      ['employment', 'start_date'],
+      ['employment', 'end_date'],
+      ['real_estate', 'extract_date'],
+      ['real_estate', 'advance_payment_date'],
+      ['real_estate', 'remainder_date'],
+      ['vehicle', 'remainder_date']
+    ]) {
+      const dateVal = preset[section]?.[field];
+      if (dateVal) {
+        assert.match(dateVal, /^\d{4}-\d{2}-\d{2}$/, `${name}.${section}.${field} ISO date: ${dateVal}`);
+      }
+    }
+  }
+});
+
+test('parseEncodedData decodes UTF-8 Base64 containing literal percent characters without URIError', () => {
+  const api = Object.create(LegalTechAPI.prototype);
+  const payload = { employment: { bonus_conditions: '5%-ით ბონუსი' } };
+  const base64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64');
+  const parsed = api.parseEncodedData(base64);
+  assert.deepEqual(parsed, payload);
+});
+
+test('legacy equipment_list migrates cleanly to employment_equipment and vehicle_equipment', () => {
+  const empClean = StorageManager.sanitizeData({
+    meta: { docType: 'employment_contract' },
+    equipment_list: [{ name: 'MacBook Pro', serial_no: 'C02X', condition: 'ახალი', note: 'Charger' }]
+  });
+  assert.equal(empClean.employment_equipment.length, 1);
+  assert.equal(empClean.employment_equipment[0].name, 'MacBook Pro');
+  assert.equal(empClean.vehicle_equipment.length, 0);
+  assert.deepEqual(empClean.equipment_list, []);
+
+  const vehClean = StorageManager.sanitizeData({
+    meta: { docType: 'vehicle_sale' },
+    equipment_list: [{ item: 'სათადარიგო საბურავი', quantity: '1', status: 'არის', note: 'OK' }]
+  });
+  assert.equal(vehClean.vehicle_equipment.length, 1);
+  assert.equal(vehClean.vehicle_equipment[0].item, 'სათადარიგო საბურავი');
+  assert.equal(vehClean.employment_equipment.length, 0);
+  assert.deepEqual(vehClean.equipment_list, []);
+});
+
+test('StorageManager.sanitizeData preserves all [data-path] fields from index.html', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const paths = [...new Set([...html.matchAll(/data-path=["']([^"']+)["']/g)].map(m => m[1]))];
+  const draft = {};
+  for (const path of paths) {
+    const parts = path.split('.');
+    let cursor = draft;
+    for (let i = 0; i < parts.length - 1; i++) {
+      const part = parts[i];
+      if (!cursor[part] || typeof cursor[part] !== 'object') cursor[part] = {};
+      cursor = cursor[part];
+    }
+    const last = parts[parts.length - 1];
+    if (last.includes('date')) cursor[last] = '2026-06-15';
+    else if (last === 'docType') cursor[last] = 'real_estate_sale';
+    else if (last === 'previewLanguage') cursor[last] = 'en';
+    else if (last === 'uiLanguage') cursor[last] = 'en';
+    else if (last.startsWith('has_') || last.startsWith('is_') || last.includes('enabled') || last.includes('allowed') || last.includes('include_') || last.includes('required') || last.includes('prepaid') || last === 'auto_renewal' || last === 'multiple_buyers' || last === 'occupied_by_tenants' || last === 'under_construction' || last === 'preliminary_registration' || last === 'parking_included' || last === 'storage_included' || last === 'advance_is_earnest_money' || last === 'lessor_has_vat' || last === 'lessee_has_vat') {
+      cursor[last] = true;
+    } else if (path.startsWith('utilities.')) {
+      cursor[last] = false;
+    } else {
+      cursor[last] = 'Test Value';
+    }
+  }
+
+  const sanitized = StorageManager.sanitizeData(draft);
+  for (const path of paths) {
+    const parts = path.split('.');
+    let cursor = sanitized;
+    for (const part of parts) {
+      assert.ok(cursor && Object.hasOwn(cursor, part), `missing sanitized field for ${path}`);
+      cursor = cursor[part];
+    }
+    assert.notEqual(cursor, undefined, `undefined value for ${path}`);
+  }
 });
