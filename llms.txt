@@ -189,6 +189,8 @@ Hermes Agent and external systems can pre-fill contracts, switch doc types, set 
 ## 6. PostMessage Bridge Protocol (Iframe / Multi-Agent)
 Hermes Agent can control LegalTech inside an iframe or sandboxed popup:
 
+For privacy, the `postMessage` bridge accepts messages only from the parent or opener window and only from the app's own origin by default. To allow a cross-origin embedding, configure the app's `<meta name="legaltech-trusted-origins" content="https://trusted-host.example">` with the exact trusted origin(s), separated by spaces or commas. Do not use `*` or origins you do not control. The app replies only to the requesting origin.
+
 ```json
 {
   "action": "legaltech:setField",

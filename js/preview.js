@@ -6,16 +6,8 @@
 
 import { UI_TRANSLATIONS, numberToWords, formatDate, resolveTextForLang } from './i18n.js';
 import { DOCUMENT_TEMPLATES, COMMERCIAL_TEMPLATES, REAL_ESTATE_TEMPLATES } from './templates.js';
-
-export function escapeHTML(str) {
-  if (str === null || str === undefined) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
+import { StorageManager } from './storage.js';
+import { escapeHTML, safeImageDataUrl } from './security.js';
 
 export class DocumentPreview {
   constructor(previewContainer, templates) {
@@ -911,8 +903,8 @@ export class DocumentPreview {
 
     let reDetailedAreaClause = '';
     if (re.living_area || re.balcony_area) {
-      const living = re.living_area ? `${re.living_area} კვ.მ საცხოვრებელი` : '';
-      const balc = re.balcony_area ? `${re.balcony_area} კვ.მ აივანი/ტერასა` : '';
+      const living = re.living_area ? `${escapeHTML(re.living_area)} კვ.მ საცხოვრებელი` : '';
+      const balc = re.balcony_area ? `${escapeHTML(re.balcony_area)} კვ.მ აივანი/ტერასა` : '';
       const parts = [living, balc].filter(Boolean).join(', ');
       reDetailedAreaClause = lang === 'en' ? ` (including ${parts})` : (lang === 'ru' ? ` (в т.ч. ${parts})` : ` (მათ შორის: ${parts})`);
     }
@@ -920,10 +912,10 @@ export class DocumentPreview {
     let reExistingMortgageClause = '';
     if (re.has_existing_mortgage) {
       reExistingMortgageClause = lang === 'en'
-        ? `The Property is currently encumbered with a mortgage in favor of ${re.existing_mortgage_bank || 'Bank'} (loan balance approx. ${re.existing_mortgage_amount || '...'} ${reCurr}). The Seller undertakes to extinguish the mortgage and procure registration of full cancellation in the Public Registry within ${re.existing_mortgage_days || '5'} business days following receipt of payment.`
+        ? `The Property is currently encumbered with a mortgage in favor of ${escapeHTML(re.existing_mortgage_bank || 'Bank')} (loan balance approx. ${escapeHTML(re.existing_mortgage_amount || '...')} ${reCurr}). The Seller undertakes to extinguish the mortgage and procure registration of full cancellation in the Public Registry within ${escapeHTML(re.existing_mortgage_days || '5')} business days following receipt of payment.`
         : (lang === 'ru'
-            ? `Имущество обременено ипотекой в пользу ${re.existing_mortgage_bank || 'Банка'} (остаток долга ок. ${re.existing_mortgage_amount || '...'} ${reCurr}). Продавец обязуется полностью погасить ипотеку и обеспечить снятие обременения в Реестре в течение ${re.existing_mortgage_days || '5'} рабочих дней после получения средств.`
-            : `უძრავი ქონება დატვირთულია იპოთეკით ${re.existing_mortgage_bank || 'ბანკის'} სასარგებლოდ (ნაშთი: ${re.existing_mortgage_amount || '...'} ${reCurr}). გამყიდველი ვალდებულია ნასყიდობის ფასის მიღებისთანავე სრულად დაფაროს იპოთეკით უზრუნველყოფილი ვალდებულება და თანხის მიღებიდან ${re.existing_mortgage_days || '5'} სამუშაო დღეში უზრუნველყოს საჯარო რეესტრში იპოთეკის რეგისტრაციის გაუქმება.`);
+            ? `Имущество обременено ипотекой в пользу ${escapeHTML(re.existing_mortgage_bank || 'Банка')} (остаток долга ок. ${escapeHTML(re.existing_mortgage_amount || '...')} ${reCurr}). Продавец обязуется полностью погасить ипотеку и обеспечить снятие обременения в Реестре в течение ${escapeHTML(re.existing_mortgage_days || '5')} рабочих дней после получения средств.`
+            : `უძრავი ქონება დატვირთულია იპოთეკით ${escapeHTML(re.existing_mortgage_bank || 'ბანკის')} სასარგებლოდ (ნაშთი: ${escapeHTML(re.existing_mortgage_amount || '...')} ${reCurr}). გამყიდველი ვალდებულია ნასყიდობის ფასის მიღებისთანავე სრულად დაფაროს იპოთეკით უზრუნველყოფილი ვალდებულება და თანხის მიღებიდან ${escapeHTML(re.existing_mortgage_days || '5')} სამუშაო დღეში უზრუნველყოს საჯარო რეესტრში იპოთეკის რეგისტრაციის გაუქმება.`);
     }
 
     let reTenantsClause = '';
@@ -938,10 +930,10 @@ export class DocumentPreview {
     let reConstructionClause = '';
     if (re.is_under_construction || re.under_construction) {
       reConstructionClause = lang === 'en'
-        ? `The Real Estate is under construction by Developer "${re.developer_company || re.developer_name || '...'}" (Building Permit No: ${re.construction_permit_no || '...'}). The Seller / Developer undertakes to complete construction, obtain municipal commissioning / occupancy permit, and register individual title by no later than ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'agreed date')}. Failure to meet this deadline entitles the Buyer to a daily penalty of ${re.construction_delay_penalty || '0.1%'} of the paid amount.`
+        ? `The Real Estate is under construction by Developer "${escapeHTML(re.developer_company || re.developer_name || '...')}" (Building Permit No: ${escapeHTML(re.construction_permit_no || '...')}). The Seller / Developer undertakes to complete construction, obtain municipal commissioning / occupancy permit, and register individual title by no later than ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'agreed date')}. Failure to meet this deadline entitles the Buyer to a daily penalty of ${escapeHTML(re.construction_delay_penalty || '0.1%')} of the paid amount.`
         : (lang === 'ru'
-            ? `Недвижимость находится на стадии строительства Застройщиком «${re.developer_company || re.developer_name || '...'}» (Разрешение на строительство №: ${re.construction_permit_no || '...'}). Продавец/Застройщик обязуется завершить строительство, ввести объект в эксплуатацию и зарегистрировать право собственности не позднее ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'согласованной даты')}. В случае просрочки Покупателю выплачивается пеня ${re.construction_delay_penalty || '0,1%'} в день от уплаченной суммы.`
-            : `უძრავი ქონება წარმოადგენს მშენებარე ობიექტს. დეველოპერი/მშენებელი: „${re.developer_company || re.developer_name || '...'}“ (მშენებლობის ნებართვის №: ${re.construction_permit_no || '...'}). გამყიდველი იღებს ვალდებულებას მშენებლობა დაასრულოს, შენობა ექსპლუატაციაში მიიღოს და ბინაზე ინდივიდუალური საკუთრების უფლება დაარეგისტრიროს არაუგვიანეს ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'შეთანხმებული ვადისა')}. ვადის დარღვევისას მყიდველს ერიცხება პირგასამტეხლო დღიურად ${re.construction_delay_penalty || '0.1%'}-ის ოდენობით.`);
+            ? `Недвижимость находится на стадии строительства Застройщиком «${escapeHTML(re.developer_company || re.developer_name || '...')}» (Разрешение на строительство №: ${escapeHTML(re.construction_permit_no || '...')}). Продавец/Застройщик обязуется завершить строительство, ввести объект в эксплуатацию и зарегистрировать право собственности не позднее ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'согласованной даты')}. В случае просрочки Покупателю выплачивается пеня ${escapeHTML(re.construction_delay_penalty || '0,1%')} в день от уплаченной суммы.`
+            : `უძრავი ქონება წარმოადგენს მშენებარე ობიექტს. დეველოპერი/მშენებელი: „${escapeHTML(re.developer_company || re.developer_name || '...')}“ (მშენებლობის ნებართვის №: ${escapeHTML(re.construction_permit_no || '...')}). გამყიდველი იღებს ვალდებულებას მშენებლობა დაასრულოს, შენობა ექსპლუატაციაში მიიღოს და ბინაზე ინდივიდუალური საკუთრების უფლება დაარეგისტრიროს არაუგვიანეს ${re.construction_completion_date ? formatDate(re.construction_completion_date, lang) : (re.construction_end_date ? formatDate(re.construction_end_date, lang) : 'შეთანხმებული ვადისა')}. ვადის დარღვევისას მყიდველს ერიცხება პირგასამტეხლო დღიურად ${escapeHTML(re.construction_delay_penalty || '0.1%')}-ის ოდენობით.`);
     }
 
     const reAdvancePurposeClause = (re.advance_is_earnest_money !== false)
@@ -1715,11 +1707,11 @@ export class DocumentPreview {
     const ee = data.employee || {};
 
     const erSig = er.signature
-      ? `<img src="${er.signature}" class="sig-img" alt="Employer Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(er.signature))}" class="sig-img" alt="Employer Signature" />`
       : `<div class="sig-line"></div>`;
 
     const eeSig = ee.signature
-      ? `<img src="${ee.signature}" class="sig-img" alt="Employee Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(ee.signature))}" class="sig-img" alt="Employee Signature" />`
       : `<div class="sig-line"></div>`;
 
     return `
@@ -1760,17 +1752,17 @@ export class DocumentPreview {
       <div class="doc-header-block">
         <h2 class="annex-title">${lang === 'en' ? 'Annex No. 1 — Job Description & Responsibilities' : (lang === 'ru' ? 'Приложение №1 — Должностная инструкция и обязанности' : 'დანართი №1 — სამუშაოს აღწერილობა და მოვალეობები')}</h2>
         <div class="doc-meta-row">
-          <div>${lang === 'en' ? 'Position' : (lang === 'ru' ? 'Должность' : 'თანამდებობა')}: <strong>${emp.position || '...'}</strong></div>
-          <div>${lang === 'en' ? 'Department' : (lang === 'ru' ? 'Отдел' : 'დეპარტამენტი')}: <strong>${emp.department || '...'}</strong></div>
+          <div>${lang === 'en' ? 'Position' : (lang === 'ru' ? 'Должность' : 'თანამდებობა')}: <strong>${escapeHTML(emp.position || '...')}</strong></div>
+          <div>${lang === 'en' ? 'Department' : (lang === 'ru' ? 'Отдел' : 'დეპარტამენტი')}: <strong>${escapeHTML(emp.department || '...')}</strong></div>
         </div>
       </div>
       <div class="doc-section" style="margin-top: 15px;">
         <h3 class="section-title">${lang === 'en' ? '1. Scope of Duties and Tasks' : (lang === 'ru' ? '1. Трудовые функции и обязанности' : '1. ფუნქცია-მოვალეობები და სამუშაო დავალებები')}</h3>
-        <p class="clause-p" style="white-space: pre-line;">${duties}</p>
+        <p class="clause-p" style="white-space: pre-line;">${escapeHTML(duties)}</p>
       </div>
       <div class="doc-section">
         <h3 class="section-title">${lang === 'en' ? '2. Direct Reporting & Collaboration' : (lang === 'ru' ? '2. Подчинение и взаимодействие' : '2. დაქვემდებარება და ანგარიშგება')}</h3>
-        <p class="clause-p">${lang === 'en' ? `The Employee reports directly to: ${emp.supervisor_title || 'CTO'} (${emp.supervisor_name || '...'})` : (lang === 'ru' ? `Работник подчиняется непосредственно: ${emp.supervisor_title || 'Руководитель'} (${emp.supervisor_name || '...'})` : `დასაქმებული უშუალოდ ექვემდებარება: ${emp.supervisor_title || 'დირექტორი'} (${emp.supervisor_name || '...'})`)}.</p>
+        <p class="clause-p">${lang === 'en' ? `The Employee reports directly to: ${escapeHTML(emp.supervisor_title || 'CTO')} (${escapeHTML(emp.supervisor_name || '...')})` : (lang === 'ru' ? `Работник подчиняется непосредственно: ${escapeHTML(emp.supervisor_title || 'Руководитель')} (${escapeHTML(emp.supervisor_name || '...')})` : `დასაქმებული უშუალოდ ექვემდებარება: ${escapeHTML(emp.supervisor_title || 'დირექტორი')} (${escapeHTML(emp.supervisor_name || '...')})`)}.</p>
       </div>
       ${this.buildEmploymentSignaturesBlockHTML(data, lang)}
     `;
@@ -1782,10 +1774,10 @@ export class DocumentPreview {
     const rows = list.map((eq, i) => `
       <tr>
         <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${i + 1}</td>
-        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;"><strong>${eq.name || '...'}</strong></td>
-        <td style="padding: 6px 10px; border: 1px solid #e2e8f0; font-family: monospace;">${eq.serial_no || '-'}</td>
-        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${eq.condition || 'ახალი / იდეალური'}</td>
-        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${eq.note || '-'}</td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;"><strong>${escapeHTML(eq.name || '...')}</strong></td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0; font-family: monospace;">${escapeHTML(eq.serial_no || '-')}</td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${escapeHTML(eq.condition || 'ახალი / იდეალური')}</td>
+        <td style="padding: 6px 10px; border: 1px solid #e2e8f0;">${escapeHTML(eq.note || '-')}</td>
       </tr>
     `).join('');
 
@@ -1839,11 +1831,11 @@ export class DocumentPreview {
   buildCommercialSignaturesBlockHTML(data, lang) {
     const comm = data.commercial || {};
     const lessorSig = data.landlord?.signature
-      ? `<img src="${data.landlord.signature}" class="sig-img" alt="Lessor Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(data.landlord.signature))}" class="sig-img" alt="Lessor Signature" />`
       : `<div class="sig-line"></div>`;
 
     const lesseeSig = (data.tenants && data.tenants[0] && data.tenants[0].signature)
-      ? `<img src="${data.tenants[0].signature}" class="sig-img" alt="Lessee Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(data.tenants[0].signature))}" class="sig-img" alt="Lessee Signature" />`
       : `<div class="sig-line"></div>`;
 
     const lessorTitle = lang === 'en' ? 'Lessor' : (lang === 'ru' ? 'Арендодатель' : 'მეიჯარე');
@@ -1890,11 +1882,11 @@ export class DocumentPreview {
     const dateFormatted = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, lang) : '___ / ___ / 202_';
 
     const sellerSig = s.signature
-      ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(s.signature))}" class="sig-img" alt="Seller Signature" />`
       : `<div class="sig-line"></div>`;
 
     const buyerSig = b.signature
-      ? `<img src="${b.signature}" class="sig-img" alt="Buyer Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(b.signature))}" class="sig-img" alt="Buyer Signature" />`
       : `<div class="sig-line"></div>`;
 
     const sTitle = lang === 'en' ? 'Seller' : (lang === 'ru' ? 'Продавец' : 'გამყიდველი');
@@ -1945,11 +1937,11 @@ export class DocumentPreview {
     const dateFormatted2 = data.meta?.agreement_date ? formatDate(data.meta.agreement_date, l2) : '___ / ___ / 202_';
 
     const sellerSig = s.signature
-      ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(s.signature))}" class="sig-img" alt="Seller Signature" />`
       : `<div class="sig-line"></div>`;
 
     const buyerSig = b.signature
-      ? `<img src="${b.signature}" class="sig-img" alt="Buyer Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(b.signature))}" class="sig-img" alt="Buyer Signature" />`
       : `<div class="sig-line"></div>`;
 
     const sTitle1 = l1 === 'en' ? 'Seller' : (l1 === 'ru' ? 'Продавец' : 'გამყიდველი');
@@ -1994,18 +1986,18 @@ export class DocumentPreview {
     const v = data.vehicle || {};
 
     const sellerSig = s.signature
-      ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(s.signature))}" class="sig-img" alt="Seller Signature" />`
       : `<div class="sig-line"></div>`;
 
     const buyerSig = b.signature
-      ? `<img src="${b.signature}" class="sig-img" alt="Buyer Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(b.signature))}" class="sig-img" alt="Buyer Signature" />`
       : `<div class="sig-line"></div>`;
 
     const guarantorBlock = (v.guarantor_enabled && v.guarantor_name) ? `
       <div class="sig-box">
         <div class="sig-title">სოლიდარული თავდები</div>
         <div class="sig-name"><strong>${escapeHTML(v.guarantor_name)}</strong> (ID: ${escapeHTML(v.guarantor_id || '...')})</div>
-        <div class="sig-space">${v.guarantor_signature ? `<img src="${v.guarantor_signature}" class="sig-img" alt="Guarantor Signature" />` : `<div class="sig-line"></div>`}</div>
+        <div class="sig-space">${v.guarantor_signature ? `<img src="${escapeHTML(safeImageDataUrl(v.guarantor_signature))}" class="sig-img" alt="Guarantor Signature" />` : `<div class="sig-line"></div>`}</div>
       </div>
     ` : '';
 
@@ -2031,11 +2023,11 @@ export class DocumentPreview {
     const b = data.buyer || {};
 
     const sellerSig = s.signature
-      ? `<img src="${s.signature}" class="sig-img" alt="Seller Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(s.signature))}" class="sig-img" alt="Seller Signature" />`
       : `<div class="sig-line"></div>`;
 
     const buyerSig = b.signature
-      ? `<img src="${b.signature}" class="sig-img" alt="Buyer Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(b.signature))}" class="sig-img" alt="Buyer Signature" />`
       : `<div class="sig-line"></div>`;
 
     const sTitle1 = l1 === 'en' ? 'Seller' : (l1 === 'ru' ? 'Продавец' : 'გამყიდველი');
@@ -2381,12 +2373,12 @@ export class DocumentPreview {
     const isFutureTransfer = !!(re.possession_transfer_date && data.meta?.agreement_date && re.possession_transfer_date > data.meta?.agreement_date);
 
     const defects1 = (data.handover?.defects && data.handover.defects.length > 0)
-      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', lang)}</li>`).join('')
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${escapeHTML(resolveTextForLang(d.description || '', lang))}</li>`).join('')
       : (lang === 'en' ? '<li>No visual or technical defects identified upon inspection.</li>' : (lang === 'ru' ? '<li>Визуальных и технических дефектов при осмотре не выявлено.</li>' : '<li>დათვალიერებისას ხილული ან ტექნიკური ნაკლი არ გამოვლენილა.</li>'));
 
     let photosMarkup = '';
     if (data.handover?.photos && data.handover.photos.length > 0) {
-      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${p}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
+      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${escapeHTML(safeImageDataUrl(p))}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
     }
 
     const mEl = escapeHTML(re.el_meter_no || re.meter_electricity || '10294857');
@@ -2495,7 +2487,7 @@ export class DocumentPreview {
     const addr2 = resolveTextForLang(re.address || data.property?.address || '...', l2);
 
     const defects2 = (data.handover?.defects && data.handover.defects.length > 0)
-      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', l2)}</li>`).join('')
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${escapeHTML(resolveTextForLang(d.description || '', l2))}</li>`).join('')
       : (l2 === 'ru' ? '<li>Визуальных и технических дефектов при осмотре не выявлено.</li>' : '<li>No visual or technical defects identified upon inspection.</li>');
 
     const handoverNoticeBilingual = isFutureTransfer ? `
@@ -2620,11 +2612,11 @@ export class DocumentPreview {
         return `
         <tr>
           <td>${i + 1}</td>
-          <td><strong>${resolveTextForLang(item.description || '', lang)}</strong></td>
-          <td>${item.quantity || '1'}</td>
+          <td><strong>${escapeHTML(resolveTextForLang(item.description || '', lang))}</strong></td>
+          <td>${escapeHTML(item.quantity || '1')}</td>
           <td>${serialText}</td>
           <td>${getCondText(item.condition, lang)}</td>
-          <td>${resolveTextForLang(item.note || '—', lang)}</td>
+          <td>${escapeHTML(resolveTextForLang(item.note || '—', lang))}</td>
         </tr>
       `;
       }).join('');
@@ -2638,7 +2630,7 @@ export class DocumentPreview {
           <div class="annex-label">${label1}</div>
           <h2 class="doc-title">${title1}</h2>
           <div class="doc-meta-row">
-            <div>${dict1['field.address']}: <strong>${resolveTextForLang(re.address || data.property?.address, lang) || '...'}</strong></div>
+            <div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(re.address || data.property?.address, lang) || '...')}</strong></div>
           </div>
         </div>
         <table class="doc-table">
@@ -2687,11 +2679,11 @@ export class DocumentPreview {
       return `
         <tr>
           <td>${i + 1}</td>
-          <td><strong>${descBi}</strong></td>
-          <td>${item.quantity || '1'}</td>
+          <td><strong>${escapeHTML(descBi)}</strong></td>
+          <td>${escapeHTML(item.quantity || '1')}</td>
           <td>${serialBi}</td>
-          <td>${condBi}</td>
-          <td>${noteBi}</td>
+          <td>${escapeHTML(condBi)}</td>
+          <td>${escapeHTML(noteBi)}</td>
         </tr>
       `;
     }).join('');
@@ -2705,12 +2697,12 @@ export class DocumentPreview {
         <div class="bi-col">
           <div class="annex-label">${label1}</div>
           <h2 class="doc-title">${title1}</h2>
-          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${resolveTextForLang(re.address || data.property?.address, lang) || '...'}</strong></div></div>
+          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(re.address || data.property?.address, lang) || '...')}</strong></div></div>
         </div>
         <div class="bi-col">
           <div class="annex-label">${label2}</div>
           <h2 class="doc-title">${title2}</h2>
-          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${resolveTextForLang(re.address || data.property?.address, l2) || '...'}</strong></div></div>
+          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${escapeHTML(resolveTextForLang(re.address || data.property?.address, l2) || '...')}</strong></div></div>
         </div>
       </div>
       <table class="doc-table">
@@ -2886,12 +2878,12 @@ export class DocumentPreview {
     const dateFormatted1 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : '';
 
     const defects1 = (data.handover.defects && data.handover.defects.length > 0)
-      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', lang)}</li>`).join('')
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${escapeHTML(resolveTextForLang(d.description || '', lang))}</li>`).join('')
       : `<li>ნაკლი არ გამოვლენილა.</li>`;
 
     let photosMarkup = '';
     if (data.handover.photos && data.handover.photos.length > 0) {
-      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${p}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
+      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${escapeHTML(safeImageDataUrl(p))}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
     }
 
     const odo = this.createPlaceholder(v.mileage, 'vehicle.mileage', 'ოდომეტრი', lang);
@@ -2906,14 +2898,14 @@ export class DocumentPreview {
         <div class="annex-label">დანართი №1</div>
         <h2 class="doc-title">ავტომობილის მიღება-ჩაბარების აქტი</h2>
         <div class="doc-meta-row" style="margin-bottom: 8px;">
-          <div>ადგილი: <strong>${resolveTextForLang(v.handover_place || 'თბილისი', lang)}</strong></div>
+          <div>ადგილი: <strong>${escapeHTML(resolveTextForLang(v.handover_place || 'თბილისი', lang))}</strong></div>
           <div>${dateFormatted1}</div>
         </div>
         <div class="doc-meta-row">
-          <div>ავტომობილი: <strong>${v.make || ''} ${v.model || ''} (${v.year || ''})</strong>, VIN: <strong>${v.vin || '...'}</strong>, სახ. №: <strong>${v.plate_number || '...'}</strong></div>
+          <div>ავტომობილი: <strong>${escapeHTML(v.make || '')} ${escapeHTML(v.model || '')} (${escapeHTML(v.year || '')})</strong>, VIN: <strong>${escapeHTML(v.vin || '...')}</strong>, სახ. №: <strong>${escapeHTML(v.plate_number || '...')}</strong></div>
         </div>
       </div>
-      <p class="clause-p">წინამდებარე აქტით გამყიდველმა (<strong>${s.name || '...'}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${b.name || '...'}</strong>) ჩაიბარა ზემოაღნიშნული სატრანსპორტო საშუალება შემდეგი ფაქტობრივი მდგომარეობით:</p>
+      <p class="clause-p">წინამდებარე აქტით გამყიდველმა (<strong>${escapeHTML(s.name || '...')}</strong>) გადასცა, ხოლო მყიდველმა (<strong>${escapeHTML(b.name || '...')}</strong>) ჩაიბარა ზემოაღნიშნული სატრანსპორტო საშუალება შემდეგი ფაქტობრივი მდგომარეობით:</p>
 
       <h4 style="font-size: 11.5px; font-weight: 700; margin-top: 14px; margin-bottom: 6px;">1. ტექნიკური მონაცემები და წვდომა გადაცემისას</h4>
       <table class="doc-table">
@@ -2967,10 +2959,10 @@ export class DocumentPreview {
     let rows = items.map((item, i) => `
       <tr>
         <td style="text-align:center;">${i + 1}</td>
-        <td><strong>${resolveTextForLang(item.item || item.description || '', lang)}</strong></td>
-        <td style="text-align:center;">${item.quantity || '1'}</td>
-        <td>${resolveTextForLang(item.status || item.condition || 'ადგილზეა / გამართული', lang)}</td>
-        <td>${resolveTextForLang(item.note || '—', lang)}</td>
+        <td><strong>${escapeHTML(resolveTextForLang(item.item || item.description || '', lang))}</strong></td>
+        <td style="text-align:center;">${escapeHTML(item.quantity || '1')}</td>
+        <td>${escapeHTML(resolveTextForLang(item.status || item.condition || 'ადგილზეა / გამართული', lang))}</td>
+        <td>${escapeHTML(resolveTextForLang(item.note || '—', lang))}</td>
       </tr>
     `).join('');
 
@@ -2983,7 +2975,7 @@ export class DocumentPreview {
         <div class="annex-label">დანართი №2</div>
         <h2 class="doc-title">ავტომობილის დოკუმენტაციისა და კომპლექტაციის ნუსხა</h2>
         <div class="doc-meta-row">
-          <div>ავტომობილი: <strong>${v.make || ''} ${v.model || ''}</strong> (VIN: <strong>${v.vin || '...'}</strong>)</div>
+          <div>ავტომობილი: <strong>${escapeHTML(v.make || '')} ${escapeHTML(v.model || '')}</strong> (VIN: <strong>${escapeHTML(v.vin || '...')}</strong>)</div>
         </div>
       </div>
       <table class="doc-table">
@@ -3020,10 +3012,10 @@ export class DocumentPreview {
         <tr>
           <td style="text-align:center;">${i + 1}</td>
           <td>${inst.date ? formatDate(inst.date, lang) : '—'}</td>
-          <td style="text-align:right;"><strong>${inst.total || '—'}</strong></td>
-          <td style="text-align:right;">${inst.principal || '—'}</td>
-          <td style="text-align:right;">${inst.interest || '0'}</td>
-          <td style="text-align:right;">${inst.remaining || '—'}</td>
+          <td style="text-align:right;"><strong>${escapeHTML(inst.total || '—')}</strong></td>
+          <td style="text-align:right;">${escapeHTML(inst.principal || '—')}</td>
+          <td style="text-align:right;">${escapeHTML(inst.interest || '0')}</td>
+          <td style="text-align:right;">${escapeHTML(inst.remaining || '—')}</td>
         </tr>
       `).join('');
 
@@ -3036,8 +3028,8 @@ export class DocumentPreview {
           <div class="annex-label">დანართი №3</div>
           <h2 class="doc-title">განვადებით გადახდის გრაფიკი და საკუთრების დათქმა</h2>
           <div class="doc-meta-row">
-            <div>ავტომობილი: <strong>${v.make || ''} ${v.model || ''}</strong> (VIN: <strong>${v.vin || '...'}</strong>)</div>
-            <div>ფასი: <strong>${v.price || ''} ${v.currency || 'USD'}</strong></div>
+            <div>ავტომობილი: <strong>${escapeHTML(v.make || '')} ${escapeHTML(v.model || '')}</strong> (VIN: <strong>${escapeHTML(v.vin || '...')}</strong>)</div>
+            <div>ფასი: <strong>${escapeHTML(v.price || '')} ${escapeHTML(v.currency || 'USD')}</strong></div>
           </div>
         </div>
         <p class="clause-p">მხარეები შეთანხმდნენ ავტომობილის საფასურის გადახდის შემდეგ განრიგზე:</p>
@@ -3046,7 +3038,7 @@ export class DocumentPreview {
             <tr>
               <th style="width: 25px;">№</th>
               <th>გადახდის თარიღი</th>
-              <th style="text-align:right;">შენატანი (${v.currency || 'USD'})</th>
+              <th style="text-align:right;">შენატანი (${escapeHTML(v.currency || 'USD')})</th>
               <th style="text-align:right;">ძირი</th>
               <th style="text-align:right;">პროცენტი</th>
               <th style="text-align:right;">ნაშთი</th>
@@ -3057,7 +3049,7 @@ export class DocumentPreview {
         <div class="doc-section" style="margin-top:14px;">
           <h3 class="section-title">განვადების სპეციალური პირობები</h3>
           <p class="clause-p"><span class="clause-num">1.</span> <strong>საკუთრების უფლების დათქმა (სსკ 509-ე მუხლი):</strong> ავტომობილზე საკუთრების უფლება მყიდველს გადაეცემა მხოლოდ წინამდებარე გრაფიკით გათვალისწინებული მთლიანი თანხის სრულად დაფარვის მომენტიდან. თანხის სრულ დაფარვამდე მყიდველი ითვლება პირდაპირ მფლობელად და არ აქვს უფლება გაასხვისოს ან დააგირაოს ავტომობილი გამყიდველის წერილობითი თანხმობის გარეშე.</p>
-          <p class="clause-p"><span class="clause-num">2.</span> <strong>საშეღავათო პერიოდი:</strong> ყოველი შენატანის გადაცილებისას მოქმედებს ${v.installment_grace_days || 5} კალენდარული დღის საშეღავათო ვადა. ვადის უშედეგოდ გასვლის შემთხვევაში ერიცხება პირგასამტეხლო 0.1% ყოველ ვადაგადაცილებულ დღეზე.</p>
+          <p class="clause-p"><span class="clause-num">2.</span> <strong>საშეღავათო პერიოდი:</strong> ყოველი შენატანის გადაცილებისას მოქმედებს ${escapeHTML(v.installment_grace_days || 5)} კალენდარული დღის საშეღავათო ვადა. ვადის უშედეგოდ გასვლის შემთხვევაში ერიცხება პირგასამტეხლო 0.1% ყოველ ვადაგადაცილებულ დღეზე.</p>
           <p class="clause-p"><span class="clause-num">3.</span> <strong>ვადაზე ადრე დაფარვა:</strong> მყიდველი უფლებამოსილია ნებისმიერ დროს ვადაზე ადრე სრულად დაფაროს დარჩენილი ძირითადი თანხა ყოველგვარი ჯარიმისა და დამატებითი საკომისიოს გარეშე.</p>
         </div>
         ${this.buildVehicleSignaturesBlockHTML(data, lang)}
@@ -3074,12 +3066,12 @@ export class DocumentPreview {
           <div class="annex-label">დანართი №3</div>
           <h2 class="doc-title">რწმუნებულება (მინდობილობა სააგენტოში)</h2>
           <div class="doc-meta-row">
-            <div>ადგილი: <strong>${resolveTextForLang(v.handover_place || 'თბილისი', lang)}</strong></div>
+            <div>ადგილი: <strong>${escapeHTML(resolveTextForLang(v.handover_place || 'თბილისი', lang))}</strong></div>
             <div>${data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : ''}</div>
           </div>
         </div>
         <div class="doc-parties-block">
-          <p class="clause-p">წინამდებარე რწმუნებულებით, გამყიდველი <strong>${s.name || '...'}</strong> (პ/ნ ან ს/კ: ${s.id || '...'}) ანიჭებს სრულ უფლებამოსილებას რწმუნებულს — <strong>${attName}</strong> (პირადი №: ${attId}), რათა მან წარმოადგინოს გამყიდველი საქართველოს შსს მომსახურების სააგენტოში ავტომობილის (მარკა: <strong>${v.make || ''} ${v.model || ''}</strong>, VIN: <strong>${v.vin || '...'}</strong>, სახ. №: <strong>${v.plate_number || '...'}</strong>) მყიდველის სახელზე გადაფორმებისა და რეგისტრაციის ყველა პროცედურის შესასრულებლად.</p>
+          <p class="clause-p">წინამდებარე რწმუნებულებით, გამყიდველი <strong>${escapeHTML(s.name || '...')}</strong> (პ/ნ ან ს/კ: ${escapeHTML(s.id || '...')}) ანიჭებს სრულ უფლებამოსილებას რწმუნებულს — <strong>${attName}</strong> (პირადი №: ${attId}), რათა მან წარმოადგინოს გამყიდველი საქართველოს შსს მომსახურების სააგენტოში ავტომობილის (მარკა: <strong>${escapeHTML(v.make || '')} ${escapeHTML(v.model || '')}</strong>, VIN: <strong>${escapeHTML(v.vin || '...')}</strong>, სახ. №: <strong>${escapeHTML(v.plate_number || '...')}</strong>) მყიდველის სახელზე გადაფორმებისა და რეგისტრაციის ყველა პროცედურის შესასრულებლად.</p>
         </div>
         <div class="doc-section">
           <h3 class="section-title">რწმუნებულების მოქმედების ვადა და უფლებამოსილება</h3>
@@ -3099,12 +3091,12 @@ export class DocumentPreview {
           <div class="annex-label">დანართი №3</div>
           <h2 class="doc-title">სოლიდარული თავდებობის ხელშეკრულება</h2>
           <div class="doc-meta-row">
-            <div>ადგილი: <strong>${resolveTextForLang(v.handover_place || 'თბილისი', lang)}</strong></div>
+            <div>ადგილი: <strong>${escapeHTML(resolveTextForLang(v.handover_place || 'თბილისი', lang))}</strong></div>
             <div>${data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : ''}</div>
           </div>
         </div>
         <div class="doc-parties-block">
-          <p class="clause-p">წინამდებარე დანართით, <strong>${gName}</strong> (პ/ნ: ${gId}, მისამართი: ${v.guarantor_address || '...'}, ტელ: ${v.guarantor_phone || '...'}), შემდგომში <strong>„თავდები“</strong>, უპირობოდ და სოლიდარულად იღებს ვალდებულებას გამყიდველის (<strong>${s.name || '...'}</strong>) წინაშე, რომ სრულად აგებს პასუხს მყიდველის (<strong>${b.name || '...'}</strong>) მიერ ავტონასყიდობის ხელშეკრულებით ნაკისრი ყველა ფულადი ვალდებულების ჯეროვან და დროულ შესრულებაზე.</p>
+          <p class="clause-p">წინამდებარე დანართით, <strong>${gName}</strong> (პ/ნ: ${gId}, მისამართი: ${escapeHTML(v.guarantor_address || '...')}, ტელ: ${escapeHTML(v.guarantor_phone || '...')}), შემდგომში <strong>„თავდები“</strong>, უპირობოდ და სოლიდარულად იღებს ვალდებულებას გამყიდველის (<strong>${escapeHTML(s.name || '...')}</strong>) წინაშე, რომ სრულად აგებს პასუხს მყიდველის (<strong>${escapeHTML(b.name || '...')}</strong>) მიერ ავტონასყიდობის ხელშეკრულებით ნაკისრი ყველა ფულადი ვალდებულების ჯეროვან და დროულ შესრულებაზე.</p>
         </div>
         <div class="doc-section">
           <h3 class="section-title">თავდებობის პირობები</h3>
@@ -3170,8 +3162,8 @@ export class DocumentPreview {
           ? 'დაბრუნებისას გამქირავებელი ადასტურებს ბინის მიღებას ამ აქტში მითითებული მდგომარეობით. ფარული ნაკლის გარდა მოგვიანებით სხვა პრეტენზია დაუშვებელია.'
           : 'გადაცემისას დამქირავებელი ადასტურებს, რომ ბინა მიიღო გამოსაყენებლად ვარგის მდგომარეობაში, ამ აქტში აღწერილი ნაკლის გათვალისწინებით.');
       let keys = isCommercial
-        ? `ფართის გასაღები — <strong>${comm.keys_count || 4}</strong> ცალი, ელექტრონული დაშვების ბარათები/ჩიპები — <strong>${comm.access_chips || 6}</strong> ცალი, დაცვის სიგნალიზაცია/წვდომა — <strong>${comm.alarm_access || 'გადაცემულია სრულად'}</strong>.`
-        : `ბინის კარის გასაღები — <strong>${data.rules.keys_apartment || 2}</strong> ცალი, სადარბაზოს/ლიფტის გასაღები — <strong>${data.rules.keys_building || 2}</strong> ცალი.`;
+        ? `ფართის გასაღები — <strong>${escapeHTML(comm.keys_count || 4)}</strong> ცალი, ელექტრონული დაშვების ბარათები/ჩიპები — <strong>${escapeHTML(comm.access_chips || 6)}</strong> ცალი, დაცვის სიგნალიზაცია/წვდომა — <strong>${escapeHTML(comm.alarm_access || 'გადაცემულია სრულად')}</strong>.`
+        : `ბინის კარის გასაღები — <strong>${escapeHTML(data.rules.keys_apartment || 2)}</strong> ცალი, სადარბაზოს/ლიფტის გასაღები — <strong>${escapeHTML(data.rules.keys_building || 2)}</strong> ცალი.`;
       let noDef = 'ნაკლი არ გამოვლენილა.';
       let photoTxt = (data.handover.photos && data.handover.photos.length > 0)
         ? `აქტს ერთვის ფოტოები — ${data.handover.photos.length} ცალი. ფიქსაცია წარმოადგენს ამ აქტის განუყოფელ ნაწილს.`
@@ -3204,8 +3196,8 @@ export class DocumentPreview {
             ? 'Upon return, the Landlord confirms receipt of the Apartment in the condition described herein. No further claims may be made except for latent defects.'
             : 'Upon handover, the Tenant confirms receipt of the Apartment in a usable condition subject to the defects recorded herein.');
         keys = isCommercial
-          ? `Premises keys — <strong>${comm.keys_count || 4}</strong> pcs, electronic access cards/chips — <strong>${comm.access_chips || 6}</strong> pcs, alarm/access — <strong>${comm.alarm_access || 'fully transferred'}</strong>.`
-          : `Apartment door keys — <strong>${data.rules.keys_apartment || 2}</strong> pcs, building/elevator keys — <strong>${data.rules.keys_building || 2}</strong> pcs.`;
+          ? `Premises keys — <strong>${escapeHTML(comm.keys_count || 4)}</strong> pcs, electronic access cards/chips — <strong>${escapeHTML(comm.access_chips || 6)}</strong> pcs, alarm/access — <strong>${escapeHTML(comm.alarm_access || 'fully transferred')}</strong>.`
+          : `Apartment door keys — <strong>${escapeHTML(data.rules.keys_apartment || 2)}</strong> pcs, building/elevator keys — <strong>${escapeHTML(data.rules.keys_building || 2)}</strong> pcs.`;
         noDef = 'No defects identified.';
         photoTxt = (data.handover.photos && data.handover.photos.length > 0)
           ? `Attached photos: ${data.handover.photos.length} item(s). Forms an integral part of this Act.`
@@ -3237,8 +3229,8 @@ export class DocumentPreview {
             ? 'При возврате Арендодатель подтверждает принятие Квартиры в указанном состоянии. За исключением скрытых дефектов, последующие претензии не принимаются.'
             : 'При передаче Арендатор подтверждает принятие Квартиры в пригодном состоянии с учетом зафиксированных дефектов.');
         keys = isCommercial
-          ? `Ключи от помещения — <strong>${comm.keys_count || 4}</strong> шт, карты/чипы доступа — <strong>${comm.access_chips || 6}</strong> шт, сигнализация — <strong>${comm.alarm_access || 'передана полностью'}</strong>.`
-          : `Ключи от входной двери — <strong>${data.rules.keys_apartment || 2}</strong> шт, ключи от подъезда/лифта — <strong>${data.rules.keys_building || 2}</strong> шт.`;
+          ? `Ключи от помещения — <strong>${escapeHTML(comm.keys_count || 4)}</strong> шт, карты/чипы доступа — <strong>${escapeHTML(comm.access_chips || 6)}</strong> шт, сигнализация — <strong>${escapeHTML(comm.alarm_access || 'передана полностью')}</strong>.`
+          : `Ключи от входной двери — <strong>${escapeHTML(data.rules.keys_apartment || 2)}</strong> шт, ключи от подъезда/лифта — <strong>${escapeHTML(data.rules.keys_building || 2)}</strong> шт.`;
         noDef = 'Дефектов не обнаружено.';
         photoTxt = (data.handover.photos && data.handover.photos.length > 0)
           ? `Прилагаются фотографии — ${data.handover.photos.length} шт. Фотофиксация является неотъемлемой частью Акта.`
@@ -3250,12 +3242,12 @@ export class DocumentPreview {
 
     const t1 = getTexts(lang);
     const defects1 = (data.handover.defects && data.handover.defects.length > 0)
-      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', lang)}</li>`).join('')
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${escapeHTML(resolveTextForLang(d.description || '', lang))}</li>`).join('')
       : `<li>${t1.noDef}</li>`;
 
     let photosMarkup = '';
     if (data.handover.photos && data.handover.photos.length > 0) {
-      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${p}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
+      photosMarkup = `<div class="annex-photos-grid">${data.handover.photos.map(p => `<img src="${escapeHTML(safeImageDataUrl(p))}" class="annex-photo-thumb" alt="Attachment" />`).join('')}</div>`;
     }
 
     if (!isBilingual || !l2) {
@@ -3265,7 +3257,7 @@ export class DocumentPreview {
           <div class="annex-label">${t1.label}</div>
           <h2 class="doc-title">${t1.title}</h2>
           <div class="doc-meta-row" style="margin-bottom: 8px;">
-            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+            <div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, lang) || '...')}</strong></div>
             <div>${dateFormatted1}</div>
           </div>
           <div class="doc-meta-row">
@@ -3310,7 +3302,7 @@ export class DocumentPreview {
     const dict2 = UI_TRANSLATIONS[l2] || UI_TRANSLATIONS.en;
     const dateFormatted2 = data.meta.agreement_date ? formatDate(data.meta.agreement_date, l2) : '';
     const defects2 = (data.handover.defects && data.handover.defects.length > 0)
-      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${resolveTextForLang(d.description || '', l2)}</li>`).join('')
+      ? data.handover.defects.map((d, i) => `<li>${i + 1}. ${escapeHTML(resolveTextForLang(d.description || '', l2))}</li>`).join('')
       : `<li>${t2.noDef}</li>`;
 
     let retBlockBi = isReturn ? `
@@ -3332,13 +3324,13 @@ export class DocumentPreview {
         <div class="bi-col">
           <div class="annex-label">${t1.label}</div>
           <h2 class="doc-title">${t1.title}</h2>
-          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div><div>${dateFormatted1}</div></div>
+          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, lang) || '...')}</strong></div><div>${dateFormatted1}</div></div>
           <div class="doc-meta-row"><div>${t1.aTypeLbl}: <strong>${t1.aType}</strong></div></div>
         </div>
         <div class="bi-col">
           <div class="annex-label">${t2.label}</div>
           <h2 class="doc-title">${t2.title}</h2>
-          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${resolveTextForLang(data.property.address, l2) || '...'}</strong></div><div>${dateFormatted2}</div></div>
+          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, l2) || '...')}</strong></div><div>${dateFormatted2}</div></div>
           <div class="doc-meta-row"><div>${t2.aTypeLbl}: <strong>${t2.aType}</strong></div></div>
         </div>
       </div>
@@ -3472,11 +3464,11 @@ export class DocumentPreview {
       let rows = items.map((item, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td><strong>${resolveTextForLang(item.description || '', lang)}</strong></td>
-          <td>${item.quantity || '1'}</td>
-          <td>${item.serial || '—'}</td>
+          <td><strong>${escapeHTML(resolveTextForLang(item.description || '', lang))}</strong></td>
+          <td>${escapeHTML(item.quantity || '1')}</td>
+          <td>${escapeHTML(item.serial || '—')}</td>
           <td>${getCondText(item.condition, lang)}</td>
-          <td>${resolveTextForLang(item.note || '—', lang)}</td>
+          <td>${escapeHTML(resolveTextForLang(item.note || '—', lang))}</td>
         </tr>
       `).join('');
 
@@ -3489,7 +3481,7 @@ export class DocumentPreview {
           <div class="annex-label">${t1.label}</div>
           <h2 class="doc-title">${t1.title}</h2>
           <div class="doc-meta-row">
-            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+            <div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, lang) || '...')}</strong></div>
           </div>
         </div>
         <table class="doc-table">
@@ -3528,11 +3520,11 @@ export class DocumentPreview {
       return `
         <tr>
           <td>${i + 1}</td>
-          <td><strong>${descBi}</strong></td>
-          <td>${item.quantity || '1'}</td>
-          <td>${item.serial || '—'}</td>
-          <td>${condBi}</td>
-          <td>${noteBi}</td>
+          <td><strong>${escapeHTML(descBi)}</strong></td>
+          <td>${escapeHTML(item.quantity || '1')}</td>
+          <td>${escapeHTML(item.serial || '—')}</td>
+          <td>${escapeHTML(condBi)}</td>
+          <td>${escapeHTML(noteBi)}</td>
         </tr>
       `;
     }).join('');
@@ -3552,12 +3544,12 @@ export class DocumentPreview {
         <div class="bi-col">
           <div class="annex-label">${t1.label}</div>
           <h2 class="doc-title">${t1.title}</h2>
-          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div></div>
+          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, lang) || '...')}</strong></div></div>
         </div>
         <div class="bi-col">
           <div class="annex-label">${t2.label}</div>
           <h2 class="doc-title">${t2.title}</h2>
-          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${resolveTextForLang(data.property.address, l2) || '...'}</strong></div></div>
+          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, l2) || '...')}</strong></div></div>
         </div>
       </div>
       <table class="doc-table">
@@ -3596,15 +3588,15 @@ export class DocumentPreview {
     if (isCommercial) {
       const gName = this.createPlaceholder(comm.guarantor_name || 'სანდრო კვარაცხელია', 'commercial.guarantor_name', 'თავდების სახელი', lang);
       const gId = this.createPlaceholder(comm.guarantor_id || '01015055443', 'commercial.guarantor_id', 'პ/ნ ან ს/კ', lang);
-      const lessorName = comm.lessor_legal_form || comm.lessor_rep_name || data.landlord.name || '...';
-      const lesseeName = comm.lessee_legal_form || comm.lessee_rep_name || (data.tenants && data.tenants[0]?.name) || '...';
+      const lessorName = escapeHTML(resolveTextForLang(comm.lessor_legal_form || comm.lessor_rep_name || data.landlord.name || '...', lang));
+      const lesseeName = escapeHTML(resolveTextForLang(comm.lessee_legal_form || comm.lessee_rep_name || (data.tenants && data.tenants[0]?.name) || '...', lang));
 
       return `
         <div class="doc-header-block annex-header">
           <div class="annex-label">დანართი №3</div>
           <h2 class="doc-title">სოლიდარული თავდებობის ხელშეკრულება</h2>
           <div class="doc-meta-row">
-            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+            <div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, lang) || '...')}</strong></div>
             <div>${data.meta.agreement_date ? formatDate(data.meta.agreement_date, lang) : ''}</div>
           </div>
         </div>
@@ -3620,13 +3612,13 @@ export class DocumentPreview {
         <div class="doc-signatures-container" style="margin-top: 30px;">
           <div class="sig-box">
             <div class="sig-title">თავდები</div>
-            <div class="sig-name"><strong>${comm.guarantor_name || '...'}</strong> (ID: ${comm.guarantor_id || '...'})</div>
+            <div class="sig-name"><strong>${escapeHTML(comm.guarantor_name || '...')}</strong> (ID: ${escapeHTML(comm.guarantor_id || '...')})</div>
             <div class="sig-space"><div class="sig-line"></div></div>
           </div>
           <div class="sig-box">
             <div class="sig-title">მეიჯარე</div>
             <div class="sig-name"><strong>${lessorName}</strong></div>
-            <div class="sig-space">${data.landlord.signature ? `<img src="${data.landlord.signature}" class="sig-img" alt="Signature" />` : `<div class="sig-line"></div>`}</div>
+            <div class="sig-space">${data.landlord.signature ? `<img src="${escapeHTML(safeImageDataUrl(data.landlord.signature))}" class="sig-img" alt="Signature" />` : `<div class="sig-line"></div>`}</div>
           </div>
         </div>
       `;
@@ -3681,7 +3673,7 @@ export class DocumentPreview {
 
     if (!isBilingual || !l2) {
       let rows = occupants.map((occ, i) => `
-        <tr><td>${i + 1}</td><td><strong>${resolveTextForLang(occ.name || '', lang)}</strong></td><td>${occ.id || '—'}</td><td>${resolveTextForLang(occ.rel || '—', lang)}</td></tr>
+        <tr><td>${i + 1}</td><td><strong>${escapeHTML(resolveTextForLang(occ.name || '', lang))}</strong></td><td>${escapeHTML(occ.id || '—')}</td><td>${escapeHTML(resolveTextForLang(occ.rel || '—', lang))}</td></tr>
       `).join('');
 
       if (rows === '') {
@@ -3693,7 +3685,7 @@ export class DocumentPreview {
           <div class="annex-label">${t1.label}</div>
           <h2 class="doc-title">${t1.title}</h2>
           <div class="doc-meta-row">
-            <div>${dict1['field.address']}: <strong>${resolveTextForLang(data.property.address, lang) || '...'}</strong></div>
+            <div>${dict1['field.address']}: <strong>${escapeHTML(resolveTextForLang(data.property.address, lang) || '...')}</strong></div>
           </div>
         </div>
         <p class="clause-p">${t1.preamble}</p>
@@ -3726,7 +3718,7 @@ export class DocumentPreview {
       const rel2 = resolveTextForLang(occ.rel || '—', l2);
       const relBi = (rel1 === '—' && rel2 === '—') ? '—' : (rel1 === rel2 ? rel1 : `${rel1} / ${rel2}`);
       return `
-      <tr><td>${i + 1}</td><td><strong>${nameBi}</strong></td><td>${occ.id || '—'}</td><td>${relBi}</td></tr>
+      <tr><td>${i + 1}</td><td><strong>${escapeHTML(nameBi)}</strong></td><td>${escapeHTML(occ.id || '—')}</td><td>${escapeHTML(relBi)}</td></tr>
     `;
     }).join('');
 
@@ -3743,12 +3735,12 @@ export class DocumentPreview {
         <div class="bi-col">
           <div class="annex-label">${t1.label}</div>
           <h2 class="doc-title">${t1.title}</h2>
-          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${data.property.address || '...'}</strong></div></div>
+          <div class="doc-meta-row"><div>${dict1['field.address']}: <strong>${escapeHTML(data.property.address || '...')}</strong></div></div>
         </div>
         <div class="bi-col">
           <div class="annex-label">${t2.label}</div>
           <h2 class="doc-title">${t2.title}</h2>
-          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${data.property.address || '...'}</strong></div></div>
+          <div class="doc-meta-row"><div>${dict2['field.address']}: <strong>${escapeHTML(data.property.address || '...')}</strong></div></div>
         </div>
       </div>
       <div class="bilingual-clause-row">
@@ -3784,12 +3776,12 @@ export class DocumentPreview {
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
 
     const landlordSig = data.landlord.signature
-      ? `<img src="${data.landlord.signature}" class="sig-img" alt="Landlord Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(data.landlord.signature))}" class="sig-img" alt="Landlord Signature" />`
       : `<div class="sig-line"></div>`;
 
     const tenantsSigBlocks = data.tenants.map((t, idx) => {
       const sigContent = t.signature
-        ? `<img src="${t.signature}" class="sig-img" alt="Tenant Signature" />`
+        ? `<img src="${escapeHTML(safeImageDataUrl(t.signature))}" class="sig-img" alt="Tenant Signature" />`
         : `<div class="sig-line"></div>`;
       const label = data.tenants.length > 1 ? `${dict['sig.tenant_sign']} #${idx + 1}` : dict['sig.tenant_sign'];
       return `
@@ -3818,7 +3810,7 @@ export class DocumentPreview {
     const dict2 = UI_TRANSLATIONS[l2] || (l2 === 'ru' ? UI_TRANSLATIONS.ru : UI_TRANSLATIONS.en);
 
     const landlordSig = data.landlord.signature
-      ? `<img src="${data.landlord.signature}" class="sig-img" alt="Landlord Signature" />`
+      ? `<img src="${escapeHTML(safeImageDataUrl(data.landlord.signature))}" class="sig-img" alt="Landlord Signature" />`
       : `<div class="sig-line"></div>`;
 
     const lName1 = resolveTextForLang(data.landlord.name, l1) || '...';
@@ -3827,7 +3819,7 @@ export class DocumentPreview {
 
     const tenantsSigBlocks = data.tenants.map((t, idx) => {
       const sigContent = t.signature
-        ? `<img src="${t.signature}" class="sig-img" alt="Tenant Signature" />`
+        ? `<img src="${escapeHTML(safeImageDataUrl(t.signature))}" class="sig-img" alt="Tenant Signature" />`
         : `<div class="sig-line"></div>`;
       const label1 = data.tenants.length > 1 ? `${dict1['sig.tenant_sign']} #${idx + 1}` : dict1['sig.tenant_sign'];
       const label2 = data.tenants.length > 1 ? `${dict2['sig.tenant_sign']} #${idx + 1}` : dict2['sig.tenant_sign'];

@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="LegalTech">
   <meta name="format-detection" content="telephone=no">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https://fonts.googleapis.com https://fonts.gstatic.com;">
+  <meta name="legaltech-trusted-origins" content="">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>LegalTech — ხელშეკრულებების გენერატორი</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -85,7 +86,7 @@
         </button>
 
         <!-- Word Export -->
-        <button type="button" id="btn-export-word" class="btn-action" title="Word DOCX ექსპორტი">
+        <button type="button" id="btn-export-word" class="btn-action" title="Word (.doc) ექსპორტი">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
           <span class="btn-label">Word</span>
         </button>
@@ -1233,8 +1234,8 @@
                 <label class="required">საგადასახადო რეჟიმი / დღგ</label>
                 <select data-path="vehicle.tax_condition">
                   <option value="თავისუფლდება დღგ-ისგან">🚫 თავისუფლდება დღგ-ისგან (ფიზ. პირებს შორის)</option>
-                  <option value="შეიცავს კანონით დადგენილ დღგ-ს (18%)">✅ შეიცავს დღგ-ს (18%)</option>
-                  <option value="არ შეიცავს დღგ-ს და მას ემატება დღგ (18%)">➕ ემატება დღგ (18%)</option>
+                  <option value="შეიცავს მოქმედი წესებით გადასახდელ დღგ-ს, თუ გამოიყენება">✅ შეიცავს მოქმედი დღგ-ის პირობას (თუ გამოიყენება)</option>
+                  <option value="არ შეიცავს დღგ-ს; მოქმედი წესებით გადასახდელი დღგ ემატება, თუ გამოიყენება">➕ ემატება მოქმედი დღგ, თუ გამოიყენება</option>
                 </select>
               </div>
               <div class="form-group full-width">
@@ -1330,7 +1331,7 @@
 
             <!-- Gross/Net Explanatory Banner -->
             <div id="salary-tax-info-banner" class="info-banner" style="margin-top: 12px; font-size: 0.85rem; padding: 10px; border-radius: 8px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); color: #1e40af;">
-              ℹ️ <strong>დაბეგვრის წესი:</strong> დამსაქმებელი მოქმედებს როგორც საგადასახადო აგენტი და ხელფასიდან კანონით დადგენილი წესით აკავებს და ბიუჯეტში გადარიცხავს საშემოსავლო გადასახადს (20%) და საპენსიო შენატანს (2%+2%).
+              ℹ️ საგადასახადო და საპენსიო ვალდებულებები დამოკიდებულია დამსაქმებლისა და დასაქმებულის სტატუსზე და მოქმედ წესებზე. გადაამოწმეთ კონკრეტული შემთხვევა ბუღალტერთან; გენერატორი გადასახადებს არ ითვლის.
             </div>
 
             <!-- Bonus Toggle -->
@@ -1369,9 +1370,9 @@
               <div class="form-group full-width">
                 <label class="required">საგადასახადო რეჟიმი</label>
                 <select data-path="real_estate.tax_condition">
-                  <option value="ფიზიკურ პირებს შორის ნასყიდობა (საშემოსავლო / საგადასახადო გათავისუფლება)">👤 ფიზიკურ პირებს შორის ნასყიდობა (კანონით გათვალისწინებული რეჟიმით)</option>
-                  <option value="შეიცავს კანონით დადგენილ დღგ-ს (18%)">✅ შეიცავს დღგ-ს (18% — დეველოპერი/იურიდიული პირი)</option>
-                  <option value="არ შეიცავს დღგ-ს და მას ემატება დღგ (18%)">➕ ემატება დღგ (18%)</option>
+                  <option value="მხარეთა სტატუსისა და გარიგების მიხედვით განსაზღვრული საგადასახადო რეჟიმი">👤 ფიზიკურ პირებს შორის ნასყიდობა — საგადასახადო რეჟიმი გადაამოწმეთ</option>
+                  <option value="შეიცავს მოქმედი წესებით გადასახდელ დღგ-ს, თუ გამოიყენება">✅ შეიცავს მოქმედი დღგ-ის პირობას (თუ გამოიყენება)</option>
+                  <option value="არ შეიცავს დღგ-ს; მოქმედი წესებით გადასახდელი დღგ ემატება, თუ გამოიყენება">➕ ემატება მოქმედი დღგ, თუ გამოიყენება</option>
                   <option value="გათავისუფლებულია დღგ-სგან">🚫 გათავისუფლებულია დღგ-სგან</option>
                 </select>
               </div>
@@ -1935,7 +1936,7 @@
             </div>
             <div class="info-alert info toggle-group-mt-sm">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-              <span>საქართველოს შრომის კოდექსით, ზეგანაკვეთური სამუშაო ანაზღაურდება გაზრდილი საათობრივი ტარიფით (არანაკლებ +30%-ის დანამატით) ან კომპენსირდება დამატებითი დასვენების დროით.</span>
+              <span>ზეგანაკვეთური სამუშაოს ანაზღაურების ან დამატებითი დასვენებით კომპენსირების წესი ხელშეკრულებაში მკაფიოდ შეათანხმეთ და მოქმედ შრომის კანონმდებლობასთან გადაამოწმეთ.</span>
             </div>
           </div>
         </div>
@@ -2626,7 +2627,7 @@
       <div class="footer-badge-col">
         <span class="privacy-pill footer-privacy-pill">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          <span data-i18n="privacy.banner">100% ლოკალური & კონფიდენციალური (localStorage)</span>
+          <span data-i18n="privacy.banner">ინახება ამ ბრაუზერში (დაშიფვრის გარეშე)</span>
         </span>
       </div>
     </div>
@@ -2684,7 +2685,7 @@
           </button>
           <button type="button" id="drawer-btn-word" class="drawer-action-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            <span data-i18n="nav.export_word">Word (DOCX) ექსპორტი</span>
+            <span data-i18n="nav.export_word">Word (.doc) ექსპორტი</span>
           </button>
           <button type="button" id="drawer-btn-export-backup" class="drawer-action-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -2773,7 +2774,7 @@
               <div class="about-hero-title-wrap">
                 <h2 data-i18n="about.hero_title">საცხოვრებელი ბინის ქირავნობის იურიდიული ხელსაწყო</h2>
                 <div class="about-badge-row about-badge-row-margin">
-                  <span class="about-badge" data-i18n="about.badge_offline">🔒 100% ლოკალური & Offline</span>
+                  <span class="about-badge" data-i18n="about.badge_offline">ლოკალური შენახვა & Offline რეჟიმი</span>
                   <span class="about-badge" data-i18n="about.badge_law">⚖️ საქართველოს სამოქალაქო კოდექსი</span>
                   <span class="about-badge" data-i18n="about.badge_bilingual">🌐 ორენოვანი (GE / EN / RU)</span>
                   <span class="about-badge" data-i18n="about.badge_export">📄 PDF / Word / ბეჭდვა</span>
@@ -2790,7 +2791,7 @@
               <div class="about-feature-card">
                 <span class="feature-icon-badge">⚖️</span>
                 <h4 class="feature-card-title" data-i18n="about.feat1_title">იურიდიული სიზუსტე & დაცულობა</h4>
-                <p class="feature-card-desc" data-i18n="about.feat1_desc">12-მუხლიანი სრულფასოვანი ხელშეკრულება, შემუშავებული ქართული სამართლებრივი პრაქტიკისა და სამოქალაქო კოდექსის (531–575 მუხლები) საფუძველზე.</p>
+                <p class="feature-card-desc" data-i18n="about.feat1_desc">გენერირდება რამდენიმე ტიპის ხელშეკრულების პროექტი. გამოყენებამდე გადაამოწმეთ ტექსტი თქვენს გარემოებებსა და მოქმედ კანონმდებლობასთან.</p>
               </div>
               <div class="about-feature-card">
                 <span class="feature-icon-badge">🌐</span>
@@ -2804,8 +2805,8 @@
               </div>
               <div class="about-feature-card">
                 <span class="feature-icon-badge">🔒</span>
-                <h4 class="feature-card-title" data-i18n="about.feat4_title">სრული პრივატულობა (Client-Side)</h4>
-                <p class="feature-card-desc" data-i18n="about.feat4_desc">არცერთი პერსონალური მონაცემი, პირადი ნომერი თუ ხელმოწერა არ იგზავნება სერვერზე. ყველაფერი მუშავდება მხოლოდ თქვენს ბრაუზერში.</p>
+                <h4 class="feature-card-title" data-i18n="about.feat4_title">მონაცემთა შენახვა</h4>
+                <p class="feature-card-desc" data-i18n="about.feat4_desc">ხელშეკრულების მონაცემები ბრაუზერის LocalStorage-ში დაშიფვრის გარეშე ინახება. Google Fonts იტვირთება გარე სერვისიდან.</p>
               </div>
             </div>
           </div>
@@ -2846,7 +2847,7 @@
                 <div class="step-num-badge">5</div>
                 <div class="step-info-body">
                   <h4 class="step-title" data-i18n="about.step5_title">5. ხელმოწერა, დრაფტები & ექსპორტი</h4>
-                  <p class="step-desc" data-i18n="about.step5_desc">დააფიქსირეთ ელექტრონული ხელმოწერა სენსორით ან მაუსით, შეინახეთ მრავალი დრაფტი, დაბეჭდეთ, ჩამოტვირთეთ PDF ან Word (.docx) და გააზიარეთ დაშიფრული ბმულით.</p>
+                  <p class="step-desc" data-i18n="about.step5_desc">დააფიქსირეთ ელექტრონული ხელმოწერა სენსორით ან მაუსით, შეინახეთ მრავალი დრაფტი, დაბეჭდეთ, ჩამოტვირთეთ PDF ან Word-თან თავსებადი (.doc) ფაილი. გაზიარების ბმული მონაცემებს დაშიფვრის გარეშე შეიცავს.</p>
                 </div>
               </div>
             </div>
@@ -2856,8 +2857,8 @@
           <div class="about-privacy-box">
             <div class="privacy-icon">🛡️</div>
             <div class="privacy-content">
-              <h4 data-i18n="about.privacy_title">კონფიდენციალურობის გარანტია</h4>
-              <p data-i18n="about.privacy_text">LegalTech შექმნილია პრინციპით „Privacy-First“. აპლიკაცია არის სრულად Offline-First (PWA). მონაცემები ინახება მხოლოდ თქვენს მოწყობილობაზე (Local Storage) და არ გადაეცემა მესამე პირებს.</p>
+              <h4 data-i18n="about.privacy_title">მონაცემთა კონფიდენციალურობა</h4>
+              <p data-i18n="about.privacy_text">ხელშეკრულების მონაცემები ჩვეულებრივ მუშაობისას მუშავდება ბრაუზერში და LocalStorage-ში დაშიფვრის გარეშე ინახება. Google Fonts იტვირთება გარე სერვისიდან. გაზიარების ბმული მონაცემებს შექცევადად კოდირებულ URL-ში ათავსებს.</p>
             </div>
           </div>
 
@@ -2901,7 +2902,7 @@
                 </span>
               </div>
               <div class="faq-accordion-body" data-i18n="faq.q1_ans">
-                დიახ. ხელშეკრულება შედგენილია საქართველოს სამოქალაქო კოდექსის (მუხლები 531–575) და მოქმედი სასამართლო პრაქტიკის სრული დაცვით. მხარეთა მიერ ხელმოწერილი (მატერიალურად ან სენსორული ელექტრონული ხელმოწერით) ხელშეკრულება და მისი დანართები წარმოადგენს სრულფასოვან, იურიდიულად სავალდებულო დოკუმენტს სასამართლოსა და მესამე პირების წინაშე.
+                ეს ინსტრუმენტი ქმნის ხელშეკრულების პროექტს და არ იძლევა გარანტიას მის შესაბამისობაზე თქვენს კონკრეტულ შემთხვევასთან ან იურიდიულ ძალაზე. ხელმოწერამდე გადაამოწმეთ პირობები იურისტთან; ელექტრონული ხელმოწერის სამართლებრივი შედეგი დამოკიდებულია გამოყენებულ ფორმასა და გარემოებებზე.
               </div>
             </div>
 
@@ -3045,7 +3046,7 @@
                 </span>
               </div>
               <div class="faq-accordion-body" data-i18n="faq.q10_ans">
-                LegalTech მუშაობს 100% ლოკალურად (Client-Side) და ოფლაინში (PWA). თქვენი პერსონალური მონაცემები, პირადი ნომრები და ხელმოწერები არასდროს იგზავნება გარე სერვერზე. ხელშეკრულება და დანართები შეგიძლიათ ჩამოტვირთოთ სუფთა A4 PDF ფაილად, დაბეჭდოთ, დააექსპორტოთ რედაქტირებად Word-ში (.docx), გააკეთოთ სარეზერვო JSON ასლი ან შექმნათ უსაფრთხო Share Link მეორე მხარესთან მომენტალურად გასაგზავნად.
+                ხელშეკრულების მონაცემები ბრაუზერში მუშავდება და LocalStorage-ში დაშიფვრის გარეშე ინახება. PDF ინახება ბრაუზერის ბეჭდვის ფანჯრიდან, Word-თან თავსებადი ექსპორტი არის .doc ფაილი, ხოლო სარეზერვო ასლი — JSON. გაზიარების ბმული მონაცემებს შექცევადად კოდირებულ URL-ში ათავსებს და დაშიფრული არ არის.
               </div>
             </div>
 
@@ -3118,14 +3119,14 @@
               <div class="faq-accordion-header">
                 <div class="faq-header-title">
                   <span>🧾</span>
-                  <span data-i18n="faq.q15_title">ვის ეკისრება ბინის გაქირავებიდან მიღებული შემოსავლის გადასახადის (5%) გადახდა?</span>
+                  <span data-i18n="faq.q15_title">როგორ შევამოწმო ბინის გაქირავებიდან მიღებული შემოსავლის დაბეგვრა?</span>
                 </div>
                 <span class="faq-arrow">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </span>
               </div>
               <div class="faq-accordion-body" data-i18n="faq.q15_ans">
-                საქართველოს საგადასახადო კოდექსის თანახმად, ფიზიკური პირის მიერ საცხოვრებელი ფართის გაქირავებისას საშემოსავლო გადასახადი შეადგენს შეღავათიან 5%-ს (ნაცვლად სტანდარტული 20%-ისა). ამ გადასახადის დეკლარირება და გადახდა წარმოადგენს გამქირავებლის (მესაკუთრის) ვალდებულებას. ამისათვის მესაკუთრე უნდა დარეგისტრირდეს შემოსავლების სამსახურის (rs.ge) პორტალზე „ბინის გამქირავებელ ფიზიკურ პირად“.
+                გადასახადის განაკვეთი, დეკლარირების წესი და გადამხდელის ვალდებულებები დამოკიდებულია პირის სტატუსსა და გაქირავების გარემოებებზე და შეიძლება შეიცვალოს. გადაამოწმეთ მიმდინარე ინფორმაცია შემოსავლების სამსახურთან ან ბუღალტერთან. გენერატორი საგადასახადო ვალდებულებებს არ ითვლის და საგადასახადო კონსულტაციას არ ანაცვლებს.
               </div>
             </div>
 
@@ -3173,7 +3174,7 @@
                 </span>
               </div>
               <div class="faq-accordion-body" data-i18n="faq.q18_ans">
-                საცხოვრებლის 5%-იანი შეღავათისგან განსხვავებით, კომერციული ფართის იჯარისას: 1) ფიზიკური პირის მიერ გაქირავებისას საშემოსავლო გადასახადი შეადგენს 20%-ს (რომელსაც ხშირად იურიდიული პირი იკავებს გადახდის წყაროსთან); 2) დღგ-ის გადამხდელი მეიჯარის შემთხვევაში ემატება 18% დღგ. ხელშეკრულების მე-3 მუხლი საშუალებას გაძლევთ მკაფიოდ დააფიქსიროთ დღგ-ის სტატუსი.
+                კომერციული ფართის გაქირავების საგადასახადო შედეგები დამოკიდებულია მხარეთა სტატუსზე, საქმიანობასა და გარიგების პირობებზე. გადაამოწმეთ მიმდინარე მოთხოვნები შემოსავლების სამსახურთან ან საგადასახადო სპეციალისტთან. გენერატორი საგადასახადო ვალდებულებებს არ ითვლის; ხელშეკრულების ველში შეგიძლიათ მიუთითოთ მხარეებს შორის შეთანხმებული თანხისა და დღგ-ის ფორმულირება.
               </div>
             </div>
 
@@ -3189,7 +3190,7 @@
                 </span>
               </div>
               <div class="faq-accordion-body" data-i18n="faq.q19_ans">
-                ხელშეკრულება მოიცავს სრულ სამართლებრივ მექანიზმებს: 1) VIN კოდისა და ოდომეტრის სიზუსტის გარანტიას; 2) დაფარული ჯარიმებისა და ვალდებულებების გამყიდველზე დაკისრებას გადაცემის თარიღამდე; 3) საკუთრების უფლების დათქმას (სსკ 509-ე მუხლი) განვადებისას; 4) მომსახურების სააგენტოში რეგისტრაციის ვადებსა და ხარჯების განაწილებას; 5) 3 ოფიციალურ დანართს: მიღება-ჩაბარების აქტი, კომპლექტაციის ნუსხა და განვადების/მინდობილობის აქტი.
+                ხელშეკრულების პროექტი შეიცავს ავტომობილის მონაცემების, ანგარიშსწორების, გადაცემისა და დანართების ველებს. შაბლონი არ ამოწმებს საკუთრების უფლებას, ჯარიმებს ან მომსახურების სააგენტოს მოთხოვნებს; გადაამოწმეთ მონაცემები და პირობები იურისტთან და შესაბამის უწყებასთან.
               </div>
             </div>
           </div>
@@ -3202,6 +3203,6 @@
     </div>
   </div>
 
-  <script src="js/bundle.js?v=30.0"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

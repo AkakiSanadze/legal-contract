@@ -4,6 +4,7 @@
 
 import { UI_TRANSLATIONS, numberToWords } from './i18n.js';
 import { StorageManager } from './storage.js';
+import { escapeHTML } from './security.js';
 
 export function isValidGeorgianIBAN(iban) {
   if (!iban) return true;
@@ -508,6 +509,7 @@ export class FormController {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const removeLabel = dict['field.remove_tenant'] || 'Remove';
     const tenants = this.state.tenants || [];
 
     tenants.forEach((tenant, idx) => {
@@ -516,28 +518,28 @@ export class FormController {
       tenantCard.innerHTML = `
         <div class="dynamic-card-header">
           <h4>${dict['field.tenant_info']} #${idx + 1}</h4>
-          ${idx > 0 ? `<button type="button" class="btn-remove" data-tenant-idx="${idx}">✕ ${dict['field.remove_tenant']}</button>` : ''}
+          ${idx > 0 ? `<button type="button" class="btn-remove" data-tenant-idx="${idx}" aria-label="${removeLabel}">✕ ${removeLabel}</button>` : ''}
         </div>
         <div class="form-grid">
           <div class="form-group">
             <label class="required">${dict['field.full_name']}</label>
-            <input type="text" value="${tenant.name || ''}" placeholder="მაგ. გიორგი ბერიძე" data-t-field="name" data-idx="${idx}" />
+            <input type="text" value="${escapeHTML(tenant.name || '')}" placeholder="მაგ. გიორგი ბერიძე" data-t-field="name" data-idx="${idx}" />
           </div>
           <div class="form-group">
             <label class="required">${dict['field.personal_id']}</label>
-            <input type="text" value="${tenant.id || ''}" placeholder="${dict['field.id_placeholder'] || '11-ნიშნა პ/ნ ან პასპორტის №'}" data-t-field="id" data-idx="${idx}" />
+            <input type="text" value="${escapeHTML(tenant.id || '')}" placeholder="${dict['field.id_placeholder'] || '11-ნიშნა პ/ნ ან პასპორტის №'}" data-t-field="id" data-idx="${idx}" />
           </div>
           <div class="form-group full-width">
             <label class="required">${dict['field.legal_address']}</label>
-            <input type="text" value="${tenant.address || ''}" placeholder="რეგისტრაციის მისამართი" data-t-field="address" data-idx="${idx}" />
+            <input type="text" value="${escapeHTML(tenant.address || '')}" placeholder="რეგისტრაციის მისამართი" data-t-field="address" data-idx="${idx}" />
           </div>
           <div class="form-group">
             <label>${dict['field.phone']}</label>
-            <input type="tel" value="${tenant.phone || ''}" placeholder="+995 599 00 00 00" data-t-field="phone" data-idx="${idx}" />
+            <input type="tel" value="${escapeHTML(tenant.phone || '')}" placeholder="+995 599 00 00 00" data-t-field="phone" data-idx="${idx}" />
           </div>
           <div class="form-group">
             <label>${dict['field.email']}</label>
-            <input type="email" value="${tenant.email || ''}" placeholder="tenant@example.com" data-t-field="email" data-idx="${idx}" />
+            <input type="email" value="${escapeHTML(tenant.email || '')}" placeholder="tenant@example.com" data-t-field="email" data-idx="${idx}" />
           </div>
         </div>
       `;
@@ -587,9 +589,9 @@ export class FormController {
       const row = document.createElement('div')
       row.className = 'dynamic-row';
       row.innerHTML = `
-        <input type="text" placeholder="${dict['field.occupant_name']}" value="${occ.name || ''}" data-occ-field="name" />
-        <input type="text" placeholder="${dict['field.occupant_id']}" value="${occ.id || ''}" data-occ-field="id" />
-        <input type="text" placeholder="${dict['field.occupant_rel']}" value="${occ.rel || ''}" data-occ-field="rel" />
+        <input type="text" placeholder="${dict['field.occupant_name']}" value="${escapeHTML(occ.name || '')}" data-occ-field="name" />
+        <input type="text" placeholder="${dict['field.occupant_id']}" value="${escapeHTML(occ.id || '')}" data-occ-field="id" />
+        <input type="text" placeholder="${dict['field.occupant_rel']}" value="${escapeHTML(occ.rel || '')}" data-occ-field="rel" />
         <button type="button" class="btn-icon btn-remove" title="${dict['field.remove_tenant']}">✕</button>
       `;
 
@@ -627,9 +629,9 @@ export class FormController {
     inventory.forEach((item, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="${dict['annex2.col_item'] || 'ნივთი'}"><input type="text" value="${item.description || ''}" data-inv-field="description" placeholder="ნივთის სახელი" /></td>
-        <td data-label="${dict['annex2.col_qty'] || 'რაოდ.'}"><input type="number" inputmode="numeric" value="${item.quantity || '1'}" style="width: 60px; text-align: center;" data-inv-field="quantity" /></td>
-        <td data-label="${dict['annex2.col_serial'] || 'სერია'}"><input type="text" value="${item.serial || ''}" placeholder="მოდელი/სერია" data-inv-field="serial" /></td>
+        <td data-label="${dict['annex2.col_item'] || 'ნივთი'}"><input type="text" value="${escapeHTML(item.description || '')}" data-inv-field="description" placeholder="ნივთის სახელი" /></td>
+        <td data-label="${dict['annex2.col_qty'] || 'რაოდ.'}"><input type="number" inputmode="numeric" value="${escapeHTML(item.quantity || '1')}" style="width: 60px; text-align: center;" data-inv-field="quantity" /></td>
+        <td data-label="${dict['annex2.col_serial'] || 'სერია'}"><input type="text" value="${escapeHTML(item.serial || '')}" placeholder="მოდელი/სერია" data-inv-field="serial" /></td>
         <td data-label="${dict['annex2.col_condition'] || 'მდგომარეობა'}">
           <select data-inv-field="condition">
             <option value="good" ${item.condition === 'good' ? 'selected' : ''}>${dict['annex2.cond_good']}</option>
@@ -637,7 +639,7 @@ export class FormController {
             <option value="used" ${item.condition === 'used' ? 'selected' : ''}>${dict['annex2.cond_used']}</option>
           </select>
         </td>
-        <td data-label="${dict['annex2.col_note'] || 'შენიშვნა'}"><input type="text" value="${item.note || ''}" placeholder="შენიშვნა" data-inv-field="note" /></td>
+        <td data-label="${dict['annex2.col_note'] || 'შენიშვნა'}"><input type="text" value="${escapeHTML(item.note || '')}" placeholder="შენიშვნა" data-inv-field="note" /></td>
         <td data-label=""><button type="button" class="btn-icon btn-remove" title="${dict['field.remove_tenant']}">✕</button></td>
       `;
 
@@ -670,14 +672,15 @@ export class FormController {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const removeLabel = dict['field.remove_tenant'] || 'Remove';
     const defects = this.state.handover?.defects || [];
 
     defects.forEach((defect, idx) => {
       const row = document.createElement('div');
       row.className = 'dynamic-row';
       row.innerHTML = `
-        <input type="text" placeholder="${dict['annex1.defect_placeholder']}" value="${defect.description || ''}" data-def-idx="${idx}" />
-        <button type="button" class="btn-icon btn-remove">✕</button>
+        <input type="text" placeholder="${dict['annex1.defect_placeholder']}" value="${escapeHTML(defect.description || '')}" data-def-idx="${idx}" />
+        <button type="button" class="btn-icon btn-remove" title="${removeLabel}" aria-label="${removeLabel}">✕</button>
       `;
 
       row.querySelector('input').addEventListener('input', (e) => {
@@ -704,16 +707,19 @@ export class FormController {
     const tbody = document.getElementById('employment-equipment-tbody');
     if (!tbody) return;
     tbody.innerHTML = '';
+    const lang = this.state.meta.uiLanguage || 'ka';
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const removeLabel = dict['field.remove_tenant'] || 'Remove';
 
     const list = this.state.equipment_list || [];
     list.forEach((eq, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="დასახელება"><input type="text" value="${eq.name || ''}" data-emp-eq="name" placeholder="მაგ. MacBook Pro, iPhone, მონიტორი" /></td>
-        <td data-label="სერიული №"><input type="text" value="${eq.serial_no || ''}" data-emp-eq="serial_no" placeholder="სერიული ნომერი" /></td>
-        <td data-label="მდგომარეობა"><input type="text" value="${eq.condition || 'ახალი / იდეალური'}" data-emp-eq="condition" placeholder="მდგომარეობა" /></td>
-        <td data-label="შენიშვნა"><input type="text" value="${eq.note || ''}" data-emp-eq="note" placeholder="დამტენი, ჩანთა და ა.შ." /></td>
-        <td data-label=""><button type="button" class="btn-icon btn-remove" aria-label="წაშლა">✕</button></td>
+        <td data-label="დასახელება"><input type="text" value="${escapeHTML(eq.name || '')}" data-emp-eq="name" placeholder="მაგ. MacBook Pro, iPhone, მონიტორი" /></td>
+        <td data-label="სერიული №"><input type="text" value="${escapeHTML(eq.serial_no || '')}" data-emp-eq="serial_no" placeholder="სერიული ნომერი" /></td>
+        <td data-label="მდგომარეობა"><input type="text" value="${escapeHTML(eq.condition || 'ახალი / იდეალური')}" data-emp-eq="condition" placeholder="მდგომარეობა" /></td>
+        <td data-label="შენიშვნა"><input type="text" value="${escapeHTML(eq.note || '')}" data-emp-eq="note" placeholder="დამტენი, ჩანთა და ა.შ." /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${removeLabel}" aria-label="${removeLabel}">✕</button></td>
       `;
 
       tr.querySelectorAll('[data-emp-eq]').forEach(ctrl => {
@@ -740,14 +746,17 @@ export class FormController {
     tbody.innerHTML = '';
 
     const list = this.state.equipment_list || [];
+    const lang = this.state.meta.uiLanguage || 'ka';
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const removeLabel = dict['field.remove_tenant'] || 'Remove';
     list.forEach((eq, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="დასახელება"><input type="text" value="${eq.item || ''}" data-eq-field="item" placeholder="დოკუმენტი / ნივთი" /></td>
-        <td data-label="რაოდ."><input type="text" value="${eq.quantity || '1'}" style="width: 50px; text-align: center;" data-eq-field="quantity" /></td>
-        <td data-label="სტატუსი"><input type="text" value="${eq.status || ''}" data-eq-field="status" placeholder="მდგომარეობა" /></td>
-        <td data-label="შენიშვნა"><input type="text" value="${eq.note || ''}" data-eq-field="note" placeholder="შენიშვნა" /></td>
-        <td data-label=""><button type="button" class="btn-icon btn-remove">✕</button></td>
+        <td data-label="დასახელება"><input type="text" value="${escapeHTML(eq.item || '')}" data-eq-field="item" placeholder="დოკუმენტი / ნივთი" /></td>
+        <td data-label="რაოდ."><input type="text" value="${escapeHTML(eq.quantity || '1')}" style="width: 50px; text-align: center;" data-eq-field="quantity" /></td>
+        <td data-label="სტატუსი"><input type="text" value="${escapeHTML(eq.status || '')}" data-eq-field="status" placeholder="მდგომარეობა" /></td>
+        <td data-label="შენიშვნა"><input type="text" value="${escapeHTML(eq.note || '')}" data-eq-field="note" placeholder="შენიშვნა" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${removeLabel}" aria-label="${removeLabel}">✕</button></td>
       `;
 
       tr.querySelectorAll('[data-eq-field]').forEach(ctrl => {
@@ -774,16 +783,19 @@ export class FormController {
     tbody.innerHTML = '';
 
     const list = this.state.installments || [];
+    const lang = this.state.meta.uiLanguage || 'ka';
+    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const removeLabel = dict['field.remove_tenant'] || 'Remove';
     list.forEach((inst, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td data-label="№" style="text-align:center; font-weight:700;">${idx + 1}</td>
-        <td data-label="თარიღი"><input type="date" value="${inst.date || ''}" data-inst-field="date" /></td>
-        <td data-label="შენატანი"><input type="number" value="${inst.total || ''}" data-inst-field="total" placeholder="1000" /></td>
-        <td data-label="ძირი"><input type="number" value="${inst.principal || ''}" data-inst-field="principal" placeholder="900" /></td>
-        <td data-label="პროცენტი"><input type="number" value="${inst.interest || '0'}" data-inst-field="interest" placeholder="100" /></td>
-        <td data-label="ნაშთი"><input type="number" value="${inst.remaining || ''}" data-inst-field="remaining" placeholder="5000" /></td>
-        <td data-label=""><button type="button" class="btn-icon btn-remove">✕</button></td>
+        <td data-label="თარიღი"><input type="date" value="${escapeHTML(inst.date || '')}" data-inst-field="date" /></td>
+        <td data-label="შენატანი"><input type="number" value="${escapeHTML(inst.total || '')}" data-inst-field="total" placeholder="1000" /></td>
+        <td data-label="ძირი"><input type="number" value="${escapeHTML(inst.principal || '')}" data-inst-field="principal" placeholder="900" /></td>
+        <td data-label="პროცენტი"><input type="number" value="${escapeHTML(inst.interest || '0')}" data-inst-field="interest" placeholder="100" /></td>
+        <td data-label="ნაშთი"><input type="number" value="${escapeHTML(inst.remaining || '')}" data-inst-field="remaining" placeholder="5000" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${removeLabel}" aria-label="${removeLabel}">✕</button></td>
       `;
 
       tr.querySelectorAll('[data-inst-field]').forEach(ctrl => {

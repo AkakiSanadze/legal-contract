@@ -1,137 +1,54 @@
-# ⚖️ LegalTech — Residential Lease Agreement & Legal Tools Platform
-### საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების გენერატორი & იურიდიული პლატფორმა
+# LegalTech
 
-[![Civil Code of Georgia](https://img.shields.io/badge/Civil%20Code%20of%20Georgia-Arts.%20531--575-0d9488.svg)](https://matsne.gov.ge/)
-[![Privacy First](https://img.shields.io/badge/Privacy-100%25%20Client--Side-16a34a.svg)](#privacy--security)
-[![PWA Ready](https://img.shields.io/badge/PWA-Offline%20Ready-6366f1.svg)](#progressive-web-app-pwa)
-[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-blue.svg)](#license)
+Browser-based Georgian contract drafting tool. The app currently includes templates for residential leases, commercial leases, real-estate sales, vehicle sales, and employment agreements. It supports Georgian, English, Russian, and Georgian-English or Georgian-Russian document layouts.
 
----
+The generated documents are drafts. The app does not verify that a template is suitable for a particular transaction or guarantee legal validity. Have the terms reviewed by a qualified lawyer before signing.
 
-## 📖 მიმოხილვა / Overview
+## Features
 
-**LegalTech** არის პროფესიონალური იურიდიული ვებ-პლატფორმა და გენერატორი, რომელიც უზრუნველყოფს საქართველოს სამოქალაქო კოდექსის (მუხლები 531–575) სრული დაცვით საცხოვრებელი ბინის ქირავნობის 12-მუხლიანი ხელშეკრულებების, 3 სავალდებულო დანართის, ციფრული სენსორული ხელმოწერებისა და მრავალდრაფტიანი მართვის მომენტალურ გენერირებას.
+- Live document preview, reusable presets, and multiple local drafts.
+- Hand-drawn signature images, inventory and annex forms, and JSON backup/restore.
+- Print or save as PDF through the browser's print dialog.
+- Word-compatible export as an HTML-based `.doc` file; this is not a native `.docx` file.
+- Optional share links. A link contains the document data encoded with Base64, not encrypted. Anyone who receives the link can decode and read that data. Photos are omitted from share links.
+- Progressive Web App caching for offline use after the app has been opened online.
 
-პლატფორმა შექმნილია **Privacy-First** და **Offline-First** არქიტექტურით: არცერთი პერსონალური მონაცემი, პირადი ნომერი, მისამართი თუ ხელმოწერა არ იგზავნება გარე სერვერებზე — ყველაფერი მუშავდება და ინახება მხოლოდ მომხმარებლის ლოკალურ ბრაუზერში (`LocalStorage`).
+## Privacy and storage
 
----
+Drafts, signatures, and photos are stored in browser `localStorage` without encryption. Anyone with access to the browser profile may be able to read them. JSON backups also contain document data.
 
-## ✨ ძირითადი ფუნქციონალი / Key Capabilities
+The app loads Google Fonts from an external service. Creating a share link puts contract data in the URL fragment in reversibly encoded form. Do not share links or backups unless you are comfortable disclosing their contents.
 
-### 1. ⚖️ იურიდიული სიზუსტე და 12-მუხლიანი კონტრაქტი
-- შედგენილია საქართველოს სამოქალაქო კოდექსისა და მოქმედი სასამართლო პრაქტიკის მიხედვით.
-- მოიცავს სრულფასოვან მუხლებს: საგანი, ქირავნობის ქირა და ანგარიშსწორება, ქირავნობის ვადა, მხარეთა უფლება-მოვალეობები, სოლიდარული პასუხისმგებლობა (მრავალი დამქირავებლისას), კომუნალური გადასახადები, ქონების დაცვა და შეკეთება, ხელშეკრულების შეწყვეტის საფუძვლები, ფორს-მაჟორი, დავების გადაწყვეტა, დასკვნითი დებულებები და რეკვიზიტები.
+## Run locally
 
-### 2. 📋 3 ინტეგრირებული დანართი (Integral Annexes)
-- **დანართი №1 (მიღება-ჩაბარების აქტი)**: მრიცხველების საწყისი ჩვენებები (დენი, გაზი, წყალი), გასაღებების რაოდენობა, ბინის საწყისი სისუფთავე, არსებული დეფექტების ჩამონათვალი და რეალური ფოტომასალის მიბმა.
-- **დანართი №2 (ავეჯისა და ტექნიკის ნუსხა)**: ბინაში არსებული ინვენტარის დეტალური აღწერა (ოთახი, ნივთის დასახელება, მოდელი/სერიული ნომერი, რაოდენობა და მდგომარეობა).
-- **დანართი №3 (ბინაში მცხოვრებ პირთა ნუსხა)**: ბინაში ცხოვრების უფლების მქონე ყველა პირის ზუსტი ჩამონათვალი, რაც სამართლებრივად გამორიცხავს უცხო პირთა უნებართვო განთავსებასა და ქვეიჯარას.
+The page loads the JavaScript modules directly. Serve the project over HTTP to enable the service worker and offline caching:
 
-### 3. 💰 მოქნილი ფინანსური მოდელები & სავალუტო დათქმა
-- **4 ფინანსური მოდელი**:
-  1. პირველი და ბოლო თვის ქირის წინასწარ გადახდა
-  2. საგარანტიო დეპოზიტის მოდელი (7-დღიანი დაბრუნების ვადით)
-  3. პირველი + ბოლო + საგარანტიო დეპოზიტის კომბინირებული მოდელი
-  4. მხოლოდ პირველი თვის ქირა (სტანდარტული)
-- **ეროვნული ბანკის (სებ) ოფიციალური კურსის დათქმა**: უცხოური ვალუტის (USD, EUR) არჩევისას მუხლი 2.1-ში ავტომატურად ერთვება სებ-ის გაცვლითი კურსით ლარში ანგარიშსწორების სავალდებულო პუნქტი.
-- **პირგასამტეხლო**: გადახდის ვადაგადაცილებაზე 0.1% დღიური პირგასამტეხლოს ავტომატური გაანგარიშება (მაქს. 20%).
-
-### 4. 🌐 ორენოვანი (Bilingual) დოკუმენტები
-- მხარდაჭერილია: **ქართული (KA)**, **ინგლისური (EN)**, **რუსული (RU)** და ორენოვანი პარალელური სვეტები (**ქართულ-ინგლისური**, **ქართულ-რუსული**).
-- ორენოვან რეჟიმში გათვალისწინებულია ქართული ტექსტის იურიდიული უპირატესობის დათქმა უცხოელებთან დავის თავიდან ასაცილებლად.
-
-### 5. ✍️ ციფრული სენსორული ხელმოწერა (Touchscreen Signature Pad)
-- მხარეთა ხელმოწერების დაფიქსირება პირდაპირ სმარტფონის/ტაბლეტის სენსორულ ეკრანზე ან კომპიუტერის მაუსით.
-- ხელმოწერების ავტომატური, სუფთა განთავსება როგორც ძირითად კონტრაქტში, ისე სამივე დანართში.
-
-### 6. 📑 დრაფტების მართვა & უძრავი ქონების მზა პრესეტები
-- **შეუზღუდავი დრაფტები**: სხვადასხვა ბინისთვის დრაფტების შექმნა, შენახვა, სახელის გადარქმევა და დუბლირება.
-- **1-კლიკიანი პრესეტები**:
-  - 🏙️ **ვაკე / პრემიუმი (Luxury)**: $1,200 USD, 3 თვის ვადაგაუქმების შეტყობინება, 2 თვის დეპოზიტი, ცხოველების აკრძალვა, რეგისტრაცია რეესტრში.
-  - 👨‍👩‍👦 **სტანდარტული ოჯახი (Family)**: 1,500 GEL, 12 თვე, 1 თვის დეპოზიტი, ბავშვების ნებართვა, სოლიდარული პასუხისმგებლობა.
-  - 🎓 **სტუდენტური ბიუჯეტი (Student)**: 700 GEL, 6 თვე, პირველი და ბოლო თვე, სოლიდარული გარანტია.
-  - ⚡ **მოქნილი ვადა (Short-Term)**: $500 USD, 3 თვე, 15-დღიანი შეტყობინება.
-
-### 7. 📄 მრავალფორმატიანი ექსპორტი & ბეჭდვა
-- **Clean A4 PDF Export**: იდეალურად დაფორმატებული გვერდები ზუსტი მინდვრებით (12mm/14mm), გვერდების ავტომატური გაყოფით (თითოეული დანართი იწყება ახალ გვერდზე).
-- **Direct Print**: ბრაუზერიდან პირდაპირი ბეჭდვა ინტერფეისის ღილაკების დამალვით.
-- **Word (.docx) Export**: რედაქტირებადი დოკუმენტის ჩამოტვირთვა ოფისში სამუშაოდ.
-- **Encrypted Share Link**: მონაცემების დაშიფრული ბმულით მეორე მხარისთვის მომენტალურად გაზიარება.
-- **JSON Backup & Restore**: სრული სარეზერვო ასლის შენახვა და აღდგენა.
-
----
-
-## 🛠️ ტექნოლოგიური სტეკი / Technology Stack
-
-- **Frontend**: Pure Semantic HTML5, Vanilla JavaScript (ES6+), Modern Vanilla CSS3.
-- **Architecture**: Single Page Application (SPA) + Standalone About & FAQ Page.
-- **Design System**: Responsive Grid / Flexbox, Modern Dark/Light Mode, Glassmorphism, CSS Custom Properties (Design Tokens).
-- **Offline / PWA**: Service Worker (`sw.js`), Web App Manifest (`manifest.json`), 100% Offline Caching.
-- **Data Layer**: `window.localStorage` with deep recursive merging (`deepMerge`).
-- **Dependencies**: No external runtime libraries required for core execution.
-
----
-
-## 📂 პროექტის სტრუქტურა / Project Structure
-
-```
-Legal 2/
-├── index.html              # ძირითადი აპლიკაცია (ფორმები, Live Preview, დოკუმენტის ხედი, მოდალები)
-├── about.html              # პროექტის შესახებ და FAQ-ის ცალკეული ოფიციალური გვერდი
-├── manifest.json           # PWA კონფიგურაცია და აპლიკაციის მეტამონაცემები
-├── sw.js                   # Service Worker ოფლაინ მუშაობისთვის (v6 cache)
-├── css/
-│   ├── main.css            # ძირითადი სტილები, დიზაინ სისტემა, ფორმები და მოდალები
-│   ├── preview.css         # A4 დოკუმენტის პრევიუს და @media print სტილები
-│   └── responsive.css      # მობილური და ტაბლეტის ადაპტური სტილები
-├── js/
-│   ├── app.js              # აპლიკაციის ინიციალიზაცია და მოვლენების დამმუშავებლები
-│   ├── bundle.js           # გაერთიანებული ბანდლი და ოპტიმიზებული ლოგიკა
-│   ├── i18n.js             # მრავალენოვანი ლექსიკონი (KA, EN, RU)
-│   ├── form.js             # ფორმის ველების ვალიდაცია და ავტოგამოთვლები
-│   ├── preview.js          # A4 დოკუმენტისა და დანართების რეალურ დროში გენერირება
-│   ├── signature.js        # ციფრული ხელმოწერის მოდული (Signature Pad)
-│   ├── storage.js          # LocalStorage, დრაფტების მენეჯერი & deepMerge
-│   ├── pdf.js              # PDF ექსპორტის მოდული
-│   └── templates.js        # ხელშეკრულების შაბლონები და მუხლების ლოგიკა
-├── assets/
-│   ├── icons/              # აპლიკაციისა და PWA-ის იკონები (SVG, PNG, ICO)
-│   └── fonts/              # შრიფტები
-└── templates/
-    ├── rental-ka.json      # ქართული შაბლონის პარამეტრები
-    ├── rental-en.json      # ინგლისური შაბლონის პარამეტრები
-    └── rental-ru.json      # რუსული შაბლონის პარამეტრები
+```bash
+python3 -m http.server 8080
 ```
 
----
+Then open `http://localhost:8080` in a modern browser. The service worker and offline caching require HTTP or HTTPS.
 
-## 🚀 გაშვება / How to Run
+## Project structure
 
-პროექტი არ საჭიროებს ბილდის ან სერვერის კონფიგურაციას:
+```text
+index.html          Main application
+about.html          About and FAQ page
+marketing.html      Marketing and social-media materials
+css/                Application styles
+js/app.js           Application entry point
+js/about.js         Standalone FAQ page behavior
+js/                 Active ES modules for forms, templates, preview, storage, export, and API
+templates/          Legacy rental JSON files; not loaded by the current application
+assets/             Icons and marketing images
+sw.js               Service worker and offline asset cache
+manifest.json       PWA metadata
+```
 
-1. **პირდაპირი გახსნა**:
-   - უბრალოდ გახსენით `index.html` ნებისმიერ თანამედროვე ბრაუზერში (Chrome, Safari, Firefox, Edge).
-2. **ლოკალური სერვერით (რეკომენდებულია PWA ფუნქციონალისთვის)**:
-   ```bash
-   # Python-ით:
-   python3 -m http.server 8080
+There is no build step; `index.html` imports `js/app.js` and its modules directly. The obsolete generated bundle has been removed so it cannot drift from the active source.
 
-   # ან Node.js npx-ით:
-   npx serve .
-   ```
-   შემდეგ გადადით: `http://localhost:8080`
+## Quality checks
 
----
+Run `npm run check` with Node.js 22 or newer to run the built-in tests and check JavaScript syntax. GitHub Actions runs the same checks for pushes and pull requests.
 
-## 🔒 კონფიდენციალურობა და უსაფრთხოება / Privacy & Security
-
-- **100% Client-Side**: მონაცემები არასდროს ტოვებს თქვენს მოწყობილობას.
-- **Zero Third-Party Tracking**: არ გამოიყენება თრექერები ან გარე ანალიტიკა.
-- **Encrypted Local Storage**: დრაფტები და ხელმოწერები ინახება მხოლოდ ბრაუზერის ლოკალურ მეხსიერებაში.
-
----
-
-## 📄 ლიცენზია / License
-
-© 2026 LegalTech. ყველა უფლება დაცულია. / All Rights Reserved.
-პროექტი განკუთვნილია საცხოვრებელი ბინის ქირავნობის ხელშეკრულებების პროფესიონალური შედგენისა და იურიდიული უსაფრთხოებისთვის.
+The agent `postMessage` bridge trusts only same-origin messages by default. To enable an iframe or popup hosted on another origin, set the `legaltech-trusted-origins` meta tag in `index.html` to the exact origins you control.

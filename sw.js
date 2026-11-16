@@ -1,4 +1,4 @@
-const CACHE_NAME = "legal-contract-cache-v30";
+const CACHE_NAME = "legal-contract-cache-v36";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -10,8 +10,17 @@ const ASSETS_TO_CACHE = [
   "./css/main.css",
   "./css/preview.css",
   "./css/responsive.css",
-  "./js/bundle.js",
+  "./js/app.js",
   "./js/agent-api.js",
+  "./js/about.js",
+  "./js/form.js",
+  "./js/i18n.js",
+  "./js/pdf.js",
+  "./js/preview.js",
+  "./js/signature.js",
+  "./js/security.js",
+  "./js/storage.js",
+  "./js/templates.js",
   "./manifest.json",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -37,6 +46,7 @@ self.addEventListener("activate", (event) => {
       return Promise.all(
         cacheNames
           .filter((name) => name !== CACHE_NAME)
+          .filter((name) => name.startsWith('legal-contract-cache-'))
           .map((name) => caches.delete(name))
       );
     }).then(() => self.clients.claim())
@@ -53,27 +63,28 @@ self.addEventListener("fetch", (event) => {
   ) {
     event.respondWith(
       fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+        .then(async (response) => {
+          if (response && response.status === 200) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(event.request, response.clone());
           }
-          return networkResponse;
+          return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(event.request, { ignoreSearch: true }))
     );
     return;
   }
 
   // Cache first for static assets (images, fonts)
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+      if (cachedResponse) return cachedResponse;
+      return fetch(event.request).then(async (response) => {
+        if (response && response.status === 200) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(event.request, response.clone());
         }
-        return networkResponse;
+        return response;
       });
     })
   );

@@ -26,6 +26,22 @@ import { SignaturePad } from './signature.js';
 import { PDFExporter } from './pdf.js';
 import { agentAPI } from './agent-api.js';
 
+function readLocalSetting(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Theme selection remains usable when browser storage is unavailable.
+  }
+}
+
 class App {
   constructor() {
     this.templates = TEMPLATES;
@@ -81,6 +97,14 @@ class App {
       this.preview.update(this.state);
       this.renderSignatureBoxes();
     });
+    this.accessibleControlId = 0;
+    this.syncAccessibleFormControls();
+    this.formAccessibilityObserver = new MutationObserver((records) => {
+      records.flatMap(record => Array.from(record.addedNodes))
+        .filter(node => node.nodeType === Node.ELEMENT_NODE)
+        .forEach(node => this.syncAccessibleFormControls(node));
+    });
+    this.formAccessibilityObserver.observe(document.getElementById('form-column') || document.body, { childList: true, subtree: true });
     this.formManager = this.formController;
     this.previewManager = this.preview;
 
@@ -113,14 +137,7 @@ class App {
     // 5. Header Actions (Share Link, Word Export, Backup, Clear)
     const shareBtn = document.getElementById('btn-share-link');
     if (shareBtn) {
-      shareBtn.addEventListener('click', () => {
-        const link = LinkShare.generateShareLink(this.state);
-        navigator.clipboard.writeText(link).then(() => {
-          this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.link_copied']);
-        }).catch(() => {
-          prompt('დააკოპირეთ ბმული:', link);
-        });
-      });
+      shareBtn.addEventListener('click', () => this.shareCurrentDocument());
     }
 
     const wordBtn = document.getElementById('btn-export-word');
@@ -179,10 +196,13 @@ class App {
         if (!this.state.handover.photos) this.state.handover.photos = [];
 
         for (const file of files) {
-          if (!file.type.startsWith('image/')) continue;
+          const lang = this.state.meta.uiLanguage || 'ka';
+          const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+          if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type.toLowerCase()) || file.size > 20 * 1024 * 1024) {
+            this.showToast(dict['msg.photo_invalid']);
+            continue;
+          }
           if (this.state.handover.photos.length >= 8) {
-            const lang = this.state.meta.uiLanguage || 'ka';
-            const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
             this.showToast(dict['msg.photo_limit_reached']);
             break;
           }
@@ -265,14 +285,7 @@ class App {
 
     const dockShareBtn = document.getElementById('mobile-dock-share');
     if (dockShareBtn) {
-      dockShareBtn.addEventListener('click', () => {
-        const link = LinkShare.generateShareLink(this.state);
-        navigator.clipboard.writeText(link).then(() => {
-          this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.link_copied']);
-        }).catch(() => {
-          prompt('დააკოპირეთ ბმული:', link);
-        });
-      });
+      dockShareBtn.addEventListener('click', () => this.shareCurrentDocument());
     }
 
     // Mobile Action Drawer / Bottom Sheet
@@ -418,7 +431,7 @@ class App {
   }
 
   syncDrawerStates() {
-    const currentTheme = localStorage.getItem('legal_contract_theme') || (this.state && this.state.meta && this.state.meta.theme) || 'system';
+    const currentTheme = readLocalSetting('legal_contract_theme') || (this.state && this.state.meta && this.state.meta.theme) || 'system';
     document.querySelectorAll('.drawer-btn-theme').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-theme-val') === currentTheme);
     });
@@ -431,6 +444,35 @@ class App {
     const currentDocLang = (this.state && this.state.meta && this.state.meta.previewLanguage) || 'ka';
     document.querySelectorAll('.drawer-btn-doc-lang').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-doc-lang-val') === currentDocLang);
+    });
+  }
+
+  syncAccessibleFormControls(root = document) {
+    const selector = 'input:not([type="hidden"]), select, textarea';
+    const controls = [...(root.matches?.(selector) ? [root] : []), ...root.querySelectorAll(selector)];
+    controls.forEach((control) => {
+      if (control.hasAttribute('aria-label') || control.hasAttribute('aria-labelledby')) return;
+
+      const toggleLabel = control.closest('.toggle-group')?.querySelector('.toggle-label');
+      if (toggleLabel) {
+        if (!toggleLabel.id) toggleLabel.id = `accessible-label-${++this.accessibleControlId}`;
+        control.setAttribute('aria-labelledby', toggleLabel.id);
+        return;
+      }
+      if (control.labels?.length) return;
+
+      const group = control.closest('.form-group');
+      const label = group?.querySelector('label');
+      const groupControls = group ? group.querySelectorAll(selector) : [];
+      if (label && groupControls.length === 1) {
+        if (!control.id) control.id = `accessible-control-${++this.accessibleControlId}`;
+        label.htmlFor = control.id;
+        return;
+      }
+
+      const cellLabel = control.closest('td')?.getAttribute('data-label');
+      const fallback = cellLabel || control.getAttribute('placeholder');
+      if (fallback) control.setAttribute('aria-label', fallback);
     });
   }
 
@@ -799,16 +841,26 @@ class App {
     photos.forEach((src, idx) => {
       const card = document.createElement('div');
       card.className = 'photo-card-item';
-      card.innerHTML = `
-        <img src="${src}" alt="Attachment ${idx + 1}" />
-        <button type="button" class="btn-del-photo" title="წაშლა">✕</button>
-      `;
-      card.querySelector('.btn-del-photo').addEventListener('click', () => {
+      if (typeof src === 'string' && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) {
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = `Attachment ${idx + 1}`;
+        card.appendChild(image);
+      }
+
+      const removeButton = document.createElement('button');
+      removeButton.type = 'button';
+      removeButton.className = 'btn-del-photo';
+      removeButton.title = 'წაშლა';
+      removeButton.setAttribute('aria-label', 'წაშლა');
+      removeButton.textContent = '✕';
+      removeButton.addEventListener('click', () => {
         this.state.handover.photos.splice(idx, 1);
         StorageManager.saveData(this.state);
         this.renderPhotoThumbnails();
         this.preview.update(this.state);
       });
+      card.appendChild(removeButton);
       container.appendChild(card);
     });
   }
@@ -992,23 +1044,35 @@ class App {
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          let width = img.width;
-          let height = img.height;
-          if (width > maxDimension || height > maxDimension) {
-            if (width > height) {
-              height = Math.round((height * maxDimension) / width);
-              width = maxDimension;
-            } else {
-              width = Math.round((width * maxDimension) / height);
-              height = maxDimension;
+          try {
+            let width = img.width;
+            let height = img.height;
+            if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+              reject(new Error('Invalid image dimensions'));
+              return;
             }
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.max(1, Math.round((height * maxDimension) / width));
+                width = maxDimension;
+              } else {
+                width = Math.max(1, Math.round((width * maxDimension) / height));
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              reject(new Error('Canvas is unavailable'));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (error) {
+            reject(error);
           }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
         };
         img.onerror = reject;
         img.src = e.target.result;
@@ -1306,6 +1370,22 @@ class App {
     setTimeout(() => toast.classList.remove('show'), 3000);
   }
 
+  shareCurrentDocument() {
+    const messages = UI_TRANSLATIONS[this.state.meta?.uiLanguage] || UI_TRANSLATIONS.ka;
+    if (!window.confirm(messages['msg.share_warning'])) return;
+
+    const link = LinkShare.generateShareLink(this.state);
+    const fallback = () => window.prompt(messages['msg.copy_link_prompt'], link);
+    if (!navigator.clipboard?.writeText) {
+      fallback();
+      return;
+    }
+
+    navigator.clipboard.writeText(link)
+      .then(() => this.showToast(messages['msg.link_copied']))
+      .catch(fallback);
+  }
+
   initServiceWorker() {
     // Only register ServiceWorker and Web Manifest if hosted via HTTP/HTTPS (file:// doesn't support SW/Manifest)
     if (window.location.protocol.startsWith('http')) {
@@ -1328,7 +1408,7 @@ class App {
   }
 
   initThemeManager() {
-    const savedTheme = localStorage.getItem('legal_contract_theme') || (this.state && this.state.meta && this.state.meta.theme) || 'system';
+    const savedTheme = readLocalSetting('legal_contract_theme') || (this.state && this.state.meta && this.state.meta.theme) || 'system';
     this.applyTheme(savedTheme);
 
     const themeSelect = document.getElementById('theme-select');
@@ -1343,7 +1423,7 @@ class App {
     // Listen to system OS theme changes
     try {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-        const currentTheme = localStorage.getItem('legal_contract_theme') || 'system';
+        const currentTheme = readLocalSetting('legal_contract_theme') || 'system';
         if (currentTheme === 'system') {
           this.applyTheme('system');
         }
@@ -1353,7 +1433,7 @@ class App {
 
   applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('legal_contract_theme', theme);
+    writeLocalSetting('legal_contract_theme', theme);
     if (this.state && this.state.meta) {
       this.state.meta.theme = theme;
     }

@@ -9,7 +9,7 @@
  * 4. Contract validation, headless document inspection & export triggers
  */
 
-import { PRESET_ALIASES, getPresetDocType, PresetsManager } from './storage.js';
+import { PRESET_ALIASES, getPresetDocType, PresetsManager, StorageManager } from './storage.js';
 import { PDFExporter } from './pdf.js';
 
 // Bidirectional Path Aliases mapping agent-friendly / snake_case names to internal DOM data-paths
@@ -269,8 +269,10 @@ export class LegalTechAPI {
       normalizedData.meta.docType = requestedDocType;
     }
 
-    // 3. Deep merge normalizedData into current state
-    this.deepMergeInto(window.app.state, normalizedData);
+    // 3. Merge into the current model, then constrain it to the supported schema.
+    const nextState = JSON.parse(JSON.stringify(window.app.state));
+    this.deepMergeInto(nextState, normalizedData);
+    window.app.state = StorageManager.sanitizeData(nextState);
 
     // 4. Sync cross-model party structures (tenant <-> tenants[0], landlord/tenant <-> commercial.*)
     this.syncCrossModelState(window.app.state, normalizedData);
@@ -307,9 +309,7 @@ export class LegalTechAPI {
     }
 
     // 8. Save state to storage
-    if (window.app.storageManager) {
-      window.app.storageManager.saveData(window.app.state);
-    }
+    StorageManager.saveData(window.app.state);
 
     this.emit('change', { state: this.getState() });
     return { success: true, state: this.getState() };
@@ -323,30 +323,46 @@ export class LegalTechAPI {
     if (!window.app || !window.app.state) throw new Error('App not ready');
     if (!path || typeof path !== 'string') throw new Error('Path must be a string (e.g. "real_estate.cadastral_code")');
 
-    // 1. Set canonical path
-    this.setDeepValue(window.app.state, path, value);
-
-    // 2. Set alias path if defined
     const aliasPath = PATH_ALIASES[path];
-    if (aliasPath) {
-      this.setDeepValue(window.app.state, aliasPath, value);
+    const extraPaths = this.getRelatedPaths(path);
+    const pathsToUpdate = Array.from(new Set([path, aliasPath, ...extraPaths].filter(Boolean)));
+    const targetPath = pathsToUpdate.find(candidate => this.getDeepValue(window.app.state, candidate) !== undefined);
+    if (!targetPath) throw new Error(`Unknown field path: "${path}"`);
+
+    const currentValue = this.getDeepValue(window.app.state, targetPath);
+    let safeValue = value;
+    if (typeof currentValue === 'string') {
+      if (value !== null && typeof value === 'object') throw new Error('Field value must be text or a number');
+      safeValue = value == null ? '' : String(value);
+    } else if (typeof currentValue === 'boolean') {
+      if (typeof value !== 'boolean') throw new Error('Field value must be true or false');
+    } else if (typeof currentValue === 'number') {
+      safeValue = Number(value);
+      if (!Number.isFinite(safeValue)) throw new Error('Field value must be a finite number');
+    } else if (Array.isArray(currentValue)) {
+      if (!Array.isArray(value)) throw new Error('Field value must be an array');
+    } else if (currentValue && typeof currentValue === 'object') {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Field value must be an object');
     }
 
-    // 3. Sync related cross-model paths (tenant <-> tenants.0, commercial.lessor_*/lessee_*)
-    const extraPaths = this.getRelatedPaths(path);
-    extraPaths.forEach(ep => this.setDeepValue(window.app.state, ep, value));
+    this.setDeepValue(window.app.state, targetPath, safeValue);
+    for (const candidate of pathsToUpdate) {
+      if (candidate !== targetPath && this.getDeepValue(window.app.state, candidate) !== undefined) {
+        this.setDeepValue(window.app.state, candidate, safeValue);
+      }
+    }
+    window.app.state = StorageManager.sanitizeData(window.app.state);
 
     // 4. Update all matching DOM elements for canonical, alias, and related paths
-    const pathsToUpdate = Array.from(new Set([path, ...(aliasPath ? [aliasPath] : []), ...extraPaths]));
     pathsToUpdate.forEach(p => {
       const elements = document.querySelectorAll(`[data-path="${p}"]`);
       elements.forEach(el => {
         if (el.type === 'checkbox') {
-          el.checked = Boolean(value);
+          el.checked = Boolean(safeValue);
         } else if (el.type === 'radio') {
-          el.checked = (el.value === String(value));
+          el.checked = (el.value === String(safeValue));
         } else {
-          el.value = value != null ? String(value) : '';
+          el.value = safeValue != null ? String(safeValue) : '';
         }
       });
     });
@@ -354,6 +370,7 @@ export class LegalTechAPI {
     // 5. Update form visibility / dynamic tenant cards / signature boxes
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
+      formCtrl.state = window.app.state;
       if (pathsToUpdate.some(p => p.startsWith('tenants.')) && typeof formCtrl.renderDynamicTenants === 'function') {
         formCtrl.renderDynamicTenants();
       }
@@ -380,12 +397,10 @@ export class LegalTechAPI {
     }
 
     // 7. Save state
-    if (window.app.storageManager) {
-      window.app.storageManager.saveData(window.app.state);
-    }
+    StorageManager.saveData(window.app.state);
 
-    this.emit('fieldChange', { path, value, aliasPath, state: this.getState() });
-    return { success: true, path, value };
+    this.emit('fieldChange', { path, value: safeValue, aliasPath, state: this.getState() });
+    return { success: true, path, value: safeValue };
   }
 
   getField(path) {
@@ -738,13 +753,15 @@ export class LegalTechAPI {
   // ==========================================
 
   handlePostMessage(event) {
+    if (!this.isTrustedMessage(event)) return;
+
     const data = event.data;
     if (!data || typeof data !== 'object') return;
 
     const action = data.action || data.type;
     const requestId = data.requestId || data.id;
 
-    if (!action || (!action.startsWith('legaltech:') && !data.isHermesAgent)) {
+    if (typeof action !== 'string' || (!action.startsWith('legaltech:') && !data.isHermesAgent)) {
       return;
     }
 
@@ -840,8 +857,28 @@ export class LegalTechAPI {
         success: !error,
         data: result,
         error
-      }, event.origin || '*');
+      }, event.origin);
     }
+  }
+
+  isTrustedMessage(event) {
+    if (!event || !event.source || typeof window === 'undefined' || window.location.origin === 'null') return false;
+    if (event.source !== window.parent && event.source !== window.opener) return false;
+
+    const trustedOrigins = new Set([window.location.origin]);
+    const config = document.querySelector('meta[name="legaltech-trusted-origins"]')?.content || '';
+    for (const value of config.split(/[\s,]+/).filter(Boolean)) {
+      try {
+        const parsed = new URL(value);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+          trustedOrigins.add(parsed.origin);
+        }
+      } catch {
+        // Ignore malformed entries; a bad configuration must not widen access.
+      }
+    }
+
+    return trustedOrigins.has(event.origin);
   }
 
   // ==========================================
@@ -1007,6 +1044,7 @@ export class LegalTechAPI {
   deepMergeInto(target, source) {
     if (!source || typeof source !== 'object') return target;
     for (const key of Object.keys(source)) {
+      if (key === '__proto__' || key === 'prototype' || key === 'constructor') continue;
       if (
         source[key] &&
         typeof source[key] === 'object' &&
@@ -1025,6 +1063,9 @@ export class LegalTechAPI {
 
   setDeepValue(obj, path, value) {
     const parts = path.split('.');
+    if (parts.some(part => part === '__proto__' || part === 'prototype' || part === 'constructor')) {
+      throw new Error('Invalid field path');
+    }
     let curr = obj;
     for (let i = 0; i < parts.length - 1; i++) {
       const part = parts[i];
@@ -1038,6 +1079,7 @@ export class LegalTechAPI {
 
   getDeepValue(obj, path) {
     const parts = path.split('.');
+    if (parts.some(part => part === '__proto__' || part === 'prototype' || part === 'constructor')) return undefined;
     let curr = obj;
     for (let i = 0; i < parts.length; i++) {
       if (curr === undefined || curr === null) return undefined;

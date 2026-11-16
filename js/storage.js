@@ -2,6 +2,8 @@
  * LocalStorage, Drafts & Data Model Manager
  */
 
+import { safeImageDataUrl } from './security.js';
+
 export const STORAGE_KEY = 'legal_contract_generator_v3';
 export const DRAFTS_KEY = 'legal_contract_drafts_v3';
 export const ACTIVE_DRAFT_KEY = 'legal_contract_active_draft_id_v3';
@@ -1016,6 +1018,8 @@ export function deepMerge(target, source) {
   const result = Array.isArray(target) ? [...target] : Object.assign({}, target);
 
   Object.keys(source).forEach(key => {
+    if (key === '__proto__' || key === 'prototype' || key === 'constructor') return;
+    if (!target || !Object.hasOwn(target, key)) return;
     const sVal = source[key];
     const tVal = target ? target[key] : undefined;
 
@@ -1036,7 +1040,7 @@ export class StorageManager {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
       const parsed = JSON.parse(raw);
-      return deepMerge(EMPTY_FORM_DATA, parsed);
+      return StorageManager.sanitizeData(parsed);
     } catch (e) {
       console.error('Error loading data from localStorage', e);
       return JSON.parse(JSON.stringify(DEFAULT_FORM_DATA));
@@ -1089,7 +1093,7 @@ export class StorageManager {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   static sanitizeData(incoming) {
@@ -1102,6 +1106,8 @@ export class StorageManager {
     const mergeDeep = (target, source) => {
       if (!source || typeof source !== 'object') return target;
       for (const key of Object.keys(source)) {
+        if (key === '__proto__' || key === 'prototype' || key === 'constructor') continue;
+        if (!Object.hasOwn(target, key)) continue;
         if (source[key] === null || source[key] === undefined) continue;
         if (typeof target[key] === 'object' && target[key] !== null && !Array.isArray(target[key])) {
           if (typeof source[key] === 'object' && !Array.isArray(source[key])) {
@@ -1174,24 +1180,36 @@ export class StorageManager {
 
     if (!Array.isArray(sanitized.handover.photos)) sanitized.handover.photos = [];
     else {
-      sanitized.handover.photos = sanitized.handover.photos.filter(p => typeof p === 'string' && p.startsWith('data:image/')).slice(0, 8);
+      sanitized.handover.photos = sanitized.handover.photos.filter(p => safeImageDataUrl(p)).slice(0, 8);
     }
 
     return sanitized;
   }
 
   static importBackup(file, callback) {
+    const reportError = (error) => callback?.(error, null);
+    if (!file || typeof file.size !== 'number') {
+      reportError(new Error('Invalid backup file'));
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      reportError(new Error('Backup file exceeds the 10 MB limit'));
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
         const parsed = JSON.parse(event.target.result);
         const cleanData = StorageManager.sanitizeData(parsed);
-        StorageManager.saveData(cleanData);
-        callback(null, cleanData);
+        if (!StorageManager.saveData(cleanData)) throw new Error('Could not save imported data in browser storage');
+        callback?.(null, cleanData);
       } catch (err) {
-        callback(err, null);
+        reportError(err);
       }
     };
+    reader.onerror = () => reportError(reader.error || new Error('Could not read backup file'));
+    reader.onabort = () => reportError(new Error('Backup import was cancelled'));
     reader.readAsText(file);
   }
 }
@@ -1243,34 +1261,68 @@ export class DraftsManager {
       }
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        const hasRealEstate = parsed.some(d => d.docType === 'real_estate_sale' || (d.data && d.data.meta && d.data.meta.docType === 'real_estate_sale'));
+        const validDocTypes = ['residential_lease', 'commercial_lease', 'vehicle_sale', 'employment_contract', 'real_estate_sale'];
+        const usedIds = new Set();
+        const safeDrafts = parsed.filter(d => d && typeof d === 'object' && !Array.isArray(d)).map((draft, index) => {
+          const data = StorageManager.sanitizeData(draft.data);
+          const docType = validDocTypes.includes(draft.docType) ? draft.docType : data.meta.docType;
+          data.meta.docType = docType;
+          let id = typeof draft.id === 'string' && draft.id.trim() ? draft.id.trim().slice(0, 120) : `draft_recovered_${index}`;
+          if (usedIds.has(id)) id = `draft_recovered_${index}_${Date.now()}`;
+          usedIds.add(id);
+          return {
+            id,
+            name: typeof draft.name === 'string' && draft.name.trim() ? draft.name.trim().slice(0, 120) : `Recovered draft ${index + 1}`,
+            docType,
+            updatedAt: typeof draft.updatedAt === 'string' && !Number.isNaN(Date.parse(draft.updatedAt)) ? draft.updatedAt : new Date().toISOString(),
+            data
+          };
+        });
+        const hasRealEstate = safeDrafts.some(d => d.docType === 'real_estate_sale' || d.data.meta.docType === 'real_estate_sale');
         if (!hasRealEstate) {
-          parsed.push({
+          safeDrafts.push({
             id: 'draft_real_estate_default',
             name: 'ვაკის ბინა (ნასყიდობა)',
             docType: 'real_estate_sale',
             updatedAt: new Date().toISOString(),
             data: PresetsManager.getPreset('real_estate_apartment')
           });
-          localStorage.setItem(DRAFTS_KEY, JSON.stringify(parsed));
+          localStorage.setItem(DRAFTS_KEY, JSON.stringify(safeDrafts));
+        } else if (safeDrafts.length !== parsed.length) {
+          localStorage.setItem(DRAFTS_KEY, JSON.stringify(safeDrafts));
         }
+        return safeDrafts;
       }
-      return parsed;
+      return [];
     } catch (e) {
       return [];
     }
   }
 
   static saveDraftsList(list) {
-    localStorage.setItem(DRAFTS_KEY, JSON.stringify(list));
+    try {
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(list));
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   static getActiveDraftId() {
-    return localStorage.getItem(ACTIVE_DRAFT_KEY) || 'draft_residential_default';
+    try {
+      return localStorage.getItem(ACTIVE_DRAFT_KEY) || 'draft_residential_default';
+    } catch {
+      return 'draft_residential_default';
+    }
   }
 
   static setActiveDraftId(id) {
-    localStorage.setItem(ACTIVE_DRAFT_KEY, id);
+    try {
+      localStorage.setItem(ACTIVE_DRAFT_KEY, id);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   static createNewDraft(name = 'ახალი ხელშეკრულება', docType = 'residential_lease') {
