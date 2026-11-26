@@ -9,6 +9,8 @@ export class SignaturePad {
     this.isDrawing = false;
     this.hasDrawn = false;
     this.points = [];
+    this._lastMid = null;
+    this._ratio = 1;
     this._loadToken = 0;
     this._resizeTimer = null;
     this._pendingResizeData = '';
@@ -39,7 +41,8 @@ export class SignaturePad {
   }
 
   setupCanvas() {
-    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    this._ratio = Math.max(window.devicePixelRatio || 1, 1);
+    const ratio = this._ratio;
     const { width, height } = this.getCanvasSize();
 
     this.canvas.width = width * ratio;
@@ -54,27 +57,34 @@ export class SignaturePad {
 
   bindEvents() {
     // Mouse
-    this.canvas.addEventListener('mousedown', (e) => this.startDrawing(e));
+    this.canvas.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      this.startDrawing(e);
+    });
     this.canvas.addEventListener('mousemove', (e) => this.draw(e));
     window.addEventListener('mouseup', () => this.stopDrawing());
 
     // Touch
     this.canvas.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches.length) return;
       e.preventDefault();
-      const touch = e.touches[0];
-      this.startDrawing(touch);
+      this.startDrawing(e.touches[0]);
     }, { passive: false });
 
     this.canvas.addEventListener('touchmove', (e) => {
+      if (!e.touches || !e.touches.length) return;
       e.preventDefault();
-      const touch = e.touches[0];
-      this.draw(touch);
+      this.draw(e.touches[0]);
     }, { passive: false });
 
     this.canvas.addEventListener('touchend', (e) => {
       e.preventDefault();
       this.stopDrawing();
     }, { passive: false });
+
+    this.canvas.addEventListener('touchcancel', () => {
+      this.stopDrawing();
+    });
   }
 
   getCoordinates(event) {
@@ -89,11 +99,10 @@ export class SignaturePad {
     this.isDrawing = true;
     const { x, y } = this.getCoordinates(event);
     this.points = [{ x, y }];
+    this._lastMid = { x, y };
     this.ctx.beginPath();
     this.ctx.arc(x, y, this.ctx.lineWidth / 2, 0, Math.PI * 2);
     this.ctx.fill();
-    this.ctx.beginPath();
-    this.ctx.moveTo(x, y);
     this.hasDrawn = true;
   }
 
@@ -103,29 +112,48 @@ export class SignaturePad {
     this.points.push({ x, y });
 
     if (this.points.length >= 3) {
-      const xc = (this.points[this.points.length - 2].x + this.points[this.points.length - 1].x) / 2;
-      const yc = (this.points[this.points.length - 2].y + this.points[this.points.length - 1].y) / 2;
-      this.ctx.quadraticCurveTo(this.points[this.points.length - 2].x, this.points[this.points.length - 2].y, xc, yc);
-    } else {
-      this.ctx.lineTo(x, y);
+      const prev = this.points[this.points.length - 2];
+      const curr = this.points[this.points.length - 1];
+      const mid = { x: (prev.x + curr.x) / 2, y: (prev.y + curr.y) / 2 };
+      this.ctx.beginPath();
+      this.ctx.moveTo(this._lastMid.x, this._lastMid.y);
+      this.ctx.quadraticCurveTo(prev.x, prev.y, mid.x, mid.y);
+      this.ctx.stroke();
+      this._lastMid = mid;
+    } else if (this.points.length === 2) {
+      const p0 = this.points[0];
+      const p1 = this.points[1];
+      const mid = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
+      this.ctx.beginPath();
+      this.ctx.moveTo(p0.x, p0.y);
+      this.ctx.lineTo(mid.x, mid.y);
+      this.ctx.stroke();
+      this._lastMid = mid;
     }
-    this.ctx.stroke();
     this.hasDrawn = true;
   }
 
   stopDrawing() {
-    if (this.isDrawing) {
-      this.isDrawing = false;
-      this.points = [];
+    if (!this.isDrawing) return;
+    if (this.points.length >= 2 && this._lastMid) {
+      const last = this.points[this.points.length - 1];
+      this.ctx.beginPath();
+      this.ctx.moveTo(this._lastMid.x, this._lastMid.y);
+      this.ctx.lineTo(last.x, last.y);
+      this.ctx.stroke();
     }
+    this.isDrawing = false;
+    this.points = [];
+    this._lastMid = null;
   }
 
   clear() {
     this._loadToken++;
-    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    const ratio = this._ratio || 1;
     this.ctx.clearRect(0, 0, this.canvas.width / ratio, this.canvas.height / ratio);
     this.hasDrawn = false;
     this.points = [];
+    this._lastMid = null;
   }
 
   isEmpty() {
@@ -143,10 +171,17 @@ export class SignaturePad {
     const img = new Image();
     img.onload = () => {
       if (token !== this._loadToken) return;
-      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const ratio = this._ratio || 1;
       this.ctx.clearRect(0, 0, this.canvas.width / ratio, this.canvas.height / ratio);
       const { width, height } = this.getCanvasSize();
-      this.ctx.drawImage(img, 0, 0, width, height);
+      const imgW = img.naturalWidth || img.width || width;
+      const imgH = img.naturalHeight || img.height || height;
+      const scale = Math.min(width / imgW, height / imgH);
+      const drawW = imgW * scale;
+      const drawH = imgH * scale;
+      const offsetX = (width - drawW) / 2;
+      const offsetY = (height - drawH) / 2;
+      this.ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
       this.hasDrawn = true;
     };
     img.src = dataURL;

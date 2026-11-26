@@ -5,13 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="description" content="LegalTech — ხელშეკრულებების გენერატორის შესახებ და ხშირად დასმული კითხვები (FAQ)">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LegalTech">
+  <link rel="manifest" href="manifest.json">
   <title>LegalTech — პროექტის შესახებ და FAQ</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Georgian:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -22,12 +29,12 @@
     <header class="standalone-header">
       <div class="standalone-header-left">
         <a href="index.html" class="standalone-back-btn" title="გენერატორში დაბრუნება">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-          <span data-i18n="nav.back_to_app">← გენერატორი</span>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span data-i18n="nav.back_to_app">გენერატორი</span>
         </a>
         <div class="brand-area">
           <div class="logo-badge standalone-logo-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
               <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -35,7 +42,7 @@
             </svg>
           </div>
           <strong class="standalone-brand-title">LegalTech</strong>
-          <span class="version-tag">2.5 Pro</span>
+          <span class="version-tag">2.5.0</span>
         </div>
       </div>
 
@@ -60,7 +67,7 @@
     <section class="about-hero">
       <div class="about-hero-top">
         <div class="about-hero-logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
             <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -70,7 +77,7 @@
         <div class="about-hero-title-wrap">
           <h1 data-i18n="about.hero_title" class="about-hero-h1">საცხოვრებელი ბინის ქირავნობის იურიდიული ხელსაწყო</h1>
           <div class="about-badge-row about-badge-row-margin">
-            <span class="about-badge" data-i18n="about.badge_offline">ლოკალური შენახვა & Offline რეჟიმი</span>
+            <span class="about-badge" data-i18n="about.badge_offline">ლოკალური შენახვა &amp; Offline რეჟიმი</span>
             <span class="about-badge" data-i18n="about.badge_law">⚖️ საქართველოს სამოქალაქო კოდექსი</span>
             <span class="about-badge" data-i18n="about.badge_bilingual">🌐 ორენოვანი (GE / EN / RU)</span>
             <span class="about-badge" data-i18n="about.badge_export">📄 PDF / Word / ბეჭდვა</span>
@@ -96,8 +103,8 @@
         </div>
         <div class="about-feature-card">
           <span class="feature-icon-badge">📷</span>
-          <h3 class="feature-card-title" data-i18n="about.feat3_title">3 ინტეგრირებული დანართი & ფოტოფიქსაცია</h3>
-          <p class="feature-card-desc" data-i18n="about.feat3_desc">დანართი №1 (მიღება-ჩაბარება & მრიცხველები), დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) და დანართი №3 (მცხოვრებ პირთა ნუსხა) ფოტოფიქსაციით.</p>
+          <h3 class="feature-card-title" data-i18n="about.feat3_title">3 ინტეგრირებული დანართი &amp; ფოტოფიქსაცია</h3>
+          <p class="feature-card-desc" data-i18n="about.feat3_desc">დანართი №1 (მიღება-ჩაბარება &amp; მრიცხველები), დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) და დანართი №3 (მცხოვრებ პირთა ნუსხა) ფოტოფიქსაციით.</p>
         </div>
         <div class="about-feature-card">
           <span class="feature-icon-badge">🔒</span>
@@ -114,7 +121,7 @@
         <div class="workflow-step-card">
           <div class="step-num-badge">1</div>
           <div class="step-info-body">
-            <h3 class="step-title" data-i18n="about.step1_title">1. მონაცემთა შეყვანა & პრესეტები</h3>
+            <h3 class="step-title" data-i18n="about.step1_title">1. მონაცემთა შეყვანა &amp; პრესეტები</h3>
             <p class="step-desc" data-i18n="about.step1_desc">შევსება ხდება ეტაპობრივი ჭკვიანი ფორმით ან 1 კლიკით მზა პრესეტების (ვაკე/პრემიუმი, სტანდარტული, სტუდენტური) გამოყენებით.</p>
           </div>
         </div>
@@ -135,14 +142,14 @@
         <div class="workflow-step-card">
           <div class="step-num-badge">4</div>
           <div class="step-info-body">
-            <h3 class="step-title" data-i18n="about.step4_title">4. 3 დანართი & ფოტოფიქსაცია</h3>
+            <h3 class="step-title" data-i18n="about.step4_title">4. 3 დანართი &amp; ფოტოფიქსაცია</h3>
             <p class="step-desc" data-i18n="about.step4_desc">საჭიროების მიხედვით ჩართეთ დანართი №1 (მიღება-ჩაბარება), დანართი №2 (ინვენტარის ნუსხა) და დანართი №3 (მცხოვრებ პირთა სია).</p>
           </div>
         </div>
         <div class="workflow-step-card">
           <div class="step-num-badge">5</div>
           <div class="step-info-body">
-            <h3 class="step-title" data-i18n="about.step5_title">5. ხელმოწერა, დრაფტები & ექსპორტი</h3>
+            <h3 class="step-title" data-i18n="about.step5_title">5. ხელმოწერა, დრაფტები &amp; ექსპორტი</h3>
             <p class="step-desc" data-i18n="about.step5_desc">დააფიქსირეთ ელექტრონული ხელმოწერა სენსორით ან მაუსით, შეინახეთ მრავალი დრაფტი, დაბეჭდეთ, ჩამოტვირთეთ PDF ან Word-თან თავსებადი (.doc) ფაილი. გაზიარების ბმული მონაცემებს დაშიფვრის გარეშე შეიცავს.</p>
           </div>
         </div>
@@ -165,18 +172,18 @@
         <p class="standalone-faq-sub" data-i18n="about.faq_subtitle">პასუხები ყველაზე მნიშვნელოვან იურიდიულ, ფინანსურ და ტექნიკურ კითხვებზე</p>
       </div>
 
-      <!-- FAQ Search & Filter -->
+      <!-- FAQ Search &amp; Filter -->
       <div class="standalone-faq-controls">
         <div class="faq-search-wrapper">
-          <svg class="faq-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="standalone-faq-search" class="faq-search-input" placeholder="მოძებნეთ კითხვა ან საკვანძო სიტყვა..." data-i18n-placeholder="faq.search_placeholder" />
+          <svg aria-hidden="true" class="faq-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="standalone-faq-search" class="faq-search-input" placeholder="მოძებნეთ კითხვა ან საკვანძო სიტყვა..." aria-label="მოძებნეთ კითხვა ან საკვანძო სიტყვა..." data-i18n-placeholder="faq.search_placeholder" />
         </div>
 
         <div class="faq-filter-chips">
           <button type="button" class="faq-chip active" data-faq-filter="all" data-i18n="faq.all_filter">ყველა კითხვა</button>
           <button type="button" class="faq-chip" data-faq-filter="legal" data-i18n="faq.legal_filter">იურიდიული ძალა</button>
-          <button type="button" class="faq-chip" data-faq-filter="finance" data-i18n="faq.finance_filter">ფინანსები & ვალუტა</button>
-          <button type="button" class="faq-chip" data-faq-filter="security" data-i18n="faq.security_filter">უსაფრთხოება & ექსპორტი</button>
+          <button type="button" class="faq-chip" data-faq-filter="finance" data-i18n="faq.finance_filter">ფინანსები &amp; ვალუტა</button>
+          <button type="button" class="faq-chip" data-faq-filter="security" data-i18n="faq.security_filter">უსაფრთხოება &amp; ექსპორტი</button>
         </div>
       </div>
 
@@ -184,336 +191,336 @@
       <div class="faq-accordion-group" id="standalone-faq-accordion">
         <!-- Q1 -->
         <div class="faq-accordion-item open" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="true" aria-controls="faq-body-1" id="faq-header-1">
+            <span class="faq-header-title">
               <span>⚖️</span>
               <span data-i18n="faq.q1_title">აქვს თუ არა ამ ხელშეკრულებას იურიდიული ძალა?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q1_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-1" role="region" aria-labelledby="faq-header-1" data-i18n="faq.q1_ans">
             ეს ინსტრუმენტი ქმნის ხელშეკრულების პროექტს და არ იძლევა გარანტიას მის შესაბამისობაზე თქვენს კონკრეტულ შემთხვევასთან ან იურიდიულ ძალაზე. ხელმოწერამდე გადაამოწმეთ პირობები იურისტთან; ელექტრონული ხელმოწერის სამართლებრივი შედეგი დამოკიდებულია გამოყენებულ ფორმასა და გარემოებებზე.
           </div>
         </div>
 
         <!-- Q2 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-2" id="faq-header-2">
+            <span class="faq-header-title">
               <span>🏛️</span>
               <span data-i18n="faq.q2_title">საჭიროა თუ არა ნოტარიუსი ან საჯარო რეესტრში რეგისტრაცია?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q2_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-2" role="region" aria-labelledby="faq-header-2" data-i18n="faq.q2_ans">
             ნოტარიული დამოწმებისა და საჯარო რეესტრში რეგისტრაციის მოთხოვნები დამოკიდებულია გარიგების პირობებსა და მოქმედ კანონმდებლობაზე. ხელმოწერამდე გადაამოწმეთ თქვენი შემთხვევა იურისტთან ან საჯარო რეესტრთან; ეს გენერატორი მოთხოვნებს არ ადგენს.
           </div>
         </div>
 
         <!-- Q3 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-3" id="faq-header-3">
+            <span class="faq-header-title">
               <span>🌐</span>
               <span data-i18n="faq.q3_title">როგორ მუშაობს ხელშეკრულება უცხოელ მოქალაქეებთან და რა ენობრივი ვარიანტებია ხელმისაწვდომი?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q3_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-3" role="region" aria-labelledby="faq-header-3" data-i18n="faq.q3_ans">
             სისტემა სრულად ერგება უცხოეთის მოქალაქეებს — პირადი ნომრის ველში შეგიძლიათ შეიყვანოთ ნებისმიერი საერთაშორისო პასპორტის ან ბინადრობის მოწმობის ნომერი (ასოებით, ციფრებით, დეფისით). დოკუმენტის ენის ველში ხელმისაწვდომია 5 ვარიანტი: 1) ქართული, 2) ინგლისური, 3) რუსული, 4) ქართულ-ინგლისური (ორენოვანი პარალელური სვეტებით) და 5) ქართულ-რუსული (ორენოვანი). ორენოვან ვერსიაში დაცულია ქართული ტექსტის იურიდიული უპირატესობა.
           </div>
         </div>
 
         <!-- Q4 -->
         <div class="faq-accordion-item" data-faq-category="finance">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-4" id="faq-header-4">
+            <span class="faq-header-title">
               <span>💵</span>
               <span data-i18n="faq.q4_title">როგორ რეგულირდება უცხოურ ვალუტაში (USD/EUR) ქირის გადახდა?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q4_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-4" role="region" aria-labelledby="faq-header-4" data-i18n="faq.q4_ans">
             საქართველოს სავალუტო რეგულაციებით ქვეყნის შიგნით ანგარიშსწორება ხდება ეროვნულ ვალუტაში (ლარში). ხელშეკრულების 2.1 მუხლში ავტომატურად ერთვება ოფიციალური დათქმა: USD ან EUR არჩევისას ანგარიშსწორება წარმოებს გადახდის დღეს საქართველოს ეროვნული ბანკის (სებ) ოფიციალური გაცვლითი კურსით ლარში, რაც სრულად შეესაბამება კანონმდებლობას.
           </div>
         </div>
 
         <!-- Q5 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-5" id="faq-header-5">
+            <span class="faq-header-title">
               <span>📋</span>
               <span data-i18n="faq.q5_title">რა დანიშნულება აქვს 3 ინტეგრირებულ დანართს (მიღება-ჩაბარება, ინვენტარი, მცხოვრებლები)?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q5_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-5" role="region" aria-labelledby="faq-header-5" data-i18n="faq.q5_ans">
             დანართები წარმოადგენს ხელშეკრულების განუყოფელ ნაწილს: დანართი №1 (მიღება-ჩაბარების აქტი) აფიქსირებს მრიცხველების ჩვენებებს (დენი, გაზი, წყალი), გასაღებების რაოდენობას, დეფექტებსა და ფოტოებს; დანართი №2 (ავეჯისა და ტექნიკის ნუსხა) დეტალურად აღწერს გადაცემულ ნივთებს, მოდელებსა და მდგომარეობას; დანართი №3 (მცხოვრებ პირთა ნუსხა) კი განსაზღვრავს ბინაში ცხოვრების უფლების მქონე პირებს და კრძალავს უცხო პირთა უნებართვო განთავსებას.
           </div>
         </div>
 
         <!-- Q6 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-6" id="faq-header-6">
+            <span class="faq-header-title">
               <span>👥</span>
               <span data-i18n="faq.q6_title">რას ნიშნავს სოლიდარული პასუხისმგებლობა რამდენიმე დამქირავებლისას?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q6_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-6" role="region" aria-labelledby="faq-header-6" data-i18n="faq.q6_ans">
             თუ ბინას ერთდროულად რამდენიმე პირი (მაგ. მეგობრები, თანამცხოვრებლები) ქირაობს, ფორმაში შეგიძლიათ დაამატოთ რამდენიმე დამქირავებელი. სისტემა ავტომატურად ააქტიურებს სოლიდარული პასუხისმგებლობის მუხლს (4.3) — გამქირავებელს უფლება აქვს ქირისა და ზიანის სრული ანაზღაურება მოსთხოვოს ნებისმიერ მათგანს ცალ-ცალკე ან ყველას ერთად.
           </div>
         </div>
 
         <!-- Q7 -->
         <div class="faq-accordion-item" data-faq-category="finance">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-7" id="faq-header-7">
+            <span class="faq-header-title">
               <span>💰</span>
               <span data-i18n="faq.q7_title">რით განსხვავდება „ბოლო თვის ქირა“ „საგარანტიო დეპოზიტისგან“ და რა მოდელებია მხარდაჭერილი?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q7_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-7" role="region" aria-labelledby="faq-header-7" data-i18n="faq.q7_ans">
             გენერატორი მხარს უჭერს 4 ფინანსურ მოდელს: 1) პირველი და ბოლო თვე; 2) საგარანტიო დეპოზიტი; 3) პირველი + ბოლო + დეპოზიტი; 4) მხოლოდ პირველი თვე. საგარანტიო დეპოზიტი არ არის ბოლო თვის ქირა — იგი უზრუნველყოფს ქონების დაცვას და კომუნალურების დაფარვას. ხელშეკრულების თანახმად, ბინის დაბრუნებიდან 7 სამუშაო დღეში გამქირავებელი უბრუნებს დეპოზიტს დამქირავებელს ან წარუდგენს ხარჯების წერილობით გაანგარიშებას. გადახდის ვადაგადაცილებისთვის დაწესებულია პირგასამტეხლო (0.1% დღეში, მაქსიმუმ 20%).
           </div>
         </div>
 
         <!-- Q8 -->
         <div class="faq-accordion-item" data-faq-category="security">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-8" id="faq-header-8">
+            <span class="faq-header-title">
               <span>✍️</span>
               <span data-i18n="faq.q8_title">როგორ მუშაობს ელექტრონული ხელმოწერა სენსორულ ეკრანზე?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q8_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-8" role="region" aria-labelledby="faq-header-8" data-i18n="faq.q8_ans">
             აპლიკაციაში ჩაშენებულია ელექტრონული ხელმოწერის მოდული (Signature Pad). გამქირავებელსა და დამქირავებელ(ებ)ს შეუძლიათ ხელი მოაწერონ უშუალოდ მობილურის/ტაბლეტის სენსორულ ეკრანზე ან კომპიუტერის მაუსით. ხელმოწერა მომენტალურად და სუფთად თავსდება როგორც ხელშეკრულების ბოლოს, ასევე სამივე დანართის ხელმოწერის ველებში.
           </div>
         </div>
 
         <!-- Q9 -->
         <div class="faq-accordion-item" data-faq-category="security">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-9" id="faq-header-9">
+            <span class="faq-header-title">
               <span>📑</span>
               <span data-i18n="faq.q9_title">როგორ მუშაობს დრაფტების (მრავალი ხელშეკრულების) და მზა პრესეტების სისტემა?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q9_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-9" role="region" aria-labelledby="faq-header-9" data-i18n="faq.q9_ans">
             ზედა პანელიდან შეგიძლიათ შექმნათ შეუზღუდავი რაოდენობის დრაფტი (მაგ. სხვადასხვა გასაქირავებელი ბინისთვის), შეინახოთ, შეცვალოთ სახელი ან გააკეთოთ ასლი (დუბლირება). ასევე ხელმისაწვდომია მზა პრესეტები (ვაკე/პრემიუმი, სტანდარტული ოჯახი, სტუდენტური ბიუჯეტი, მოქნილი ვადა), რაც 1 კლიკით ავსებს ყველა იურიდიულ და ფინანსურ ველს.
           </div>
         </div>
 
         <!-- Q10 -->
         <div class="faq-accordion-item" data-faq-category="security">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-10" id="faq-header-10">
+            <span class="faq-header-title">
               <span>🔐</span>
               <span data-i18n="faq.q10_title">სად ინახება ჩემი მონაცემები და როგორ ხდება ექსპორტი (PDF, Word, Share Link)?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q10_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-10" role="region" aria-labelledby="faq-header-10" data-i18n="faq.q10_ans">
             ხელშეკრულების მონაცემები ბრაუზერში მუშავდება და LocalStorage-ში დაშიფვრის გარეშე ინახება. PDF ინახება ბრაუზერის ბეჭდვის ფანჯრიდან, Word-თან თავსებადი ექსპორტი არის .doc ფაილი, ხოლო სარეზერვო ასლი — JSON. გაზიარების ბმული მონაცემებს შექცევადად კოდირებულ URL-ში ათავსებს და დაშიფრული არ არის.
           </div>
         </div>
 
         <!-- Q11 -->
         <div class="faq-accordion-item" data-faq-category="security">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-11" id="faq-header-11">
+            <span class="faq-header-title">
               <span>📷</span>
               <span data-i18n="faq.q11_title">როგორ მუშაობს დანართ №1-ზე (მიღება-ჩაბარების აქტი) ფოტოების მიბმა და სად ინახება ისინი?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q11_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-11" role="region" aria-labelledby="faq-header-11" data-i18n="faq.q11_ans">
             მიღება-ჩაბარების აქტზე შეგიძლიათ ატვირთოთ 8-მდე ფოტო (მრიცხველების ჩვენებები, ბინის საწყისი მდგომარეობა, დეფექტები). სისტემა კლიენტის მხარეს (Client-Side) ავტომატურად ახდენს ფოტოების ოპტიმიზაციას და შეკუმშვას (~30-40KB-მდე), რაც უზრუნველყოფს სწრაფ შენახვას ბრაუზერის ლოკალურ მეხსიერებაში და სუფთა ექსპორტს PDF-სა და ბეჭდვისას, ინტერნეტისა და გარე სერვერების გარეშე.
           </div>
         </div>
 
         <!-- Q12 -->
         <div class="faq-accordion-item" data-faq-category="finance">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-12" id="faq-header-12">
+            <span class="faq-header-title">
               <span>🏦</span>
               <span data-i18n="faq.q12_title">როგორ არის დაცული დამქირავებელი და მესაკუთრე საბანკო რეკვიზიტების ცვლილებისას?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q12_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-12" role="region" aria-labelledby="faq-header-12" data-i18n="faq.q12_ans">
             ხელშეკრულების 2.3 პუნქტის თანახმად, გამქირავებელი ვალდებულია საბანკო რეკვიზიტების ნებისმიერი ცვლილების შესახებ მინიმუმ 10 კალენდარული დღით ადრე წერილობით აცნობოს დამქირავებელს. წინააღმდეგ შემთხვევაში, ძველ ანგარიშზე თანხის გადარიცხვა ჩაითვლება ვალდებულების ჯეროვნად შესრულებად, რაც დამქირავებელს იცავს გაუგებრობებისა და ჯარიმებისგან.
           </div>
         </div>
 
         <!-- Q13 -->
         <div class="faq-accordion-item" data-faq-category="security">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-13" id="faq-header-13">
+            <span class="faq-header-title">
               <span>🔄</span>
               <span data-i18n="faq.q13_title">როგორ გავასუფთაოთ ფორმა ან დავაბრუნოთ საწყისი სანიმუშო მონაცემები?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q13_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-13" role="region" aria-labelledby="faq-header-13" data-i18n="faq.q13_ans">
             ყველა შეყვანილი ველის სრულად დასაცარიელებლად დააჭირეთ ღილაკს „მონაცემების გასუფთავება“ (წითელი ურნის ხატულა ზედა პანელზე ან მობილურის მენიუში). ხოლო თუ გსურთ საწყისი სრული სანიმუშო მონაცემების დაბრუნება/ჩატვირთვა, შეგიძლიათ დააჭიროთ სწრაფი შაბლონების ზოლში „🏙️ 1-წლიანი“ (ან ნებისმიერ სხვა მზა პრესეტს), ან მობილურის მენიუში (Drawer) აირჩიოთ „📋 სანიმუშო მონაცემები“. სისტემა მომენტალურად შეავსებს ყველა ველს, ინვენტარსა და დანართებს მზა სანიმუშო ხელშეკრულებით.
           </div>
         </div>
 
         <!-- Q14 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-14" id="faq-header-14">
+            <span class="faq-header-title">
               <span>⏱️</span>
               <span data-i18n="faq.q14_title">რა პირობებით არის შესაძლებელი ხელშეკრულების ვადაზე ადრე შეწყვეტა?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q14_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-14" role="region" aria-labelledby="faq-header-14" data-i18n="faq.q14_ans">
             სტანდარტულად, ხელშეკრულება ითვალისწინებს ვადაზე ადრე შეწყვეტის უფლებას, თუ ერთ-ერთი მხარე მეორეს წერილობით (მათ შორის ელექტრონულად) გააფრთხილებს მინიმუმ 30 კალენდარული დღით ადრე. თუ დამქირავებელი დატოვებს ბინას გაფრთხილების ვადის დაუცველად, გამქირავებელს უფლება აქვს დაიტოვოს საგარანტიო დეპოზიტი მიყენებული ზიანის კომპენსაციის მიზნით.
           </div>
         </div>
 
         <!-- Q15 -->
         <div class="faq-accordion-item" data-faq-category="finance">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-15" id="faq-header-15">
+            <span class="faq-header-title">
               <span>🧾</span>
               <span data-i18n="faq.q15_title">როგორ შევამოწმო ბინის გაქირავებიდან მიღებული შემოსავლის დაბეგვრა?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q15_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-15" role="region" aria-labelledby="faq-header-15" data-i18n="faq.q15_ans">
             გადასახადის განაკვეთი, დეკლარირების წესი და გადამხდელის ვალდებულებები დამოკიდებულია პირის სტატუსსა და გაქირავების გარემოებებზე და შეიძლება შეიცვალოს. გადაამოწმეთ მიმდინარე ინფორმაცია შემოსავლების სამსახურთან ან ბუღალტერთან. გენერატორი საგადასახადო ვალდებულებებს არ ითვლის და საგადასახადო კონსულტაციას არ ანაცვლებს.
           </div>
         </div>
 
         <!-- Q16 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-16" id="faq-header-16">
+            <span class="faq-header-title">
               <span>🏢</span>
               <span data-i18n="faq.q16_title">რა თავისებურებები აქვს კომერციული ფართის იჯარის ხელშეკრულებას (დღგ, ინდექსაცია, CAM)?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q16_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-16" role="region" aria-labelledby="faq-header-16" data-i18n="faq.q16_ans">
             კომერციული იჯარა მოიცავს ბიზნეს-სპეციფიკურ პირობებს: 1) დღგ-ის რეგულირება (შეიცავს თუ ემატება დღგ); 2) წლიური ინდექსაცია (ქირის გადახედვა ყოველ 12 თვეში); 3) CAM (საერთო სარგებლობის ფართების საექსპლუატაციო ხარჯების) პროპორციული განაწილება; 4) სარემონტო/Fit-out საშეღავათო პერიოდი; 5) მესამე პირის სოლიდარული თავდებობა (დანართი №3); 6) სამოქალაქო პასუხისმგებლობის დაზღვევა.
           </div>
         </div>
 
         <!-- Q17 -->
         <div class="faq-accordion-item" data-faq-category="security">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-17" id="faq-header-17">
+            <span class="faq-header-title">
               <span>🔄</span>
               <span data-i18n="faq.q17_title">როგორ ხდება ხელშეკრულების ტიპებს შორის გადართვა (ქირავნობა, იჯარა, ავტო, შრომითი, უძრავი ქონება)?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q17_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-17" role="region" aria-labelledby="faq-header-17" data-i18n="faq.q17_ans">
             ზედა პანელზე განთავსებული დოკუმენტის ტიპის დროპდაუნიდან („🏠 საცხოვრებელი“, „🏢 კომერციული“, „🚗 ავტომობილი“, „👔 შრომითი“, „🏡 უძრავი ქონება“) შეგიძლიათ 1 კლიკით გადართოთ რეჟიმი. სისტემა ავტომატურად ცვლის ფორმის ველებს, სანიმუშო მონაცემებს, პრესეტებს, დანართებს და A4 დოკუმენტის შაბლონს.
           </div>
         </div>
 
         <!-- Q18 -->
         <div class="faq-accordion-item" data-faq-category="finance">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-18" id="faq-header-18">
+            <span class="faq-header-title">
               <span>📊</span>
               <span data-i18n="faq.q18_title">რა გადასახადები მოქმედებს კომერციული ფართის იჯარისას (დღგ, საშემოსავლო)?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q18_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-18" role="region" aria-labelledby="faq-header-18" data-i18n="faq.q18_ans">
             კომერციული ფართის გაქირავების საგადასახადო შედეგები დამოკიდებულია მხარეთა სტატუსზე, საქმიანობასა და გარიგების პირობებზე. გადაამოწმეთ მიმდინარე მოთხოვნები შემოსავლების სამსახურთან ან საგადასახადო სპეციალისტთან. გენერატორი საგადასახადო ვალდებულებებს არ ითვლის; ხელშეკრულების ველში შეგიძლიათ მიუთითოთ მხარეებს შორის შეთანხმებული თანხისა და დღგ-ის ფორმულირება.
           </div>
         </div>
 
         <!-- Q19 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-19" id="faq-header-19">
+            <span class="faq-header-title">
               <span>🚗</span>
               <span data-i18n="faq.q19_title">როგორ იცავს ავტონასყიდობის ხელშეკრულება მყიდველსა და გამყიდველს?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q19_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-19" role="region" aria-labelledby="faq-header-19" data-i18n="faq.q19_ans">
             ხელშეკრულების პროექტი შეიცავს ავტომობილის მონაცემების, ანგარიშსწორების, გადაცემისა და დანართების ველებს. შაბლონი არ ამოწმებს საკუთრების უფლებას, ჯარიმებს ან მომსახურების სააგენტოს მოთხოვნებს; გადაამოწმეთ მონაცემები და პირობები იურისტთან და შესაბამის უწყებასთან.
           </div>
         </div>
 
         <!-- Q20 -->
         <div class="faq-accordion-item" data-faq-category="legal">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-20" id="faq-header-20">
+            <span class="faq-header-title">
               <span>👔</span>
               <span data-i18n="faq.q20_title">რა პირობებს მოიცავს შრომითი ხელშეკრულება და NDA დანართები?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q20_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-20" role="region" aria-labelledby="faq-header-20" data-i18n="faq.q20_ans">
             შრომითი ხელშეკრულება მოიცავს პოზიციას, გამოსაცდელ ვადას, ანაზღაურებას (Gross/Net), სამუშაო გრაფიკს, შვებულებას და 3 დანართს: №1 (თანამდებობრივი ინსტრუქცია), №2 (გადაცემული ტექნიკა) და №3 (კონფიდენციალურობა/NDA).
           </div>
         </div>
 
         <!-- Q21 -->
         <div class="faq-accordion-item" data-faq-category="finance">
-          <div class="faq-accordion-header">
-            <div class="faq-header-title">
+          <button type="button" class="faq-accordion-header" aria-expanded="false" aria-controls="faq-body-21" id="faq-header-21">
+            <span class="faq-header-title">
               <span>🏡</span>
               <span data-i18n="faq.q21_title">როგორ მუშაობს უძრავი ქონების ნასყიდობის ხელშეკრულება (ავანსი, ბე, იპოთეკა, განვადება)?</span>
-            </div>
-            <span class="faq-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span>
-          </div>
-          <div class="faq-accordion-body" data-i18n="faq.q21_ans">
+            <span class="faq-arrow">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-accordion-body" id="faq-body-21" role="region" aria-labelledby="faq-header-21" data-i18n="faq.q21_ans">
             უძრავი ქონების მოდული ფარავს საკადასტრო მონაცემებს, სრული/ავანსი+ბე/იპოთეკა/განვადების მოდელებს, მოქმედი იპოთეკის გათავისუფლებას, წინასწარ რეგისტრაციას საჯარო რეესტრში და 3 დანართს (მიღება-ჩაბარება, ინვენტარი, გადახდის გრაფიკი).
           </div>
         </div>
@@ -526,10 +533,10 @@
 
     <!-- Standalone Footer -->
     <footer class="standalone-footer">
-      <p class="standalone-footer-p" data-i18n="about.footer_text">LegalTech 2.5 Pro — იურიდიული ხელშეკრულებების გენერატორი &amp; დოკუმენტაცია</p>
+      <p class="standalone-footer-p" data-i18n="about.footer_text">LegalTech 2.5.0 — იურიდიული ხელშეკრულებების გენერატორი &amp; დოკუმენტაცია</p>
       <a href="index.html" class="btn-primary standalone-footer-btn">
         <span data-i18n="about.footer_cta">ხელშეკრულების შექმნის დაწყება</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
     </footer>
   </div>

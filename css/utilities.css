@@ -1,0 +1,51 @@
+/* Utility & Form Layout Classes (CSP-safe replacement for inline styles) */
+
+.progress-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input-uppercase {
+  text-transform: uppercase;
+}
+
+.input-bold {
+  font-weight: 700;
+}
+
+.input-mono-bold {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+}
+
+.input-tracking-wide {
+  letter-spacing: 1px;
+}
+
+.mt-2-5 {
+  margin-top: 0.625rem;
+}
+
+.table-col-num {
+  width: 60px;
+}
+
+.table-input-qty {
+  width: 60px;
+  text-align: center;
+}
+
+.table-input-qty-sm {
+  width: 50px;
+  text-align: center;
+}
+
+.table-cell-num {
+  text-align: center;
+  font-weight: 700;
+}
+
+.btn-fullscreen .icon-compress {
+  display: none;
+}

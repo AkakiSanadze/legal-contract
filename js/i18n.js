@@ -75,7 +75,7 @@ export const UI_TRANSLATIONS = {
     "field.legal_address": "რეგისტრაციის მისამართი",
     "field.phone": "ტელეფონი",
     "field.email": "ელფოსტა",
-    "field.add_tenant": "+ დამატებითი დამქირავებელი (სოლიდარული)",
+    "field.add_tenant": "დამატებითი დამქირავებელი (სოლიდარული)",
     "field.remove_tenant": "წაშლა",
 
     "field.address": "ბინის ზუსტი მისამართი",
@@ -112,7 +112,7 @@ export const UI_TRANSLATIONS = {
     "field.occupant_name": "სახელი, გვარი",
     "field.occupant_id": "პირადი ნომერი",
     "field.occupant_rel": "ნათესაური / სხვა კავშირი",
-    "field.add_occupant": "+ მცხოვრები პირის დამატება",
+    "field.add_occupant": "მცხოვრები პირის დამატება",
 
     "field.pets_allowed": "ცხოველების ყოლა",
     "field.pets_allowed_yes": "დაშვებულია (წერილობითი თანხმობით)",
@@ -151,9 +151,9 @@ export const UI_TRANSLATIONS = {
     "annex1.clean_no": "საჭიროებს დასუფთავებას",
     "annex1.defects_title": "არსებული ნაკლი და დაზიანებები",
     "annex1.defect_placeholder": "აღწერეთ დაზიანება (მაგ. ნაკაწრი იატაკზე)",
-    "annex1.add_defect": "+ დაზიანების ჩანაწერის დამატება",
+    "annex1.add_defect": "დაზიანების ჩანაწერის დამატება",
     "annex1.photos_title": "📷 ფოტომასალის მიბმა აქტზე",
-    "annex1.upload_photo": "+ ფოტოს ატვირთვა",
+    "annex1.upload_photo": "ფოტოს ატვირთვა",
 
     // Annex 2
     "annex2.inventory_title": "ავეჯის, ტექნიკისა და ინვენტარის ცხრილი",
@@ -166,7 +166,7 @@ export const UI_TRANSLATIONS = {
     "annex2.cond_good": "ახალი / უნაკლო",
     "annex2.cond_normal": "კარგი / გამართული",
     "annex2.cond_used": "ნახმარი (ცვეთით)",
-    "annex2.add_item": "+ ნივთის დამატება",
+    "annex2.add_item": "ნივთის დამატება",
     "annexes.toggle_1": "დანართი №1-ის ჩართვა (მიღება-ჩაბარების აქტი)",
     "annexes.toggle_2": "დანართი №2-ის ჩართვა (ინვენტარის/ტექნიკის სია)",
     "annexes.toggle_3": "დანართი №3-ის ჩართვა",
@@ -192,6 +192,8 @@ export const UI_TRANSLATIONS = {
     "btn.fullscreen": "სრული ეკრანი",
     "btn.exit_fullscreen": "ჩაკეცვა",
     "btn.fullscreen_tip": "Esc — გამოსვლა",
+    "btn.expand_all": "ყველას გახსნა",
+    "btn.collapse_all": "ყველას ჩაკეცვა",
     "preview.missing_field": "ცარიელი ველი: ",
     "preview.click_to_fill": "დააკლიკეთ შესავსებად",
 
@@ -333,8 +335,28 @@ export const UI_TRANSLATIONS = {
     "validation.iban_invalid": "არასწორი IBAN ფორმატი ან საკონტროლო ჯამი (Mod-97)",
     "validation.vin_invalid": "VIN კოდი უნდა შედგებოდეს ზუსტად 17 სიმბოლოსგან (I, O, Q გარეშე)",
     "validation.year_invalid": "მიუთითეთ ვალიდური გამოშვების წელი (1950–2030)",
-    "validation.mileage_invalid": "გარბენი არ შეიძლება იყოს უარყოფითი",
-    "validation.cadastral_invalid": "საკადასტრო კოდი უნდა შეიცავდეს მინიმუმ 6 სიმბოლოს",
+    "validation.mileage_invalid": "გარბენი უნდა იყოს 0-დან 999,999-მდე",
+    "validation.cadastral_invalid": "მიუთითეთ ვალიდური საკადასტრო კოდი (მაგ. 01.14.03.012.045.01.010)",
+    "placeholder.tenant_name": "მაგ. გიორგი ბერიძე",
+    "placeholder.tenant_address": "რეგისტრაციის მისამართი",
+    "placeholder.item_name": "ნივთის სახელი",
+    "placeholder.item_serial": "მოდელი/სერია",
+    "placeholder.note": "შენიშვნა",
+    "table.col_name": "დასახელება",
+    "table.col_serial_no": "სერიული №",
+    "table.col_status": "სტატუსი",
+    "table.col_date": "თარიღი",
+    "table.col_installment": "შენატანი",
+    "table.col_principal": "ძირი",
+    "table.col_interest": "პროცენტი",
+    "table.col_remaining": "ნაშთი",
+    "placeholder.emp_eq_name": "მაგ. MacBook Pro, iPhone, მონიტორი",
+    "placeholder.emp_eq_serial": "სერიული ნომერი",
+    "placeholder.condition": "მდგომარეობა",
+    "placeholder.condition_new": "ახალი / იდეალური",
+    "placeholder.emp_eq_note": "დამტენი, ჩანთა და ა.შ.",
+    "placeholder.veh_eq_item": "დოკუმენტი / ნივთი",
+    "placeholder.veh_eq_status": "ადგილზეა / გამართული",
     "field.id_placeholder": "11-ნიშნა პ/ნ ან პასპორტის №",
     "validation.dates_invalid": "დასრულების თარიღი უნდა იყოს დაწყების თარიღზე გვიან",
     "validation.email_invalid": "არასწორი ელფოსტის ფორმატი (მაგ. user@example.com)",
@@ -493,7 +515,7 @@ export const UI_TRANSLATIONS = {
     "field.legal_address": "Registered Address",
     "field.phone": "Phone",
     "field.email": "Email",
-    "field.add_tenant": "+ Additional Tenant (Joint Liability)",
+    "field.add_tenant": "Additional Tenant (Joint Liability)",
     "field.remove_tenant": "Remove",
 
     "field.address": "Exact Apartment Address",
@@ -530,7 +552,7 @@ export const UI_TRANSLATIONS = {
     "field.occupant_name": "Full Name",
     "field.occupant_id": "Personal ID / Passport",
     "field.occupant_rel": "Relationship",
-    "field.add_occupant": "+ Add Occupant",
+    "field.add_occupant": "Add Occupant",
 
     "field.pets_allowed": "Keeping Pets",
     "field.pets_allowed_yes": "Permitted (with written consent)",
@@ -568,9 +590,9 @@ export const UI_TRANSLATIONS = {
     "annex1.clean_no": "Requires cleaning",
     "annex1.defects_title": "Pre-existing Defects",
     "annex1.defect_placeholder": "Describe defect",
-    "annex1.add_defect": "+ Add Defect Record",
+    "annex1.add_defect": "Add Defect Record",
     "annex1.photos_title": "📷 Photo Attachments",
-    "annex1.upload_photo": "+ Upload Photo",
+    "annex1.upload_photo": "Upload Photo",
 
     "annex2.inventory_title": "Furniture, Fixtures & Appliances Table",
     "annex2.col_item": "Item Description",
@@ -582,7 +604,7 @@ export const UI_TRANSLATIONS = {
     "annex2.cond_good": "New / Flawless",
     "annex2.cond_normal": "Good / Functional",
     "annex2.cond_used": "Used (Normal wear)",
-    "annex2.add_item": "+ Add Item",
+    "annex2.add_item": "Add Item",
     "annexes.toggle_1": "Include Annex No. 1 (Handover Act)",
     "annexes.toggle_2": "Include Annex No. 2 (Inventory / Equipment)",
     "annexes.toggle_3": "Include Annex No. 3",
@@ -606,6 +628,8 @@ export const UI_TRANSLATIONS = {
     "btn.fullscreen": "Fullscreen",
     "btn.exit_fullscreen": "Exit Fullscreen",
     "btn.fullscreen_tip": "Esc — Exit",
+    "btn.expand_all": "Expand All",
+    "btn.collapse_all": "Collapse All",
     "preview.missing_field": "Empty: ",
     "preview.click_to_fill": "Click to fill",
 
@@ -746,8 +770,28 @@ export const UI_TRANSLATIONS = {
     "validation.iban_invalid": "Invalid IBAN format or Mod-97 checksum",
     "validation.vin_invalid": "VIN must be exactly 17 characters (excluding I, O, Q)",
     "validation.year_invalid": "Enter a valid manufacturing year (1950–2030)",
-    "validation.mileage_invalid": "Mileage cannot be negative",
-    "validation.cadastral_invalid": "Cadastral code must contain at least 6 characters",
+    "validation.mileage_invalid": "Mileage must be between 0 and 999,999",
+    "validation.cadastral_invalid": "Enter a valid cadastral code (e.g. 01.14.03.012.045.01.010)",
+    "placeholder.tenant_name": "e.g. Giorgi Beridze",
+    "placeholder.tenant_address": "Registration address",
+    "placeholder.item_name": "Item name",
+    "placeholder.item_serial": "Model / Serial",
+    "placeholder.note": "Note",
+    "table.col_name": "Name",
+    "table.col_serial_no": "Serial No.",
+    "table.col_status": "Status",
+    "table.col_date": "Date",
+    "table.col_installment": "Installment",
+    "table.col_principal": "Principal",
+    "table.col_interest": "Interest",
+    "table.col_remaining": "Remaining",
+    "placeholder.emp_eq_name": "e.g. MacBook Pro, iPhone, Monitor",
+    "placeholder.emp_eq_serial": "Serial number",
+    "placeholder.condition": "Condition",
+    "placeholder.condition_new": "New / Ideal",
+    "placeholder.emp_eq_note": "Charger, bag, etc.",
+    "placeholder.veh_eq_item": "Document / Item",
+    "placeholder.veh_eq_status": "Present / Operational",
     "field.id_placeholder": "11-digit Personal No. or Passport No.",
     "validation.dates_invalid": "End date must be later than start date",
     "validation.email_invalid": "Invalid email address format (e.g. user@example.com)",
@@ -906,7 +950,7 @@ export const UI_TRANSLATIONS = {
     "field.legal_address": "Адрес регистрации",
     "field.phone": "Телефон",
     "field.email": "Email",
-    "field.add_tenant": "+ Дополнительный арендатор (солидарно)",
+    "field.add_tenant": "Дополнительный арендатор (солидарно)",
     "field.remove_tenant": "Удалить",
 
     "field.address": "Точный адрес квартиры",
@@ -943,7 +987,7 @@ export const UI_TRANSLATIONS = {
     "field.occupant_name": "ФИО проживающего",
     "field.occupant_id": "Личный номер",
     "field.occupant_rel": "Родство",
-    "field.add_occupant": "+ Добавить проживающего",
+    "field.add_occupant": "Добавить проживающего",
 
     "field.pets_allowed": "Домашние животные",
     "field.pets_allowed_yes": "Разрешено (по письменному согласию)",
@@ -981,9 +1025,9 @@ export const UI_TRANSLATIONS = {
     "annex1.clean_no": "Требуется уборка",
     "annex1.defects_title": "Имеющиеся дефекты",
     "annex1.defect_placeholder": "Опишите дефект",
-    "annex1.add_defect": "+ Добавить дефект",
+    "annex1.add_defect": "Добавить дефект",
     "annex1.photos_title": "📷 Фотоматериалы к акту",
-    "annex1.upload_photo": "+ Загрузить фото",
+    "annex1.upload_photo": "Загрузить фото",
 
     "annex2.inventory_title": "Опись мебели и техники",
     "annex2.col_item": "Предмет",
@@ -995,7 +1039,7 @@ export const UI_TRANSLATIONS = {
     "annex2.cond_good": "Новое / Отличное",
     "annex2.cond_normal": "Хорошее / Исправное",
     "annex2.cond_used": "Бывшее в употреблении",
-    "annex2.add_item": "+ Добавить предмет",
+    "annex2.add_item": "Добавить предмет",
     "annexes.toggle_1": "Включить Приложение №1 (Акт передачи)",
     "annexes.toggle_2": "Включить Приложение №2 (Опись / Оборудование)",
     "annexes.toggle_3": "Включить Приложение №3",
@@ -1019,6 +1063,8 @@ export const UI_TRANSLATIONS = {
     "btn.fullscreen": "Во весь экран",
     "btn.exit_fullscreen": "Выйти",
     "btn.fullscreen_tip": "Esc — Выход",
+    "btn.expand_all": "Развернуть все",
+    "btn.collapse_all": "Свернуть все",
     "preview.missing_field": "Не заполнено: ",
     "preview.click_to_fill": "Нажмите для заполнения",
 
@@ -1159,8 +1205,28 @@ export const UI_TRANSLATIONS = {
     "validation.iban_invalid": "Неверный формат IBAN или контрольная сумма (Mod-97)",
     "validation.vin_invalid": "VIN-код должен состоять ровно из 17 символов (без I, O, Q)",
     "validation.year_invalid": "Укажите корректный год выпуска (1950–2030)",
-    "validation.mileage_invalid": "Пробег не может быть отрицательным",
-    "validation.cadastral_invalid": "Кадастровый код должен содержать не менее 6 символов",
+    "validation.mileage_invalid": "Пробег должен быть от 0 до 999 999",
+    "validation.cadastral_invalid": "Укажите корректный кадастровый код (напр., 01.14.03.012.045.01.010)",
+    "placeholder.tenant_name": "напр., Георгий Беридзе",
+    "placeholder.tenant_address": "Адрес регистрации",
+    "placeholder.item_name": "Название предмета",
+    "placeholder.item_serial": "Модель / Серия",
+    "placeholder.note": "Примечание",
+    "table.col_name": "Наименование",
+    "table.col_serial_no": "Серийный №",
+    "table.col_status": "Статус",
+    "table.col_date": "Дата",
+    "table.col_installment": "Взнос",
+    "table.col_principal": "Основной долг",
+    "table.col_interest": "Проценты",
+    "table.col_remaining": "Остаток",
+    "placeholder.emp_eq_name": "напр., MacBook Pro, iPhone, монитор",
+    "placeholder.emp_eq_serial": "Серийный номер",
+    "placeholder.condition": "Состояние",
+    "placeholder.condition_new": "Новое / Идеальное",
+    "placeholder.emp_eq_note": "Зарядное устройство, сумка и т.д.",
+    "placeholder.veh_eq_item": "Документ / Предмет",
+    "placeholder.veh_eq_status": "В наличии / Исправно",
     "field.id_placeholder": "11-значный личный номер или номер паспорта",
     "validation.dates_invalid": "Дата окончания должна быть позже даты начала",
     "validation.email_invalid": "Неверный формат эл. почты (например, user@example.com)",
@@ -1257,9 +1323,9 @@ export const UI_TRANSLATIONS = {
 };
 
 /**
- * Georgian Number to Words with Currency
+ * Georgian Number to Words
  */
-export function numberToWordsKa(num, currency = 'GEL') {
+export function numberToWordsKa(num) {
   if (num === null || num === undefined || isNaN(num) || num === '') return '';
   num = Math.floor(Math.abs(Number(num)));
   if (num === 0) return 'ნული';
@@ -1313,11 +1379,21 @@ export function numberToWordsKa(num, currency = 'GEL') {
     }
   }
 
-  let millions = Math.floor(num / 1000000);
+  let billions = Math.floor(num / 1000000000);
+  let millions = Math.floor((num % 1000000000) / 1000000);
   let thousands = Math.floor((num % 1000000) / 1000);
   let remainder = num % 1000;
 
   let result = '';
+
+  if (billions > 0) {
+    let bStr = billions <= 999 ? convertUpTo999(billions) : numberToWordsKa(billions);
+    if (bStr.endsWith('ი') && billions > 1) {
+      bStr = bStr.slice(0, -1);
+    }
+    result += (billions === 1 ? 'ერთი მილიარდ' : bStr + ' მილიარდ');
+    result += (millions > 0 || thousands > 0 || remainder > 0) ? ' ' : 'ი';
+  }
 
   if (millions > 0) {
     let mStr = convertUpTo999(millions);
@@ -1373,11 +1449,13 @@ export function numberToWordsEn(num) {
     return str.trim();
   }
 
-  let millions = Math.floor(num / 1000000);
+  let billions = Math.floor(num / 1000000000);
+  let millions = Math.floor((num % 1000000000) / 1000000);
   let thousands = Math.floor((num % 1000000) / 1000);
   let remainder = num % 1000;
 
   let parts = [];
+  if (billions > 0) parts.push((billions <= 999 ? convertChunk(billions) : numberToWordsEn(billions)) + ' billion');
   if (millions > 0) parts.push(convertChunk(millions) + ' million');
   if (thousands > 0) parts.push(convertChunk(thousands) + ' thousand');
   if (remainder > 0) parts.push(convertChunk(remainder));
@@ -1415,11 +1493,23 @@ export function numberToWordsRu(num) {
     return str.trim();
   }
 
-  let millions = Math.floor(num / 1000000);
+  let billions = Math.floor(num / 1000000000);
+  let millions = Math.floor((num % 1000000000) / 1000000);
   let thousands = Math.floor((num % 1000000) / 1000);
   let remainder = num % 1000;
 
   let parts = [];
+  if (billions > 0) {
+    let bStr = billions <= 999 ? convertChunk(billions, false) : numberToWordsRu(billions);
+    let lastDigit = billions % 10;
+    let lastTwo = billions % 100;
+    let suffix = 'миллиардов';
+    if (lastTwo < 10 || lastTwo > 20) {
+      if (lastDigit === 1) suffix = 'миллиард';
+      else if (lastDigit >= 2 && lastDigit <= 4) suffix = 'миллиарда';
+    }
+    parts.push(bStr + ' ' + suffix);
+  }
   if (millions > 0) {
     let mStr = convertChunk(millions, false);
     let lastDigit = millions % 10;
@@ -1485,9 +1575,17 @@ export function formatDate(dateStr, lang = 'ka') {
   const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T|\s)/);
   const dmyMatch = !isoMatch ? trimmed.match(/^(\d{2})\.(\d{2})\.(\d{4})$/) : null;
   if (isoMatch) {
-    d = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+    const y = Number(isoMatch[1]);
+    const m = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    d = new Date(y, m - 1, day);
+    if (d.getFullYear() !== y || d.getMonth() !== m - 1 || d.getDate() !== day) return '';
   } else if (dmyMatch) {
-    d = new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
+    const day = Number(dmyMatch[1]);
+    const m = Number(dmyMatch[2]);
+    const y = Number(dmyMatch[3]);
+    d = new Date(y, m - 1, day);
+    if (d.getFullYear() !== y || d.getMonth() !== m - 1 || d.getDate() !== day) return '';
   } else {
     d = new Date(trimmed);
   }
@@ -1800,8 +1898,9 @@ export function resolveTextForLang(rawText, targetLang = 'ka') {
   ];
 
   for (const rep of cityPrefixes) {
-    if (rep.ka.test(transformed)) {
-      transformed = transformed.replace(rep.ka, rep[targetLang]);
+    const replaced = transformed.replace(rep.ka, rep[targetLang]);
+    if (replaced !== transformed) {
+      transformed = replaced;
       break;
     }
   }
@@ -1820,12 +1919,10 @@ export function resolveTextForLang(rawText, targetLang = 'ka') {
   ];
 
   for (const rep of addressComponents) {
-    if (rep.ka.test(transformed)) {
-      transformed = transformed.replace(rep.ka, (match) => {
-        const hasComma = match.trim().startsWith(',');
-        return (hasComma ? ', ' : ' ') + rep[targetLang].trim() + ' ';
-      });
-    }
+    transformed = transformed.replace(rep.ka, (match) => {
+      const hasComma = match.trim().startsWith(',');
+      return (hasComma ? ', ' : ' ') + rep[targetLang].trim() + ' ';
+    });
   }
 
   transformed = transformed.replace(/\s+/g, ' ').replace(/\s+,/g, ',').replace(/^,\s*/, '').trim();

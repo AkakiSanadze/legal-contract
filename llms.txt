@@ -21,8 +21,8 @@ All generated documents are templates that reference relevant articles of the Ci
 - **Governed by**: Civil Code of Georgia, Arts. 183 (registration requirement), 312 (presumption of registry accuracy), 421–423 (earnest money / penalty), 477–520 (sale of rights & property), NBG FX regulations.
 - **Structure**: 12 Articles + Annex 1 (Handover Act with meters, keys, defects, photos) + Annex 2 (Furniture & appliances inventory) + Annex 3 (Payment schedule & mortgage/earnest money addendum).
 - **Canonical Presets**:
-  - `real_estate_apartment`: Standard city apartment with bank transfer
-  - `real_estate_advance`: Staged payment with earnest money deposit
+  - `real_estate_apartment`: Standard city apartment with full payment via bank transfer
+  - `real_estate_advance`: Staged payment with advance / earnest money deposit
   - `real_estate_mortgage`: Purchase with bank mortgage financing
   - `real_estate_land`: Private house or non-agricultural land plot
   - `real_estate_commercial`: Commercial property transaction
@@ -34,6 +34,7 @@ All generated documents are templates that reference relevant articles of the Ci
   - `real_estate_house` -> `real_estate_land`
   - `real_estate_installment` -> `real_estate_advance`
   - `real_estate` -> `real_estate_apartment`
+  - `real_estate_sale` -> `real_estate_apartment`
 
 ### 2. `residential_lease`: საცხოვრებელი ბინის ქირავნობის ხელშეკრულება
 - **Governed by**: Civil Code Arts. 531–575.
@@ -70,6 +71,7 @@ All generated documents are templates that reference relevant articles of the Ci
   - `vehicle_imported`: "As-is" sale for imported/auction vehicle
 - **Documented Aliases**:
   - `car_standard_cash` -> `vehicle_standard`
+  - `vehicle` -> `vehicle_standard`
   - `car_installment` -> `vehicle_installment`
   - `car_dealer_warranty` -> `vehicle_dealer`
   - `car_as_is` -> `vehicle_imported`
@@ -80,7 +82,7 @@ All generated documents are templates that reference relevant articles of the Ci
 - **Canonical Presets**:
   - `employment_tech`: IT / remote software engineer with NDA and IP assignment
   - `employment_sales`: Commercial sales representative with KPI commission
-  - `employment_fixed`: Standard full-time office employment
+  - `employment_fixed`: Fixed-term employment contract (1-year fixed term, `term_type: "fixed_term"`)
 - **Documented Aliases**:
   - `it_developer_remote` -> `employment_tech`
   - `sales_representative` -> `employment_sales`
@@ -106,6 +108,9 @@ Agents can pass either canonical field names or common LLM aliases. The platform
 | `landlord.id` | `landlord.personalId` | Landlord personal or tax ID |
 | `tenants[0].name` | `tenant.name` / `tenant.fullName` | Primary tenant full legal name |
 | `tenants[0].id` | `tenant.id` / `tenant.personalId` | Primary tenant personal or tax ID |
+| `tenants[0].address` | `tenant.address` | Primary tenant address |
+| `tenants[0].phone` | `tenant.phone` | Primary tenant phone number |
+| `tenants[0].email` | `tenant.email` | Primary tenant email address |
 | `employer.name` | `employer.company_name` | Employer company legal title |
 | `employer.id` | `employer.tax_id` | Employer 9-digit tax ID |
 | `employer.address` | `employer.legal_address` | Employer legal address |

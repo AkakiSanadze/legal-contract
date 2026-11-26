@@ -37,13 +37,27 @@ function writeLocalSetting(key, value) {
   }
 }
 
+const VALID_LANGS = ['ka', 'en', 'ru'];
+
+const DOCTYPE_SHORT_KEY = {
+  residential_lease: 'residential',
+  commercial_lease: 'commercial',
+  vehicle_sale: 'vehicle',
+  employment_contract: 'employment',
+  real_estate_sale: 'real_estate'
+};
+
 class App {
   constructor() {
     this.templates = TEMPLATES;
     this.agentAPI = agentAPI;
     this._previewRaf = null;
     this._lastSigBoxKey = '';
+    this._sigModalTimer = null;
     this.toastTimeout = null;
+
+    const storedLang = readLocalSetting('legal_contract_ui_lang');
+    const validStoredLang = VALID_LANGS.includes(storedLang) ? storedLang : null;
 
     // Check if loaded from a share link
     const sharedData = LinkShare.loadFromShareLink();
@@ -51,11 +65,17 @@ class App {
       const sharedDocType = sharedData.docType || (sharedData.meta && sharedData.meta.docType) || 'residential_lease';
       const baseDefault = getStarterModelForDocType(sharedDocType);
       this.state = StorageManager.sanitizeData(deepMerge(baseDefault, sharedData));
+      if (validStoredLang && !sharedData.meta?.uiLanguage) {
+        this.state.meta.uiLanguage = validStoredLang;
+      }
       StorageManager.saveData(this.state);
       const uiLang = this.state.meta?.uiLanguage || 'ka';
       this.showToast(UI_TRANSLATIONS[uiLang]?.['msg.share_loaded'] || 'ხელშეკრულება ჩაიტვირთა გაზიარებული ბმულიდან!');
     } else {
       this.state = StorageManager.loadData();
+      if (validStoredLang && this.state?.meta) {
+        this.state.meta.uiLanguage = validStoredLang;
+      }
     }
 
     this.init();
@@ -114,15 +134,29 @@ class App {
     }
 
     // Initial render & sync
-    this.applyTranslations(this.state.meta.uiLanguage || 'ka');
+    const initLang = this.state.meta.uiLanguage || 'ka';
+    document.documentElement.lang = initLang;
+    this.applyTranslations(initLang);
     this.formController.updateDocTypeVisibility();
-    this.updateDocTypeUI(this.state.meta.docType || 'residential_lease');
     this.preview.update(this.state);
     this.renderSignatureBoxes();
     this.renderPhotoThumbnails();
     this.initDraftsDropdown();
     this.initThemeManager();
-    this.renderPresets();
+
+    // Sync --app-header-height for sticky mobile tabs
+    const appHeader = document.querySelector('.app-header');
+    if (appHeader) {
+      const syncHeaderHeight = () => {
+        document.documentElement.style.setProperty('--app-header-height', `${appHeader.offsetHeight}px`);
+      };
+      syncHeaderHeight();
+      if (typeof ResizeObserver !== 'undefined') {
+        this._headerResizeObserver = new ResizeObserver(syncHeaderHeight);
+        this._headerResizeObserver.observe(appHeader);
+      }
+      window.addEventListener('resize', syncHeaderHeight);
+    }
 
     // Ensure preview fits width gracefully on load
     requestAnimationFrame(() => {
@@ -173,20 +207,19 @@ class App {
             return;
           }
           this.state = loadedData;
-          this.formController.state = this.state;
-          this.formController.updateAllFieldsFromState();
-          this.formController.renderDynamicEquipment();
-          this.formController.renderEmploymentEquipment();
-          this.formController.renderDynamicInstallments();
-          this.formController.updateDocTypeVisibility();
-          this.applyTranslations(this.state.meta?.uiLanguage || 'ka');
-          this.applyTheme(this.state.meta?.theme || 'system', false);
-          this.updateDocTypeUI(this.state.meta?.docType || 'residential_lease');
-          this.preview.update(this.state);
-          this.renderSignatureBoxes();
-          this.renderPhotoThumbnails();
+          const importedLang = VALID_LANGS.includes(this.state.meta?.uiLanguage) ? this.state.meta.uiLanguage : 'ka';
+          const importedTheme = this.state.meta?.theme || 'system';
+          writeLocalSetting('legal_contract_ui_lang', importedLang);
+          const langSelect = document.getElementById('ui-lang-select');
+          if (langSelect) langSelect.value = importedLang;
+          const themeSelect = document.getElementById('theme-select');
+          if (themeSelect) themeSelect.value = importedTheme;
+          this.applyTheme(importedTheme, false);
+          this.applyTranslations(importedLang);
+          this.syncUIFromState({ skipDocTypeUI: true });
+          this.syncDrawerStates();
           this.initDraftsDropdown();
-          const newDict = UI_TRANSLATIONS[this.state.meta?.uiLanguage || 'ka'] || UI_TRANSLATIONS.ka;
+          const newDict = UI_TRANSLATIONS[importedLang] || UI_TRANSLATIONS.ka;
           this.showToast(newDict['msg.backup_imported']);
         });
       });
@@ -283,25 +316,41 @@ class App {
     const drawer = document.getElementById('mobile-menu-drawer');
     const btnOpen = document.getElementById('btn-mobile-menu');
     const btnClose = document.getElementById('btn-close-drawer');
+    let lastFocused = null;
 
     const openDrawer = () => {
       if (drawer) {
+        lastFocused = document.activeElement;
         drawer.classList.add('open');
         this.syncDrawerStates();
+        if (btnClose && typeof btnClose.focus === 'function') {
+          requestAnimationFrame(() => btnClose.focus());
+        }
       }
     };
 
-    const closeDrawer = () => {
-      if (drawer) drawer.classList.remove('open');
+    const closeDrawer = ({ restoreFocus = true } = {}) => {
+      if (drawer && drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        if (restoreFocus && lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+        lastFocused = null;
+      }
     };
 
     if (btnOpen) btnOpen.addEventListener('click', openDrawer);
-    if (btnClose) btnClose.addEventListener('click', closeDrawer);
+    if (btnClose) btnClose.addEventListener('click', () => closeDrawer());
     if (drawer) {
       drawer.addEventListener('click', (e) => {
         if (e.target === drawer) closeDrawer();
       });
     }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
 
     // Theme selector in drawer
     document.querySelectorAll('.drawer-btn-theme').forEach(btn => {
@@ -404,32 +453,15 @@ class App {
     if (drawerLoadSample) {
       drawerLoadSample.addEventListener('click', () => {
         closeDrawer();
-        const docType = this.state.meta?.docType || 'residential_lease';
+        const docType = this.state?.meta?.docType || 'residential_lease';
         const sampleKey = docType === 'employment_contract' ? 'employment_tech'
           : docType === 'vehicle_sale' ? 'vehicle_standard'
           : docType === 'commercial_lease' ? 'commercial_office'
           : docType === 'real_estate_sale' ? 'real_estate_apartment'
           : 'standard';
-        const pData = PresetsManager.getPreset(sampleKey);
-        const preservedMeta = {
-          uiLanguage: this.state.meta.uiLanguage || 'ka',
-          previewLanguage: this.state.meta.previewLanguage || 'ka',
-          theme: this.state.meta.theme || 'system'
-        };
-        this.state = structuredClone(pData);
-        this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
-        StorageManager.saveData(this.state);
-        this.formController.state = this.state;
-        this.formController.updateAllFieldsFromState();
-        this.formController.renderDynamicEquipment();
-        this.formController.renderEmploymentEquipment();
-        this.formController.renderDynamicInstallments();
-        this.formController.updateDocTypeVisibility();
-        this.updateDocTypeUI(this.state.meta.docType);
-        this.preview.update(this.state);
-        this.renderSignatureBoxes();
-        this.renderPhotoThumbnails();
-        this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]['msg.sample_loaded'] || 'სანიმუშო მონაცემები ჩაიტვირთა!');
+        if (sampleKey) {
+          this.applyPreset(sampleKey);
+        }
       });
     }
   }
@@ -509,6 +541,7 @@ class App {
     const isEmployment = newType === 'employment_contract';
     const isRealEstate = newType === 'real_estate_sale';
     const uiLang = (this.state && this.state.meta && this.state.meta.uiLanguage) || 'ka';
+    const currentTheme = (this.state && this.state.meta && this.state.meta.theme) || 'system';
     const allDrafts = DraftsManager.listDrafts();
 
     // Look for the most recently updated draft of the requested type
@@ -532,23 +565,13 @@ class App {
       targetDraft = DraftsManager.createNewDraft(defaultNames[newType] || defaultNames.residential_lease, newType);
       this.state = structuredClone(targetDraft.data);
       this.state.meta.docType = newType;
+      this.state.meta.uiLanguage = uiLang;
+      this.state.meta.theme = currentTheme;
+      DraftsManager.updateDraftData(targetDraft.id, this.state);
     }
 
     StorageManager.saveData(this.state);
-
-    this.formController.state = this.state;
-    this.formController.updateAllFieldsFromState();
-    this.formController.renderDynamicTenants();
-    this.formController.renderDynamicInventory();
-    this.formController.renderDynamicOccupants();
-    this.formController.renderDynamicEquipment();
-    this.formController.renderEmploymentEquipment();
-    this.formController.renderDynamicInstallments();
-    this.formController.updateDocTypeVisibility();
-    this.updateDocTypeUI(newType);
-    this.preview.update(this.state);
-    this.renderSignatureBoxes();
-    this.renderPhotoThumbnails();
+    this.syncUIFromState();
     this.initDraftsDropdown();
 
     const tr = (ka, en, ru) => (uiLang === 'en' ? en : (uiLang === 'ru' ? ru : ka));
@@ -768,6 +791,20 @@ class App {
     });
   }
 
+  syncUIFromState({ skipDocTypeUI = false, resetSigKey = false } = {}) {
+    this.formController.state = this.state;
+    this.formController.updateAllFieldsFromState();
+    if (!skipDocTypeUI) {
+      this.updateDocTypeUI(this.state.meta?.docType || 'residential_lease');
+    }
+    this.preview.update(this.state);
+    if (resetSigKey) {
+      this._lastSigBoxKey = '';
+    }
+    this.renderSignatureBoxes();
+    this.renderPhotoThumbnails();
+  }
+
   applyPreset(pType) {
     const pData = PresetsManager.getPreset(pType);
     if (!pData) {
@@ -782,19 +819,7 @@ class App {
     this.state = structuredClone(pData);
     this.state.meta = Object.assign({}, this.state.meta, preservedMeta);
     StorageManager.saveData(this.state);
-    this.formController.state = this.state;
-    this.formController.updateAllFieldsFromState();
-    this.formController.renderDynamicTenants();
-    this.formController.renderDynamicOccupants();
-    this.formController.renderDynamicInventory();
-    this.formController.renderDynamicEquipment();
-    this.formController.renderEmploymentEquipment();
-    this.formController.renderDynamicInstallments();
-    this.formController.updateDocTypeVisibility();
-    this.updateDocTypeUI(this.state.meta.docType);
-    this.preview.update(this.state);
-    this.renderSignatureBoxes();
-    this.renderPhotoThumbnails();
+    this.syncUIFromState();
     this.showToast(UI_TRANSLATIONS[this.state.meta.uiLanguage]?.['msg.preset_applied'] || 'შაბლონი ჩაიტვირთა!');
     return true;
   }
@@ -810,47 +835,27 @@ class App {
     this.state = StorageManager.sanitizeData(deepMerge(baseModel, selected.data || {}));
     this.state.meta.docType = resolvedDocType;
     StorageManager.saveData(this.state);
-    this.formController.state = this.state;
-    this.formController.updateAllFieldsFromState();
-    this.formController.renderDynamicTenants();
-    this.formController.renderDynamicOccupants();
-    this.formController.renderDynamicInventory();
-    this.formController.renderDynamicDefects();
-    this.formController.renderDynamicEquipment();
-    this.formController.renderEmploymentEquipment();
-    this.formController.renderDynamicInstallments();
-    this.formController.updateDocTypeVisibility();
-    this.updateDocTypeUI(this.state.meta.docType);
-    this.preview.update(this.state);
-    this.renderSignatureBoxes();
-    this.renderPhotoThumbnails();
+    this.syncUIFromState();
   }
 
   handleNewDraft() {
     const uiLang = this.state.meta?.uiLanguage || 'ka';
+    const currentTheme = this.state.meta?.theme || 'system';
     const dict = UI_TRANSLATIONS[uiLang] || UI_TRANSLATIONS.ka;
     const drafts = DraftsManager.listDrafts();
     const currentDocType = this.state.meta?.docType || 'residential_lease';
-    const defaultName = `${dict[`doctype.${currentDocType}`] || currentDocType} #${drafts.length + 1}`;
+    const typeKey = DOCTYPE_SHORT_KEY[currentDocType] || 'residential';
+    const defaultName = `${dict[`doctype.${typeKey}`] || currentDocType} #${drafts.length + 1}`;
     const name = prompt(dict['drafts.prompt_new'] || 'Enter new draft name:', defaultName);
     if (!name || !name.trim()) return;
     const newD = DraftsManager.createNewDraft(name.trim(), currentDocType);
     this.state = structuredClone(newD.data);
+    if (!this.state.meta) this.state.meta = {};
+    this.state.meta.uiLanguage = uiLang;
+    this.state.meta.theme = currentTheme;
+    DraftsManager.updateDraftData(newD.id, this.state);
     StorageManager.saveData(this.state);
-    this.formController.state = this.state;
-    this.formController.updateAllFieldsFromState();
-    this.formController.renderDynamicTenants();
-    this.formController.renderDynamicOccupants();
-    this.formController.renderDynamicInventory();
-    this.formController.renderDynamicDefects();
-    this.formController.renderDynamicEquipment();
-    this.formController.renderEmploymentEquipment();
-    this.formController.renderDynamicInstallments();
-    this.formController.updateDocTypeVisibility();
-    this.updateDocTypeUI(currentDocType);
-    this.preview.update(this.state);
-    this.renderSignatureBoxes();
-    this.renderPhotoThumbnails();
+    this.syncUIFromState();
     this.initDraftsDropdown();
     this.showToast(newD.name);
   }
@@ -860,8 +865,11 @@ class App {
     if (!activeId) return;
     const uiLang = this.state.meta?.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[uiLang] || UI_TRANSLATIONS.ka;
-    const dup = DraftsManager.duplicateDraft(activeId, dict['draft.copy_suffix'] || 'Copy');
+    const current = DraftsManager.listDrafts().find(d => d.id === activeId);
+    const dupName = `${current?.name || 'Draft'} (${dict['draft.copy_suffix'] || 'Copy'})`;
+    const dup = DraftsManager.duplicateDraft(activeId, dupName);
     if (dup) {
+      DraftsManager.setActiveDraftId(dup.id);
       this.loadDraftObject(dup);
       this.initDraftsDropdown();
       this.showToast(dup.name);
@@ -894,7 +902,8 @@ class App {
       return;
     }
     if (!confirm(dict['drafts.confirm_delete'] || 'Delete this draft?')) return;
-    const remaining = DraftsManager.deleteDraft(activeId);
+    if (!DraftsManager.deleteDraft(activeId)) return;
+    const remaining = DraftsManager.listDrafts();
     const nextActiveId = DraftsManager.getActiveDraftId();
     const nextDraft = remaining.find(d => d.id === nextActiveId) || remaining[0];
     if (nextDraft) {
@@ -975,7 +984,7 @@ class App {
     const saved = StorageManager.saveData(this.state);
     if (saved === false) {
       this.state.handover.photos.length = prevCount;
-      this.showToast(dict['msg.backup_error'] || 'Storage quota exceeded');
+      this.showToast(dict['msg.storage_quota_warning'] || 'Storage quota exceeded');
       return;
     }
 
@@ -1069,7 +1078,7 @@ class App {
       box.className = 'sig-card';
       box.innerHTML = `
         <h4>${escapeHTML(titleText)}</h4>
-        <div class="sig-status">${hasSig ? '✓ ' + escapeHTML(dict['sig.has_signature']) : ''}</div>
+        <div class="sig-status">${hasSig ? escapeHTML(dict['sig.has_signature']) : ''}</div>
         <button type="button" class="btn-secondary" id="${escapeHTML(btnId)}">${escapeHTML(dict['sig.open_pad'])}</button>
       `;
       box.querySelector(`#${btnId}`).addEventListener('click', onOpen);
@@ -1105,19 +1114,21 @@ class App {
   }
 
   setLanguage(lang) {
-    this.state.meta.uiLanguage = lang;
-    writeLocalSetting('legal_contract_ui_lang', lang);
+    const validLang = VALID_LANGS.includes(lang) ? lang : 'ka';
+    this.state.meta.uiLanguage = validLang;
+    document.documentElement.lang = validLang;
+    writeLocalSetting('legal_contract_ui_lang', validLang);
     StorageManager.saveData(this.state);
     const langSelect = document.getElementById('ui-lang-select');
     if (langSelect) {
-      langSelect.value = lang;
+      langSelect.value = validLang;
       Array.from(langSelect.options).forEach(opt => {
-        if (opt.value === lang) opt.setAttribute('selected', 'selected');
+        if (opt.value === validLang) opt.setAttribute('selected', 'selected');
         else opt.removeAttribute('selected');
       });
     }
     this.syncDrawerStates();
-    this.applyTranslations(lang);
+    this.applyTranslations(validLang);
     this.formController.renderDynamicTenants();
     this.formController.renderDynamicOccupants();
     this.formController.renderDynamicInventory();
@@ -1130,6 +1141,7 @@ class App {
     this.formController.updateFormProgress();
     this._lastSigBoxKey = '';
     this.renderSignatureBoxes();
+    this.renderPhotoThumbnails();
   }
 
   compressImage(file, maxDimension = 800, quality = 0.65) {
@@ -1177,7 +1189,9 @@ class App {
   }
 
   applyTranslations(lang) {
-    const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const resolvedLang = VALID_LANGS.includes(lang) ? lang : 'ka';
+    document.documentElement.lang = resolvedLang;
+    const dict = UI_TRANSLATIONS[resolvedLang] || UI_TRANSLATIONS.ka;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (dict[key]) {
@@ -1190,6 +1204,13 @@ class App {
         el.setAttribute('placeholder', dict[key]);
       }
     });
+    const toggleAllLabel = document.getElementById('label-toggle-accordions');
+    if (toggleAllLabel) {
+      const hasOpen = document.querySelectorAll('.accordion-item:not(.hidden).open').length > 0;
+      toggleAllLabel.textContent = hasOpen
+        ? (dict['btn.collapse_all'] || 'ყველას ჩაკეცვა')
+        : (dict['btn.expand_all'] || 'ყველას გახსნა');
+    }
     if (this.preview && this.preview.isFullscreen) {
       const fsLabel = document.querySelector('#btn-fullscreen-toggle .fullscreen-label');
       if (fsLabel && dict['btn.exit_fullscreen']) {
@@ -1211,29 +1232,44 @@ class App {
 
     const tabBtns = modal.querySelectorAll('.about-tab-btn');
     const tabPanes = modal.querySelectorAll('.about-tab-pane');
+    const closeBtn = document.getElementById('btn-close-about-faq');
+    let lastFocused = null;
 
     const switchTab = (targetId) => {
       tabBtns.forEach(b => {
-        if (b.getAttribute('data-target-pane') === targetId) {
-          b.classList.add('active');
-        } else {
-          b.classList.remove('active');
-        }
+        const isActive = b.getAttribute('data-target-pane') === targetId;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
       });
       tabPanes.forEach(p => {
-        if (p.id === targetId) {
-          p.classList.add('active');
-        } else {
-          p.classList.remove('active');
-        }
+        p.classList.toggle('active', p.id === targetId);
       });
+    };
+
+    const openModal = (triggerEl) => {
+      lastFocused = (triggerEl && triggerEl.offsetParent !== null)
+        ? triggerEl
+        : (document.getElementById('btn-mobile-menu') || document.activeElement);
+      modal.classList.add('open');
+      if (closeBtn && typeof closeBtn.focus === 'function') {
+        requestAnimationFrame(() => closeBtn.focus());
+      }
+    };
+
+    const closeModal = () => {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+      lastFocused = null;
     };
 
     const openAboutBtn = document.getElementById('footer-btn-about');
     if (openAboutBtn) {
       openAboutBtn.addEventListener('click', () => {
         switchTab('pane-about');
-        modal.classList.add('open');
+        openModal(openAboutBtn);
       });
     }
 
@@ -1241,31 +1277,30 @@ class App {
     if (openFaqBtn) {
       openFaqBtn.addEventListener('click', () => {
         switchTab('pane-faq');
-        modal.classList.add('open');
+        openModal(openFaqBtn);
       });
     }
 
     const drawerBtn = document.getElementById('drawer-btn-about-faq');
     if (drawerBtn) {
       drawerBtn.addEventListener('click', () => {
-        modal.classList.add('open');
         const drawer = document.getElementById('mobile-menu-drawer');
         if (drawer) drawer.classList.remove('open');
+        openModal(document.getElementById('btn-mobile-menu'));
       });
     }
 
-    const closeBtn = document.getElementById('btn-close-about-faq');
     if (closeBtn) {
-      closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+      closeBtn.addEventListener('click', closeModal);
     }
 
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
+      if (e.target === modal) closeModal();
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal.classList.contains('open')) {
-        modal.classList.remove('open');
+        closeModal();
       }
     });
 
@@ -1281,10 +1316,25 @@ class App {
     const accordionContainer = document.getElementById('faq-accordion-container');
     if (accordionContainer) {
       accordionContainer.querySelectorAll('.faq-accordion-header').forEach(header => {
-        header.addEventListener('click', () => {
+        const syncFaqAria = (item) => {
+          header.setAttribute('aria-expanded', String(Boolean(item && item.classList.contains('open'))));
+        };
+        const toggleFaq = () => {
           const item = header.closest('.faq-accordion-item');
+          if (!item) return;
           item.classList.toggle('open');
-        });
+          syncFaqAria(item);
+        };
+        header.addEventListener('click', toggleFaq);
+        if (header.tagName !== 'BUTTON') {
+          header.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFaq();
+            }
+          });
+        }
+        syncFaqAria(header.closest('.faq-accordion-item'));
       });
     }
 
@@ -1306,15 +1356,15 @@ class App {
         const matchesQuery = !query || text.includes(query);
 
         if (matchesCategory && matchesQuery) {
-          item.style.display = 'block';
+          item.classList.remove('faq-search-hidden');
           visibleCount++;
         } else {
-          item.style.display = 'none';
+          item.classList.add('faq-search-hidden');
         }
       });
 
       if (emptyState) {
-        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        emptyState.classList.toggle('visible', visibleCount === 0);
       }
     };
 
@@ -1344,21 +1394,7 @@ class App {
       };
       this.state = getEmptyFormData(preservedMeta);
       StorageManager.saveData(this.state);
-      this.formController.state = this.state;
-      this.formController.updateAllFieldsFromState();
-      this.formController.renderDynamicTenants();
-      this.formController.renderDynamicOccupants();
-      this.formController.renderDynamicInventory();
-      this.formController.renderDynamicDefects();
-      this.formController.renderDynamicEquipment();
-      this.formController.renderEmploymentEquipment();
-      this.formController.renderDynamicInstallments();
-      this.formController.updateDocTypeVisibility();
-      this.updateDocTypeUI(activeDocType);
-      this.preview.update(this.state);
-      this._lastSigBoxKey = '';
-      this.renderSignatureBoxes();
-      this.renderPhotoThumbnails();
+      this.syncUIFromState({ resetSigKey: true });
       this.showToast(dict['msg.cleared_ok']);
     }
   }
@@ -1370,6 +1406,20 @@ class App {
 
     this.sigPad = new SignaturePad(canvas);
     this.currentSigTarget = null;
+    this._lastFocusedBeforeSig = null;
+
+    const closeModal = () => {
+      if (this._sigModalTimer) {
+        clearTimeout(this._sigModalTimer);
+        this._sigModalTimer = null;
+      }
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      if (this._lastFocusedBeforeSig && typeof this._lastFocusedBeforeSig.focus === 'function') {
+        this._lastFocusedBeforeSig.focus();
+      }
+      this._lastFocusedBeforeSig = null;
+    };
 
     const clearBtn = document.getElementById('modal-sig-clear');
     if (clearBtn) clearBtn.addEventListener('click', () => this.sigPad.clear());
@@ -1378,6 +1428,7 @@ class App {
     if (saveBtn) {
       saveBtn.addEventListener('click', () => {
         const dataUrl = this.sigPad.toDataURL();
+        if (!this.state.landlord) this.state.landlord = {};
         if (!this.state.commercial) this.state.commercial = {};
         if (!this.state.vehicle) this.state.vehicle = {};
         if (!this.state.seller) this.state.seller = {};
@@ -1408,27 +1459,50 @@ class App {
         } else if (this.currentSigTarget === 'guarantor') {
           this.state.commercial.guarantor_signature = dataUrl;
         } else if (this.currentSigTarget && this.currentSigTarget.type === 'tenant') {
-          this.state.tenants[this.currentSigTarget.idx].signature = dataUrl;
+          if (this.state.tenants?.[this.currentSigTarget.idx]) {
+            this.state.tenants[this.currentSigTarget.idx].signature = dataUrl;
+          }
         }
         StorageManager.saveData(this.state);
         this.preview.update(this.state);
         this.renderSignatureBoxes();
-        modal.classList.remove('open');
+        closeModal();
       });
     }
 
     const closeBtn = document.getElementById('modal-sig-close');
     if (closeBtn) {
-      closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+      closeBtn.addEventListener('click', closeModal);
     }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
   }
 
   openSignatureModal(target) {
     const modal = document.getElementById('signature-modal');
     if (!modal) return;
+    if (this._sigModalTimer) {
+      clearTimeout(this._sigModalTimer);
+      this._sigModalTimer = null;
+    }
     this.currentSigTarget = target;
+    this._lastFocusedBeforeSig = document.activeElement;
     modal.classList.add('open');
-    setTimeout(() => {
+    const firstSigControl = document.getElementById('modal-sig-close') || document.getElementById('modal-sig-clear');
+    if (firstSigControl && typeof firstSigControl.focus === 'function') {
+      requestAnimationFrame(() => firstSigControl.focus());
+    }
+    this._sigModalTimer = setTimeout(() => {
+      this._sigModalTimer = null;
+      if (!modal.classList.contains('open')) return;
       this.sigPad.setupCanvas();
       const comm = this.state.commercial || {};
       const veh = this.state.vehicle || {};
@@ -1436,6 +1510,8 @@ class App {
       const buyer = this.state.buyer || {};
       const er = this.state.employer || {};
       const ee = this.state.employee || {};
+      const landlord = this.state.landlord || {};
+      const tenants = this.state.tenants || [];
 
       if (target === 'seller' && seller.signature) {
         this.sigPad.loadDataURL(seller.signature);
@@ -1447,16 +1523,16 @@ class App {
         this.sigPad.loadDataURL(ee.signature);
       } else if (target === 'vehicle_guarantor' && veh.guarantor_signature) {
         this.sigPad.loadDataURL(veh.guarantor_signature);
-      } else if (target === 'landlord' && this.state.landlord.signature) {
-        this.sigPad.loadDataURL(this.state.landlord.signature);
-      } else if (target === 'lessor' && (comm.lessor_signature || this.state.landlord.signature)) {
-        this.sigPad.loadDataURL(comm.lessor_signature || this.state.landlord.signature);
-      } else if (target === 'lessee' && (comm.lessee_signature || (this.state.tenants && this.state.tenants[0]?.signature))) {
-        this.sigPad.loadDataURL(comm.lessee_signature || this.state.tenants[0].signature);
+      } else if (target === 'landlord' && landlord.signature) {
+        this.sigPad.loadDataURL(landlord.signature);
+      } else if (target === 'lessor' && (comm.lessor_signature || landlord.signature)) {
+        this.sigPad.loadDataURL(comm.lessor_signature || landlord.signature);
+      } else if (target === 'lessee' && (comm.lessee_signature || tenants[0]?.signature)) {
+        this.sigPad.loadDataURL(comm.lessee_signature || tenants[0].signature);
       } else if (target === 'guarantor' && comm.guarantor_signature) {
         this.sigPad.loadDataURL(comm.guarantor_signature);
-      } else if (target && target.type === 'tenant' && this.state.tenants[target.idx] && this.state.tenants[target.idx].signature) {
-        this.sigPad.loadDataURL(this.state.tenants[target.idx].signature);
+      } else if (target && target.type === 'tenant' && tenants[target.idx]?.signature) {
+        this.sigPad.loadDataURL(tenants[target.idx].signature);
       } else {
         this.sigPad.clear();
       }

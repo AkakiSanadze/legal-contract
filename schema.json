@@ -94,7 +94,10 @@
         "name": { "type": "string", "description": "Alias for tenants[0].name" },
         "fullName": { "type": "string", "description": "Alias for tenants[0].name" },
         "id": { "type": "string", "description": "Alias for tenants[0].id" },
-        "personalId": { "type": "string", "description": "Alias for tenants[0].id" }
+        "personalId": { "type": "string", "description": "Alias for tenants[0].id" },
+        "address": { "type": "string", "description": "Alias for tenants[0].address" },
+        "phone": { "type": "string", "description": "Alias for tenants[0].phone" },
+        "email": { "type": "string", "description": "Alias for tenants[0].email" }
       }
     },
     "property": {
@@ -216,7 +219,15 @@
           }
         },
         "cleanliness": { "type": "string" },
-        "defects": { "type": "array", "items": { "type": "string" } },
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": { "type": "string" }
+            }
+          }
+        },
         "keys_count": { "type": "string" },
         "photos": { "type": "array", "items": { "type": "string" } }
       }
@@ -386,7 +397,7 @@
         "storage_area": { "type": "string" },
         "storage_details": { "type": "string" },
         "ownership_basis": { "type": "string" },
-        "extract_date": { "type": "string" },
+        "extract_date": { "type": "string", "format": "date" },
         "extract_number": { "type": "string" },
         "has_co_sellers": { "type": "boolean" },
         "co_sellers_info": { "type": "string" },
@@ -416,10 +427,10 @@
         "earnest_amount": { "type": "string", "description": "Alias for real_estate.advance_amount" },
         "earnest_money_amount": { "type": "string" },
         "advance_is_earnest_money": { "type": "boolean" },
-        "advance_payment_date": { "type": "string" },
+        "advance_payment_date": { "type": "string", "format": "date" },
         "remainder_amount": { "type": "string" },
-        "remainder_date": { "type": "string" },
-        "remainder_payment_date": { "type": "string", "description": "Alias for real_estate.remainder_date" },
+        "remainder_date": { "type": "string", "format": "date" },
+        "remainder_payment_date": { "type": "string", "format": "date", "description": "Alias for real_estate.remainder_date" },
         "mortgage_bank_name": { "type": "string" },
         "mortgage_own_funds": { "type": "string" },
         "own_equity_amount": { "type": "string", "description": "Alias for real_estate.mortgage_own_funds" },
@@ -437,12 +448,12 @@
         "mortgage_relief_days": { "type": "string", "description": "Alias for real_estate.existing_mortgage_release_days" },
         "existing_mortgage_details": { "type": "string" },
         "encumbrances_note": { "type": "string" },
-        "arrears_guarantee_date": { "type": "string" },
+        "arrears_guarantee_date": { "type": "string", "format": "date" },
         "is_occupied_by_tenants": { "type": "boolean" },
         "occupied_by_tenants": { "type": "boolean" },
-        "tenant_vacate_date": { "type": "string" },
+        "tenant_vacate_date": { "type": "string", "format": "date" },
         "tenant_vacate_terms": { "type": "string" },
-        "possession_transfer_date": { "type": "string" },
+        "possession_transfer_date": { "type": "string", "format": "date" },
         "vacate_deadline_days": { "type": "string" },
         "penalty_per_day_percent": { "type": "string" },
         "vacate_penalty_per_day": { "type": "string" },
@@ -465,8 +476,8 @@
         "developer_company": { "type": "string" },
         "construction_permit_no": { "type": "string" },
         "construction_delay_penalty": { "type": "string" },
-        "construction_completion_date": { "type": "string" },
-        "commissioning_deadline": { "type": "string" },
+        "construction_completion_date": { "type": "string", "format": "date" },
+        "commissioning_deadline": { "type": "string", "format": "date" },
         "meter_electricity_sub": { "type": "string" },
         "meter_electricity_reading": { "type": "string" },
         "el_meter_no": { "type": "string" },
@@ -520,7 +531,7 @@
         "account_holder": { "type": "string" },
         "advance_amount": { "type": "string" },
         "remainder_amount": { "type": "string" },
-        "remainder_date": { "type": "string" },
+        "remainder_date": { "type": "string", "format": "date" },
         "refund_days": { "type": "string" },
         "installment_grace_days": { "type": "string" },
         "condition_type": { "type": "string" },
@@ -536,7 +547,7 @@
         "modifications": { "type": "string" },
         "commercial_use": { "type": "string" },
         "warning_lights": { "type": "string" },
-        "tech_until": { "type": "string" },
+        "tech_until": { "type": "string", "format": "date" },
         "insurance_info": { "type": "string" },
         "encumbrances": { "type": "string" },
         "handover_place": { "type": "string" },
@@ -549,7 +560,7 @@
         "poa_enabled": { "type": "boolean" },
         "attorney_name": { "type": "string" },
         "attorney_id": { "type": "string" },
-        "poa_until": { "type": "string" },
+        "poa_until": { "type": "string", "format": "date" },
         "guarantor_enabled": { "type": "boolean" },
         "guarantor_name": { "type": "string" },
         "guarantor_id": { "type": "string" },
@@ -648,7 +659,7 @@
         "workplace_address": { "type": "string", "description": "Canonical workplace address" },
         "workplace": { "type": "string", "description": "Alias for employment.workplace_address" },
         "start_date": { "type": "string", "format": "date" },
-        "term_type": { "type": "string", "enum": ["indefinite", "fixed"] },
+        "term_type": { "type": "string", "enum": ["indefinite", "fixed_term"] },
         "is_fixed_term": { "type": "boolean" },
         "end_date": { "type": "string", "format": "date" },
         "fixed_term_reason": { "type": "string" },

@@ -1,4 +1,4 @@
-const CACHE_NAME = "legal-contract-cache-v37";
+const CACHE_NAME = "legal-contract-cache-v39";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const ASSETS_TO_CACHE = [
   "./robots.txt",
   "./sitemap.xml",
   "./css/main.css",
+  "./css/utilities.css",
   "./css/preview.css",
   "./css/responsive.css",
   "./js/app.js",
@@ -65,6 +66,17 @@ self.addEventListener("fetch", (event) => {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   const isSameOrigin = url.origin === self.location.origin;
+  const isAllowedCacheOrigin =
+    isSameOrigin ||
+    url.hostname === 'fonts.googleapis.com' ||
+    url.hostname === 'fonts.gstatic.com';
+  const isCacheableResponse = (response) =>
+    Boolean(
+      response &&
+      response.status === 200 &&
+      isAllowedCacheOrigin &&
+      !response.headers.get('Cache-Control')?.toLowerCase().includes('no-store')
+    );
   const isMetadataDoc = isSameOrigin && /\/(?:schema\.json|llms\.txt|manifest\.json|sitemap\.xml|robots\.txt)$/.test(url.pathname);
   const isNetworkFirst =
     event.request.mode === 'navigate' ||
@@ -77,7 +89,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(event.request)
         .then(async (response) => {
-          if (response && response.status === 200) {
+          if (!url.search && isCacheableResponse(response)) {
             const cache = await caches.open(CACHE_NAME);
             await cache.put(event.request, response.clone());
           }
@@ -103,7 +115,7 @@ self.addEventListener("fetch", (event) => {
       .then((cachedResponse) => {
         if (cachedResponse) return cachedResponse;
         return fetch(event.request).then(async (response) => {
-          if (response && response.status === 200) {
+          if (isCacheableResponse(response)) {
             const cache = await caches.open(CACHE_NAME);
             await cache.put(event.request, response.clone());
           }

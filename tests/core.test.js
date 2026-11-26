@@ -6,6 +6,7 @@ import {
   DRAFTS_KEY,
   DraftsManager,
   PRESET_ALIASES,
+  PRESETS_BY_DOCTYPE,
   PresetsManager,
   StorageManager,
   STORAGE_KEY,
@@ -240,11 +241,7 @@ test('short_term preset and getStarterModelForDocType real_estate_sale match exp
 
 test('all PresetsManager presets use valid Georgian IBANs and ISO dates', () => {
   const presetNames = [...new Set([
-    'standard', 'short_term', 'pet_friendly', 'premium_residential',
-    'commercial_office', 'commercial_retail', 'commercial_premium',
-    'vehicle_standard', 'vehicle_advance', 'vehicle_installment', 'vehicle_dealer', 'vehicle_imported',
-    'employment_tech', 'employment_sales', 'employment_fixed',
-    'real_estate_apartment', 'real_estate_advance', 'real_estate_mortgage', 'real_estate_land', 'real_estate_commercial',
+    ...Object.values(PRESETS_BY_DOCTYPE).flat(),
     ...Object.values(PRESET_ALIASES)
   ])];
 
@@ -308,6 +305,7 @@ test('StorageManager.sanitizeData preserves all [data-path] fields from index.ht
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const paths = [...new Set([...html.matchAll(/data-path=["']([^"']+)["']/g)].map(m => m[1]))];
   const draft = {};
+  const expectedByPath = new Map();
   for (const path of paths) {
     const parts = path.split('.');
     let cursor = draft;
@@ -317,17 +315,21 @@ test('StorageManager.sanitizeData preserves all [data-path] fields from index.ht
       cursor = cursor[part];
     }
     const last = parts[parts.length - 1];
-    if (last.includes('date')) cursor[last] = '2026-06-15';
-    else if (last === 'docType') cursor[last] = 'real_estate_sale';
-    else if (last === 'previewLanguage') cursor[last] = 'en';
-    else if (last === 'uiLanguage') cursor[last] = 'en';
-    else if (last.startsWith('has_') || last.startsWith('is_') || last.includes('enabled') || last.includes('allowed') || last.includes('include_') || last.includes('required') || last.includes('prepaid') || last === 'auto_renewal' || last === 'multiple_buyers' || last === 'occupied_by_tenants' || last === 'under_construction' || last === 'preliminary_registration' || last === 'parking_included' || last === 'storage_included' || last === 'advance_is_earnest_money' || last === 'lessor_has_vat' || last === 'lessee_has_vat') {
-      cursor[last] = true;
+    let val;
+    if (last.includes('date') || last === 'tech_until' || last === 'poa_until') val = '2026-06-15';
+    else if (last === 'docType') val = 'real_estate_sale';
+    else if (last === 'previewLanguage') val = 'en';
+    else if (last === 'uiLanguage') val = 'en';
+    else if (last === 'theme') val = 'dark';
+    else if (last.startsWith('has_') || last.startsWith('is_') || last.includes('enabled') || last.includes('allowed') || last.includes('include_') || last.includes('required') || last.includes('prepaid') || last === 'auto_renewal' || last === 'multiple_buyers' || last === 'multiple_sellers' || last === 'occupied_by_tenants' || last === 'under_construction' || last === 'preliminary_registration' || last === 'parking_included' || last === 'storage_included' || last === 'advance_is_earnest_money' || last === 'lessor_has_vat' || last === 'lessee_has_vat') {
+      val = true;
     } else if (path.startsWith('utilities.')) {
-      cursor[last] = false;
+      val = false;
     } else {
-      cursor[last] = 'Test Value';
+      val = 'Test Value';
     }
+    cursor[last] = val;
+    expectedByPath.set(path, val);
   }
 
   const sanitized = StorageManager.sanitizeData(draft);
@@ -338,6 +340,6 @@ test('StorageManager.sanitizeData preserves all [data-path] fields from index.ht
       assert.ok(cursor && Object.hasOwn(cursor, part), `missing sanitized field for ${path}`);
       cursor = cursor[part];
     }
-    assert.notEqual(cursor, undefined, `undefined value for ${path}`);
+    assert.equal(cursor, expectedByPath.get(path), `sanitized value mismatch for ${path}`);
   }
 });

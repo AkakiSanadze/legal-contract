@@ -19,11 +19,53 @@ export function isValidGeorgianIBAN(iban) {
   }
 }
 
+const VISIBILITY_PATHS = new Set([
+  'meta.docType',
+  'rent.guarantee_type',
+  'rent.payment_method',
+  'employment.term_type',
+  'employment.probation_enabled',
+  'employment.bonus_enabled',
+  'commercial.insurance_required',
+  'commercial.rent_free_enabled',
+  'commercial.indexation_enabled',
+  'commercial.guarantor_enabled',
+  'vehicle.payment_model',
+  'vehicle.warranty_model',
+  'vehicle.poa_enabled',
+  'vehicle.guarantor_enabled',
+  'real_estate.payment_model',
+  'real_estate.payment_plan',
+  'real_estate.property_type',
+  'real_estate.has_existing_mortgage',
+  'real_estate.is_under_construction',
+  'real_estate.under_construction',
+  'real_estate.is_occupied_by_tenants',
+  'real_estate.occupied_by_tenants',
+  'real_estate.has_parking',
+  'real_estate.parking_included',
+  'real_estate.has_storage',
+  'real_estate.storage_included',
+  'real_estate.parking_or_storage',
+  'real_estate.has_co_sellers',
+  'real_estate.multiple_sellers',
+  'real_estate.has_co_buyers',
+  'real_estate.multiple_buyers',
+  'real_estate.spousal_consent_required',
+  'seller.type',
+  'buyer.type'
+]);
+
+function isVisibilityControllingPath(path) {
+  return VISIBILITY_PATHS.has(path) || (path.startsWith('commercial.') && path.endsWith('_enabled'));
+}
+
 export class FormController {
   constructor(appState, onChangeCallback) {
     this.state = appState;
     this.onChange = onChangeCallback;
     this.saveTimeout = null;
+    this._validationTimer = null;
     this.initAccordions();
     this.initBindings();
     this.renderDynamicTenants();
@@ -125,6 +167,9 @@ export class FormController {
     document.querySelectorAll('.vehicle-only').forEach(el => el.classList.toggle('hidden', !isVehicle));
     document.querySelectorAll('.employment-only').forEach(el => el.classList.toggle('hidden', !isEmployment));
     document.querySelectorAll('.real-estate-only').forEach(el => el.classList.toggle('hidden', !isRealEstate));
+    document.querySelectorAll('.not-real-estate').forEach(el => el.classList.toggle('hidden', isRealEstate));
+    document.querySelectorAll('.lease-only').forEach(el => el.classList.toggle('hidden', !isLease));
+    this.updateGuaranteeVisibility();
 
     const vehAnn3 = document.getElementById('vehicle-annex3-accordion');
     const vehInstBlock = document.getElementById('vehicle-installments-block');
@@ -136,13 +181,11 @@ export class FormController {
 
       const isProbation = Boolean(this.state.employment?.probation_enabled !== false);
       const probBlock = document.getElementById('employment-probation-months-block');
-      if (probBlock) probBlock.style.display = isProbation ? 'block' : 'none';
+      if (probBlock) probBlock.classList.toggle('hidden', !isProbation);
 
       const isBonus = Boolean(this.state.employment?.bonus_enabled);
       const bonusBlock = document.getElementById('employment-bonus-block');
-      if (bonusBlock) bonusBlock.style.display = isBonus ? 'block' : 'none';
-
-      this.renderEmploymentEquipment();
+      if (bonusBlock) bonusBlock.classList.toggle('hidden', !isBonus);
     }
 
     if (isVehicle) {
@@ -156,38 +199,38 @@ export class FormController {
       const refDaysGrp = document.getElementById('vehicle-refund-days-group');
       const graceGrp = document.getElementById('vehicle-grace-group');
 
-      if (advGrp) advGrp.style.display = isAdv ? 'block' : 'none';
-      if (remGrp) remGrp.style.display = isAdv ? 'block' : 'none';
-      if (remDateGrp) remDateGrp.style.display = isAdv ? 'block' : 'none';
-      if (refDaysGrp) refDaysGrp.style.display = isAdv ? 'block' : 'none';
-      if (graceGrp) graceGrp.style.display = isInst ? 'block' : 'none';
+      if (advGrp) advGrp.classList.toggle('hidden', !isAdv);
+      if (remGrp) remGrp.classList.toggle('hidden', !isAdv);
+      if (remDateGrp) remDateGrp.classList.toggle('hidden', !isAdv);
+      if (refDaysGrp) refDaysGrp.classList.toggle('hidden', !isAdv);
+      if (graceGrp) graceGrp.classList.toggle('hidden', !isInst);
 
       const wModel = this.state.vehicle?.warranty_model || 'as_is';
       const isLimited = wModel === 'limited';
       const wDays = document.getElementById('vehicle-warranty-days-group');
       const wKm = document.getElementById('vehicle-warranty-km-group');
       const wUnits = document.getElementById('vehicle-warranty-units-group');
-      if (wDays) wDays.style.display = isLimited ? 'block' : 'none';
-      if (wKm) wKm.style.display = isLimited ? 'block' : 'none';
-      if (wUnits) wUnits.style.display = isLimited ? 'block' : 'none';
+      if (wDays) wDays.classList.toggle('hidden', !isLimited);
+      if (wKm) wKm.classList.toggle('hidden', !isLimited);
+      if (wUnits) wUnits.classList.toggle('hidden', !isLimited);
 
       const isPoa = Boolean(this.state.vehicle?.poa_enabled);
       const poaName = document.getElementById('vehicle-poa-name-group');
       const poaId = document.getElementById('vehicle-poa-id-group');
       const poaDate = document.getElementById('vehicle-poa-date-group');
-      if (poaName) poaName.style.display = isPoa ? 'block' : 'none';
-      if (poaId) poaId.style.display = isPoa ? 'block' : 'none';
-      if (poaDate) poaDate.style.display = isPoa ? 'block' : 'none';
+      if (poaName) poaName.classList.toggle('hidden', !isPoa);
+      if (poaId) poaId.classList.toggle('hidden', !isPoa);
+      if (poaDate) poaDate.classList.toggle('hidden', !isPoa);
 
       const isGuar = Boolean(this.state.vehicle?.guarantor_enabled);
       const gName = document.getElementById('vehicle-guarantor-name-group');
       const gId = document.getElementById('vehicle-guarantor-id-group');
       const gPhone = document.getElementById('vehicle-guarantor-phone-group');
       const gAddr = document.getElementById('vehicle-guarantor-addr-group');
-      if (gName) gName.style.display = isGuar ? 'block' : 'none';
-      if (gId) gId.style.display = isGuar ? 'block' : 'none';
-      if (gPhone) gPhone.style.display = isGuar ? 'block' : 'none';
-      if (gAddr) gAddr.style.display = isGuar ? 'block' : 'none';
+      if (gName) gName.classList.toggle('hidden', !isGuar);
+      if (gId) gId.classList.toggle('hidden', !isGuar);
+      if (gPhone) gPhone.classList.toggle('hidden', !isGuar);
+      if (gAddr) gAddr.classList.toggle('hidden', !isGuar);
 
       if (vehAnn3) vehAnn3.classList.toggle('hidden', !(isInst || isPoa || isGuar));
       if (vehInstBlock) vehInstBlock.classList.toggle('hidden', !isInst);
@@ -202,52 +245,41 @@ export class FormController {
     if (docTypeSelect && docTypeSelect.value !== this.state.meta.docType) {
       docTypeSelect.value = this.state.meta.docType || 'residential_lease';
     }
-
-    const regHint = document.getElementById('hint-registration-clause');
-    if (regHint) {
-      const uiLang = this.state.meta?.uiLanguage || 'ka';
-      const dict = UI_TRANSLATIONS[uiLang] || UI_TRANSLATIONS.ka;
-      if (isCommercial) {
-        regHint.textContent = uiLang === 'en'
-          ? 'If unchecked, Clause 15.6 will be omitted from the contract'
-          : (uiLang === 'ru'
-              ? 'Если отключить, пункт 15.6 будет исключен из договора'
-              : 'თუ გამორთავთ, პუნქტი 15.6 ამოიშლება ხელშეკრულებიდან');
-      } else {
-        regHint.textContent = dict['hint.include_reg'] || 'თუ გამორთავთ, პუნქტი 12.6 ამოიშლება ხელშეკრულებიდან';
-      }
-    }
   }
 
   updateRealEstateVisibility() {
     const re = this.state.real_estate || {};
 
+    // Land category (only when property_type is 'land')
+    const landCatGrp = document.getElementById('re-land-category-group');
+    if (landCatGrp) landCatGrp.classList.toggle('hidden', re.property_type !== 'land');
+
     // Co-sellers
     const coSellersGrp = document.getElementById('re-co-sellers-group');
-    if (coSellersGrp) coSellersGrp.style.display = (re.has_co_sellers || re.multiple_sellers) ? 'block' : 'none';
+    if (coSellersGrp) coSellersGrp.classList.toggle('hidden', !(re.has_co_sellers || re.multiple_sellers));
 
     // Co-buyers
     const coBuyersGrp = document.getElementById('re-co-buyers-group');
-    if (coBuyersGrp) coBuyersGrp.style.display = (re.multiple_buyers || re.has_co_buyers) ? 'block' : 'none';
+    if (coBuyersGrp) coBuyersGrp.classList.toggle('hidden', !(re.multiple_buyers || re.has_co_buyers));
 
     // Parking & Storage
     const parkGrp = document.getElementById('re-parking-details-group');
-    if (parkGrp) parkGrp.style.display = (re.has_parking || re.parking_included) ? 'block' : 'none';
+    if (parkGrp) parkGrp.classList.toggle('hidden', !(re.has_parking || re.parking_included));
     const storeGrp = document.getElementById('re-storage-details-group');
-    if (storeGrp) storeGrp.style.display = (re.has_storage || re.storage_included) ? 'block' : 'none';
+    if (storeGrp) storeGrp.classList.toggle('hidden', !(re.has_storage || re.storage_included));
 
     // Construction
     const isConstruction = Boolean(re.is_under_construction || re.under_construction || re.property_type === 'მშენებარე' || re.property_type === 'under_construction');
     const constDateGrp = document.getElementById('re-construction-date-group');
     const constPermitGrp = document.getElementById('re-construction-permit-group');
-    if (constDateGrp) constDateGrp.style.display = isConstruction ? 'block' : 'none';
-    if (constPermitGrp) constPermitGrp.style.display = isConstruction ? 'block' : 'none';
+    if (constDateGrp) constDateGrp.classList.toggle('hidden', !isConstruction);
+    if (constPermitGrp) constPermitGrp.classList.toggle('hidden', !isConstruction);
 
     // Existing mortgage & Tenants
     const mortGrp = document.getElementById('re-existing-mortgage-group');
-    if (mortGrp) mortGrp.style.display = re.has_existing_mortgage ? 'block' : 'none';
+    if (mortGrp) mortGrp.classList.toggle('hidden', !re.has_existing_mortgage);
     const tenGrp = document.getElementById('re-tenants-vacate-group');
-    if (tenGrp) tenGrp.style.display = (re.is_occupied_by_tenants || re.occupied_by_tenants) ? 'block' : 'none';
+    if (tenGrp) tenGrp.classList.toggle('hidden', !(re.is_occupied_by_tenants || re.occupied_by_tenants));
 
     // Payment model
     const pModel = re.payment_model || re.payment_plan || 'full';
@@ -260,14 +292,14 @@ export class FormController {
     const advDateGrp = document.getElementById('re-advance-date-group');
     const remGrp = document.getElementById('re-remainder-group');
     const remDateGrp = document.getElementById('re-remainder-date-group');
-    if (advGrp) advGrp.style.display = isAdv ? 'block' : 'none';
-    if (earnGrp) earnGrp.style.display = isAdv ? 'block' : 'none';
-    if (advDateGrp) advDateGrp.style.display = isAdv ? 'block' : 'none';
-    if (remGrp) remGrp.style.display = isAdv ? 'block' : 'none';
-    if (remDateGrp) remDateGrp.style.display = isAdv ? 'block' : 'none';
+    if (advGrp) advGrp.classList.toggle('hidden', !isAdv);
+    if (earnGrp) earnGrp.classList.toggle('hidden', !isAdv);
+    if (advDateGrp) advDateGrp.classList.toggle('hidden', !isAdv);
+    if (remGrp) remGrp.classList.toggle('hidden', !isAdv);
+    if (remDateGrp) remDateGrp.classList.toggle('hidden', !isAdv);
 
     const mortBlock = document.getElementById('re-mortgage-group');
-    if (mortBlock) mortBlock.style.display = isMort ? 'block' : 'none';
+    if (mortBlock) mortBlock.classList.toggle('hidden', !isMort);
 
     const vehAnn3 = document.getElementById('vehicle-annex3-accordion');
     const vehInstBlock = document.getElementById('vehicle-installments-block');
@@ -278,27 +310,47 @@ export class FormController {
   }
 
   initAccordions() {
+    const syncAccordionAria = (item) => {
+      if (!item) return;
+      const isOpen = item.classList.contains('open');
+      const header = item.querySelector('.accordion-header');
+      if (header) header.setAttribute('aria-expanded', String(isOpen));
+    };
+
     document.querySelectorAll('.accordion-header').forEach(header => {
-      header.addEventListener('click', (e) => {
+      const toggleItem = () => {
         const item = header.closest('.accordion-item') || header.parentElement;
         if (!item) return;
         item.classList.toggle('open');
+        syncAccordionAria(item);
         if (item.classList.contains('open') && window.innerWidth <= 768) {
           setTimeout(() => {
             header.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }, 120);
         }
-      });
+      };
+
+      header.addEventListener('click', toggleItem);
+      if (header.tagName !== 'BUTTON') {
+        header.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleItem();
+          }
+        });
+      }
+      syncAccordionAria(header.closest('.accordion-item') || header.parentElement);
     });
 
     // Quick Nav Pills
     const allAccItems = document.querySelectorAll('.accordion-item');
     document.querySelectorAll('.quick-nav-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
-        const targetIdx = parseInt(pill.getAttribute('data-target-acc'), 10);
-        const targetItem = allAccItems[targetIdx];
+        const targetAttr = pill.getAttribute('data-target-acc');
+        const targetItem = document.getElementById(targetAttr) || allAccItems[parseInt(targetAttr, 10)];
         if (targetItem) {
           targetItem.classList.add('open');
+          syncAccordionAria(targetItem);
           document.querySelectorAll('.quick-nav-pill').forEach(p => p.classList.remove('active'));
           pill.classList.add('active');
           targetItem.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -311,13 +363,19 @@ export class FormController {
     const toggleAllLabel = document.getElementById('label-toggle-accordions');
     if (toggleAllBtn) {
       toggleAllBtn.addEventListener('click', () => {
-        const openItems = document.querySelectorAll('.accordion-item.open');
+        const visibleItems = document.querySelectorAll('.accordion-item:not(.hidden)');
+        const openItems = document.querySelectorAll('.accordion-item:not(.hidden).open');
         const shouldCloseAll = openItems.length > 0;
-        document.querySelectorAll('.accordion-item').forEach(item => {
+        visibleItems.forEach(item => {
           item.classList.toggle('open', !shouldCloseAll);
+          syncAccordionAria(item);
         });
         if (toggleAllLabel) {
-          toggleAllLabel.textContent = shouldCloseAll ? 'ყველას გახსნა' : 'ყველას ჩაკეცვა';
+          const lang = this.state.meta?.uiLanguage || 'ka';
+          const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+          toggleAllLabel.textContent = shouldCloseAll
+            ? (dict['btn.expand_all'] || 'ყველას გახსნა')
+            : (dict['btn.collapse_all'] || 'ყველას ჩაკეცვა');
         }
       });
     }
@@ -326,6 +384,7 @@ export class FormController {
     const firstAcc = document.querySelector('.accordion-item');
     if (firstAcc) {
       firstAcc.classList.add('open');
+      syncAccordionAria(firstAcc);
     }
   }
 
@@ -377,10 +436,12 @@ export class FormController {
           if (!this.state.employment) this.state.employment = {};
           this.state.employment.is_fixed_term = (val === 'fixed_term');
           this.updateDocTypeVisibility();
-        } else if (path.startsWith('vehicle.') || path.startsWith('employment.')) {
-          this.updateDocTypeVisibility();
-        } else if (path.startsWith('real_estate.')) {
-          this.updateRealEstateVisibility();
+        } else if (isVisibilityControllingPath(path)) {
+          if (path.startsWith('real_estate.')) {
+            this.updateRealEstateVisibility();
+          } else {
+            this.updateDocTypeVisibility();
+          }
         }
 
         this.triggerChange();
@@ -396,6 +457,7 @@ export class FormController {
     const addTenantBtn = document.getElementById('add-tenant-btn');
     if (addTenantBtn) {
       addTenantBtn.addEventListener('click', () => {
+        if (!Array.isArray(this.state.tenants)) this.state.tenants = [];
         this.state.tenants.push({ name: '', id: '', address: '', phone: '', email: '', signature: '' });
         this.renderDynamicTenants();
         this.triggerChange();
@@ -406,6 +468,7 @@ export class FormController {
     const addOccupantBtn = document.getElementById('add-occupant-btn');
     if (addOccupantBtn) {
       addOccupantBtn.addEventListener('click', () => {
+        if (!Array.isArray(this.state.occupants)) this.state.occupants = [];
         this.state.occupants.push({ name: '', id: '', rel: '' });
         this.renderDynamicOccupants();
         this.triggerChange();
@@ -416,6 +479,7 @@ export class FormController {
     const addInvBtn = document.getElementById('add-inventory-btn');
     if (addInvBtn) {
       addInvBtn.addEventListener('click', () => {
+        if (!Array.isArray(this.state.inventory)) this.state.inventory = [];
         this.state.inventory.push({ description: '', quantity: '1', serial: '', condition: 'normal', note: '' });
         this.renderDynamicInventory();
         this.triggerChange();
@@ -426,6 +490,8 @@ export class FormController {
     const addDefectBtn = document.getElementById('add-defect-btn');
     if (addDefectBtn) {
       addDefectBtn.addEventListener('click', () => {
+        if (!this.state.handover) this.state.handover = {};
+        if (!Array.isArray(this.state.handover.defects)) this.state.handover.defects = [];
         this.state.handover.defects.push({ description: '' });
         this.renderDynamicDefects();
         this.triggerChange();
@@ -436,10 +502,17 @@ export class FormController {
     const addEmpEquipBtn = document.getElementById('btn-add-employment-equipment');
     if (addEmpEquipBtn) {
       addEmpEquipBtn.addEventListener('click', () => {
-        if (!Array.isArray(this.state.employment_equipment) || this.state.employment_equipment.length === 0) {
-          this.state.employment_equipment = Array.isArray(this.state.employment_equipment) ? this.state.employment_equipment : [];
+        if (!Array.isArray(this.state.employment_equipment)) {
+          this.state.employment_equipment = [];
         }
-        this.state.employment_equipment.push({ name: '', serial_no: '', condition: 'ახალი / იდეალური', note: '' });
+        const lang = this.state.meta?.uiLanguage || 'ka';
+        const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+        this.state.employment_equipment.push({
+          name: '',
+          serial_no: '',
+          condition: dict['placeholder.condition_new'] || 'ახალი / იდეალური',
+          note: ''
+        });
         this.renderEmploymentEquipment();
         this.triggerChange();
       });
@@ -452,7 +525,14 @@ export class FormController {
         if (!Array.isArray(this.state.vehicle_equipment)) {
           this.state.vehicle_equipment = [];
         }
-        this.state.vehicle_equipment.push({ item: '', quantity: '1', status: 'ადგილზეა / გამართული', note: '' });
+        const lang = this.state.meta?.uiLanguage || 'ka';
+        const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+        this.state.vehicle_equipment.push({
+          item: '',
+          quantity: '1',
+          status: dict['placeholder.veh_eq_status'] || 'ადგილზეა / გამართული',
+          note: ''
+        });
         this.renderDynamicEquipment();
         this.triggerChange();
       });
@@ -462,7 +542,7 @@ export class FormController {
     const addInstBtn = document.getElementById('add-installment-btn');
     if (addInstBtn) {
       addInstBtn.addEventListener('click', () => {
-        if (!this.state.installments) this.state.installments = [];
+        if (!Array.isArray(this.state.installments)) this.state.installments = [];
         const nextNum = this.state.installments.length + 1;
         this.state.installments.push({ num: String(nextNum), date: '', total: '', principal: '', interest: '0', remaining: '' });
         this.renderDynamicInstallments();
@@ -474,13 +554,15 @@ export class FormController {
   syncRentAmounts(rentAmount) {
     if (!this.state.rent.first_month_rent || this.state.rent.first_month_rent === '0') {
       this.state.rent.first_month_rent = rentAmount;
-      const firstMonthInput = document.querySelector('[data-path="rent.first_month_rent"]');
-      if (firstMonthInput) firstMonthInput.value = rentAmount;
+      document.querySelectorAll('[data-path="rent.first_month_rent"]').forEach(el => {
+        el.value = rentAmount;
+      });
     }
     if (!this.state.rent.deposit_amount || this.state.rent.deposit_amount === '0') {
       this.state.rent.deposit_amount = rentAmount;
-      const depositInput = document.querySelector('[data-path="rent.deposit_amount"]');
-      if (depositInput) depositInput.value = rentAmount;
+      document.querySelectorAll('[data-path="rent.deposit_amount"]').forEach(el => {
+        el.value = rentAmount;
+      });
     }
   }
 
@@ -488,7 +570,12 @@ export class FormController {
     if (!isoStr || typeof isoStr !== 'string') return null;
     const m = isoStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (!m) return null;
-    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const y = Number(m[1]);
+    const mon = Number(m[2]);
+    const day = Number(m[3]);
+    const d = new Date(y, mon - 1, day);
+    if (d.getFullYear() !== y || d.getMonth() !== mon - 1 || d.getDate() !== day) return null;
+    return d;
   }
 
   calculateDatesAndDuration(source = 'auto') {
@@ -526,7 +613,7 @@ export class FormController {
 
     if (noticeEl) {
       const finalMonths = parseInt(this.state.term.duration_months, 10) || 0;
-      noticeEl.style.display = finalMonths > 12 ? 'flex' : 'none';
+      noticeEl.classList.toggle('hidden', !(finalMonths > 12));
     }
   }
 
@@ -545,29 +632,29 @@ export class FormController {
       tenantCard.className = 'dynamic-card';
       tenantCard.innerHTML = `
         <div class="dynamic-card-header">
-          <h4>${dict['field.tenant_info']} #${idx + 1}</h4>
-          ${idx > 0 ? `<button type="button" class="btn-remove" data-tenant-idx="${idx}" aria-label="${removeLabel}">✕ ${removeLabel}</button>` : ''}
+          <h4>${escapeHTML(dict['field.tenant_info'])} #${idx + 1}</h4>
+          ${idx > 0 ? `<button type="button" class="btn-remove" data-tenant-idx="${idx}" aria-label="${escapeHTML(removeLabel)}">✕ ${escapeHTML(removeLabel)}</button>` : ''}
         </div>
         <div class="form-grid">
           <div class="form-group">
-            <label class="required">${dict['field.full_name']}</label>
-            <input type="text" value="${escapeHTML(tenant.name || '')}" placeholder="მაგ. გიორგი ბერიძე" data-t-field="name" data-idx="${idx}" />
+            <label class="required" for="tenant-${idx}-name">${escapeHTML(dict['field.full_name'])}</label>
+            <input type="text" id="tenant-${idx}-name" value="${escapeHTML(tenant.name || '')}" placeholder="${escapeHTML(dict['placeholder.tenant_name'])}" data-t-field="name" data-idx="${idx}" />
           </div>
           <div class="form-group">
-            <label class="required">${dict['field.personal_id']}</label>
-            <input type="text" value="${escapeHTML(tenant.id || '')}" placeholder="${dict['field.id_placeholder'] || '11-ნიშნა პ/ნ ან პასპორტის №'}" data-t-field="id" data-idx="${idx}" />
+            <label class="required" for="tenant-${idx}-id">${escapeHTML(dict['field.personal_id'])}</label>
+            <input type="text" id="tenant-${idx}-id" value="${escapeHTML(tenant.id || '')}" placeholder="${escapeHTML(dict['field.id_placeholder'] || '11-ნიშნა პ/ნ ან პასპორტის №')}" data-t-field="id" data-idx="${idx}" />
           </div>
           <div class="form-group full-width">
-            <label class="required">${dict['field.legal_address']}</label>
-            <input type="text" value="${escapeHTML(tenant.address || '')}" placeholder="რეგისტრაციის მისამართი" data-t-field="address" data-idx="${idx}" />
+            <label class="required" for="tenant-${idx}-address">${escapeHTML(dict['field.legal_address'])}</label>
+            <input type="text" id="tenant-${idx}-address" value="${escapeHTML(tenant.address || '')}" placeholder="${escapeHTML(dict['placeholder.tenant_address'])}" data-t-field="address" data-idx="${idx}" />
           </div>
           <div class="form-group">
-            <label>${dict['field.phone']}</label>
-            <input type="tel" value="${escapeHTML(tenant.phone || '')}" placeholder="+995 599 00 00 00" data-t-field="phone" data-idx="${idx}" />
+            <label for="tenant-${idx}-phone">${escapeHTML(dict['field.phone'])}</label>
+            <input type="tel" id="tenant-${idx}-phone" value="${escapeHTML(tenant.phone || '')}" placeholder="+995 599 00 00 00" data-t-field="phone" data-idx="${idx}" />
           </div>
           <div class="form-group">
-            <label>${dict['field.email']}</label>
-            <input type="email" value="${escapeHTML(tenant.email || '')}" placeholder="tenant@example.com" data-t-field="email" data-idx="${idx}" />
+            <label for="tenant-${idx}-email">${escapeHTML(dict['field.email'])}</label>
+            <input type="email" id="tenant-${idx}-email" value="${escapeHTML(tenant.email || '')}" placeholder="tenant@example.com" data-t-field="email" data-idx="${idx}" />
           </div>
         </div>
       `;
@@ -600,7 +687,7 @@ export class FormController {
 
     const solidaryNotice = document.getElementById('solidary-notice');
     if (solidaryNotice) {
-      solidaryNotice.style.display = (this.state.tenants && this.state.tenants.length > 1) ? 'flex' : 'none';
+      solidaryNotice.classList.toggle('hidden', !(this.state.tenants && this.state.tenants.length > 1));
     }
   }
 
@@ -611,16 +698,17 @@ export class FormController {
 
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const removeLabel = dict['field.remove_tenant'] || 'Remove';
     const occupants = this.state.occupants || [];
 
     occupants.forEach((occ, idx) => {
       const row = document.createElement('div');
       row.className = 'dynamic-row';
       row.innerHTML = `
-        <input type="text" placeholder="${dict['field.occupant_name']}" value="${escapeHTML(occ.name || '')}" data-occ-field="name" />
-        <input type="text" placeholder="${dict['field.occupant_id']}" value="${escapeHTML(occ.id || '')}" data-occ-field="id" />
-        <input type="text" placeholder="${dict['field.occupant_rel']}" value="${escapeHTML(occ.rel || '')}" data-occ-field="rel" />
-        <button type="button" class="btn-icon btn-remove" title="${dict['field.remove_tenant']}">✕</button>
+        <input type="text" placeholder="${escapeHTML(dict['field.occupant_name'])}" value="${escapeHTML(occ.name || '')}" data-occ-field="name" />
+        <input type="text" placeholder="${escapeHTML(dict['field.occupant_id'])}" value="${escapeHTML(occ.id || '')}" data-occ-field="id" />
+        <input type="text" placeholder="${escapeHTML(dict['field.occupant_rel'])}" value="${escapeHTML(occ.rel || '')}" data-occ-field="rel" />
+        <button type="button" class="btn-icon btn-remove" title="${escapeHTML(removeLabel)}" aria-label="${escapeHTML(removeLabel)}">✕</button>
       `;
 
       row.querySelectorAll('[data-occ-field]').forEach(inp => {
@@ -658,19 +746,19 @@ export class FormController {
     inventory.forEach((item, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="${dict['annex2.col_item'] || 'ნივთი'}"><input type="text" value="${escapeHTML(item.description || '')}" data-inv-field="description" placeholder="ნივთის სახელი" /></td>
-        <td data-label="${dict['annex2.col_qty'] || 'რაოდ.'}"><input type="number" inputmode="numeric" value="${escapeHTML(item.quantity || '1')}" style="width: 60px; text-align: center;" data-inv-field="quantity" /></td>
-        <td data-label="${dict['annex2.col_serial'] || 'სერია'}"><input type="text" value="${escapeHTML(item.serial || '')}" placeholder="მოდელი/სერია" data-inv-field="serial" /></td>
-        <td data-label="${dict['annex2.col_condition'] || 'მდგომარეობა'}">
+        <td data-label="${escapeHTML(dict['annex2.col_item'] || 'ნივთი')}"><input type="text" value="${escapeHTML(item.description || '')}" data-inv-field="description" placeholder="${escapeHTML(dict['placeholder.item_name'])}" /></td>
+        <td data-label="${escapeHTML(dict['annex2.col_qty'] || 'რაოდ.')}"><input type="number" inputmode="numeric" value="${escapeHTML(item.quantity || '1')}" class="table-input-qty" data-inv-field="quantity" /></td>
+        <td data-label="${escapeHTML(dict['annex2.col_serial'] || 'სერია')}"><input type="text" value="${escapeHTML(item.serial || '')}" placeholder="${escapeHTML(dict['placeholder.item_serial'])}" data-inv-field="serial" /></td>
+        <td data-label="${escapeHTML(dict['annex2.col_condition'] || 'მდგომარეობა')}">
           <select data-inv-field="condition">
-            <option value="ideal" ${item.condition === 'ideal' ? 'selected' : ''}>${idealLabel}</option>
-            <option value="good" ${item.condition === 'good' ? 'selected' : ''}>${dict['annex2.cond_good']}</option>
-            <option value="normal" ${item.condition === 'normal' ? 'selected' : ''}>${dict['annex2.cond_normal']}</option>
-            <option value="used" ${item.condition === 'used' ? 'selected' : ''}>${dict['annex2.cond_used']}</option>
+            <option value="ideal" ${item.condition === 'ideal' ? 'selected' : ''}>${escapeHTML(idealLabel)}</option>
+            <option value="good" ${item.condition === 'good' ? 'selected' : ''}>${escapeHTML(dict['annex2.cond_good'])}</option>
+            <option value="normal" ${item.condition === 'normal' ? 'selected' : ''}>${escapeHTML(dict['annex2.cond_normal'])}</option>
+            <option value="used" ${item.condition === 'used' ? 'selected' : ''}>${escapeHTML(dict['annex2.cond_used'])}</option>
           </select>
         </td>
-        <td data-label="${dict['annex2.col_note'] || 'შენიშვნა'}"><input type="text" value="${escapeHTML(item.note || '')}" placeholder="შენიშვნა" data-inv-field="note" /></td>
-        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${dict['field.remove_tenant']}">✕</button></td>
+        <td data-label="${escapeHTML(dict['annex2.col_note'] || 'შენიშვნა')}"><input type="text" value="${escapeHTML(item.note || '')}" placeholder="${escapeHTML(dict['placeholder.note'])}" data-inv-field="note" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${escapeHTML(dict['field.remove_tenant'])}" aria-label="${escapeHTML(dict['field.remove_tenant'] || 'Remove')}">✕</button></td>
       `;
 
       tr.querySelectorAll('[data-inv-field]').forEach(ctrl => {
@@ -743,7 +831,7 @@ export class FormController {
     if ((!Array.isArray(this.state.employment_equipment) || this.state.employment_equipment.length === 0)
       && this.state.meta?.docType === 'employment_contract'
       && Array.isArray(this.state.equipment_list) && this.state.equipment_list.length > 0) {
-      this.state.employment_equipment = this.state.equipment_list;
+      this.state.employment_equipment = structuredClone(this.state.equipment_list);
     }
     if (!Array.isArray(this.state.employment_equipment)) {
       this.state.employment_equipment = [];
@@ -753,11 +841,11 @@ export class FormController {
     list.forEach((eq, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="დასახელება"><input type="text" value="${escapeHTML(eq.name || '')}" data-emp-eq="name" placeholder="მაგ. MacBook Pro, iPhone, მონიტორი" /></td>
-        <td data-label="სერიული №"><input type="text" value="${escapeHTML(eq.serial_no || '')}" data-emp-eq="serial_no" placeholder="სერიული ნომერი" /></td>
-        <td data-label="მდგომარეობა"><input type="text" value="${escapeHTML(eq.condition || 'ახალი / იდეალური')}" data-emp-eq="condition" placeholder="მდგომარეობა" /></td>
-        <td data-label="შენიშვნა"><input type="text" value="${escapeHTML(eq.note || '')}" data-emp-eq="note" placeholder="დამტენი, ჩანთა და ა.შ." /></td>
-        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${removeLabel}" aria-label="${removeLabel}">✕</button></td>
+        <td data-label="${escapeHTML(dict['table.col_name'])}"><input type="text" value="${escapeHTML(eq.name || '')}" data-emp-eq="name" placeholder="${escapeHTML(dict['placeholder.emp_eq_name'])}" /></td>
+        <td data-label="${escapeHTML(dict['table.col_serial_no'])}"><input type="text" value="${escapeHTML(eq.serial_no || '')}" data-emp-eq="serial_no" placeholder="${escapeHTML(dict['placeholder.emp_eq_serial'])}" /></td>
+        <td data-label="${escapeHTML(dict['annex2.col_condition'])}"><input type="text" value="${escapeHTML(eq.condition || dict['placeholder.condition_new'])}" data-emp-eq="condition" placeholder="${escapeHTML(dict['placeholder.condition'])}" /></td>
+        <td data-label="${escapeHTML(dict['annex2.col_note'])}"><input type="text" value="${escapeHTML(eq.note || '')}" data-emp-eq="note" placeholder="${escapeHTML(dict['placeholder.emp_eq_note'])}" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${escapeHTML(removeLabel)}" aria-label="${escapeHTML(removeLabel)}">✕</button></td>
       `;
 
       tr.querySelectorAll('[data-emp-eq]').forEach(ctrl => {
@@ -786,7 +874,7 @@ export class FormController {
     if ((!Array.isArray(this.state.vehicle_equipment) || this.state.vehicle_equipment.length === 0)
       && this.state.meta?.docType === 'vehicle_sale'
       && Array.isArray(this.state.equipment_list) && this.state.equipment_list.length > 0) {
-      this.state.vehicle_equipment = this.state.equipment_list;
+      this.state.vehicle_equipment = structuredClone(this.state.equipment_list);
     }
     if (!Array.isArray(this.state.vehicle_equipment)) {
       this.state.vehicle_equipment = [];
@@ -798,11 +886,11 @@ export class FormController {
     list.forEach((eq, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="დასახელება"><input type="text" value="${escapeHTML(eq.item || '')}" data-eq-field="item" placeholder="დოკუმენტი / ნივთი" /></td>
-        <td data-label="რაოდ."><input type="text" value="${escapeHTML(eq.quantity || '1')}" style="width: 50px; text-align: center;" data-eq-field="quantity" /></td>
-        <td data-label="სტატუსი"><input type="text" value="${escapeHTML(eq.status || '')}" data-eq-field="status" placeholder="მდგომარეობა" /></td>
-        <td data-label="შენიშვნა"><input type="text" value="${escapeHTML(eq.note || '')}" data-eq-field="note" placeholder="შენიშვნა" /></td>
-        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${removeLabel}" aria-label="${removeLabel}">✕</button></td>
+        <td data-label="${escapeHTML(dict['table.col_name'])}"><input type="text" value="${escapeHTML(eq.item || '')}" data-eq-field="item" placeholder="${escapeHTML(dict['placeholder.veh_eq_item'])}" /></td>
+        <td data-label="${escapeHTML(dict['annex2.col_qty'])}"><input type="text" value="${escapeHTML(eq.quantity || '1')}" class="table-input-qty-sm" data-eq-field="quantity" /></td>
+        <td data-label="${escapeHTML(dict['table.col_status'])}"><input type="text" value="${escapeHTML(eq.status || '')}" data-eq-field="status" placeholder="${escapeHTML(dict['placeholder.condition'])}" /></td>
+        <td data-label="${escapeHTML(dict['annex2.col_note'])}"><input type="text" value="${escapeHTML(eq.note || '')}" data-eq-field="note" placeholder="${escapeHTML(dict['placeholder.note'])}" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${escapeHTML(removeLabel)}" aria-label="${escapeHTML(removeLabel)}">✕</button></td>
       `;
 
       tr.querySelectorAll('[data-eq-field]').forEach(ctrl => {
@@ -835,13 +923,13 @@ export class FormController {
     list.forEach((inst, idx) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="№" style="text-align:center; font-weight:700;">${idx + 1}</td>
-        <td data-label="თარიღი"><input type="date" value="${escapeHTML(inst.date || '')}" data-inst-field="date" /></td>
-        <td data-label="შენატანი"><input type="number" value="${escapeHTML(inst.total || '')}" data-inst-field="total" placeholder="1000" /></td>
-        <td data-label="ძირი"><input type="number" value="${escapeHTML(inst.principal || '')}" data-inst-field="principal" placeholder="900" /></td>
-        <td data-label="პროცენტი"><input type="number" value="${escapeHTML(inst.interest || '0')}" data-inst-field="interest" placeholder="100" /></td>
-        <td data-label="ნაშთი"><input type="number" value="${escapeHTML(inst.remaining || '')}" data-inst-field="remaining" placeholder="5000" /></td>
-        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${removeLabel}" aria-label="${removeLabel}">✕</button></td>
+        <td data-label="№" class="table-cell-num">${idx + 1}</td>
+        <td data-label="${escapeHTML(dict['table.col_date'])}"><input type="date" value="${escapeHTML(inst.date || '')}" data-inst-field="date" /></td>
+        <td data-label="${escapeHTML(dict['table.col_installment'])}"><input type="number" value="${escapeHTML(inst.total || '')}" data-inst-field="total" placeholder="1000" /></td>
+        <td data-label="${escapeHTML(dict['table.col_principal'])}"><input type="number" value="${escapeHTML(inst.principal || '')}" data-inst-field="principal" placeholder="900" /></td>
+        <td data-label="${escapeHTML(dict['table.col_interest'])}"><input type="number" value="${escapeHTML(inst.interest || '0')}" data-inst-field="interest" placeholder="100" /></td>
+        <td data-label="${escapeHTML(dict['table.col_remaining'])}"><input type="number" value="${escapeHTML(inst.remaining || '')}" data-inst-field="remaining" placeholder="5000" /></td>
+        <td data-label=""><button type="button" class="btn-icon btn-remove" title="${escapeHTML(removeLabel)}" aria-label="${escapeHTML(removeLabel)}">✕</button></td>
       `;
 
       tr.querySelectorAll('[data-inst-field]').forEach(ctrl => {
@@ -864,13 +952,14 @@ export class FormController {
 
   updateGuaranteeVisibility() {
     const type = this.state.rent?.guarantee_type || 'first_last';
+    const isResidential = !this.state.meta?.docType || this.state.meta.docType === 'residential_lease';
     const firstFld = document.getElementById('first-month-field');
     const lastFld = document.getElementById('last-month-field');
     const depFld = document.getElementById('deposit-field');
 
-    if (firstFld) firstFld.style.display = 'block';
-    if (lastFld) lastFld.style.display = (type === 'first_last' || type === 'first_last_deposit') ? 'block' : 'none';
-    if (depFld) depFld.style.display = (type === 'deposit' || type === 'first_last_deposit') ? 'block' : 'none';
+    if (firstFld) firstFld.classList.remove('hidden');
+    if (lastFld) lastFld.classList.toggle('hidden', !isResidential || !(type === 'first_last' || type === 'first_last_deposit'));
+    if (depFld) depFld.classList.toggle('hidden', !(type === 'deposit' || type === 'first_last_deposit'));
   }
 
   getDeepValue(obj, path) {
@@ -917,6 +1006,12 @@ export class FormController {
   validateForm() {
     const lang = this.state.meta.uiLanguage || 'ka';
     const dict = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ka;
+    const docType = this.state.meta?.docType || 'residential_lease';
+    const isResidential = docType === 'residential_lease';
+    const isCommercial = docType === 'commercial_lease';
+    const isVehicle = docType === 'vehicle_sale';
+    const isEmployment = docType === 'employment_contract';
+    const isRealEstate = docType === 'real_estate_sale';
 
     const setFieldError = (input, isError, errorMsg = '') => {
       if (!input) return;
@@ -958,106 +1053,121 @@ export class FormController {
     const isIdValid = (val) => val.length >= 4 && val.length <= 30 && /^[\p{L}\p{N}\s\-–—/]{4,30}$/u.test(val);
     const isPhoneValid = (val) => /^\+?[0-9\s\-()]{7,20}$/.test(val);
     const isEmailValid = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    const isCadastralValid = (val) => /^[0-9]{2}(\.[0-9]{2,4}){3,6}(\.[A-Z0-9]{1,4})?$/i.test(val);
     const idMsg = dict['validation.id_invalid'] || dict['validation.id_11_digits'];
     const phoneMsg = dict['validation.phone_invalid'];
     const emailMsg = dict['validation.email_invalid'];
     const ibanMsg = dict['validation.iban_invalid'];
 
-    // 1–3. Landlord
-    validatePath('landlord.id', this.state.landlord?.id, v => !isIdValid(v), idMsg);
-    validatePath('landlord.phone', this.state.landlord?.phone, v => !isPhoneValid(v), phoneMsg);
-    validatePath('landlord.email', this.state.landlord?.email, v => !isEmailValid(v), emailMsg);
+    if (isResidential || isCommercial) {
+      // Lease Dates
+      if (this.state.term?.start_date && this.state.term?.end_date) {
+        const start = this.parseLocalIsoDate(this.state.term.start_date);
+        const end = this.parseLocalIsoDate(this.state.term.end_date);
+        const datesBad = !start || !end || end <= start;
+        document.querySelectorAll('[data-path="term.end_date"]').forEach(endInput => {
+          setFieldError(endInput, datesBad, dict['validation.dates_invalid']);
+        });
+      } else {
+        document.querySelectorAll('[data-path="term.end_date"]').forEach(endInput => setFieldError(endInput, false));
+      }
 
-    // 4. Dates
-    if (this.state.term?.start_date && this.state.term?.end_date) {
-      const start = this.parseLocalIsoDate(this.state.term.start_date) || new Date(this.state.term.start_date);
-      const end = this.parseLocalIsoDate(this.state.term.end_date) || new Date(this.state.term.end_date);
-      const datesBad = end <= start;
-      document.querySelectorAll('[data-path="term.end_date"]').forEach(endInput => {
-        setFieldError(endInput, datesBad, dict['validation.dates_invalid']);
-      });
-    } else {
-      document.querySelectorAll('[data-path="term.end_date"]').forEach(endInput => setFieldError(endInput, false));
+      validatePath('rent.iban', this.state.rent?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
+      validatePath('property.cadastral_code', this.state.property?.cadastral_code, v => !isCadastralValid(v), dict['validation.cadastral_invalid']);
     }
 
-    // 5. Tenant IDs, Phones and Emails
-    const container = document.getElementById('tenants-container');
-    if (container) {
-      (this.state.tenants || []).forEach((t, idx) => {
-        const idInp = container.querySelector(`[data-t-field="id"][data-idx="${idx}"]`);
-        if (idInp) {
-          const val = (t.id || '').trim();
-          setFieldError(idInp, Boolean(val && !isIdValid(val)), idMsg);
-        }
-        const phoneInp = container.querySelector(`[data-t-field="phone"][data-idx="${idx}"]`);
-        if (phoneInp) {
-          const val = (t.phone || '').trim();
-          setFieldError(phoneInp, Boolean(val && !isPhoneValid(val)), phoneMsg);
-        }
-        const emailInp = container.querySelector(`[data-t-field="email"][data-idx="${idx}"]`);
-        if (emailInp) {
-          const val = (t.email || '').trim();
-          setFieldError(emailInp, Boolean(val && !isEmailValid(val)), emailMsg);
-        }
-      });
+    if (isResidential) {
+      // Landlord
+      validatePath('landlord.id', this.state.landlord?.id, v => !isIdValid(v), idMsg);
+      validatePath('landlord.phone', this.state.landlord?.phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('landlord.email', this.state.landlord?.email, v => !isEmailValid(v), emailMsg);
+
+      // Tenant IDs, Phones and Emails
+      const container = document.getElementById('tenants-container');
+      if (container) {
+        (this.state.tenants || []).forEach((t, idx) => {
+          const idInp = container.querySelector(`[data-t-field="id"][data-idx="${idx}"]`);
+          if (idInp) {
+            const val = (t.id || '').trim();
+            setFieldError(idInp, Boolean(val && !isIdValid(val)), idMsg);
+          }
+          const phoneInp = container.querySelector(`[data-t-field="phone"][data-idx="${idx}"]`);
+          if (phoneInp) {
+            const val = (t.phone || '').trim();
+            setFieldError(phoneInp, Boolean(val && !isPhoneValid(val)), phoneMsg);
+          }
+          const emailInp = container.querySelector(`[data-t-field="email"][data-idx="${idx}"]`);
+          if (emailInp) {
+            const val = (t.email || '').trim();
+            setFieldError(emailInp, Boolean(val && !isEmailValid(val)), emailMsg);
+          }
+        });
+      }
+    } else if (isCommercial) {
+      // Commercial Lessor, Lessee & Guarantor
+      validatePath('commercial.lessor_id', this.state.commercial?.lessor_id, v => !isIdValid(v), idMsg);
+      validatePath('commercial.lessor_phone', this.state.commercial?.lessor_phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('commercial.lessor_email', this.state.commercial?.lessor_email, v => !isEmailValid(v), emailMsg);
+      validatePath('commercial.lessee_id', this.state.commercial?.lessee_id, v => !isIdValid(v), idMsg);
+      validatePath('commercial.lessee_phone', this.state.commercial?.lessee_phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('commercial.lessee_email', this.state.commercial?.lessee_email, v => !isEmailValid(v), emailMsg);
+
+      if (this.state.commercial?.guarantor_enabled) {
+        validatePath('commercial.guarantor_id', this.state.commercial?.guarantor_id, v => !isIdValid(v), idMsg);
+        validatePath('commercial.guarantor_phone', this.state.commercial?.guarantor_phone, v => !isPhoneValid(v), phoneMsg);
+      } else {
+        validatePath('commercial.guarantor_id', '', () => false, '');
+        validatePath('commercial.guarantor_phone', '', () => false, '');
+      }
+    } else if (isVehicle) {
+      // Seller & Buyer
+      validatePath('seller.id', this.state.seller?.id, v => !isIdValid(v), idMsg);
+      validatePath('seller.phone', this.state.seller?.phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('seller.email', this.state.seller?.email, v => !isEmailValid(v), emailMsg);
+      validatePath('buyer.id', this.state.buyer?.id, v => !isIdValid(v), idMsg);
+      validatePath('buyer.phone', this.state.buyer?.phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('buyer.email', this.state.buyer?.email, v => !isEmailValid(v), emailMsg);
+
+      // Vehicle Validations
+      validatePath('vehicle.vin', this.state.vehicle?.vin, v => !(v.length === 17 && /^[A-HJ-NPR-Z0-9]{17}$/i.test(v)), dict['validation.vin_invalid']);
+      const maxYear = Math.max(2030, new Date().getFullYear() + 1);
+      validatePath('vehicle.year', this.state.vehicle?.year, v => {
+        if (!/^\d+$/.test(v)) return true;
+        const yr = parseInt(v, 10);
+        return isNaN(yr) || yr < 1950 || yr > maxYear;
+      }, dict['validation.year_invalid']);
+      validatePath('vehicle.mileage', this.state.vehicle?.mileage, v => {
+        if (!/^\d+$/.test(v)) return true;
+        const m = parseInt(v, 10);
+        return isNaN(m) || m < 0 || m > 999999;
+      }, dict['validation.mileage_invalid']);
+      validatePath('vehicle.iban', this.state.vehicle?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
+
+      const customsWarn = document.getElementById('customs-status-warning');
+      if (customsWarn) {
+        const cs = this.state.vehicle?.customs_status;
+        customsWarn.classList.toggle('hidden', !(cs === 'განუბაჟებელი' || cs === 'uncleared'));
+      }
+    } else if (isEmployment) {
+      // Employment Contract Validations
+      validatePath('employee.id', this.state.employee?.id, v => !isIdValid(v), idMsg);
+      validatePath('employer.id', this.state.employer?.id, v => !isIdValid(v), idMsg);
+      validatePath('employee.phone', this.state.employee?.phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('employee.email', this.state.employee?.email, v => !isEmailValid(v), emailMsg);
+      validatePath('employee.iban', this.state.employee?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
+    } else if (isRealEstate) {
+      // Seller & Buyer
+      validatePath('seller.id', this.state.seller?.id, v => !isIdValid(v), idMsg);
+      validatePath('seller.phone', this.state.seller?.phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('seller.email', this.state.seller?.email, v => !isEmailValid(v), emailMsg);
+      validatePath('buyer.id', this.state.buyer?.id, v => !isIdValid(v), idMsg);
+      validatePath('buyer.phone', this.state.buyer?.phone, v => !isPhoneValid(v), phoneMsg);
+      validatePath('buyer.email', this.state.buyer?.email, v => !isEmailValid(v), emailMsg);
+
+      // Real Estate Validations (Cadastral + IBAN)
+      validatePath('real_estate.cadastral_code', this.state.real_estate?.cadastral_code, v => !isCadastralValid(v), dict['validation.cadastral_invalid']);
+      validatePath('real_estate.iban', this.state.real_estate?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
     }
-
-    // 6. Commercial Lessor & Lessee & Lease IBAN
-    validatePath('commercial.lessor_id', this.state.commercial?.lessor_id, v => !isIdValid(v), idMsg);
-    validatePath('commercial.lessor_phone', this.state.commercial?.lessor_phone, v => !isPhoneValid(v), phoneMsg);
-    validatePath('commercial.lessor_email', this.state.commercial?.lessor_email, v => !isEmailValid(v), emailMsg);
-    validatePath('commercial.lessee_id', this.state.commercial?.lessee_id, v => !isIdValid(v), idMsg);
-    validatePath('commercial.lessee_phone', this.state.commercial?.lessee_phone, v => !isPhoneValid(v), phoneMsg);
-    validatePath('commercial.lessee_email', this.state.commercial?.lessee_email, v => !isEmailValid(v), emailMsg);
-    validatePath('rent.iban', this.state.rent?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
-
-    // 8. Commercial Guarantor Validation
-    if (this.state.commercial?.guarantor_enabled) {
-      validatePath('commercial.guarantor_id', this.state.commercial?.guarantor_id, v => !isIdValid(v), idMsg);
-      validatePath('commercial.guarantor_phone', this.state.commercial?.guarantor_phone, v => !isPhoneValid(v), phoneMsg);
-    } else {
-      validatePath('commercial.guarantor_id', '', () => false, '');
-      validatePath('commercial.guarantor_phone', '', () => false, '');
-    }
-
-    // 9. Vehicle Validations
-    validatePath('vehicle.vin', this.state.vehicle?.vin, v => !(v.length === 17 && /^[A-HJ-NPR-Z0-9]{17}$/i.test(v)), dict['validation.vin_invalid']);
-    const currentYear = new Date().getFullYear() + 1;
-    validatePath('vehicle.year', this.state.vehicle?.year, v => {
-      const yr = parseInt(v, 10);
-      return isNaN(yr) || yr < 1900 || yr > currentYear;
-    }, dict['validation.year_invalid']);
-    validatePath('vehicle.mileage', this.state.vehicle?.mileage, v => {
-      const m = parseInt(v, 10);
-      return isNaN(m) || m < 0 || m > 999999;
-    }, dict['validation.mileage_invalid']);
-    validatePath('vehicle.iban', this.state.vehicle?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
-
-    const customsWarn = document.getElementById('customs-status-warning');
-    if (customsWarn) {
-      const cs = this.state.vehicle?.customs_status;
-      customsWarn.style.display = (cs === 'განუბაჟებელი' || cs === 'uncleared') ? 'block' : 'none';
-    }
-
-    // 10–11. Seller & Buyer Validation (shared across Vehicle & Real Estate)
-    validatePath('seller.id', this.state.seller?.id, v => !isIdValid(v), idMsg);
-    validatePath('seller.phone', this.state.seller?.phone, v => !isPhoneValid(v), phoneMsg);
-    validatePath('seller.email', this.state.seller?.email, v => !isEmailValid(v), emailMsg);
-    validatePath('buyer.id', this.state.buyer?.id, v => !isIdValid(v), idMsg);
-    validatePath('buyer.phone', this.state.buyer?.phone, v => !isPhoneValid(v), phoneMsg);
-    validatePath('buyer.email', this.state.buyer?.email, v => !isEmailValid(v), emailMsg);
-
-    // 12. Employment Contract Validations
-    validatePath('employee.id', this.state.employee?.id, v => !isIdValid(v), idMsg);
-    validatePath('employer.id', this.state.employer?.id, v => !isIdValid(v), idMsg);
-    validatePath('employee.phone', this.state.employee?.phone, v => !isPhoneValid(v), phoneMsg);
-    validatePath('employee.email', this.state.employee?.email, v => !isEmailValid(v), emailMsg);
-    validatePath('employee.iban', this.state.employee?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
-
-    // 13. Real Estate Validations (Cadastral + IBAN)
-    validatePath('property.cadastral_code', this.state.property?.cadastral_code, v => !(/^[0-9]{2}(\.[0-9]{2}){3,6}(\.[0-9]{2,3})?$/i.test(v) || v.length >= 6), dict['validation.cadastral_invalid']);
-    validatePath('real_estate.cadastral_code', this.state.real_estate?.cadastral_code, v => !(/^[0-9]{2}(\.[0-9]{2}){3,6}(\.[0-9]{2,3})?$/i.test(v) || v.length >= 6), dict['validation.cadastral_invalid']);
-    validatePath('real_estate.iban', this.state.real_estate?.iban || this.state.rent?.iban, v => !isValidGeorgianIBAN(v), ibanMsg);
   }
 
   updateFormProgress() {
@@ -1182,8 +1292,12 @@ export class FormController {
   }
 
   triggerChange() {
-    this.validateForm();
-    this.updateFormProgress();
+    if (this._validationTimer) clearTimeout(this._validationTimer);
+    this._validationTimer = setTimeout(() => {
+      this._validationTimer = null;
+      this.validateForm();
+      this.updateFormProgress();
+    }, 80);
 
     if (this.saveTimeout) clearTimeout(this.saveTimeout);
     this.saveTimeout = setTimeout(() => {

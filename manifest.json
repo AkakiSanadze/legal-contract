@@ -2,7 +2,7 @@
   "name": "LegalTech — ხელშეკრულებების გენერატორი",
   "short_name": "LegalTech",
   "description": "საცხოვრებელი და კომერციული იჯარის, უძრავი ქონებისა და ავტომობილის ნასყიდობის, ასევე შრომითი ხელშეკრულებების ფორმების გენერატორი",
-  "id": "ge.legaltech.contracts",
+  "id": "./index.html",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",

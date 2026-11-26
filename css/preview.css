@@ -148,7 +148,7 @@
   color: #1e293b !important;
   padding: 55px 65px;
   box-shadow: 0 20px 40px -15px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.06);
-  font-family: "Noto Sans Georgian", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+  font-family: "Noto Sans Georgian", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
   font-size: 12.5px;
   line-height: 1.58;
   position: relative;
@@ -324,6 +324,243 @@
   height: 25px;
 }
 
+.sig-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sig-date {
+  font-size: 11px;
+  color: #555;
+  margin-top: 6px;
+}
+
+.doc-signatures-container--compact {
+  margin-top: 25px;
+}
+
+.doc-signatures-container--wide {
+  margin-top: 35px;
+}
+
+/* CSP-safe document layout & table helpers */
+.doc-contract-no {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.doc-meta-row--mt-sm {
+  margin-top: 6px;
+}
+
+.doc-meta-row--mb-sm {
+  margin-bottom: 6px;
+}
+
+.doc-meta-row--mb {
+  margin-bottom: 8px;
+}
+
+.clause-p--mt-sm {
+  margin-top: 6px;
+}
+
+.clause-p--mt {
+  margin-top: 10px;
+}
+
+.clause-p--pre-line {
+  white-space: pre-line;
+}
+
+.clause-p--note {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.doc-section--mt {
+  margin-top: 15px;
+}
+
+.doc-section--mt-sm {
+  margin-top: 14px;
+}
+
+.doc-section--special {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.section-title--flush {
+  margin-top: 0;
+}
+
+.doc-subhead {
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+.doc-subhead--bi {
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.doc-subhead--upper {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.doc-list--flush {
+  margin-bottom: 0;
+}
+
+.doc-notice-box {
+  font-size: 11px;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.doc-certification-block {
+  margin-top: 24px;
+  border: 1px dashed #94a3b8;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #334155;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.doc-certification-title {
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.doc-certification-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+.doc-table--equip {
+  font-size: 0.9rem;
+}
+
+.doc-table--equip th {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.doc-table--equip td {
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.doc-table th.doc-cell-right,
+.doc-table td.doc-cell-right {
+  text-align: right;
+}
+
+.doc-table th.doc-cell-center,
+.doc-table td.doc-cell-center {
+  text-align: center;
+}
+
+.doc-table td.doc-cell-mono {
+  font-family: monospace;
+}
+
+.doc-table td.doc-cell-empty {
+  text-align: center;
+  padding: 10px;
+}
+
+.col-w-25 { width: 25px; }
+.col-w-30 { width: 30px; }
+.col-w-40 { width: 40px; }
+.col-w-50 { width: 50px; }
+.col-w-55 { width: 55px; }
+.col-w-90 { width: 90px; }
+.col-w-120 { width: 120px; }
+
+.annex-header--spaced {
+  margin-top: 24px;
+}
+
+/* Bilingual Dual Column Styles (must precede @media print so print width:100% wins) */
+.a4-bilingual-page {
+  width: 920px;
+}
+
+.bilingual-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.bilingual-clause-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 12px;
+}
+
+.bilingual-clause-row--mt-sm {
+  margin-top: 10px;
+}
+
+.bilingual-clause-row--mt {
+  margin-top: 12px;
+}
+
+.bilingual-clause-row--mt-md {
+  margin-top: 14px;
+}
+
+.bilingual-clause-row--mt-lg {
+  margin-top: 15px;
+}
+
+.bi-col {
+  text-align: justify;
+}
+
+/* Photos Grid in Annex 1 Preview */
+.annex-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.annex-photo-thumb {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+}
+
 /* Page Setup for Crisp A4 Printing without phantom margins */
 @page {
   size: A4 portrait;
@@ -367,7 +604,6 @@
   .footer-badge-col,
   .modal-box,
   .signature-modal-box,
-  .faq-modal-box,
   #signature-modal,
   .header-actions,
   .drafts-manager-bar {
@@ -664,47 +900,6 @@
   }
 }
 
-/* Bilingual Dual Column Styles */
-.a4-bilingual-page {
-  width: 920px !important;
-}
-
-.bilingual-header-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  border-bottom: 2px solid #0f172a;
-  padding-bottom: 12px;
-  margin-bottom: 15px;
-}
-
-.bilingual-clause-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-bottom: 12px;
-}
-
-.bi-col {
-  text-align: justify;
-}
-
-/* Photos Grid in Annex 1 Preview */
-.annex-photos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.annex-photo-thumb {
-  width: 100%;
-  height: 110px;
-  object-fit: cover;
-  border: 1px solid #cbd5e1;
-  border-radius: 3px;
-}
-
 /* ==========================================================================
    Full Screen Document Preview Mode
    ========================================================================== */
@@ -716,10 +911,6 @@ body.preview-fullscreen-active {
 #preview-column.fullscreen-mode {
   position: fixed !important;
   inset: 0 !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
   height: 100dvh !important;

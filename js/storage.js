@@ -7,14 +7,25 @@ import { safeImageDataUrl } from './security.js';
 export const STORAGE_KEY = 'legal_contract_generator_v3';
 export const DRAFTS_KEY = 'legal_contract_drafts_v3';
 export const ACTIVE_DRAFT_KEY = 'legal_contract_active_draft_id_v3';
+const RE_SEEDED_FLAG_KEY = 'legal_contract_re_seeded_v1';
+
+export const PRESETS_BY_DOCTYPE = {
+  real_estate_sale: ['real_estate_apartment', 'real_estate_advance', 'real_estate_mortgage', 'real_estate_land', 'real_estate_commercial'],
+  residential_lease: ['standard', 'short_term', 'pet_friendly', 'premium_residential'],
+  commercial_lease: ['commercial_office', 'commercial_retail', 'commercial_premium'],
+  vehicle_sale: ['vehicle_standard', 'vehicle_advance', 'vehicle_installment', 'vehicle_dealer', 'vehicle_imported'],
+  employment_contract: ['employment_tech', 'employment_sales', 'employment_fixed']
+};
 
 export function addMonthsIsoDate(isoDateStr, months) {
   const m = String(isoDateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return '';
+  const mNum = months === undefined || months === null || months === '' ? 0 : Number(months);
+  if (!Number.isFinite(mNum)) return '';
   const year = Number(m[1]);
   const month = Number(m[2]) - 1;
   const day = Number(m[3]);
-  const target = new Date(year, month + Number(months || 0), 1);
+  const target = new Date(year, month + mNum, 1);
   const lastDayOfTargetMonth = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
   target.setDate(Math.min(day, lastDayOfTargetMonth));
   const y = String(target.getFullYear()).padStart(4, '0');
@@ -650,7 +661,7 @@ export const DEFAULT_REAL_ESTATE_DATA = {
   mortgage_disbursement_days: '5',
   installment_down_payment: '',
   installment_grace_days: '10',
-  installment_security_type: 'საკუთრების უფლების დათქმა (სსკ 188-ე მუხლი) / გამყიდველის სასარგებლოდ რეგისტრირებული იპოთეკა',
+  installment_security_type: 'განვადებით ნასყიდობა (სსკ 505–508-ე მუხლები) და გამყიდველის სასარგებლოდ რეგისტრირებული იპოთეკა',
   has_existing_mortgage: false,
   existing_mortgage_bank: '',
   existing_mortgage_payoff_amount: '',
@@ -700,8 +711,6 @@ export const DEFAULT_REAL_ESTATE_DATA = {
   hoa_debt_status: 'სრულად დაფარულია (დავალიანება 0 ლარი)',
   handover_defects_note: 'უძრავი ქონება და კომუნიკაციები გამართულ მდგომარეობაშია, ხილული დაზიანებები არ აღინიშნება'
 };
-
-export const DEFAULT_FORM_DATA = DEFAULT_RESIDENTIAL_DATA;
 
 export const EMPTY_FORM_DATA = {
   employer: {
@@ -1068,6 +1077,7 @@ export function getEmptyFormData(metaOverrides = {}) {
   const today = new Date().toISOString().split('T')[0];
   empty.meta.agreement_date = today;
   empty.term.start_date = today;
+  empty.employment.start_date = today;
   if (metaOverrides && typeof metaOverrides === 'object') {
     empty.meta = Object.assign({}, empty.meta, metaOverrides);
   }
@@ -1085,7 +1095,7 @@ export function deepMerge(target, source) {
     const tVal = target ? target[key] : undefined;
 
     if (sVal !== undefined && sVal !== null) {
-      if (typeof sVal === 'object' && !Array.isArray(sVal) && typeof tVal === 'object' && !Array.isArray(tVal)) {
+      if (typeof sVal === 'object' && !Array.isArray(sVal) && typeof tVal === 'object' && tVal !== null && !Array.isArray(tVal)) {
         result[key] = deepMerge(tVal, sVal);
       } else {
         result[key] = sVal;
@@ -1096,11 +1106,11 @@ export function deepMerge(target, source) {
 }
 
 export function getStarterModelForDocType(docType) {
-  if (docType === 'employment_contract') return structuredClone(DEFAULT_EMPLOYMENT_DATA);
-  if (docType === 'vehicle_sale') return structuredClone(DEFAULT_VEHICLE_DATA);
-  if (docType === 'commercial_lease') return structuredClone(DEFAULT_COMMERCIAL_DATA);
+  if (docType === 'employment_contract') return StorageManager.sanitizeData(DEFAULT_EMPLOYMENT_DATA);
+  if (docType === 'vehicle_sale') return StorageManager.sanitizeData(DEFAULT_VEHICLE_DATA);
+  if (docType === 'commercial_lease') return StorageManager.sanitizeData(DEFAULT_COMMERCIAL_DATA);
   if (docType === 'real_estate_sale') return PresetsManager.getPreset('real_estate_apartment');
-  return structuredClone(DEFAULT_RESIDENTIAL_DATA);
+  return StorageManager.sanitizeData(DEFAULT_RESIDENTIAL_DATA);
 }
 
 const LEGAL_FORM_MIGRATION = {
@@ -1239,18 +1249,40 @@ export class StorageManager {
             target[key] = source[key].filter(item => item !== null && item !== undefined);
           }
         } else if (typeof target[key] === 'boolean') {
-          target[key] = Boolean(source[key]);
+          target[key] = typeof source[key] === 'boolean'
+            ? source[key]
+            : (source[key] === 'true' || source[key] === 1 || source[key] === '1');
         } else if (typeof target[key] === 'number') {
           const num = Number(source[key]);
           target[key] = isNaN(num) ? target[key] : num;
         } else {
-          target[key] = typeof source[key] === 'string' ? source[key].trim() : String(source[key] || '');
+          target[key] = typeof source[key] === 'string'
+            ? source[key].trim()
+            : (typeof source[key] === 'object' ? '' : String(source[key]).trim());
         }
       }
       return target;
     };
 
     const sanitized = mergeDeep(base, incoming);
+    const isMissingStr = v => v === undefined || v === null || String(v).trim() === '';
+    const sanitizeCoPartyList = (list) => {
+      if (!Array.isArray(list)) return [];
+      return list
+        .filter(item => typeof item === 'string' || (item && typeof item === 'object' && !Array.isArray(item)))
+        .map(item => {
+          if (typeof item === 'string') return item.trim();
+          const cleanObj = {};
+          for (const key of Object.keys(item)) {
+            if (key === '__proto__' || key === 'prototype' || key === 'constructor') continue;
+            const val = item[key];
+            if (typeof val === 'string') cleanObj[key] = val.trim();
+            else if (typeof val === 'number' && Number.isFinite(val)) cleanObj[key] = val;
+            else if (typeof val === 'boolean') cleanObj[key] = val;
+          }
+          return cleanObj;
+        });
+    };
 
     // Ensure valid string formats for key metadata
     if (typeof sanitized.meta !== 'object' || sanitized.meta === null) {
@@ -1260,6 +1292,7 @@ export class StorageManager {
     sanitized.meta.contract_number = typeof sanitized.meta.contract_number === 'string' ? sanitized.meta.contract_number : '№ 01/2026';
     sanitized.meta.previewLanguage = ['ka', 'en', 'ru', 'ka_en', 'ka_ru'].includes(sanitized.meta.previewLanguage) ? sanitized.meta.previewLanguage : 'ka';
     sanitized.meta.uiLanguage = ['ka', 'en', 'ru'].includes(sanitized.meta.uiLanguage) ? sanitized.meta.uiLanguage : 'ka';
+    sanitized.meta.theme = ['system', 'light', 'dark'].includes(sanitized.meta.theme) ? sanitized.meta.theme : 'system';
     sanitized.meta.agreement_date = normalizeIsoDateString(sanitized.meta.agreement_date);
 
     // Ensure array structures
@@ -1272,7 +1305,7 @@ export class StorageManager {
         address: typeof t?.address === 'string' ? t.address : '',
         phone: typeof t?.phone === 'string' ? t.phone : '',
         email: typeof t?.email === 'string' ? t.email : '',
-        signature: typeof t?.signature === 'string' ? t.signature : ''
+        signature: safeImageDataUrl(t?.signature)
       }));
     }
 
@@ -1330,10 +1363,10 @@ export class StorageManager {
 
     // Legacy commercial alias normalization
     if (incoming.commercial && typeof incoming.commercial === 'object') {
-      if (!sanitized.commercial.insurance_proof_days && incoming.commercial.insurance_days) {
+      if (isMissingStr(incoming.commercial.insurance_proof_days) && !isMissingStr(incoming.commercial.insurance_days)) {
         sanitized.commercial.insurance_proof_days = String(incoming.commercial.insurance_days).trim();
       }
-      if (!sanitized.commercial.liability_insurance_amount && incoming.commercial.insurance_liability_limit) {
+      if (isMissingStr(incoming.commercial.liability_insurance_amount) && !isMissingStr(incoming.commercial.insurance_liability_limit)) {
         sanitized.commercial.liability_insurance_amount = String(incoming.commercial.insurance_liability_limit).trim();
       }
     }
@@ -1345,22 +1378,37 @@ export class StorageManager {
     if (sanitized.buyer?.legal_form && LEGAL_FORM_MIGRATION[sanitized.buyer.legal_form]) {
       sanitized.buyer.legal_form = LEGAL_FORM_MIGRATION[sanitized.buyer.legal_form];
     }
-    if (sanitized.vehicle?.test_drive === 'refused') {
-      sanitized.vehicle.test_drive = 'waived';
+    if (sanitized.vehicle) {
+      if (sanitized.vehicle.test_drive === 'refused') {
+        sanitized.vehicle.test_drive = 'waived';
+      }
+      sanitized.vehicle.co_sellers = sanitizeCoPartyList(sanitized.vehicle.co_sellers);
+      sanitized.vehicle.co_buyers = sanitizeCoPartyList(sanitized.vehicle.co_buyers);
+      sanitized.vehicle.remainder_date = normalizeIsoDateString(sanitized.vehicle.remainder_date);
+      sanitized.vehicle.tech_until = normalizeIsoDateString(sanitized.vehicle.tech_until);
+      sanitized.vehicle.poa_until = normalizeIsoDateString(sanitized.vehicle.poa_until);
+    }
+
+    if (sanitized.employment) {
+      if (sanitized.employment.term_type === 'fixed') {
+        sanitized.employment.term_type = 'fixed_term';
+      }
+      sanitized.employment.start_date = normalizeIsoDateString(sanitized.employment.start_date);
+      sanitized.employment.end_date = normalizeIsoDateString(sanitized.employment.end_date);
     }
 
     // Real Estate legacy field aliases, enum migrations & ISO dates
     if (incoming.real_estate && typeof incoming.real_estate === 'object') {
       const incRe = incoming.real_estate;
-      if (!sanitized.real_estate.keys_main_count && incRe.keys_count) sanitized.real_estate.keys_main_count = String(incRe.keys_count).trim();
-      if (!sanitized.real_estate.remainder_date && incRe.remainder_payment_date) sanitized.real_estate.remainder_date = normalizeIsoDateString(incRe.remainder_payment_date);
-      if (!sanitized.real_estate.mortgage_own_funds && incRe.own_equity_amount) sanitized.real_estate.mortgage_own_funds = String(incRe.own_equity_amount).trim();
-      if (!sanitized.real_estate.mortgage_disbursement_days && incRe.mortgage_approval_deadline_days) sanitized.real_estate.mortgage_disbursement_days = String(incRe.mortgage_approval_deadline_days).trim();
-      if (!sanitized.real_estate.co_sellers_info && (incRe.co_sellers_details || incRe.co_sellers_summary)) {
-        sanitized.real_estate.co_sellers_info = String(incRe.co_sellers_details || incRe.co_sellers_summary).trim();
+      if (isMissingStr(incRe.keys_main_count) && !isMissingStr(incRe.keys_count)) sanitized.real_estate.keys_main_count = String(incRe.keys_count).trim();
+      if (isMissingStr(incRe.remainder_date) && !isMissingStr(incRe.remainder_payment_date)) sanitized.real_estate.remainder_date = normalizeIsoDateString(String(incRe.remainder_payment_date));
+      if (isMissingStr(incRe.mortgage_own_funds) && !isMissingStr(incRe.own_equity_amount)) sanitized.real_estate.mortgage_own_funds = String(incRe.own_equity_amount).trim();
+      if (isMissingStr(incRe.mortgage_disbursement_days) && !isMissingStr(incRe.mortgage_approval_deadline_days)) sanitized.real_estate.mortgage_disbursement_days = String(incRe.mortgage_approval_deadline_days).trim();
+      if (isMissingStr(incRe.co_sellers_info) && (!isMissingStr(incRe.co_sellers_details) || !isMissingStr(incRe.co_sellers_summary))) {
+        sanitized.real_estate.co_sellers_info = String(!isMissingStr(incRe.co_sellers_details) ? incRe.co_sellers_details : incRe.co_sellers_summary).trim();
       }
-      if (!sanitized.real_estate.co_buyers_info && (incRe.co_buyers_details || incRe.co_buyers_summary)) {
-        sanitized.real_estate.co_buyers_info = String(incRe.co_buyers_details || incRe.co_buyers_summary).trim();
+      if (isMissingStr(incRe.co_buyers_info) && (!isMissingStr(incRe.co_buyers_details) || !isMissingStr(incRe.co_buyers_summary))) {
+        sanitized.real_estate.co_buyers_info = String(!isMissingStr(incRe.co_buyers_details) ? incRe.co_buyers_details : incRe.co_buyers_summary).trim();
       }
     }
     const re = sanitized.real_estate;
@@ -1378,10 +1426,28 @@ export class StorageManager {
       re.advance_payment_date = normalizeIsoDateString(re.advance_payment_date);
       re.possession_transfer_date = normalizeIsoDateString(re.possession_transfer_date);
       re.tenant_vacate_date = normalizeIsoDateString(re.tenant_vacate_date);
+      re.arrears_guarantee_date = normalizeIsoDateString(re.arrears_guarantee_date);
     }
     if (sanitized.term) {
       sanitized.term.start_date = normalizeIsoDateString(sanitized.term.start_date);
       sanitized.term.end_date = normalizeIsoDateString(sanitized.term.end_date);
+    }
+
+    const signaturePaths = [
+      ['landlord', 'signature'],
+      ['commercial', 'lessor_signature'],
+      ['commercial', 'lessee_signature'],
+      ['commercial', 'guarantor_signature'],
+      ['seller', 'signature'],
+      ['buyer', 'signature'],
+      ['vehicle', 'guarantor_signature'],
+      ['employer', 'signature'],
+      ['employee', 'signature']
+    ];
+    for (const [section, field] of signaturePaths) {
+      if (sanitized[section] && typeof sanitized[section] === 'object') {
+        sanitized[section][field] = safeImageDataUrl(sanitized[section][field]);
+      }
     }
 
     if (!sanitized.handover || typeof sanitized.handover !== 'object') {
@@ -1389,7 +1455,7 @@ export class StorageManager {
     }
     if (!Array.isArray(sanitized.handover.defects)) sanitized.handover.defects = [];
     else sanitized.handover.defects = sanitized.handover.defects.map(d => ({
-      description: typeof d?.description === 'string' ? d.description : ''
+      description: typeof d === 'string' ? d.trim() : (typeof d?.description === 'string' ? d.description.trim() : '')
     }));
 
     if (!Array.isArray(sanitized.handover.photos)) sanitized.handover.photos = [];
@@ -1428,6 +1494,8 @@ export class StorageManager {
   }
 }
 
+export const DEFAULT_FORM_DATA = StorageManager.sanitizeData(DEFAULT_RESIDENTIAL_DATA);
+
 export class DraftsManager {
   static listDrafts() {
     try {
@@ -1439,28 +1507,28 @@ export class DraftsManager {
             name: 'ვაკის ბინა (სტანდარტული)',
             docType: 'residential_lease',
             updatedAt: new Date().toISOString(),
-            data: structuredClone(DEFAULT_RESIDENTIAL_DATA)
+            data: getStarterModelForDocType('residential_lease')
           },
           {
             id: 'draft_commercial_default',
             name: 'ვაკის კომერციული ფართი',
             docType: 'commercial_lease',
             updatedAt: new Date().toISOString(),
-            data: structuredClone(DEFAULT_COMMERCIAL_DATA)
+            data: getStarterModelForDocType('commercial_lease')
           },
           {
             id: 'draft_vehicle_default',
             name: 'Toyota RAV4 (ავტონასყიდობა)',
             docType: 'vehicle_sale',
             updatedAt: new Date().toISOString(),
-            data: structuredClone(DEFAULT_VEHICLE_DATA)
+            data: getStarterModelForDocType('vehicle_sale')
           },
           {
             id: 'draft_employment_default',
             name: 'უფროსი დეველოპერი (შრომითი)',
             docType: 'employment_contract',
             updatedAt: new Date().toISOString(),
-            data: structuredClone(DEFAULT_EMPLOYMENT_DATA)
+            data: getStarterModelForDocType('employment_contract')
           },
           {
             id: 'draft_real_estate_default',
@@ -1471,6 +1539,7 @@ export class DraftsManager {
           }
         ];
         localStorage.setItem(DRAFTS_KEY, JSON.stringify(initList));
+        localStorage.setItem(RE_SEEDED_FLAG_KEY, '1');
         return initList;
       }
       const parsed = JSON.parse(raw);
@@ -1493,16 +1562,22 @@ export class DraftsManager {
           };
         });
         const hasRealEstate = safeDrafts.some(d => d.docType === 'real_estate_sale' || d.data.meta.docType === 'real_estate_sale');
-        if (!hasRealEstate) {
-          safeDrafts.push({
-            id: 'draft_real_estate_default',
-            name: 'ვაკის ბინა (ნასყიდობა)',
-            docType: 'real_estate_sale',
-            updatedAt: new Date().toISOString(),
-            data: PresetsManager.getPreset('real_estate_apartment')
-          });
-          localStorage.setItem(DRAFTS_KEY, JSON.stringify(safeDrafts));
-        } else if (safeDrafts.length !== parsed.length) {
+        const reSeeded = localStorage.getItem(RE_SEEDED_FLAG_KEY) === '1';
+        let dirty = safeDrafts.length !== parsed.length;
+        if (!reSeeded) {
+          if (!hasRealEstate) {
+            safeDrafts.push({
+              id: 'draft_real_estate_default',
+              name: 'ვაკის ბინა (ნასყიდობა)',
+              docType: 'real_estate_sale',
+              updatedAt: new Date().toISOString(),
+              data: PresetsManager.getPreset('real_estate_apartment')
+            });
+            dirty = true;
+          }
+          localStorage.setItem(RE_SEEDED_FLAG_KEY, '1');
+        }
+        if (dirty) {
           localStorage.setItem(DRAFTS_KEY, JSON.stringify(safeDrafts));
         }
         return safeDrafts;
@@ -1541,7 +1616,7 @@ export class DraftsManager {
 
   static createNewDraft(name = 'ახალი ხელშეკრულება', docType = 'residential_lease') {
     const drafts = this.listDrafts();
-    const newId = 'draft_' + Date.now();
+    const newId = 'draft_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     const starterData = getStarterModelForDocType(docType);
     const newDraft = {
       id: newId,
@@ -1560,7 +1635,7 @@ export class DraftsManager {
     const drafts = this.listDrafts();
     const target = drafts.find(d => d.id === id);
     if (!target) return null;
-    const newId = 'draft_' + Date.now();
+    const newId = 'draft_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     const cloned = {
       id: newId,
       name: newName || `${target.name} (ასლი)`,
@@ -1591,7 +1666,7 @@ export class DraftsManager {
       const drafts = Array.isArray(parsed) ? parsed : this.listDrafts();
       const idx = drafts.findIndex(d => d && d.id === id);
       if (idx === -1) return true;
-      drafts[idx].data = structuredClone(data);
+      drafts[idx].data = data;
       drafts[idx].docType = data?.meta?.docType || 'residential_lease';
       drafts[idx].updatedAt = new Date().toISOString();
       return this.saveDraftsList(drafts);
@@ -1607,8 +1682,9 @@ export class DraftsManager {
     if (idx !== -1) {
       drafts[idx].name = newName;
       drafts[idx].updatedAt = new Date().toISOString();
-      this.saveDraftsList(drafts);
+      return this.saveDraftsList(drafts);
     }
+    return false;
   }
 }
 
@@ -1630,6 +1706,7 @@ export const PRESET_ALIASES = {
   'commercial': 'commercial_office',
 
   // Vehicle Sale
+  'vehicle': 'vehicle_standard',
   'vehicle_standard': 'vehicle_standard',
   'car_standard_cash': 'vehicle_standard',
   'vehicle_advance': 'vehicle_advance',
@@ -1669,20 +1746,10 @@ export const PRESET_ALIASES = {
 export function getPresetDocType(name) {
   if (!name) return null;
   const canonical = PRESET_ALIASES[name] || name;
-  if (['standard', 'short_term', 'pet_friendly', 'premium_residential'].includes(canonical)) {
-    return 'residential_lease';
-  }
-  if (['commercial_office', 'commercial_retail', 'commercial_premium'].includes(canonical)) {
-    return 'commercial_lease';
-  }
-  if (['vehicle_standard', 'vehicle_advance', 'vehicle_installment', 'vehicle_dealer', 'vehicle_imported'].includes(canonical)) {
-    return 'vehicle_sale';
-  }
-  if (['employment_tech', 'employment_sales', 'employment_fixed'].includes(canonical)) {
-    return 'employment_contract';
-  }
-  if (['real_estate_apartment', 'real_estate_advance', 'real_estate_mortgage', 'real_estate_land', 'real_estate_commercial'].includes(canonical)) {
-    return 'real_estate_sale';
+  for (const [docType, presets] of Object.entries(PRESETS_BY_DOCTYPE)) {
+    if (presets.includes(canonical)) {
+      return docType;
+    }
   }
   return null;
 }
@@ -1691,7 +1758,8 @@ export class PresetsManager {
   static getPreset(name) {
     if (!name) return null;
     const type = PRESET_ALIASES[name] || name;
-    if (type === 'employment_tech' || type === 'employment') {
+    let result = null;
+    if (type === 'employment_tech') {
       const base = structuredClone(DEFAULT_EMPLOYMENT_DATA);
       base.meta.docType = 'employment_contract';
       base.employment.position = 'უფროსი პროგრამული ინჟინერი (Senior Software Engineer)';
@@ -1700,37 +1768,44 @@ export class PresetsManager {
       base.employment.salary = '5500';
       base.employment.salary_type = 'gross';
       base.employment.bonus_enabled = true;
-      return base;
+      result = base;
     } else if (type === 'employment_sales') {
       const base = structuredClone(DEFAULT_EMPLOYMENT_DATA);
       base.meta.docType = 'employment_contract';
       base.employment.position = 'გაყიდვების და ბიზნესის განვითარების მენეჯერი';
       base.employment.department = 'კომერციული დეპარტამენტი';
+      base.employment.supervisor_title = 'კომერციული დირექტორი';
       base.employment.workplace_format = 'office';
       base.employment.salary = '2500';
       base.employment.salary_type = 'net';
       base.employment.bonus_enabled = true;
       base.employment.bonus_conditions = 'ყოველთვიური საკომისიო გაყიდვების მოცულობის 5%-ის ოდენობით';
-      return base;
+      base.employment.job_duties = 'კლიენტების მოზიდვა, კომერციული მოლაპარაკებების წარმოება, გაყიდვების გეგმების შესრულება და ყოველთვიური ანგარიშგება';
+      result = base;
     } else if (type === 'employment_fixed') {
       const base = structuredClone(DEFAULT_EMPLOYMENT_DATA);
       base.meta.docType = 'employment_contract';
+      base.employment.supervisor_title = 'პროექტის ხელმძღვანელი';
       base.employment.term_type = 'fixed_term';
       base.employment.is_fixed_term = true;
       base.employment.end_date = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
       base.employment.fixed_term_reason = 'კონკრეტული პროექტის განხორციელების ხანგრძლივობა (შრომის კოდექსის მე-12 მუხლი)';
-      return base;
-    } else if (type === 'commercial_office' || type === 'commercial') {
+      result = base;
+    } else if (type === 'commercial_office') {
       const base = structuredClone(DEFAULT_COMMERCIAL_DATA);
       base.meta.docType = 'commercial_lease';
       base.rent.currency = 'USD';
       base.rent.amount = '3500';
+      base.rent.first_month_rent = '3500';
+      base.rent.last_month_rent = '3500';
       base.rent.deposit_amount = '3500';
+      base.commercial.first_month_rent = '3500';
+      base.commercial.last_month_rent = '3500';
       base.commercial.business_purpose = 'საოფისე და საკონსულტაციო საქმიანობა';
       base.commercial.fitout_enabled = true;
       base.commercial.indexation_enabled = true;
       base.commercial.cam_enabled = true;
-      return base;
+      result = base;
     } else if (type === 'commercial_retail') {
       const base = structuredClone(DEFAULT_COMMERCIAL_DATA);
       base.meta.docType = 'commercial_lease';
@@ -1738,7 +1813,11 @@ export class PresetsManager {
       base.property.area = '120';
       base.rent.currency = 'USD';
       base.rent.amount = '4500';
+      base.rent.first_month_rent = '4500';
+      base.rent.last_month_rent = '4500';
       base.rent.deposit_amount = '9000';
+      base.commercial.first_month_rent = '4500';
+      base.commercial.last_month_rent = '4500';
       base.commercial.business_purpose = 'სავაჭრო ობიექტი / ბრენდული მაღაზია';
       base.commercial.operating_hours = '10:00 — 22:00';
       base.commercial.fitout_days = '30';
@@ -1746,7 +1825,7 @@ export class PresetsManager {
       base.commercial.indexation_enabled = true;
       base.commercial.indexation_percent = '7';
       base.commercial.cam_enabled = true;
-      return base;
+      result = base;
     } else if (type === 'commercial_premium') {
       const base = structuredClone(DEFAULT_COMMERCIAL_DATA);
       base.meta.docType = 'commercial_lease';
@@ -1754,7 +1833,11 @@ export class PresetsManager {
       base.property.area = '320';
       base.rent.currency = 'USD';
       base.rent.amount = '7500';
+      base.rent.first_month_rent = '7500';
+      base.rent.last_month_rent = '7500';
       base.rent.deposit_amount = '15000';
+      base.commercial.first_month_rent = '7500';
+      base.commercial.last_month_rent = '7500';
       base.commercial.business_purpose = 'საერთაშორისო კომპანიის სათავო ოფისი';
       base.commercial.guarantor_enabled = true;
       base.commercial.guarantor_name = 'შპს „გლობალ ჰოლდინგი“';
@@ -1762,7 +1845,7 @@ export class PresetsManager {
       base.commercial.fitout_enabled = true;
       base.commercial.indexation_enabled = true;
       base.commercial.cam_enabled = true;
-      return base;
+      result = base;
     } else if (type === 'short_term') {
       const base = structuredClone(DEFAULT_RESIDENTIAL_DATA);
       base.meta.docType = 'residential_lease';
@@ -1770,16 +1853,20 @@ export class PresetsManager {
       base.term.end_date = addMonthsIsoDate(base.term.start_date, 6);
       base.term.auto_renewal = false;
       base.rent.currency = 'GEL';
+      base.rent.has_deposit = true;
+      base.rent.guarantee_type = 'deposit';
       base.rent.deposit_amount = String(Number(base.rent.amount) * 2);
-      return base;
+      result = base;
     } else if (type === 'pet_friendly') {
       const base = structuredClone(DEFAULT_RESIDENTIAL_DATA);
       base.meta.docType = 'residential_lease';
       base.rules.pets_allowed = true;
       base.rules.smoking_allowed = true;
       base.rent.currency = 'USD';
+      base.rent.has_deposit = true;
+      base.rent.guarantee_type = 'first_last_deposit';
       base.rent.deposit_amount = String(Number(base.rent.amount) * 1.5);
-      return base;
+      result = base;
     } else if (type === 'premium_residential') {
       const base = structuredClone(DEFAULT_RESIDENTIAL_DATA);
       base.meta.docType = 'residential_lease';
@@ -1788,16 +1875,20 @@ export class PresetsManager {
       base.property.rooms = '4';
       base.rent.currency = 'USD';
       base.rent.amount = '2500';
+      base.rent.first_month_rent = '2500';
+      base.rent.last_month_rent = '2500';
+      base.rent.has_deposit = true;
+      base.rent.guarantee_type = 'first_last_deposit';
       base.rent.deposit_amount = '5000';
-      return base;
-    } else if (type === 'vehicle_standard' || type === 'vehicle') {
+      result = base;
+    } else if (type === 'vehicle_standard') {
       const base = structuredClone(DEFAULT_VEHICLE_DATA);
       base.meta.docType = 'vehicle_sale';
       base.vehicle.payment_model = 'full';
       base.vehicle.warranty_model = 'as_is';
       base.vehicle.currency = 'GEL';
       base.vehicle.price = '68000';
-      return base;
+      result = base;
     } else if (type === 'vehicle_advance') {
       const base = structuredClone(DEFAULT_VEHICLE_DATA);
       base.meta.docType = 'vehicle_sale';
@@ -1808,7 +1899,7 @@ export class PresetsManager {
       base.vehicle.remainder_amount = '22000';
       base.vehicle.remainder_date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
       base.vehicle.refund_days = '3';
-      return base;
+      result = base;
     } else if (type === 'vehicle_installment') {
       const base = structuredClone(DEFAULT_VEHICLE_DATA);
       base.meta.docType = 'vehicle_sale';
@@ -1831,7 +1922,7 @@ export class PresetsManager {
         { num: '5', date: new Date(Date.now() + 150 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '4000' },
         { num: '6', date: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '4000', principal: '3800', interest: '200', remaining: '0' }
       ];
-      return base;
+      result = base;
     } else if (type === 'vehicle_dealer') {
       const base = structuredClone(DEFAULT_VEHICLE_DATA);
       base.meta.docType = 'vehicle_sale';
@@ -1842,15 +1933,16 @@ export class PresetsManager {
       base.seller.vat_id = '405998877';
       base.seller.rep_title = 'დირექტორი';
       base.seller.rep_name = 'კახა შენგელია';
-      base.vehicle.condition_type = 'ახალი / სერტიფიცირებული მეორადი';
+      base.vehicle.condition_type = 'certified_used';
       base.vehicle.warranty_model = 'limited';
       base.vehicle.warranty_days = '60';
       base.vehicle.warranty_km = '3000';
       base.vehicle.warranty_units = 'ძრავი, ავტომატური გადაცემათა კოლოფი, ჰიბრიდული ბატარეა';
       base.vehicle.price = '32000';
       base.vehicle.currency = 'USD';
+      base.vehicle.tax_condition_type = 'includes_vat';
       base.vehicle.tax_condition = 'შეიცავს მოქმედი წესებით გადასახდელ დღგ-ს, თუ გამოიყენება';
-      return base;
+      result = base;
     } else if (type === 'vehicle_imported') {
       const base = structuredClone(DEFAULT_VEHICLE_DATA);
       base.meta.docType = 'vehicle_sale';
@@ -1864,11 +1956,12 @@ export class PresetsManager {
       base.vehicle.poa_until = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
       base.annexes.include_annex_3 = true;
       base.annexes.annex3_type = 'poa';
-      return base;
-    } else if (type === 'real_estate_apartment' || type === 'real_estate_advance' || type === 'real_estate' || type === 'real_estate_sale') {
+      result = base;
+    } else if (type === 'real_estate_apartment' || type === 'real_estate_advance') {
+      const isAdvance = type === 'real_estate_advance';
       const base = getEmptyFormData();
       base.meta.docType = 'real_estate_sale';
-      base.meta.contract_number = '№ RE-01/2026';
+      base.meta.contract_number = isAdvance ? '№ RE-01A/2026' : '№ RE-01/2026';
       base.meta.city = 'თბილისი';
       base.seller = {
         name: 'გიორგი ბერიძე',
@@ -1901,6 +1994,8 @@ export class PresetsManager {
       base.rent.bank_name = 'სს „თიბისი ბანკი“';
       base.rent.iban = 'GE31TB7000000012345678';
       base.rent.beneficiary = 'გიორგი ბერიძე';
+      const todayIso = new Date().toISOString().split('T')[0];
+      const tenDaysIso = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
       base.real_estate = deepMerge(DEFAULT_REAL_ESTATE_DATA, {
         bank_name: base.rent.bank_name,
         iban: base.rent.iban,
@@ -1934,14 +2029,15 @@ export class PresetsManager {
         is_foreign_currency: true,
         price_per_sqm: '1698',
         tax_condition: 'individual_exempt',
-        payment_model: 'advance_earnest',
-        payment_plan: 'advance_earnest',
+        payment_model: isAdvance ? 'advance_earnest' : 'full',
+        payment_plan: isAdvance ? 'advance_earnest' : 'full',
         advance_type: 'ბე (სსკ 421–423 მუხლები)',
-        advance_amount: '15000',
-        remainder_amount: '130000',
-        remainder_date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        advance_amount: isAdvance ? '15000' : '',
+        advance_payment_date: isAdvance ? todayIso : '',
+        remainder_amount: isAdvance ? '130000' : '',
+        remainder_date: isAdvance ? tenDaysIso : '',
         encumbrances_note: 'უძრავი ქონება თავისუფალია ნებისმიერი იპოთეკის, ყადაღის, საგადასახადო გირავნობის, იჯარის, ქირავნობის, თხოვების, უზუფრუქტის, აღნაგობის, სერვიტუტის, მესამე პირთა ფაქტობრივი ფლობისა და სხვა სანივთო ან ვალდებულებითი უფლებრივი ტვირთისგან.',
-        possession_transfer_date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        possession_transfer_date: tenDaysIso,
         vacate_deadline_days: '3',
         vacate_penalty_per_day: '100',
         keys_main_count: '2',
@@ -1968,7 +2064,7 @@ export class PresetsManager {
         { description: 'ცენტრალური გათბობის ქვაბი და რადიატორები (Baxi)', quantity: '1 კომპლ.', condition: 'good', note: '24 კვტ' },
         { description: 'კონდიციონერი (Inverter Midea 18BTU)', quantity: '2 ცალი', condition: 'good', note: 'საძინებელსა და მისაღებში' }
       ];
-      return base;
+      result = base;
     } else if (type === 'real_estate_mortgage') {
       const base = getEmptyFormData();
       base.meta.docType = 'real_estate_sale';
@@ -2022,6 +2118,9 @@ export class PresetsManager {
         rooms: '4',
         bedrooms: '3',
         condition_status: 'renovated',
+        ownership_basis: 'საჯარო რეესტრის ეროვნული სააგენტოს ამონაწერი (განცხადების რეგისტრაციის №882025441122, თარიღი: 12.11.2025)',
+        extract_date: '2025-11-12',
+        extract_number: '882025441122',
         price: '180000',
         currency: 'USD',
         is_foreign_currency: true,
@@ -2037,6 +2136,7 @@ export class PresetsManager {
         existing_mortgage_payoff_amount: '28000 USD',
         existing_mortgage_release_days: '5',
         encumbrances_note: 'უძრავი ქონება დატვირთულია იპოთეკით სს „თიბისი ბანკის“ სასარგებლოდ, რომელიც სრულად დაიფარება და მოიხსნება ნასყიდობის ფასის პირველი ნაწილით',
+        possession_transfer_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         registration_place: 'იუსტიციის სახლი / სს „საქართველოს ბანკის“ ავტორიზებული ფილიალი',
         registration_days: '3',
         registration_fee_payer: 'buyer',
@@ -2045,7 +2145,7 @@ export class PresetsManager {
         keys_entrance_count: '2'
       });
       base.annexes = { include_annex_1: true, include_annex_2: false, include_annex_3: true };
-      return base;
+      result = base;
     } else if (type === 'real_estate_land') {
       const base = getEmptyFormData();
       base.meta.docType = 'real_estate_sale';
@@ -2096,6 +2196,9 @@ export class PresetsManager {
         rooms: '6',
         bedrooms: '4',
         condition_status: 'renovated',
+        ownership_basis: 'საჯარო რეესტრის ეროვნული სააგენტოს ამონაწერი (საკუთრების მოწმობა №882023778899, თარიღი: 20.06.2023)',
+        extract_date: '2023-06-20',
+        extract_number: '882023778899',
         price: '260000',
         currency: 'USD',
         is_foreign_currency: true,
@@ -2103,6 +2206,7 @@ export class PresetsManager {
         payment_model: 'full',
         payment_plan: 'full',
         encumbrances_note: 'მიწის ნაკვეთი და საცხოვრებელი სახლი თავისუფალია ყოველგვარი ყადაღის, იპოთეკისა და სერვიტუტისგან; საკადასტრო საზღვრები ზუსტად არის დაცული',
+        possession_transfer_date: new Date().toISOString().split('T')[0],
         keys_main_count: '3',
         keys_entrance_count: '2',
         registration_place: 'მცხეთის იუსტიციის სახლი',
@@ -2111,7 +2215,7 @@ export class PresetsManager {
         registration_term: 'standard'
       });
       base.annexes = { include_annex_1: true, include_annex_2: false, include_annex_3: false };
-      return base;
+      result = base;
     } else if (type === 'real_estate_commercial') {
       const base = getEmptyFormData();
       base.meta.docType = 'real_estate_sale';
@@ -2161,11 +2265,15 @@ export class PresetsManager {
         total_floors: '28',
         unit_no: 'C-01',
         condition_status: 'white_frame',
+        ownership_basis: 'მშენებარე უძრავი ქონების საკუთრების/უფლების წინასწარი რეგისტრაცია №882025991100, დამოწმებული საჯარო რეესტრის მიერ',
+        extract_date: '2025-09-05',
+        extract_number: '882025991100',
         is_under_construction: true,
         under_construction: true,
         developer_company: 'შპს „ბათუმი დეველოპმენტ გრუპი“',
         construction_completion_date: '2026-12-30',
         commissioning_deadline: '2027-03-31',
+        possession_transfer_date: '2027-03-31',
         price: '225000',
         currency: 'USD',
         is_foreign_currency: true,
@@ -2175,7 +2283,7 @@ export class PresetsManager {
         payment_plan: 'installments',
         installment_down_payment: '75000',
         installment_grace_days: '10',
-        installment_security_type: 'საკუთრების უფლების დათქმა (სსკ 188-ე მუხლი) და მშენებარე უძრავი ნივთის ნასყიდობის უფლების რეგისტრაცია საჯარო რეესტრში',
+        installment_security_type: 'განვადებით ნასყიდობა (სსკ 505–508-ე მუხლები) და მშენებარე უძრავი ნივთის სამომავლო საკუთრების უფლების წინასწარი რეგისტრაცია საჯარო რეესტრში',
         registration_place: 'ბათუმის იუსტიციის სახლი',
         registration_days: '3',
         registration_fee_payer: 'buyer',
@@ -2189,8 +2297,8 @@ export class PresetsManager {
         { num: '3', date: new Date(Date.now() + 270 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '37500', principal: '37500', interest: '0', remaining: '37500', note: 'მე-4 შენატანი (შიდა ქსელების მოწყობა)' },
         { num: '4', date: new Date(Date.now() + 360 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], total: '37500', principal: '37500', interest: '0', remaining: '0', note: 'საბოლოო შენატანი (ექსპლუატაციაში მიღება)' }
       ];
-      return base;
-    } else if (type === 'standard' || type === 'residential_standard') {
+      result = base;
+    } else if (type === 'standard') {
       // standard residential
       const base = structuredClone(DEFAULT_RESIDENTIAL_DATA);
       base.meta.docType = 'residential_lease';
@@ -2200,24 +2308,47 @@ export class PresetsManager {
       base.rules.pets_allowed = false;
       base.rules.smoking_allowed = false;
       base.rules.sublease_allowed = false;
-      return base;
+      result = base;
     } else {
       console.warn(`[PresetsManager] Unknown preset: "${name}" (canonical: "${type}")`);
       return null;
     }
+    return StorageManager.sanitizeData(result);
   }
 }
 
 export class LinkShare {
   static generateShareLink(data) {
     try {
-      const cleanData = structuredClone(data);
-      // Remove heavy photo attachments from share URL to keep link compact
-      if (cleanData.handover && cleanData.handover.photos) {
+      const cleanData = structuredClone(data || {});
+      // Remove heavy photo attachments and signatures from share URL to keep link compact
+      if (cleanData.handover && typeof cleanData.handover === 'object') {
         cleanData.handover.photos = [];
       }
+      if (cleanData.landlord && typeof cleanData.landlord === 'object') cleanData.landlord.signature = '';
+      if (Array.isArray(cleanData.tenants)) {
+        cleanData.tenants.forEach(t => {
+          if (t && typeof t === 'object') t.signature = '';
+        });
+      }
+      if (cleanData.commercial && typeof cleanData.commercial === 'object') {
+        cleanData.commercial.lessor_signature = '';
+        cleanData.commercial.lessee_signature = '';
+        cleanData.commercial.guarantor_signature = '';
+      }
+      if (cleanData.seller && typeof cleanData.seller === 'object') cleanData.seller.signature = '';
+      if (cleanData.buyer && typeof cleanData.buyer === 'object') cleanData.buyer.signature = '';
+      if (cleanData.vehicle && typeof cleanData.vehicle === 'object') cleanData.vehicle.guarantor_signature = '';
+      if (cleanData.employer && typeof cleanData.employer === 'object') cleanData.employer.signature = '';
+      if (cleanData.employee && typeof cleanData.employee === 'object') cleanData.employee.signature = '';
+
       const jsonStr = JSON.stringify(cleanData);
-      const encoded = btoa(encodeURIComponent(jsonStr));
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      const encoded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       const url = new URL(window.location.href);
       url.hash = 'share=' + encoded;
       return url.toString();
@@ -2231,11 +2362,21 @@ export class LinkShare {
     try {
       const hash = window.location.hash;
       if (!hash) return null;
-      const sharePart = hash.replace(/^#/, '').split('&').find(p => p.startsWith('share='));
-      const encoded = sharePart ? sharePart.slice(6) : '';
+      const params = hash.replace(/^#/, '').split('&');
+      const sharePart = params.find(p => p.startsWith('share=') || p.startsWith('data='));
+      const encoded = sharePart ? sharePart.slice(sharePart.indexOf('=') + 1) : '';
       if (!encoded) return null;
-      const jsonStr = decodeURIComponent(atob(encoded));
-      return JSON.parse(jsonStr);
+      let b64 = encoded.trim().replace(/-/g, '+').replace(/_/g, '/').replace(/ /g, '+');
+      while (b64.length % 4) b64 += '=';
+      const binary = atob(b64);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      try {
+        const utf8 = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+        return StorageManager.sanitizeData(JSON.parse(utf8));
+      } catch {
+        const jsonStr = decodeURIComponent(binary);
+        return StorageManager.sanitizeData(JSON.parse(jsonStr));
+      }
     } catch (e) {
       console.error('Error decoding share link', e);
       return null;

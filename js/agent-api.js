@@ -9,7 +9,7 @@
  * 4. Contract validation, headless document inspection & export triggers
  */
 
-import { PRESET_ALIASES, getPresetDocType, StorageManager } from './storage.js';
+import { PRESET_ALIASES, PRESETS_BY_DOCTYPE, getPresetDocType, StorageManager } from './storage.js';
 import { PDFExporter } from './pdf.js';
 
 // Bidirectional Path Aliases mapping agent-friendly / snake_case names to internal DOM data-paths
@@ -34,6 +34,9 @@ export const PATH_ALIASES = {
   'tenant.name': 'tenant.fullName',
   'tenant.personalId': 'tenant.id',
   'tenant.id': 'tenant.personalId',
+  'tenant.address': 'tenants.0.address',
+  'tenant.phone': 'tenants.0.phone',
+  'tenant.email': 'tenants.0.email',
 
   'employer.company_name': 'employer.name',
   'employer.name': 'employer.company_name',
@@ -104,6 +107,47 @@ export const PATH_ALIASES = {
   'meta.previewLanguage': 'meta.preview_language',
   'meta.ui_language': 'meta.uiLanguage',
   'meta.uiLanguage': 'meta.ui_language'
+};
+
+const RELATED_PATHS = {
+  'tenant.name': ['tenant.fullName', 'tenants.0.name', 'commercial.lessee_legal_form'],
+  'tenant.fullName': ['tenant.name', 'tenants.0.name', 'commercial.lessee_legal_form'],
+  'tenants.0.name': ['tenant.name', 'tenant.fullName', 'commercial.lessee_legal_form'],
+  'commercial.lessee_legal_form': ['tenant.name', 'tenant.fullName', 'tenants.0.name'],
+
+  'tenant.id': ['tenant.personalId', 'tenants.0.id', 'commercial.lessee_id'],
+  'tenant.personalId': ['tenant.id', 'tenants.0.id', 'commercial.lessee_id'],
+  'tenants.0.id': ['tenant.id', 'tenant.personalId', 'commercial.lessee_id'],
+  'commercial.lessee_id': ['tenant.id', 'tenant.personalId', 'tenants.0.id'],
+
+  'tenant.address': ['tenants.0.address', 'commercial.lessee_address'],
+  'tenants.0.address': ['tenant.address', 'commercial.lessee_address'],
+  'commercial.lessee_address': ['tenant.address', 'tenants.0.address'],
+
+  'tenant.phone': ['tenants.0.phone', 'commercial.lessee_phone'],
+  'tenants.0.phone': ['tenant.phone', 'commercial.lessee_phone'],
+  'commercial.lessee_phone': ['tenant.phone', 'tenants.0.phone'],
+
+  'tenant.email': ['tenants.0.email', 'commercial.lessee_email'],
+  'tenants.0.email': ['tenant.email', 'commercial.lessee_email'],
+  'commercial.lessee_email': ['tenant.email', 'tenants.0.email'],
+
+  'landlord.name': ['landlord.fullName', 'commercial.lessor_legal_form'],
+  'landlord.fullName': ['landlord.name', 'commercial.lessor_legal_form'],
+  'commercial.lessor_legal_form': ['landlord.name', 'landlord.fullName'],
+
+  'landlord.id': ['landlord.personalId', 'commercial.lessor_id'],
+  'landlord.personalId': ['landlord.id', 'commercial.lessor_id'],
+  'commercial.lessor_id': ['landlord.id', 'landlord.personalId'],
+
+  'landlord.address': ['commercial.lessor_address'],
+  'commercial.lessor_address': ['landlord.address'],
+
+  'landlord.phone': ['commercial.lessor_phone'],
+  'commercial.lessor_phone': ['landlord.phone'],
+
+  'landlord.email': ['commercial.lessor_email'],
+  'commercial.lessor_email': ['landlord.email']
 };
 
 export class LegalTechAPI {
@@ -182,7 +226,7 @@ export class LegalTechAPI {
 
   getCurrentDocType() {
     if (!window.app || !window.app.state) return 'residential_lease';
-    return (window.app.state.meta && window.app.state.meta.docType) || window.app.currentDocType || 'residential_lease';
+    return (window.app.state.meta && window.app.state.meta.docType) || 'residential_lease';
   }
 
   switchDocType(docType) {
@@ -199,39 +243,7 @@ export class LegalTechAPI {
 
   getPresets(docType = null) {
     const targetType = docType || this.getCurrentDocType();
-    const presetMap = {
-      real_estate_sale: [
-        'real_estate_apartment',
-        'real_estate_advance',
-        'real_estate_mortgage',
-        'real_estate_land',
-        'real_estate_commercial'
-      ],
-      residential_lease: [
-        'standard',
-        'short_term',
-        'pet_friendly',
-        'premium_residential'
-      ],
-      commercial_lease: [
-        'commercial_office',
-        'commercial_retail',
-        'commercial_premium'
-      ],
-      vehicle_sale: [
-        'vehicle_standard',
-        'vehicle_advance',
-        'vehicle_installment',
-        'vehicle_dealer',
-        'vehicle_imported'
-      ],
-      employment_contract: [
-        'employment_tech',
-        'employment_sales',
-        'employment_fixed'
-      ]
-    };
-    return presetMap[targetType] || [];
+    return PRESETS_BY_DOCTYPE[targetType] ? [...PRESETS_BY_DOCTYPE[targetType]] : [];
   }
 
   applyPreset(presetName) {
@@ -251,8 +263,9 @@ export class LegalTechAPI {
       return { success: false, error: `Unknown preset: "${presetName}" (canonical: "${canonical}")` };
     }
 
-    this.emit('presetApplied', { presetName: canonical, state: this.getState() });
-    return { success: true, presetName: canonical, docType: this.getCurrentDocType(), state: this.getState() };
+    const stateSnapshot = this.getState();
+    this.emit('presetApplied', { presetName: canonical, state: stateSnapshot });
+    return { success: true, presetName: canonical, docType: this.getCurrentDocType(), state: stateSnapshot };
   }
 
   getState() {
@@ -287,31 +300,26 @@ export class LegalTechAPI {
       normalizedData.meta.docType = requestedDocType;
     }
 
-    // 3. Merge into the current model, then constrain it to the supported schema.
+    // 3. Merge into the current model, sync cross-model party structures, then constrain to schema.
     const nextState = structuredClone(window.app.state);
     this.deepMergeInto(nextState, normalizedData);
+    this.syncCrossModelState(nextState, normalizedData);
     window.app.state = StorageManager.sanitizeData(nextState);
 
-    // 4. Sync cross-model party structures (tenant <-> tenants[0], landlord/tenant <-> commercial.*)
-    this.syncCrossModelState(window.app.state, normalizedData);
-
-    // 5. Sync languages if passed in meta
-    if (normalizedData.meta?.previewLanguage) {
+    // 4. Sync languages if passed in meta
+    if (normalizedData.meta?.previewLanguage !== undefined) {
       const prevSelect = document.getElementById('preview-lang-select');
-      if (prevSelect) prevSelect.value = normalizedData.meta.previewLanguage;
+      if (prevSelect) prevSelect.value = window.app.state.meta.previewLanguage;
     }
-    if (normalizedData.meta?.uiLanguage && typeof window.app.applyTranslations === 'function') {
-      window.app.applyTranslations(normalizedData.meta.uiLanguage);
+    if (normalizedData.meta?.uiLanguage !== undefined && typeof window.app.applyTranslations === 'function') {
+      window.app.applyTranslations(window.app.state.meta.uiLanguage);
     }
 
-    // 6. Refresh form UI inputs & dynamic lists
+    // 5. Refresh form UI inputs & dynamic lists (updateAllFieldsFromState runs visibility, validation & progress)
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
       formCtrl.state = window.app.state;
       formCtrl.updateAllFieldsFromState();
-      formCtrl.updateDocTypeVisibility();
-      if (typeof formCtrl.validateForm === 'function') formCtrl.validateForm();
-      if (typeof formCtrl.updateFormProgress === 'function') formCtrl.updateFormProgress();
     }
     if (typeof window.app.updateDocTypeUI === 'function') {
       window.app.updateDocTypeUI(this.getCurrentDocType());
@@ -320,19 +328,18 @@ export class LegalTechAPI {
       window.app.renderSignatureBoxes();
     }
 
-    // 7. Re-render preview
+    // 6. Re-render preview
     const previewCtrl = window.app.preview || window.app.previewManager;
     if (previewCtrl && typeof previewCtrl.update === 'function') {
       previewCtrl.update(window.app.state);
-    } else if (typeof window.app.updatePreview === 'function') {
-      window.app.updatePreview();
     }
 
-    // 8. Save state to storage
+    // 7. Save state to storage
     StorageManager.saveData(window.app.state);
 
-    this.emit('change', { state: this.getState() });
-    return { success: true, state: this.getState() };
+    const stateSnapshot = this.getState();
+    this.emit('change', { state: stateSnapshot });
+    return { success: true, state: stateSnapshot };
   }
 
   setData(data) {
@@ -344,6 +351,25 @@ export class LegalTechAPI {
     if (!path || typeof path !== 'string') throw new Error('Path must be a string (e.g. "real_estate.cadastral_code")');
 
     const aliasPath = PATH_ALIASES[path];
+    if (path === 'meta.docType') {
+      this.switchDocType(value);
+      const sanitizedValue = this.getDeepValue(window.app.state, 'meta.docType') ?? value;
+      this.emit('fieldChange', { path, value: sanitizedValue, aliasPath, state: this.getState() });
+      return { success: true, path, value: sanitizedValue };
+    }
+    if (path === 'meta.previewLanguage' || path === 'meta.preview_language') {
+      this.setPreviewLanguage(value);
+      const sanitizedValue = this.getDeepValue(window.app.state, 'meta.previewLanguage') ?? value;
+      this.emit('fieldChange', { path, value: sanitizedValue, aliasPath, state: this.getState() });
+      return { success: true, path, value: sanitizedValue };
+    }
+    if (path === 'meta.uiLanguage' || path === 'meta.ui_language') {
+      this.setUILanguage(value);
+      const sanitizedValue = this.getDeepValue(window.app.state, 'meta.uiLanguage') ?? value;
+      this.emit('fieldChange', { path, value: sanitizedValue, aliasPath, state: this.getState() });
+      return { success: true, path, value: sanitizedValue };
+    }
+
     const extraPaths = this.getRelatedPaths(path);
     const pathsToUpdate = Array.from(new Set([path, aliasPath, ...extraPaths].filter(Boolean)));
     const targetPath = pathsToUpdate.find(candidate => this.getDeepValue(window.app.state, candidate) !== undefined);
@@ -371,19 +397,27 @@ export class LegalTechAPI {
         this.setDeepValue(window.app.state, candidate, safeValue);
       }
     }
+    if (targetPath === 'employment.term_type') {
+      const isFixed = (safeValue === 'fixed_term' || safeValue === 'fixed');
+      this.setDeepValue(window.app.state, 'employment.is_fixed_term', isFixed);
+      pathsToUpdate.push('employment.is_fixed_term');
+    }
     window.app.state = StorageManager.sanitizeData(window.app.state);
+    const sanitizedValue = this.getDeepValue(window.app.state, targetPath);
 
     // 4. Update all matching DOM elements for canonical, alias, and related paths
     pathsToUpdate.forEach(p => {
+      const domVal = this.getDeepValue(window.app.state, p);
+      const val = domVal !== undefined ? domVal : sanitizedValue;
       const escP = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(p) : p.replace(/["\\]/g, '\\$&');
       const elements = document.querySelectorAll(`[data-path="${escP}"]`);
       elements.forEach(el => {
         if (el.type === 'checkbox') {
-          el.checked = Boolean(safeValue);
+          el.checked = Boolean(val);
         } else if (el.type === 'radio') {
-          el.checked = (el.value === String(safeValue));
+          el.checked = (el.value === String(val));
         } else {
-          el.value = safeValue != null ? String(safeValue) : '';
+          el.value = val != null ? String(val) : '';
         }
       });
     });
@@ -392,7 +426,7 @@ export class LegalTechAPI {
     const formCtrl = window.app.formController || window.app.formManager;
     if (formCtrl) {
       formCtrl.state = window.app.state;
-      if (pathsToUpdate.some(p => p.startsWith('tenants.')) && typeof formCtrl.renderDynamicTenants === 'function') {
+      if (pathsToUpdate.some(p => p === 'tenants' || p.startsWith('tenants.')) && typeof formCtrl.renderDynamicTenants === 'function') {
         formCtrl.renderDynamicTenants();
       }
       if (pathsToUpdate.some(p => p.startsWith('occupants')) && typeof formCtrl.renderDynamicOccupants === 'function') {
@@ -425,6 +459,9 @@ export class LegalTechAPI {
         formCtrl.updateFormProgress();
       }
     }
+    if (pathsToUpdate.some(p => p === 'handover.photos' || p.startsWith('handover.photos.'))) {
+      window.app.renderPhotoThumbnails?.();
+    }
     if (typeof window.app.renderSignatureBoxes === 'function') {
       window.app.renderSignatureBoxes();
     }
@@ -433,15 +470,13 @@ export class LegalTechAPI {
     const previewCtrl = window.app.preview || window.app.previewManager;
     if (previewCtrl && typeof previewCtrl.update === 'function') {
       previewCtrl.update(window.app.state);
-    } else if (typeof window.app.updatePreview === 'function') {
-      window.app.updatePreview();
     }
 
     // 7. Save state
     StorageManager.saveData(window.app.state);
 
-    this.emit('fieldChange', { path, value: safeValue, aliasPath, state: this.getState() });
-    return { success: true, path, value: safeValue };
+    this.emit('fieldChange', { path, value: sanitizedValue, aliasPath, state: this.getState() });
+    return { success: true, path, value: sanitizedValue };
   }
 
   getField(path) {
@@ -472,7 +507,6 @@ export class LegalTechAPI {
     } else {
       if (window.app.state && window.app.state.meta) {
         window.app.state.meta.previewLanguage = lang;
-        window.app.state.meta.preview_language = lang;
       }
       const select = document.getElementById('preview-lang-select');
       if (select) select.value = lang;
@@ -500,8 +534,6 @@ export class LegalTechAPI {
 
     if (typeof window.app.setLanguage === 'function') {
       window.app.setLanguage(lang);
-    } else if (window.app.i18n && typeof window.app.i18n.setLanguage === 'function') {
-      window.app.i18n.setLanguage(lang);
     }
 
     const select = document.getElementById('ui-lang-select');
@@ -564,7 +596,14 @@ export class LegalTechAPI {
 
   validate() {
     const state = this.getState();
-    if (!state) return { valid: false, errors: ['App state not available'] };
+    if (!state) {
+      return {
+        valid: false,
+        docType: this.getCurrentDocType(),
+        errorCount: 1,
+        errors: [{ field: 'state', label: 'State', message: 'App state not available' }]
+      };
+    }
 
     const docType = this.getCurrentDocType();
     const errors = [];
@@ -686,32 +725,39 @@ export class LegalTechAPI {
   // ==========================================
 
   initFromUrl() {
+    let searchParams;
     try {
-      const searchParams = new URLSearchParams(window.location.search);
-      let payloadData = null;
+      searchParams = new URLSearchParams(window.location.search);
+    } catch (e) {
+      console.warn('[LegalTechAPI] Error parsing URL query string:', e);
+      return;
+    }
 
-      // 1. Resolve docType & preset
-      const docTypeParam = searchParams.get('docType') || searchParams.get('doctype') || searchParams.get('type');
-      const presetParam = searchParams.get('preset');
+    const docTypeParam = searchParams.get('docType') || searchParams.get('doctype') || searchParams.get('type');
+    const presetParam = searchParams.get('preset');
 
-      let targetDocType = null;
-      if (docTypeParam && this.getDocTypes().includes(docTypeParam)) {
-        targetDocType = docTypeParam;
-      }
+    let targetDocType = null;
+    if (docTypeParam && this.getDocTypes().includes(docTypeParam)) {
+      targetDocType = docTypeParam;
+    }
+    // If preset given without explicit docType, infer docType from preset
+    if (presetParam && !targetDocType) {
+      targetDocType = getPresetDocType(presetParam);
+    }
 
-      // If preset given without explicit docType, infer docType from preset
-      if (presetParam && !targetDocType) {
-        targetDocType = getPresetDocType(presetParam);
-      }
-
-      // Switch docType if required
+    // 1. Switch docType if required
+    try {
       if (targetDocType && targetDocType !== this.getCurrentDocType()) {
-        if (window.app && window.app.switchDocType) {
+        if (window.app && typeof window.app.switchDocType === 'function') {
           window.app.switchDocType(targetDocType);
         }
       }
+    } catch (e) {
+      console.warn('[LegalTechAPI] Error switching docType from URL:', e);
+    }
 
-      // Apply preset if provided
+    // 2. Apply preset if provided
+    try {
       if (presetParam) {
         const canonical = PRESET_ALIASES[presetParam] || presetParam;
         const presetBelongsTo = getPresetDocType(canonical);
@@ -723,46 +769,67 @@ export class LegalTechAPI {
           console.warn(`[LegalTechAPI] Preset "${presetParam}" does not match requested docType "${targetDocType}"`);
         }
       }
+    } catch (e) {
+      console.warn('[LegalTechAPI] Error applying preset from URL:', e);
+    }
 
-      // 2. Check preview language
+    // 3. Check preview language
+    try {
       const lang = searchParams.get('lang') || searchParams.get('previewLang') || searchParams.get('preview_lang');
       if (lang) {
         this.setPreviewLanguage(lang);
       }
+    } catch (e) {
+      console.warn('[LegalTechAPI] Error setting preview language from URL:', e);
+    }
 
-      // 3. Check UI language
+    // 4. Check UI language
+    try {
       const uiLang = searchParams.get('uiLang') || searchParams.get('ui_lang') || searchParams.get('uilang');
       if (uiLang) {
         this.setUILanguage(uiLang);
       }
+    } catch (e) {
+      console.warn('[LegalTechAPI] Error setting UI language from URL:', e);
+    }
 
-      // 4. Check encoded data in query (?data=...) or hash (#data=...)
+    // 5. Check encoded data in query (?data=...) or hash (#data=...)
+    try {
       const rawData = searchParams.get('data') || this.extractHashData();
       if (rawData) {
-        payloadData = this.parseEncodedData(rawData);
+        const payloadData = this.parseEncodedData(rawData);
         if (payloadData && typeof payloadData === 'object') {
           this.setState(payloadData);
         }
       }
+    } catch (e) {
+      console.warn('[LegalTechAPI] Error applying data from URL:', e);
+    }
 
-      // 5. Check headless export parameter
+    // 6. Check headless export parameter
+    try {
       const exportType = searchParams.get('export');
       if (exportType && exportType !== 'none') {
         setTimeout(() => {
-          if (exportType === 'word') this.exportWord();
-          else if (exportType === 'pdf') this.exportPDF();
+          try {
+            if (exportType === 'word') this.exportWord();
+            else if (exportType === 'pdf') this.exportPDF();
+          } catch (e) {
+            console.warn('[LegalTechAPI] Error running URL export:', e);
+          }
         }, 400);
       }
     } catch (e) {
-      console.warn('[LegalTechAPI] Error parsing URL parameters:', e);
+      console.warn('[LegalTechAPI] Error scheduling export from URL:', e);
     }
   }
 
   extractHashData() {
     if (!window.location.hash || window.location.hash.length <= 1) return null;
     const hashStr = window.location.hash.substring(1);
-    if (hashStr.startsWith('data=')) {
-      return hashStr.substring(5);
+    const dataPart = hashStr.split('&').find(p => p.startsWith('data='));
+    if (dataPart) {
+      return dataPart.substring(5);
     }
     if (hashStr.startsWith('{') || hashStr.startsWith('%7B')) {
       return hashStr;
@@ -771,15 +838,35 @@ export class LegalTechAPI {
   }
 
   parseEncodedData(raw) {
+    if (typeof raw !== 'string' || !raw) return null;
     try {
-      if (raw.startsWith('%') || raw.startsWith('{')) {
-        return JSON.parse(decodeURIComponent(raw));
+      const trimmed = raw.trim();
+      if (trimmed.startsWith('{')) {
+        try {
+          return JSON.parse(trimmed);
+        } catch {
+          return JSON.parse(decodeURIComponent(trimmed));
+        }
       }
-      // Base64 UTF-8 decode using standard TextDecoder
-      const bin = atob(raw);
+      if (trimmed.startsWith('%')) {
+        return JSON.parse(decodeURIComponent(trimmed));
+      }
+
+      // Restore '+' from ?data=... query-string decoding and convert Base64URL to standard Base64
+      let b64 = raw.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+      const pad = b64.length % 4;
+      if (pad === 2) b64 += '==';
+      else if (pad === 3) b64 += '=';
+      else if (pad === 1) throw new Error('Invalid base64 string');
+
+      const bin = atob(b64);
       const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
       const decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-      return JSON.parse(decoded);
+      try {
+        return JSON.parse(decoded);
+      } catch {
+        return JSON.parse(decodeURIComponent(decoded));
+      }
     } catch (e) {
       try {
         return JSON.parse(raw);
@@ -822,16 +909,22 @@ export class LegalTechAPI {
         case 'getCurrentDocType':
           result = this.getCurrentDocType();
           break;
-        case 'switchDocType':
-          result = this.switchDocType(data.payload || data.docType);
+        case 'switchDocType': {
+          const docType = typeof data.payload === 'string' ? data.payload : (data.payload?.docType || data.docType);
+          result = this.switchDocType(docType);
           break;
+        }
         case 'getPresets':
-        case 'listPresets':
-          result = this.getPresets(data.payload?.docType || data.docType);
+        case 'listPresets': {
+          const docType = typeof data.payload === 'string' ? data.payload : (data.payload?.docType || data.docType);
+          result = this.getPresets(docType);
           break;
-        case 'applyPreset':
-          result = this.applyPreset(data.payload?.presetName || data.presetName || data.payload);
+        }
+        case 'applyPreset': {
+          const presetName = typeof data.payload === 'string' ? data.payload : (data.payload?.presetName || data.payload?.preset || data.presetName || data.preset);
+          result = this.applyPreset(presetName);
           break;
+        }
         case 'getState':
         case 'getData':
           result = this.getState();
@@ -846,15 +939,19 @@ export class LegalTechAPI {
         case 'getField':
           result = this.getField(data.payload?.path || data.path);
           break;
-        case 'setPreviewLanguage':
-          result = this.setPreviewLanguage(data.payload?.lang || data.lang || data.payload);
+        case 'setPreviewLanguage': {
+          const lang = typeof data.payload === 'string' ? data.payload : (data.payload?.lang || data.payload?.language || data.lang || data.language);
+          result = this.setPreviewLanguage(lang);
           break;
+        }
         case 'getPreviewLanguage':
           result = this.getPreviewLanguage();
           break;
-        case 'setUILanguage':
-          result = this.setUILanguage(data.payload?.lang || data.lang || data.payload);
+        case 'setUILanguage': {
+          const uiLang = typeof data.payload === 'string' ? data.payload : (data.payload?.lang || data.payload?.language || data.lang || data.language);
+          result = this.setUILanguage(uiLang);
           break;
+        }
         case 'getUILanguage':
           result = this.getUILanguage();
           break;
@@ -931,88 +1028,66 @@ export class LegalTechAPI {
     if (!source || typeof source !== 'object') return source;
     const cloned = structuredClone(source);
 
-    // Handle party aliases
+    // Handle party aliases (non-canonical -> canonical)
     const partyTypes = ['seller', 'buyer', 'landlord', 'tenant', 'employee', 'employer'];
     partyTypes.forEach(p => {
       if (cloned[p] && typeof cloned[p] === 'object') {
-        if (cloned[p].fullName && !cloned[p].name) cloned[p].name = cloned[p].fullName;
-        if (cloned[p].name && !cloned[p].fullName) cloned[p].fullName = cloned[p].name;
-        if (cloned[p].personalId && !cloned[p].id) cloned[p].id = cloned[p].personalId;
-        if (cloned[p].id && !cloned[p].personalId) cloned[p].personalId = cloned[p].id;
+        if (cloned[p].fullName !== undefined && cloned[p].name === undefined) cloned[p].name = cloned[p].fullName;
+        if (cloned[p].personalId !== undefined && cloned[p].id === undefined) cloned[p].id = cloned[p].personalId;
       }
     });
 
     if (cloned.employer && typeof cloned.employer === 'object') {
-      if (cloned.employer.company_name && !cloned.employer.name) cloned.employer.name = cloned.employer.company_name;
-      if (cloned.employer.name && !cloned.employer.company_name) cloned.employer.company_name = cloned.employer.name;
-      if (cloned.employer.tax_id && !cloned.employer.id) cloned.employer.id = cloned.employer.tax_id;
-      if (cloned.employer.id && !cloned.employer.tax_id) cloned.employer.tax_id = cloned.employer.id;
-      if (cloned.employer.legal_address && !cloned.employer.address) cloned.employer.address = cloned.employer.legal_address;
-      if (cloned.employer.address && !cloned.employer.legal_address) cloned.employer.legal_address = cloned.employer.address;
+      if (cloned.employer.company_name !== undefined && cloned.employer.name === undefined) cloned.employer.name = cloned.employer.company_name;
+      if (cloned.employer.tax_id !== undefined && cloned.employer.id === undefined) cloned.employer.id = cloned.employer.tax_id;
+      if (cloned.employer.legal_address !== undefined && cloned.employer.address === undefined) cloned.employer.address = cloned.employer.legal_address;
     }
 
     if (cloned.commercial && typeof cloned.commercial === 'object') {
       const comm = cloned.commercial;
-      if (comm.insurance_days && !comm.insurance_proof_days) comm.insurance_proof_days = comm.insurance_days;
-      if (comm.insurance_proof_days && !comm.insurance_days) comm.insurance_days = comm.insurance_proof_days;
-      if (comm.insurance_liability_limit && !comm.liability_insurance_amount) comm.liability_insurance_amount = comm.insurance_liability_limit;
-      if (comm.liability_insurance_amount && !comm.insurance_liability_limit) comm.insurance_liability_limit = comm.liability_insurance_amount;
+      if (comm.insurance_days !== undefined && comm.insurance_proof_days === undefined) comm.insurance_proof_days = comm.insurance_days;
+      if (comm.insurance_liability_limit !== undefined && comm.liability_insurance_amount === undefined) comm.liability_insurance_amount = comm.insurance_liability_limit;
     }
 
     if (cloned.real_estate && typeof cloned.real_estate === 'object') {
       const re = cloned.real_estate;
-      if (re.price_amount && !re.price) re.price = re.price_amount;
-      if (re.price && !re.price_amount) re.price_amount = re.price;
-      if (re.price_currency && !re.currency) re.currency = re.price_currency;
-      if (re.currency && !re.price_currency) re.price_currency = re.currency;
-      if (re.cadastral && !re.cadastral_code) re.cadastral_code = re.cadastral;
-      if (re.cadastral_code && !re.cadastral) re.cadastral = re.cadastral_code;
-      if (re.area && !re.total_area) re.total_area = re.area;
-      if (re.total_area && !re.area) re.area = re.total_area;
-      if (re.earnest_amount && !re.advance_amount) re.advance_amount = re.earnest_amount;
-      if (re.advance_amount && !re.earnest_amount) re.earnest_amount = re.advance_amount;
+      if (re.price_amount !== undefined && re.price === undefined) re.price = re.price_amount;
+      if (re.price_currency !== undefined && re.currency === undefined) re.currency = re.price_currency;
+      if (re.cadastral !== undefined && re.cadastral_code === undefined) re.cadastral_code = re.cadastral;
+      if (re.area !== undefined && re.total_area === undefined) re.total_area = re.area;
+      if (re.earnest_amount !== undefined && re.advance_amount === undefined) re.advance_amount = re.earnest_amount;
       if (re.has_mortgage !== undefined && re.has_existing_mortgage === undefined) re.has_existing_mortgage = re.has_mortgage;
-      if (re.mortgage_relief_days && !re.existing_mortgage_release_days) re.existing_mortgage_release_days = re.mortgage_relief_days;
-      if (re.existing_mortgage_release_days && !re.mortgage_relief_days) re.mortgage_relief_days = re.existing_mortgage_release_days;
-      if (re.keys_count && !re.keys_main_count) re.keys_main_count = re.keys_count;
-      if (re.keys_main_count && !re.keys_count) re.keys_count = re.keys_main_count;
-      if (re.co_sellers_details && !re.co_sellers_info) re.co_sellers_info = re.co_sellers_details;
-      if (re.co_sellers_info && !re.co_sellers_details) re.co_sellers_details = re.co_sellers_info;
-      if (re.co_buyers_details && !re.co_buyers_info) re.co_buyers_info = re.co_buyers_details;
-      if (re.co_buyers_info && !re.co_buyers_details) re.co_buyers_details = re.co_buyers_info;
-      if (re.remainder_payment_date && !re.remainder_date) re.remainder_date = re.remainder_payment_date;
-      if (re.remainder_date && !re.remainder_payment_date) re.remainder_payment_date = re.remainder_date;
-      if (re.own_equity_amount && !re.mortgage_own_funds) re.mortgage_own_funds = re.own_equity_amount;
-      if (re.mortgage_own_funds && !re.own_equity_amount) re.own_equity_amount = re.mortgage_own_funds;
-      if (re.mortgage_approval_deadline_days && !re.mortgage_disbursement_days) re.mortgage_disbursement_days = re.mortgage_approval_deadline_days;
-      if (re.mortgage_disbursement_days && !re.mortgage_approval_deadline_days) re.mortgage_approval_deadline_days = re.mortgage_disbursement_days;
-      if (re.registration_bearer && !re.registration_fee_payer) re.registration_fee_payer = re.registration_bearer;
-      if (re.payment_model && !re.payment_plan) re.payment_plan = re.payment_model;
+      if (re.mortgage_relief_days !== undefined && re.existing_mortgage_release_days === undefined) re.existing_mortgage_release_days = re.mortgage_relief_days;
+      if (re.keys_count !== undefined && re.keys_main_count === undefined) re.keys_main_count = re.keys_count;
+      if (re.co_sellers_details !== undefined && re.co_sellers_info === undefined) re.co_sellers_info = re.co_sellers_details;
+      if (re.co_buyers_details !== undefined && re.co_buyers_info === undefined) re.co_buyers_info = re.co_buyers_details;
+      if (re.remainder_payment_date !== undefined && re.remainder_date === undefined) re.remainder_date = re.remainder_payment_date;
+      if (re.own_equity_amount !== undefined && re.mortgage_own_funds === undefined) re.mortgage_own_funds = re.own_equity_amount;
+      if (re.mortgage_approval_deadline_days !== undefined && re.mortgage_disbursement_days === undefined) re.mortgage_disbursement_days = re.mortgage_approval_deadline_days;
+      if (re.registration_bearer !== undefined && re.registration_fee_payer === undefined) re.registration_fee_payer = re.registration_bearer;
+      // Both payment_model and payment_plan exist in EMPTY_FORM_DATA, so keep bidirectional sync
+      if (re.payment_model !== undefined && re.payment_plan === undefined) re.payment_plan = re.payment_model;
+      if (re.payment_plan !== undefined && re.payment_model === undefined) re.payment_model = re.payment_plan;
     }
 
     if (cloned.vehicle && typeof cloned.vehicle === 'object') {
-      if (cloned.vehicle.price_amount && !cloned.vehicle.price) cloned.vehicle.price = cloned.vehicle.price_amount;
-      if (cloned.vehicle.price && !cloned.vehicle.price_amount) cloned.vehicle.price_amount = cloned.vehicle.price;
+      if (cloned.vehicle.price_amount !== undefined && cloned.vehicle.price === undefined) cloned.vehicle.price = cloned.vehicle.price_amount;
     }
 
     if (cloned.employment && typeof cloned.employment === 'object') {
       const emp = cloned.employment;
-      if (emp.salary_amount && !emp.salary) emp.salary = emp.salary_amount;
-      if (emp.salary && !emp.salary_amount) emp.salary_amount = emp.salary;
-      if (emp.workplace && !emp.workplace_address) emp.workplace_address = emp.workplace;
-      if (emp.workplace_address && !emp.workplace) emp.workplace = emp.workplace_address;
-      if (emp.working_hours && !emp.work_hours_per_week) emp.work_hours_per_week = emp.working_hours;
-      if (emp.work_hours_per_week && !emp.working_hours) emp.working_hours = emp.work_hours_per_week;
+      if (emp.salary_amount !== undefined && emp.salary === undefined) emp.salary = emp.salary_amount;
+      if (emp.workplace !== undefined && emp.workplace_address === undefined) emp.workplace_address = emp.workplace;
+      if (emp.working_hours !== undefined && emp.work_hours_per_week === undefined) emp.work_hours_per_week = emp.working_hours;
     }
 
     if (cloned.property && typeof cloned.property === 'object') {
-      if (cloned.property.cadastral && !cloned.property.cadastral_code) cloned.property.cadastral_code = cloned.property.cadastral;
-      if (cloned.property.cadastral_code && !cloned.property.cadastral) cloned.property.cadastral = cloned.property.cadastral_code;
+      if (cloned.property.cadastral !== undefined && cloned.property.cadastral_code === undefined) cloned.property.cadastral_code = cloned.property.cadastral;
     }
 
     if (cloned.meta && typeof cloned.meta === 'object') {
-      if (cloned.meta.preview_language && !cloned.meta.previewLanguage) cloned.meta.previewLanguage = cloned.meta.preview_language;
-      if (cloned.meta.ui_language && !cloned.meta.uiLanguage) cloned.meta.uiLanguage = cloned.meta.ui_language;
+      if (cloned.meta.preview_language !== undefined && cloned.meta.previewLanguage === undefined) cloned.meta.previewLanguage = cloned.meta.preview_language;
+      if (cloned.meta.ui_language !== undefined && cloned.meta.uiLanguage === undefined) cloned.meta.uiLanguage = cloned.meta.ui_language;
     }
 
     return cloned;
@@ -1023,85 +1098,54 @@ export class LegalTechAPI {
     if (!Array.isArray(state.tenants) || state.tenants.length === 0) {
       state.tenants = [{ name: '', id: '', address: '', phone: '', email: '', signature: '' }];
     }
-    if (!state.tenant || typeof state.tenant !== 'object') {
-      state.tenant = {};
-    }
     if (!state.commercial || typeof state.commercial !== 'object') {
       state.commercial = {};
     }
 
-    // If incoming had tenant.*, sync into tenants[0] and commercial.lessee_*
+    const incComm = (incomingNormalized.commercial && typeof incomingNormalized.commercial === 'object')
+      ? incomingNormalized.commercial
+      : {};
+
+    // If incoming had tenant.*, sync into tenants[0] and commercial.lessee_* (without attaching state.tenant)
     if (incomingNormalized.tenant && typeof incomingNormalized.tenant === 'object') {
       const t = incomingNormalized.tenant;
       const t0 = state.tenants[0];
-      if (t.name !== undefined) { t0.name = t.name; state.tenant.name = t.name; state.tenant.fullName = t.name; state.commercial.lessee_legal_form = t.name; }
-      if (t.id !== undefined) { t0.id = t.id; state.tenant.id = t.id; state.tenant.personalId = t.id; state.commercial.lessee_id = t.id; }
-      if (t.address !== undefined) { t0.address = t.address; state.tenant.address = t.address; state.commercial.lessee_address = t.address; }
-      if (t.phone !== undefined) { t0.phone = t.phone; state.tenant.phone = t.phone; state.commercial.lessee_phone = t.phone; }
-      if (t.email !== undefined) { t0.email = t.email; state.tenant.email = t.email; state.commercial.lessee_email = t.email; }
-    } else if (state.tenants[0]) {
-      // Populate state.tenant from state.tenants[0] for getField/getState consistency
-      const t0 = state.tenants[0];
-      if (t0.name && !state.tenant.name) { state.tenant.name = t0.name; state.tenant.fullName = t0.name; }
-      if (t0.id && !state.tenant.id) { state.tenant.id = t0.id; state.tenant.personalId = t0.id; }
-      if (t0.address && !state.tenant.address) state.tenant.address = t0.address;
-      if (t0.phone && !state.tenant.phone) state.tenant.phone = t0.phone;
-      if (t0.email && !state.tenant.email) state.tenant.email = t0.email;
+      const incT0 = Array.isArray(incomingNormalized.tenants) ? incomingNormalized.tenants[0] : undefined;
+      if (t.name !== undefined) {
+        if (incT0?.name === undefined) t0.name = t.name;
+        if (incComm.lessee_legal_form === undefined) state.commercial.lessee_legal_form = t.name;
+      }
+      if (t.id !== undefined) {
+        if (incT0?.id === undefined) t0.id = t.id;
+        if (incComm.lessee_id === undefined) state.commercial.lessee_id = t.id;
+      }
+      if (t.address !== undefined) {
+        if (incT0?.address === undefined) t0.address = t.address;
+        if (incComm.lessee_address === undefined) state.commercial.lessee_address = t.address;
+      }
+      if (t.phone !== undefined) {
+        if (incT0?.phone === undefined) t0.phone = t.phone;
+        if (incComm.lessee_phone === undefined) state.commercial.lessee_phone = t.phone;
+      }
+      if (t.email !== undefined) {
+        if (incT0?.email === undefined) t0.email = t.email;
+        if (incComm.lessee_email === undefined) state.commercial.lessee_email = t.email;
+      }
     }
 
-    // If incoming had landlord.*, sync into commercial.lessor_* as well
+    // If incoming had landlord.*, sync into commercial.lessor_* unless explicitly overridden
     if (incomingNormalized.landlord && typeof incomingNormalized.landlord === 'object') {
       const l = incomingNormalized.landlord;
-      if (l.name !== undefined) state.commercial.lessor_legal_form = l.name;
-      if (l.id !== undefined) state.commercial.lessor_id = l.id;
-      if (l.address !== undefined) state.commercial.lessor_address = l.address;
-      if (l.phone !== undefined) state.commercial.lessor_phone = l.phone;
-      if (l.email !== undefined) state.commercial.lessor_email = l.email;
+      if (l.name !== undefined && incComm.lessor_legal_form === undefined) state.commercial.lessor_legal_form = l.name;
+      if (l.id !== undefined && incComm.lessor_id === undefined) state.commercial.lessor_id = l.id;
+      if (l.address !== undefined && incComm.lessor_address === undefined) state.commercial.lessor_address = l.address;
+      if (l.phone !== undefined && incComm.lessor_phone === undefined) state.commercial.lessor_phone = l.phone;
+      if (l.email !== undefined && incComm.lessor_email === undefined) state.commercial.lessor_email = l.email;
     }
   }
 
   getRelatedPaths(path) {
-    const map = {
-      'tenant.name': ['tenant.fullName', 'tenants.0.name', 'commercial.lessee_legal_form'],
-      'tenant.fullName': ['tenant.name', 'tenants.0.name', 'commercial.lessee_legal_form'],
-      'tenants.0.name': ['tenant.name', 'tenant.fullName', 'commercial.lessee_legal_form'],
-      'commercial.lessee_legal_form': ['tenant.name', 'tenant.fullName', 'tenants.0.name'],
-
-      'tenant.id': ['tenant.personalId', 'tenants.0.id', 'commercial.lessee_id'],
-      'tenant.personalId': ['tenant.id', 'tenants.0.id', 'commercial.lessee_id'],
-      'tenants.0.id': ['tenant.id', 'tenant.personalId', 'commercial.lessee_id'],
-      'commercial.lessee_id': ['tenant.id', 'tenant.personalId', 'tenants.0.id'],
-
-      'tenant.address': ['tenants.0.address', 'commercial.lessee_address'],
-      'tenants.0.address': ['tenant.address', 'commercial.lessee_address'],
-      'commercial.lessee_address': ['tenant.address', 'tenants.0.address'],
-
-      'tenant.phone': ['tenants.0.phone', 'commercial.lessee_phone'],
-      'tenants.0.phone': ['tenant.phone', 'commercial.lessee_phone'],
-      'commercial.lessee_phone': ['tenant.phone', 'tenants.0.phone'],
-
-      'tenant.email': ['tenants.0.email', 'commercial.lessee_email'],
-      'tenants.0.email': ['tenant.email', 'commercial.lessee_email'],
-      'commercial.lessee_email': ['tenant.email', 'tenants.0.email'],
-
-      'landlord.name': ['landlord.fullName', 'commercial.lessor_legal_form'],
-      'landlord.fullName': ['landlord.name', 'commercial.lessor_legal_form'],
-      'commercial.lessor_legal_form': ['landlord.name', 'landlord.fullName'],
-
-      'landlord.id': ['landlord.personalId', 'commercial.lessor_id'],
-      'landlord.personalId': ['landlord.id', 'commercial.lessor_id'],
-      'commercial.lessor_id': ['landlord.id', 'landlord.personalId'],
-
-      'landlord.address': ['commercial.lessor_address'],
-      'commercial.lessor_address': ['landlord.address'],
-
-      'landlord.phone': ['commercial.lessor_phone'],
-      'commercial.lessor_phone': ['landlord.phone'],
-
-      'landlord.email': ['commercial.lessor_email'],
-      'commercial.lessor_email': ['landlord.email']
-    };
-    return map[path] || [];
+    return RELATED_PATHS[path] || [];
   }
 
   deepMergeInto(target, source) {

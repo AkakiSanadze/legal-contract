@@ -46,7 +46,7 @@ body {
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
   position: sticky;
-  top: 50px;
+  top: var(--app-header-height, 84px);
   z-index: 89;
   padding: 0.35rem 0.75rem;
   gap: 0.5rem;
@@ -67,7 +67,7 @@ body {
   justify-content: center;
   gap: 0.4rem;
   transition: all 0.2s ease;
-  min-height: 40px;
+  min-height: 44px;
 }
 
 .mobile-tab-btn.active {
@@ -80,8 +80,8 @@ body {
 .mobile-tab-badge {
   font-size: 0.65rem;
   font-weight: 700;
-  background-color: #22c55e;
-  color: white;
+  background-color: #15803d;
+  color: #ffffff;
   padding: 0.1rem 0.4rem;
   border-radius: var(--radius-pill);
   letter-spacing: 0.02em;
@@ -93,8 +93,8 @@ body {
   position: fixed;
   bottom: calc(1.5rem + var(--safe-bottom));
   right: 1.25rem;
-  background: var(--accent-blue);
-  color: white;
+  background: var(--accent-blue-solid);
+  color: #ffffff;
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.75rem 1.25rem;
@@ -126,7 +126,7 @@ body {
   padding: 0.65rem 1rem calc(0.65rem + var(--safe-bottom)) 1rem;
   z-index: 95;
   gap: 0.5rem;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 -4px 16px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
 }
 
 .mobile-dock-btn {
@@ -151,9 +151,9 @@ body {
 }
 
 .mobile-dock-btn.primary {
-  background-color: var(--accent-blue);
-  color: white;
-  border-color: var(--accent-blue);
+  background-color: var(--accent-blue-solid);
+  color: #ffffff;
+  border-color: var(--accent-blue-solid);
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
@@ -161,10 +161,7 @@ body {
 /* Mobile Action Drawer / Bottom Sheet */
 .mobile-drawer-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(15, 23, 42, 0.6);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -299,7 +296,7 @@ body {
 
 @media (min-width: 769px) and (max-width: 1100px) {
   .workspace-wrapper {
-    grid-template-columns: 48% 52%;
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
     gap: 0.75rem;
     padding: 0 0.5rem;
   }
@@ -338,7 +335,8 @@ body {
   .drafts-manager-bar:not(.doctype-bar) {
     max-width: 175px;
   }
-  .header-select.theme-select {
+  .app-header .header-select.theme-select {
+    min-width: 0;
     max-width: 105px;
   }
 }
@@ -353,7 +351,8 @@ body {
   .header-select, .btn-action {
     padding: 0 0.4rem;
   }
-  .header-select.theme-select {
+  .app-header .header-select.theme-select {
+    min-width: 0;
     max-width: 58px;
     color: transparent;
     text-shadow: 0 0 0 var(--text-main);
@@ -367,10 +366,18 @@ body {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --app-header-height: 94px;
+  }
+
+  html {
+    scroll-padding-top: calc(var(--app-header-height, 94px) + 56px);
+  }
+
   html, body {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     box-sizing: border-box;
   }
 
@@ -394,7 +401,7 @@ body {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .mobile-tabs-nav {
@@ -407,9 +414,9 @@ body {
   }
 
   .mobile-tab-btn {
-    min-height: 38px;
-    height: 38px;
-    padding: 0.35rem 0.5rem;
+    min-height: 44px;
+    height: auto;
+    padding: 0.4rem 0.5rem;
     font-size: 0.82rem;
   }
 
@@ -418,7 +425,7 @@ body {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .form-column.active-tab {
@@ -426,7 +433,7 @@ body {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .preview-column.active-tab {
@@ -435,7 +442,7 @@ body {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .floating-preview-fab {
@@ -495,14 +502,6 @@ body {
     letter-spacing: -0.01em;
   }
 
-  .version-tag {
-    display: none !important;
-  }
-
-  .brand-text p {
-    display: none;
-  }
-
   .drafts-manager-bar {
     flex: 1 1 0;
     min-width: 0;
@@ -539,9 +538,9 @@ body {
   .btn-mobile-menu {
     display: inline-flex;
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
   }
 
   .preset-label {
@@ -572,6 +571,44 @@ body {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --app-header-height: 132px;
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    row-gap: 0.4rem;
+    column-gap: 0.4rem;
+    align-items: center;
+  }
+
+  .brand-area {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .btn-mobile-menu {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .drafts-manager-bar.doctype-bar {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+  }
+
+  .drafts-manager-bar:not(.doctype-bar) {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+  }
+
   .workspace-wrapper {
     padding: 0 0.4rem;
     margin: 0.4rem 0 4.5rem 0;
@@ -584,9 +621,11 @@ body {
     box-sizing: border-box;
   }
 
-  .accordion-header {
-    padding: 0.65rem 0.65rem;
+  .accordion-header,
+  .faq-accordion-header {
+    padding: 0.65rem 0.75rem;
     font-size: 0.85rem;
+    min-height: 48px;
   }
 
   .accordion-item.open .accordion-body {
@@ -600,9 +639,30 @@ body {
   input[type="tel"],
   input[type="email"],
   input[type="date"],
-  select,
+  select {
+    height: 44px;
+    min-height: 44px;
+  }
+
   textarea {
-    height: 42px;
+    height: auto;
+    min-height: 96px;
+  }
+
+  .quick-nav-pill,
+  .btn-toggle-accordions,
+  .faq-chip,
+  .drawer-btn-theme,
+  .drawer-btn-lang,
+  .drawer-btn-doc-lang,
+  .standalone-back-btn,
+  .standalone-header .header-select {
+    min-height: 44px;
+  }
+
+  .standalone-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .form-grid {
@@ -662,10 +722,11 @@ body {
 
   .dynamic-row .btn-remove {
     justify-self: end;
-    min-height: 36px;
-    padding: 0 0.75rem;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    background: light-dark(#fef2f2, rgba(239, 68, 68, 0.15));
+    border: 1px solid light-dark(#fecaca, rgba(239, 68, 68, 0.35));
+    color: light-dark(#dc2626, #fca5a5);
     border-radius: var(--radius-sm);
   }
 
@@ -717,7 +778,8 @@ body {
   .inventory-admin-table input,
   .inventory-admin-table select {
     width: 100% !important;
-    height: 38px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     font-size: 16px !important;
   }
 
@@ -798,6 +860,7 @@ body {
   }
 
   .about-faq-modal-header {
+    position: relative;
     flex-direction: column;
     align-items: stretch;
     gap: 0.6rem;
@@ -806,9 +869,21 @@ body {
 
   .about-faq-modal-header .modal-title-wrap {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     width: 100%;
+    padding-right: 2.75rem;
+  }
+
+  .about-faq-modal-header .btn-close-modal {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .about-faq-nav-tabs {
@@ -820,6 +895,7 @@ body {
     justify-content: center;
     font-size: 0.76rem;
     padding: 0.45rem 0.5rem;
+    min-height: 44px;
   }
 
   .about-faq-modal-body {
@@ -858,6 +934,7 @@ body {
   .footer-link-btn {
     justify-content: center;
     padding: 0.55rem 0.75rem;
+    min-height: 44px;
   }
 
   .footer-badge-col {
